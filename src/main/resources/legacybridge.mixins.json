@@ -123,6 +123,7 @@
     "LegacyMoreHealthRespawnMixin"
   ],
   "client": [
+    "LegacyAtlasAlignmentMixin",
     "LegacyBackpackLocalPickupMixin",
     "LegacyBackpackLocalBowMixin",
     "LegacyZiplineItemMixin",
