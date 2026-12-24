@@ -1,0 +1,13 @@
+# Original LightSensor: a light-sensitive pressure plate.
+[meta]
+id = "lightsensor"
+
+[[blocks]]
+legacyName = "*"
+matchName = "Light Sensor"
+description = "Emits a redstone signal when stepped on in bright light."
+
+[[items]]
+legacyName = "*"
+matchName = "Light Sensor"
+description = "Emits a redstone signal when stepped on in bright light."

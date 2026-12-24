@@ -1,0 +1,532 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# BTA-style descriptions and balanced built-in armor defaults; custom patch text and armor overrides take precedence.
+[meta]
+id = "alchemy"
+
+[[blocks]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Alchemy Station"
+description = "A workbench for transforming materials through alchemy."
+
+[[blocks]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Copper Ore"
+description = "Copper embedded in stone."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Copper Ore"
+matchMeta = 1
+description = "Copper embedded in basalt."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Copper Ore"
+matchMeta = 2
+description = "Copper embedded in limestone."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Copper Ore"
+matchMeta = 3
+description = "Copper embedded in granite."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Copper Ore"
+matchMeta = 4
+description = "Copper embedded in marble."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Copper Ore"
+matchMeta = 5
+description = "Copper embedded in permafrost."
+
+[[blocks]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Silver Ore"
+description = "Silver embedded in stone."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Silver Ore"
+matchMeta = 1
+description = "Silver embedded in basalt."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Silver Ore"
+matchMeta = 2
+description = "Silver embedded in limestone."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Silver Ore"
+matchMeta = 3
+description = "Silver embedded in granite."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Silver Ore"
+matchMeta = 4
+description = "Silver embedded in marble."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Silver Ore"
+matchMeta = 5
+description = "Silver embedded in permafrost."
+
+[[blocks]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Tin Ore"
+description = "Tin embedded in stone."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Tin Ore"
+matchMeta = 1
+description = "Tin embedded in basalt."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Tin Ore"
+matchMeta = 2
+description = "Tin embedded in limestone."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Tin Ore"
+matchMeta = 3
+description = "Tin embedded in granite."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Tin Ore"
+matchMeta = 4
+description = "Tin embedded in marble."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Tin Ore"
+matchMeta = 5
+description = "Tin embedded in permafrost."
+
+[[blocks]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Lead Ore"
+description = "Lead embedded in stone."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Lead Ore"
+matchMeta = 1
+description = "Lead embedded in basalt."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Lead Ore"
+matchMeta = 2
+description = "Lead embedded in limestone."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Lead Ore"
+matchMeta = 3
+description = "Lead embedded in granite."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Lead Ore"
+matchMeta = 4
+description = "Lead embedded in marble."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Lead Ore"
+matchMeta = 5
+description = "Lead embedded in permafrost."
+
+[[blocks]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Mercury Ore"
+description = "Mercury embedded in stone."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Mercury Ore"
+matchMeta = 1
+description = "Mercury embedded in basalt."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Mercury Ore"
+matchMeta = 2
+description = "Mercury embedded in limestone."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Mercury Ore"
+matchMeta = 3
+description = "Mercury embedded in granite."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Mercury Ore"
+matchMeta = 4
+description = "Mercury embedded in marble."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original Alchemy ore host tag
+legacyName = "*"
+matchName = "Mercury Ore"
+matchMeta = 5
+description = "Mercury embedded in permafrost."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Copper"
+description = "A metal bar of copper used to make tools."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Silver"
+description = "A metal bar of silver used in alchemy."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Tin"
+description = "A metal bar of tin."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Lead"
+description = "A metal bar of lead."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Golden Tools"
+description = "A set of golden tools for alchemical work."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Silver Tools"
+description = "A set of silver tools for alchemical work."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Copper Pipes"
+description = "Copper piping used in alchemy."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Mercury Vial"
+description = "A vial filled with silvery liquid mercury."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Fire Orb"
+description = "An orb imbued with the essence of fire."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Water Orb"
+description = "An orb imbued with the essence of water."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Earth Orb"
+description = "An orb imbued with the essence of the earth."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Wind Orb"
+description = "An orb imbued with the essence of the wind."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Fire Staff"
+description = "A magical tool that throws balls of fire."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "fireball"
+description = "A ball of fire conjured by a fire staff."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Earth Staff"
+description = "A magical tool that transforms blocks of earth."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Water Staff"
+description = "A magical tool that conjures water."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Wind Staff"
+description = "A magical tool that sends gusts of wind flying."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "windGust"
+description = "A gust of wind conjured by a wind staff."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Copper Helmet"
+description = "A copper helmet."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Copper Chestplate"
+description = "A copper chestplate."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Copper Leggings"
+description = "A pair of copper leggings."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Copper Boots"
+description = "A pair of copper boots."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Philosopher's Stone"
+description = "A mysterious stone that can transform blocks and heal its wielder."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Water Helmet"
+description = "A helmet imbued with the essence of water. Heals its wearer."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Wind Helmet"
+description = "A helmet imbued with the essence of the wind. Helps you breathe underwater."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Fire Chestplate"
+description = "A chestplate imbued with the essence of fire. Puts out flames on its wearer."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Earth Chestplate"
+description = "A chestplate imbued with the essence of the earth."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Water Leggings"
+description = "A pair of leggings imbued with the essence of water. Helps you swim faster."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Wind Leggings"
+description = "A pair of leggings imbued with the essence of the wind. Protects against falls."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Fire Boots"
+description = "A pair of boots imbued with the essence of fire."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Earth Boots"
+description = "A pair of boots imbued with the essence of the earth. Can be used to climb walls."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Copper Shovel"
+description = "Dig up the dirt with this copper tool."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Copper Axe"
+description = "Chop some trees with this copper tool."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Copper Pickaxe"
+description = "Pick some stone with this copper tool."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Copper Hoe"
+description = "Till the land with this copper tool."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Copper Sword"
+description = "Slay pesky monsters with this sharp copper blade."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Fire Sword"
+description = "Sets pesky monsters ablaze with each strike."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Wind Sword"
+description = "Sends pesky monsters flying with each strike."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Earth Sword"
+description = "Slay pesky monsters with this sturdy elemental blade."
+
+[[items]]
+# Source: Original Alchemy 1.01 registration, items and verified callbacks
+legacyName = "*"
+matchName = "Water Sword"
+description = "A watery blade that can also heal its wielder."
+
+
+## BUILTIN ARMOR FINAL PIECE PROFILES
+# Values are direct percentages for each BTA damage type, not material multipliers.
+# Exact original identifier preserves wear, charge, durability and special callbacks.
+
+[[items]]
+# Copper Helmet; original durability 132; mode normal
+legacyName = "ItemCopperArmor"
+matchName = "helmetCopper"
+armor = { combat = 5.25, blast = 3.75, fire = 2.25, fall = 8.25 }
+
+[[items]]
+# Copper Chestplate; original durability 192; mode normal
+legacyName = "ItemCopperArmor"
+matchName = "chestplateCopper"
+armor = { combat = 14, blast = 10, fire = 6, fall = 22 }
+
+[[items]]
+# Copper Leggings; original durability 180; mode normal
+legacyName = "ItemCopperArmor"
+matchName = "leggingsCopper"
+armor = { combat = 10.5, blast = 7.5, fire = 4.5, fall = 16.5 }
+
+[[items]]
+# Copper Boots; original durability 156; mode normal
+legacyName = "ItemCopperArmor"
+matchName = "bootsCopper"
+armor = { combat = 5.25, blast = 3.75, fire = 2.25, fall = 8.25 }
+
+[[items]]
+# Water Helmet; original durability 288; mode normal
+legacyName = "ItemElementalArmor"
+matchName = "helmetWater"
+armor = { combat = 8.25, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+# Wind Helmet; original durability 288; mode normal
+legacyName = "ItemElementalArmor"
+matchName = "helmetWind"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 9.75 }
+
+[[items]]
+# Fire Chestplate; original durability 408; mode normal
+legacyName = "ItemElementalArmor"
+matchName = "chestplateFire"
+armor = { combat = 20, blast = 20, fire = 40, fall = 20 }
+
+[[items]]
+# Earth Chestplate; original durability 528; mode normal
+legacyName = "ItemElementalArmor"
+matchName = "chestplateEarth"
+armor = { combat = 30, blast = 36, fire = 18, fall = 18 }
+
+[[items]]
+# Water Leggings; original durability 360; mode normal
+legacyName = "ItemElementalArmor"
+matchName = "leggingsWater"
+armor = { combat = 16.5, blast = 13.5, fire = 13.5, fall = 13.5 }
+
+[[items]]
+# Wind Leggings; original durability 360; mode normal
+legacyName = "ItemElementalArmor"
+matchName = "leggingsWind"
+armor = { combat = 13.5, blast = 13.5, fire = 13.5, fall = 30 }
+
+[[items]]
+# Fire Boots; original durability 312; mode normal
+legacyName = "ItemElementalArmor"
+matchName = "bootsFire"
+armor = { combat = 7.5, blast = 7.5, fire = 15, fall = 7.5 }
+
+[[items]]
+# Earth Boots; original durability 312; mode normal
+legacyName = "ItemElementalArmor"
+matchName = "bootsEarth"
+armor = { combat = 9.75, blast = 9.75, fire = 6.75, fall = 8.25 }

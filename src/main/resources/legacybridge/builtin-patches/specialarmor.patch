@@ -1,0 +1,84 @@
+# Original SpecialArmor: eleven original wearable pieces and three crafting materials.
+[meta]
+id = "specialarmor"
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cape"
+description = "A cape that slows your descent and cushions falls."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 12.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Speed Leggings"
+description = "A pair of leggings that increase movement speed."
+armor = { combat = 13.50, blast = 13.50, fire = 13.50, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Diving Helmet"
+description = "A helmet that lets you breathe underwater."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Fire Plate"
+description = "A chestplate that protects the wearer from fire."
+armor = { combat = 18.00, blast = 18.00, fire = 18.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Heavy Boots"
+description = "A pair of heavy boots that slow movement and make you sink."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 3.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Jump Boots"
+description = "A pair of spring-loaded boots that make you jump higher and cushion falls."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Spring"
+description = "A spring used to craft jump boots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Magic Boots"
+description = "A pair of enchanted boots that transform blocks beneath you."
+armor = { combat = 3.75, blast = 3.75, fire = 3.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Magic Substance"
+description = "A magical substance used to craft magic boots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Hover Boots"
+description = "A pair of boots that let you hover above water and lava."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Obsidian Plate"
+description = "A chestplate made from obsidian that cushions falls."
+armor = { combat = 20.00, blast = 32.00, fire = 28.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Chain"
+description = "An iron chain used to craft chainmail armour."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Slime Helmet"
+description = "A sticky helmet that lets you climb towards solid blocks overhead."
+armor = { combat = 5.25, blast = 5.25, fire = 3.00, fall = 9.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "TNT Plate"
+description = "A chestplate made from TNT that creates an explosion when G is released."
+armor = { combat = 6.00, blast = 4.00, fire = 2.00, fall = 6.00 }

@@ -1,0 +1,6 @@
+# Animals+ v0.01 (Animals+_v0.01_b173.zip)
+# Exact archive SHA-256 f2481083048e24e60058470bdbc2a73040f10eaf6980fae462a0c859741f1555
+# Namespace eagle is the first of ten original ModLoader entries.
+# Registers ten entities only: no item/block descriptions or armor overrides needed.
+[meta]
+id = "eagle"

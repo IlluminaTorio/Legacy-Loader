@@ -1,0 +1,6 @@
+# BetterFood v1 is an exact legacy stock ItemFood base edit; no added registry content.
+[meta]
+id = "betterfood"
+name = "BetterFood v1"
+version = "1"
+description = "Stacks food while restricting large stacks from being eaten."

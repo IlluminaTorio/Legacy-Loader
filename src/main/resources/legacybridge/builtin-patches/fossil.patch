@@ -1,0 +1,280 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# BTA-style descriptions and balanced built-in armor defaults; custom patch text and armor overrides take precedence.
+[meta]
+id = "fossil"
+
+[[blocks]]
+# Source: 29:mod_Fossil.java:167
+legacyName = "*"
+matchName = "Analyzer"
+description = "Examines fossils and relic scraps for useful discoveries."
+
+[[blocks]]
+# Source: Fossil4.3 source constructor/RegisterBlock
+legacyName = "*"
+matchName = "analyzerActive"
+description = "An analyzer examining ancient remains."
+
+[[blocks]]
+# Source: 29:mod_Fossil.java:169
+legacyName = "*"
+matchName = "Archeology workbench"
+description = "Used to restore damaged ancient relics."
+
+[[blocks]]
+# Source: 29:mod_Fossil.java:168
+legacyName = "*"
+matchName = "Cultivate"
+description = "Grows living organisms from ancient DNA."
+
+[[blocks]]
+# Source: Fossil4.3 source constructor/RegisterBlock
+legacyName = "*"
+matchName = "cultivateActive"
+description = "An active machine growing life from DNA."
+
+[[blocks]]
+# Source: 29:mod_Fossil.java:183
+legacyName = "*"
+matchName = "Feeder"
+description = "Holds food for your prehistoric creatures."
+
+[[blocks]]
+# Source: Fossil4.3 source constructor/RegisterBlock
+legacyName = "*"
+matchName = "FeederActive"
+description = "A feeder for prehistoric creatures."
+
+[[blocks]]
+# Source: Fossil4.3 source constructor/RegisterBlock
+legacyName = "*"
+matchName = "Ferns"
+description = "A fern growing from an ancient seed."
+
+[[blocks]]
+# Source: Fossil4.3 source constructor/RegisterBlock
+legacyName = "*"
+matchName = "FernUpper"
+description = "The upper part of a tall fern."
+
+[[blocks]]
+# Source: 29:mod_Fossil.java:161
+legacyName = "*"
+matchName = "Fossil"
+description = "Ancient remains embedded in stone."
+
+[[blocks]]
+# Source: 29:mod_Fossil.java:182
+legacyName = "*"
+matchName = "Order Drum"
+description = "A drum used to give orders to dinosaurs."
+
+[[blocks]]
+# Source: 29:mod_Fossil.java:162
+legacyName = "*"
+matchName = "Skull"
+description = "The skull of a long-dead creature."
+
+[[blocks]]
+# Source: 29:mod_Fossil.java:163
+legacyName = "*"
+matchName = "SkullLantern"
+description = "A spooky skull lit from within."
+
+[[blocks]]
+# Source: Fossil4.3 source constructor/RegisterBlock
+legacyName = "*"
+matchName = "worktableActive"
+description = "A workbench restoring ancient relics."
+
+[[items]]
+# Source: Fossil4.3 source constructor/RegisterBlock
+legacyName = "*"
+matchName = "analyzerActive"
+description = "An analyzer examining ancient remains."
+
+[[items]]
+# Source: 29:mod_Fossil.java:174
+legacyName = "*"
+matchName = "Ancient Helmet"
+description = "An ancient helmet restored at an archeology workbench."
+
+[[items]]
+# Source: 29:mod_Fossil.java:171
+legacyName = "*"
+matchName = "Ancient Sword"
+description = "Slay pesky monsters with this ancient tool."
+
+[[items]]
+# Source: 29:mod_Fossil.java:164
+legacyName = "*"
+matchName = "Bio-Fossil"
+description = "Fossilised organic material. Put it in an analyzer."
+
+[[items]]
+# Source: 29:mod_Fossil.java:173
+legacyName = "*"
+matchName = "Broken Ancient Helmet"
+description = "A broken ancient helmet. Can be restored at an archeology workbench."
+
+[[items]]
+# Source: 29:mod_Fossil.java:170
+legacyName = "*"
+matchName = "Broken Ancient Sword"
+description = "A broken ancient sword. Can be restored at an archeology workbench."
+
+[[items]]
+# Source: Fossil4.3 source constructor/RegisterBlock
+legacyName = "*"
+matchName = "cultivateActive"
+description = "An active machine growing life from DNA."
+
+[[items]]
+# Source: 29:mod_Fossil.java:176
+legacyName = "*"
+matchName = "DNA of triceratops"
+description = "Ancient DNA from triceratops. Can be cultivated."
+
+[[items]]
+# Source: 29:mod_Fossil.java:178
+legacyName = "*"
+matchName = "DNA of Tyrannosaurus"
+description = "Ancient DNA from Tyrannosaurus. Can be cultivated."
+
+[[items]]
+# Source: 29:mod_Fossil.java:177
+legacyName = "*"
+matchName = "DNA of velociraptor"
+description = "Ancient DNA from velociraptor. Can be cultivated."
+
+[[items]]
+# Source: 29:mod_Fossil.java:179
+legacyName = "*"
+matchName = "Egg of triceratops"
+description = "An ancient egg. Hatch it to bring a triceratops to life."
+
+[[items]]
+# Source: 29:mod_Fossil.java:181
+legacyName = "*"
+matchName = "Egg of Tyrannosaurus"
+description = "An ancient egg. Hatch it to bring a Tyrannosaurus to life."
+
+[[items]]
+# Source: 29:mod_Fossil.java:180
+legacyName = "*"
+matchName = "Egg of velociraptor"
+description = "An ancient egg. Hatch it to bring a velociraptor to life."
+
+[[items]]
+# Source: Fossil4.3 source constructor/RegisterBlock
+legacyName = "*"
+matchName = "FeederActive"
+description = "A feeder for prehistoric creatures."
+
+[[items]]
+# Source: 29:mod_Fossil.java:172
+legacyName = "*"
+matchName = "Fern Seeds"
+description = "Plant to grow ancient ferns."
+
+[[items]]
+# Source: Fossil4.3 source constructor/RegisterBlock
+legacyName = "*"
+matchName = "Ferns"
+description = "A fern growing from an ancient seed."
+
+[[items]]
+# Source: Fossil4.3 source constructor/RegisterBlock
+legacyName = "*"
+matchName = "FernUpper"
+description = "The upper part of a tall fern."
+
+[[items]]
+# Source: 29:mod_Fossil.java:165
+legacyName = "*"
+matchName = "Relic Scrap"
+description = "Fragments of ancient objects. Can be studied in an analyzer."
+
+[[items]]
+# Source: 29:mod_Fossil.java:185
+legacyName = "*"
+matchName = "Scarab Axe"
+description = "Chop down trees with this scarab tool."
+
+[[items]]
+# Source: 29:mod_Fossil.java:184
+legacyName = "*"
+matchName = "Scarab Gem"
+description = "A strange scarab-shaped gemstone found in old relics."
+
+[[items]]
+# Source: 29:mod_Fossil.java:188
+legacyName = "*"
+matchName = "Scarab Hoe"
+description = "A tool made with the power of a scarab gem."
+
+[[items]]
+# Source: 29:mod_Fossil.java:186
+legacyName = "*"
+matchName = "Scarab PickAxe"
+description = "Pick at stone with this scarab tool."
+
+[[items]]
+# Source: 29:mod_Fossil.java:189
+legacyName = "*"
+matchName = "Scarab Shovel"
+description = "Dig up dirt with this scarab tool."
+
+[[items]]
+# Source: 29:mod_Fossil.java:187
+legacyName = "*"
+matchName = "Scarab Sowrd"
+description = "A blade made with the power of a scarab gem."
+
+[[items]]
+# Source: Fossil 4.3 original typo alias
+legacyName = "*"
+matchName = "Scarab Sword"
+description = "A blade made with the power of a scarab gem."
+
+[[items]]
+# Source: 29:mod_Fossil.java:175
+legacyName = "*"
+matchName = "Skull Stick"
+description = "A stick decorated with an ancient skull."
+
+[[items]]
+# Source: 29:mod_Fossil.java:166
+legacyName = "*"
+matchName = "StoneBoard"
+description = "A decorative stone board that can be hung on a wall."
+
+[[items]]
+# Source: Fossil4.3 source constructor/RegisterBlock
+legacyName = "*"
+matchName = "worktableActive"
+description = "A workbench restoring ancient relics."
+
+
+# Authentic Fossil v4.3: both actual fern blocks have display name Fern.
+[[blocks]]
+legacyName = "*"
+matchName = "Fern"
+description = "A fern growing from an ancient seed."
+
+# BlockFern(true), mod_Fossil constructor source line149, original upper part.
+[[blocks]]
+legacyName = "fern_111"
+matchName = "Fern"
+description = "The upper part of a tall fern."
+
+
+## BUILTIN ARMOR FINAL PIECE PROFILES
+# Values are direct percentages for each BTA damage type, not material multipliers.
+# Exact original identifier preserves wear, charge, durability and special callbacks.
+
+[[items]]
+# Ancient Helmet; original durability 264; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "ancientHelmet"
+armor = { combat = 9, blast = 5.25, fire = 3.75, fall = 5.25 }

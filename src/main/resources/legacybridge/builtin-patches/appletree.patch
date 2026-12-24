@@ -1,0 +1,35 @@
+# Original Apple Tree 1.7.3. Booster has no original boosting behavior or PNG.
+[meta]
+id = "appletree"
+
+[[blocks]]
+legacyName = "apple_leaves_124"
+description = "Leaves that sometimes drop apples."
+
+[[items]]
+legacyName = "apple_leaves_124"
+description = "Leaves that sometimes drop apples."
+
+[[blocks]]
+legacyName = "apple_wood_125"
+description = "Wood from an apple tree."
+
+[[items]]
+legacyName = "apple_wood_125"
+description = "Wood from an apple tree."
+
+[[blocks]]
+legacyName = "apple_sapling_126"
+description = "Grows into an apple tree."
+
+[[items]]
+legacyName = "apple_sapling_126"
+description = "Grows into an apple tree."
+
+[[blocks]]
+legacyName = "apple_booster_127"
+description = "A block crafted from apple wood."
+
+[[items]]
+legacyName = "apple_booster_127"
+description = "A block crafted from apple wood."

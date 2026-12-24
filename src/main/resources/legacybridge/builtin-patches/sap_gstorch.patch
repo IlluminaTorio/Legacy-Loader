@@ -1,0 +1,6 @@
+[meta]
+id = "sap_gstorch"
+
+[[blocks]]
+legacyName = "BlockGlowstoneTorch"
+description = "A bright torch that turns off when powered by redstone."

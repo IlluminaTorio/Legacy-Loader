@@ -1,0 +1,30 @@
+# Original OA Replicator Machine 0.62, all native content.
+[meta]
+id = "oacore"
+[[blocks]]
+legacyName = "replicator_machine_133"
+description = "Replicates items using circuits."
+[[items]]
+legacyName = "block_133"
+description = "Replicates items using circuits."
+[[blocks]]
+legacyName = "replicator_machine_134"
+description = "Replicates items using circuits while active."
+[[items]]
+legacyName = "block_134"
+description = "Replicates items using circuits while active."
+[[items]]
+legacyName = "small_circuit_2371"
+description = "Provides one replication in a Replicator Machine."
+[[items]]
+legacyName = "replicator_circuit_2370"
+description = "Provides 4 replications in a Replicator Machine."
+[[items]]
+legacyName = "collector_circuit_2373"
+description = "Provides 16 replications in a Replicator Machine."
+[[items]]
+legacyName = "master_circuit_2372"
+description = "Provides 64 replications in a Replicator Machine."
+[[items]]
+legacyName = "glowing_master_circuit_2374"
+description = "Provides 128 replications in a Replicator Machine. Regenerates charges below 64."

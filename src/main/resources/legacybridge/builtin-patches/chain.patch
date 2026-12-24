@@ -1,0 +1,13 @@
+# Original Chains (Craft Chain Armor), stock BTA armor unchanged.
+[meta]
+id = "chain"
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Single Chain Loop"
+description = "An iron loop used to make chain links."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Chain Link"
+description = "Used to craft chainmail armour."

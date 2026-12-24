@@ -1,0 +1,1368 @@
+{
+ "class_renames": {
+  "net/minecraft/core/util/phys/HitResult$HitType": "com/legacybridge/bridge/Legacy73Hits$HitType",
+  "net/minecraft/client/entity/particle/Particle": "net/minecraft/client/render/particle/Particle",
+  "net/minecraft/client/entity/particle/ParticleArrowGolden": "net/minecraft/client/render/particle/ParticleArrowGolden",
+  "net/minecraft/client/entity/particle/ParticleBlockBreaking": "net/minecraft/client/render/particle/ParticleBlockBreaking",
+  "net/minecraft/client/entity/particle/ParticleBubble": "net/minecraft/client/render/particle/ParticleBubble",
+  "net/minecraft/client/entity/particle/ParticleDispatcher": "net/minecraft/client/render/particle/ParticleDispatcher",
+  "net/minecraft/client/entity/particle/ParticleExplode": "net/minecraft/client/render/particle/ParticleExplode",
+  "net/minecraft/client/entity/particle/ParticleFirefly": "net/minecraft/client/render/particle/ParticleFirefly",
+  "net/minecraft/client/entity/particle/ParticleFlame": "net/minecraft/client/render/particle/ParticleFlame",
+  "net/minecraft/client/entity/particle/ParticleFlame$Type": "net/minecraft/client/render/particle/ParticleFlame$Type",
+  "net/minecraft/client/entity/particle/ParticleFluidDrip": "net/minecraft/client/render/particle/ParticleFluidDrip",
+  "net/minecraft/client/entity/particle/ParticleFootstep": "net/minecraft/client/render/particle/ParticleFootstep",
+  "net/minecraft/client/entity/particle/ParticleHeart": "net/minecraft/client/render/particle/ParticleHeart",
+  "net/minecraft/client/entity/particle/ParticleItemBreaking": "net/minecraft/client/render/particle/ParticleItemBreaking",
+  "net/minecraft/client/entity/particle/ParticleLava": "net/minecraft/client/render/particle/ParticleLava",
+  "net/minecraft/client/entity/particle/ParticleLeaf": "net/minecraft/client/render/particle/ParticleLeaf",
+  "net/minecraft/client/entity/particle/ParticleNote": "net/minecraft/client/render/particle/ParticleNote",
+  "net/minecraft/client/entity/particle/ParticlePickupAnimation": "net/minecraft/client/render/particle/ParticlePickupAnimation",
+  "net/minecraft/client/entity/particle/ParticlePortal": "net/minecraft/client/render/particle/ParticlePortal",
+  "net/minecraft/client/entity/particle/ParticlePuffRGB": "net/minecraft/client/render/particle/ParticlePuffRGB",
+  "net/minecraft/client/entity/particle/ParticleRedstoneDust": "net/minecraft/client/render/particle/ParticleRedstoneDust",
+  "net/minecraft/client/entity/particle/ParticleSlimeChunk": "net/minecraft/client/render/particle/ParticleSlimeChunk",
+  "net/minecraft/client/entity/particle/ParticleSmoke": "net/minecraft/client/render/particle/ParticleSmoke",
+  "net/minecraft/client/entity/particle/ParticleSnowShovel": "net/minecraft/client/render/particle/ParticleSnowShovel",
+  "net/minecraft/client/entity/particle/ParticleSplash": "net/minecraft/client/render/particle/ParticleSplash",
+  "net/minecraft/client/entity/particle/ParticleWaterDrop": "net/minecraft/client/render/particle/ParticleWaterDrop",
+  "net/minecraft/client/gui/ExceptionPopupElement$1": "net/minecraft/client/gui/ExceptionPopupElement",
+  "net/minecraft/client/gui/ScreenSelectServer": "net/minecraft/client/gui/server/ScreenSelectServer",
+  "net/minecraft/client/gui/createworld/ButtonComponent": "net/minecraft/client/gui/worldsettings/ButtonComponent",
+  "net/minecraft/client/gui/createworld/ScreenCreateWorld": "net/minecraft/client/gui/ScreenCreateWorld",
+  "net/minecraft/client/gui/hud/component/HubComponentSubtitles": "net/minecraft/client/gui/hud/component/HudComponentSubtitles",
+  "net/minecraft/client/render/EntityRenderDispatcher": "net/minecraft/client/render/EntityRendererDispatcher",
+  "net/minecraft/client/render/Font": "net/minecraft/client/render/font/Font",
+  "net/minecraft/client/render/Framebuffer": "net/minecraft/client/render/FrameBuffer",
+  "net/minecraft/client/render/RenderBlocks": "net/minecraft/client/render/block/model/RenderBlocks",
+  "net/minecraft/client/render/RenderBlocks$1": "net/minecraft/client/render/block/model/RenderBlocks$1",
+  "net/minecraft/client/render/block/model/BlockModelGrass": "net/minecraft/client/render/block/model/BlockModelGlass",
+  "net/minecraft/client/render/block/model/BlockModelLadder": "net/minecraft/client/render/block/model/BlockModelLayer",
+  "net/minecraft/client/render/block/model/BlockModelLever": "net/minecraft/client/render/block/model/BlockModelLayer",
+  "net/minecraft/client/render/block/model/BlockModelTorch": "net/minecraft/client/render/block/model/generic/BlockModelGenericTorch",
+  "net/minecraft/client/render/block/model/BlockModelWool": "net/minecraft/client/render/block/model/BlockModelDoor",
+  "net/minecraft/client/render/shader/Shaders": "net/minecraft/client/render/renderer/Shaders",
+  "net/minecraft/client/render/tessellator/Tessellator": "net/minecraft/client/render/tessellator/TessellatorGeneral",
+  "net/minecraft/core/block/BlockLogicGlassTinted$1": "net/minecraft/core/block/BlockLogicGlassTinted",
+  "net/minecraft/core/block/BlockLogicSand": "net/minecraft/core/block/BlockLogicFallingBlock",
+  "net/minecraft/core/block/piston/BlockLogicPistonBase$1": "net/minecraft/core/block/piston/BlockLogicPistonBase",
+  "net/minecraft/core/block/piston/BlockLogicPistonHead$1": "net/minecraft/core/block/piston/BlockLogicPistonHead",
+  "net/minecraft/core/item/ItemBucketEmpty": "net/minecraft/core/item/ItemBucket",
+  "net/minecraft/core/util/helper/Buffer": "net/minecraft/client/util/helper/Buffer",
+  "net/minecraft/core/world/AuroraProvider": "net/minecraft/client/world/AuroraProvider",
+  "net/minecraft/core/world/biome/BiomeBirchForest": "net/minecraft/core/world/biome/overworld/BiomeBirchForest",
+  "net/minecraft/core/world/biome/BiomeBorealForest": "net/minecraft/core/world/biome/overworld/BiomeBorealForest",
+  "net/minecraft/core/world/biome/BiomeCaatinga": "net/minecraft/core/world/biome/overworld/BiomeCaatinga",
+  "net/minecraft/core/world/biome/BiomeDesert": "net/minecraft/core/world/biome/overworld/BiomeDesert",
+  "net/minecraft/core/world/biome/BiomeForest": "net/minecraft/core/world/biome/overworld/BiomeForest",
+  "net/minecraft/core/world/biome/BiomeNether": "net/minecraft/core/world/biome/nether/BiomeNether",
+  "net/minecraft/core/world/biome/BiomeOutback": "net/minecraft/core/world/biome/overworld/BiomeOutback",
+  "net/minecraft/core/world/biome/BiomePlains": "net/minecraft/core/world/biome/overworld/BiomePlains",
+  "net/minecraft/core/world/biome/BiomeRainforest": "net/minecraft/core/world/biome/overworld/BiomeRainforest",
+  "net/minecraft/core/world/biome/BiomeRetro": "net/minecraft/core/world/biome/overworld/BiomeRetro",
+  "net/minecraft/core/world/biome/BiomeSeasonalForest": "net/minecraft/core/world/biome/overworld/BiomeSeasonalForest",
+  "net/minecraft/core/world/biome/BiomeShrubland": "net/minecraft/core/world/biome/overworld/BiomeShrubland",
+  "net/minecraft/core/world/biome/BiomeSwamp": "net/minecraft/core/world/biome/overworld/BiomeSwamp",
+  "net/minecraft/core/world/biome/BiomeTaiga": "net/minecraft/core/world/biome/overworld/BiomeTaiga",
+  "net/minecraft/core/world/chunk/ChunkLoaderRegionAsync$1": "net/minecraft/core/world/chunk/ChunkLoaderRegionAsync",
+  "net/minecraft/core/world/chunk/IChunkLoader": "net/minecraft/core/world/chunk/ChunkLoader",
+  "net/minecraft/core/world/chunk/provider/IChunkProvider": "net/minecraft/core/world/chunk/provider/ChunkProvider",
+  "net/minecraft/core/world/generate/feature/WorldFeatureGlowstoneA": "net/minecraft/core/world/generate/feature/WorldFeatureGlowstone",
+  "net/minecraft/core/world/generate/feature/WorldFeatureGlowstoneB": "net/minecraft/core/world/generate/feature/WorldFeatureGlowstone",
+  "net/minecraft/core/world/noise/BasePerlinNoise": "net/minecraft/core/world/noise/ImprovedPerlinNoise",
+  "net/minecraft/core/world/noise/PerlinNoise": "net/minecraft/core/world/noise/ImprovedPerlinNoise",
+  "org/useless/seedviewer/collections/NamespaceID": "net/minecraft/core/util/collection/NamespaceID",
+  "org/useless/seedviewer/data/Biome": "net/minecraft/core/world/biome/Biome",
+  "org/useless/seedviewer/data/Chunk": "net/minecraft/core/world/chunk/Chunk",
+  "org/useless/seedviewer/data/World": "net/minecraft/core/world/World",
+  "net/minecraft/client/entity/particle/ParticleLambda": "net/minecraft/client/render/particle/ParticleEntry",
+  "net/minecraft/core/block/BlockLogicCandle": "net/minecraft/core/block/BlockLogicTorch",
+  "net/minecraft/client/render/block/model/BlockModelFlowerStackable": "net/minecraft/client/render/block/model/generic/BlockModelGenericFlowerStackable",
+  "net/minecraft/client/render/block/model/BlockModelActivator": "net/minecraft/client/render/block/model/generic/BlockModelGenericActivator",
+  "net/minecraft/client/render/block/model/BlockModelBasket": "net/minecraft/client/render/block/model/generic/BlockModelGenericBasket",
+  "net/minecraft/client/render/block/model/BlockModelBed": "net/minecraft/client/render/block/model/generic/BlockModelGenericBed",
+  "net/minecraft/client/render/block/model/BlockModelBrazier": "net/minecraft/client/render/block/model/generic/BlockModelGenericBrazier",
+  "net/minecraft/client/render/block/model/BlockModelButtonPainted": "net/minecraft/client/render/block/model/generic/BlockModelGenericButtonPainted",
+  "net/minecraft/client/render/block/model/BlockModelCake": "net/minecraft/client/render/block/model/generic/BlockModelGenericCake",
+  "net/minecraft/client/render/block/model/BlockModelChest": "net/minecraft/client/render/block/model/generic/BlockModelGenericChest",
+  "net/minecraft/client/render/block/model/BlockModelChest$1": "net/minecraft/client/render/block/model/generic/BlockModelGenericChest$1",
+  "net/minecraft/client/render/block/model/BlockModelChestPainted": "net/minecraft/client/render/block/model/generic/BlockModelGenericChestPainted",
+  "net/minecraft/client/render/block/model/BlockModelCropsPumpkin": "net/minecraft/client/render/block/model/generic/BlockModelGenericCropsPumpkin",
+  "net/minecraft/client/render/block/model/BlockModelCropsWheat": "net/minecraft/client/render/block/model/generic/BlockModelGenericCropsWheat",
+  "net/minecraft/client/render/block/model/BlockModelDoorPainted": "net/minecraft/client/render/block/model/generic/BlockModelGenericDoorPainted",
+  "net/minecraft/client/render/block/model/BlockModelFarmland": "net/minecraft/client/render/block/model/generic/BlockModelGenericFarmland",
+  "net/minecraft/client/render/block/model/BlockModelFenceGatePainted": "net/minecraft/client/render/block/model/generic/BlockModelGenericFenceGatePainted",
+  "net/minecraft/client/render/block/model/BlockModelFencePainted": "net/minecraft/client/render/block/model/generic/BlockModelGenericFencePainted",
+  "net/minecraft/client/render/block/model/BlockModelFurnace": "net/minecraft/client/render/block/model/generic/BlockModelGenericFurnace",
+  "net/minecraft/client/render/block/model/BlockModelJar": "net/minecraft/client/render/block/model/generic/BlockModelGenericJar",
+  "net/minecraft/client/render/block/model/BlockModelLamp": "net/minecraft/client/render/block/model/generic/BlockModelGenericLamp",
+  "net/minecraft/client/render/block/model/BlockModelLantern": "net/minecraft/client/render/block/model/generic/BlockModelGenericLantern",
+  "net/minecraft/client/render/block/model/BlockModelLeavesCacao": "net/minecraft/client/render/block/model/generic/BlockModelGenericLeavesCacao",
+  "net/minecraft/client/render/block/model/BlockModelLeavesCherryFlowering": "net/minecraft/client/render/block/model/generic/BlockModelGenericLeavesCherryFlowering",
+  "net/minecraft/client/render/block/model/BlockModelPebbles": "net/minecraft/client/render/block/model/generic/BlockModelGenericPebbles",
+  "net/minecraft/client/render/block/model/BlockModelPiston": "net/minecraft/client/render/block/model/generic/BlockModelGenericPiston",
+  "net/minecraft/client/render/block/model/BlockModelPiston$1": "net/minecraft/client/render/block/model/generic/BlockModelGenericPiston$1",
+  "net/minecraft/client/render/block/model/BlockModelPistonHead": "net/minecraft/client/render/block/model/generic/BlockModelGenericPistonHead",
+  "net/minecraft/client/render/block/model/BlockModelPistonHead$1": "net/minecraft/client/render/block/model/generic/BlockModelGenericPistonHead$1",
+  "net/minecraft/client/render/block/model/BlockModelPlanksPainted": "net/minecraft/client/render/block/model/generic/BlockModelGenericPlanksPainted",
+  "net/minecraft/client/render/block/model/BlockModelPortal": "net/minecraft/client/render/block/model/generic/BlockModelGenericPortal",
+  "net/minecraft/client/render/block/model/BlockModelPressurePlatePainted": "net/minecraft/client/render/block/model/generic/BlockModelGenericPressurePlatePainted",
+  "net/minecraft/client/render/block/model/BlockModelRepeater": "net/minecraft/client/render/block/model/generic/BlockModelGenericRepeater",
+  "net/minecraft/client/render/block/model/BlockModelRope": "net/minecraft/client/render/block/model/generic/BlockModelGenericRope",
+  "net/minecraft/client/render/block/model/BlockModelSlabPainted": "net/minecraft/client/render/block/model/generic/BlockModelGenericSlabPainted",
+  "net/minecraft/client/render/block/model/BlockModelSpikes": "net/minecraft/client/render/block/model/generic/BlockModelGenericSpikes",
+  "net/minecraft/client/render/block/model/BlockModelStairsPainted": "net/minecraft/client/render/block/model/generic/BlockModelGenericStairsPainted",
+  "net/minecraft/client/render/block/model/BlockModelDoorGlass": "net/minecraft/client/render/block/model/BlockModelDoor",
+  "net/minecraft/client/render/block/model/BlockModelSeat": "net/minecraft/client/render/block/model/BlockModelStandard",
+  "net/minecraft/core/util/phys/AABB": "org/joml/primitives/AABBd"
+ },
+ "field_redirects": {
+  "net/minecraft/client/render/model/Cube\tx\tF": "net/minecraft/client/render/model/Cube\trotationPointX",
+  "net/minecraft/client/render/model/Cube\txRot\tF": "net/minecraft/client/render/model/Cube\trotateAngleX",
+  "net/minecraft/client/render/model/Cube\ty\tF": "net/minecraft/client/render/model/Cube\trotationPointY",
+  "net/minecraft/client/render/model/Cube\tyRot\tF": "net/minecraft/client/render/model/Cube\trotateAngleY",
+  "net/minecraft/client/render/model/Cube\tz\tF": "net/minecraft/client/render/model/Cube\trotationPointZ",
+  "net/minecraft/client/render/model/Cube\tzRot\tF": "net/minecraft/client/render/model/Cube\trotateAngleZ",
+  "net/minecraft/core/block/material/Material\tair\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tAIR",
+  "net/minecraft/core/block/material/Material\tbasalt\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tBASALT",
+  "net/minecraft/core/block/material/Material\tcactus\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tCACTUS",
+  "net/minecraft/core/block/material/Material\tcake\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tCAKE",
+  "net/minecraft/core/block/material/Material\tclay\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tCLAY",
+  "net/minecraft/core/block/material/Material\tcloth\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tCLOTH",
+  "net/minecraft/core/block/material/Material\tcoral\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tCORAL",
+  "net/minecraft/core/block/material/Material\tdecoration\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tDECORATION",
+  "net/minecraft/core/block/material/Material\tdirt\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tDIRT",
+  "net/minecraft/core/block/material/Material\texplosive\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tEXPLOSIVE",
+  "net/minecraft/core/block/material/Material\tfire\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tFIRE",
+  "net/minecraft/core/block/material/Material\tglass\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tGLASS",
+  "net/minecraft/core/block/material/Material\tgranite\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tGRANITE",
+  "net/minecraft/core/block/material/Material\tgrass\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tGRASS",
+  "net/minecraft/core/block/material/Material\tice\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tICE",
+  "net/minecraft/core/block/material/Material\tlava\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tLAVA",
+  "net/minecraft/core/block/material/Material\tleaves\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tLEAVES",
+  "net/minecraft/core/block/material/Material\tlimestone\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tLIMESTONE",
+  "net/minecraft/core/block/material/Material\tmarble\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tMARBLE",
+  "net/minecraft/core/block/material/Material\tmetal\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tMETAL",
+  "net/minecraft/core/block/material/Material\tmoss\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tMOSS",
+  "net/minecraft/core/block/material/Material\tnetherrack\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tNETHERRACK",
+  "net/minecraft/core/block/material/Material\tpermafrost\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tPERMAFROST",
+  "net/minecraft/core/block/material/Material\tpiston\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tPISTON",
+  "net/minecraft/core/block/material/Material\tplant\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tPLANT",
+  "net/minecraft/core/block/material/Material\tportal\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tPORTAL",
+  "net/minecraft/core/block/material/Material\tsand\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tSAND",
+  "net/minecraft/core/block/material/Material\tslate\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tSLATE",
+  "net/minecraft/core/block/material/Material\tsnow\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tSNOW",
+  "net/minecraft/core/block/material/Material\tsoulsand\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tSOUL_SAND",
+  "net/minecraft/core/block/material/Material\tsponge\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tSPONGE",
+  "net/minecraft/core/block/material/Material\tsteel\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tSTEEL",
+  "net/minecraft/core/block/material/Material\tstone\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tSTONE",
+  "net/minecraft/core/block/material/Material\ttopSnow\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tTOP_SNOW",
+  "net/minecraft/core/block/material/Material\tvegetable\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tVEGETABLE",
+  "net/minecraft/core/block/material/Material\twater\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tWATER",
+  "net/minecraft/core/block/material/Material\tweb\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tWEB",
+  "net/minecraft/core/block/material/Material\twood\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tWOOD",
+  "net/minecraft/core/block/material/Material\twoodWet\tLnet/minecraft/core/block/material/Material;": "net/minecraft/core/block/material/Materials\tWOOD_WET",
+  "net/minecraft/core/item/tool/ItemToolPickaxe\tminingLevels\tLjava/util/Map;": "net/minecraft/core/item/tool/ItemToolPickaxe\tminingLevels\tLit/unimi/dsi/fastutil/objects/Object2IntMap;",
+  "net/minecraft/core/world/generate/feature/WorldFeatureOre\tvariantMap\tLnet/minecraft/core/world/generate/feature/WorldFeatureOre$OreMap;": "net/minecraft/core/world/generate/feature/WorldFeatureOre\tvariantMap\tLit/unimi/dsi/fastutil/ints/Int2IntArrayMap;",
+  "net/minecraft/client/render/texture/stitcher/TextureRegistry\tstitcherMap\tLjava/util/HashMap;": "net/minecraft/client/render/texture/stitcher/TextureRegistry\tstitcherMap\tLjava/util/Map;",
+  "net/minecraft/core/item/Items\tBUCKET\tLnet/minecraft/core/item/Item;": "net/minecraft/core/item/Items\tBUCKET_IRON\tLnet/minecraft/core/item/Item;",
+  "net/minecraft/core/item/Items\tBUCKET_LAVA\tLnet/minecraft/core/item/Item;": "net/minecraft/core/item/Items\tBUCKET_IRON\tLnet/minecraft/core/item/Item;",
+  "net/minecraft/client/render/texture/stitcher/TextureRegistry\tblockAtlas\tLnet/minecraft/client/render/texture/stitcher/AtlasStitcher;": "net/minecraft/client/render/texture/stitcher/TextureRegistry\tworldAtlas\tLnet/minecraft/client/render/texture/stitcher/AtlasStitcher;",
+  "net/minecraft/client/render/texture/stitcher/TextureRegistry\titemAtlas\tLnet/minecraft/client/render/texture/stitcher/AtlasStitcher;": "net/minecraft/client/render/texture/stitcher/TextureRegistry\tworldAtlas\tLnet/minecraft/client/render/texture/stitcher/AtlasStitcher;",
+  "net/minecraft/client/render/texture/stitcher/TextureRegistry\tparticleAtlas\tLnet/minecraft/client/render/texture/stitcher/AtlasStitcher;": "net/minecraft/client/render/texture/stitcher/TextureRegistry\tworldAtlas\tLnet/minecraft/client/render/texture/stitcher/AtlasStitcher;",
+  "net/minecraft/core/item/Items\tSULPHUR\tLnet/minecraft/core/item/Item;": "net/minecraft/core/item/Items\tSULFUR",
+  "net/minecraft/core/item/Items\tBUCKET_ICECREAM\tLnet/minecraft/core/item/Item;": "net/minecraft/core/item/Items\tBUCKET_IRON",
+  "net/minecraft/core/item/Items\tBUCKET_MILK\tLnet/minecraft/core/item/Item;": "net/minecraft/core/item/Items\tBUCKET_IRON",
+  "net/minecraft/core/block/Blocks\tCOBBLE_NETHERRACK_IGNEOUS\tLnet/minecraft/core/block/Block;": "net/minecraft/core/block/Blocks\tCOBBLE_NETHERRACK",
+  "net/minecraft/core/world/World\tworldType\tLnet/minecraft/core/world/type/WorldType;": "getter\tgetWorldType\t()Lnet/minecraft/core/world/type/WorldType;",
+  "net/minecraft/core/entity/Entity\tbb\tLnet/minecraft/core/util/phys/AABB;": "net/minecraft/core/entity/Entity\tbb\tLorg/joml/primitives/AABBd;",
+  "net/minecraft/core/world/weather/Weather\tisPrecipitation\tZ": "getter\tisDamp\t()Z",
+  "net/minecraft/core/world/weather/Weather\tisDamp\tZ": "getter\tisDamp\t()Z",
+  "net/minecraft/core/world/weather/Weather\tdoMobsSpawnInDaylight\tZ": "getter\tisMobDaylightSpawnAllowed\t()Z",
+  "net/minecraft/core/world/chunk/Chunk\txPosition\tI": "getter\tlb$chunkX\t()I",
+  "net/minecraft/core/world/chunk/Chunk\tzPosition\tI": "getter\tlb$chunkZ\t()I",
+  "net/minecraft/core/block/BlockLogicMoss\tstoneToMossMap\tLjava/util/Map;": "net/minecraft/core/block/BlockLogicMoss\tNO_MOSS_TO_MOSS_MAP",
+  "net/minecraft/core/block/BlockLogicMoss\tmossToStoneMap\tLjava/util/Map;": "net/minecraft/core/block/BlockLogicMoss\tMOSS_TO_NO_MOSS_MAP"
+ },
+ "method_bridges": [
+  {
+   "desc": "(IIIII)V",
+   "name": "scheduleBlockUpdate",
+   "owner": "net/minecraft/core/world/World",
+   "tdesc": "(IIIIJ)V",
+   "tname": "scheduleBlockUpdate"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/BlockLogicBed",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "isClimbable",
+   "owner": "net/minecraft/core/block/BlockLogicFenceChainlink",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isClimbable"
+  },
+  {
+   "desc": "(III)V",
+   "name": "displayWorkbenchScreen",
+   "owner": "net/minecraft/client/entity/player/PlayerLocal",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "displayWorkbenchScreen"
+  },
+  {
+   "desc": "(III)V",
+   "name": "displayMobPickerScreen",
+   "owner": "net/minecraft/client/entity/player/PlayerLocal",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "displayMobPickerScreen"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicPlanksPainted",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/BlockLogicPressurePlate",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/piston/BlockLogicPistonHead",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(III)F",
+   "name": "getBlockPathWeight",
+   "owner": "net/minecraft/core/entity/animal/MobAnimal",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)F",
+   "tname": "getBlockPathWeight"
+  },
+  {
+   "desc": "(III)F",
+   "name": "getBlockPathWeight",
+   "owner": "net/minecraft/core/entity/MobPathfinder",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)F",
+   "tname": "getBlockPathWeight"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicFencePainted",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/piston/BlockLogicPistonBase",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(IIILnet/minecraft/core/util/helper/Side;DDZ)V",
+   "name": "startDestroyBlock",
+   "owner": "net/minecraft/client/player/controller/PlayerController",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;DDZ)V",
+   "tname": "startDestroyBlock"
+  },
+  {
+   "desc": "(IIILnet/minecraft/core/util/helper/Side;DD)V",
+   "name": "continueDestroyBlock",
+   "owner": "net/minecraft/client/player/controller/PlayerController",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;DD)V",
+   "tname": "continueDestroyBlock"
+  },
+  {
+   "desc": "(IIILnet/minecraft/core/util/helper/Side;DD)V",
+   "name": "hitBlock",
+   "owner": "net/minecraft/client/player/controller/PlayerController",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;DD)V",
+   "tname": "hitBlock"
+  },
+  {
+   "desc": "(IIILnet/minecraft/core/util/helper/Side;DD)V",
+   "name": "sendStartDigPacket",
+   "owner": "net/minecraft/client/player/controller/PlayerController",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;DD)V",
+   "tname": "sendStartDigPacket"
+  },
+  {
+   "desc": "(IIILnet/minecraft/core/util/helper/Side;DD)V",
+   "name": "sendDestroyBlockPacket",
+   "owner": "net/minecraft/client/player/controller/PlayerController",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;DD)V",
+   "tname": "sendDestroyBlockPacket"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicSlabPainted",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/BlockLogicJar",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicWool",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "growReedOnTop",
+   "owner": "net/minecraft/core/block/BlockLogicSugarcane",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "growReedOnTop"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "checkIfOtherHalfExists",
+   "owner": "net/minecraft/core/block/BlockLogicChest",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "checkIfOtherHalfExists"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "isChest",
+   "owner": "net/minecraft/core/block/BlockLogicChest",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isChest"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Lnet/minecraft/core/player/inventory/container/Container;",
+   "name": "getInventory",
+   "owner": "net/minecraft/core/block/BlockLogicChest",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/player/inventory/container/Container;",
+   "tname": "getInventory"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicButtonPainted",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicChestPainted",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/BlockLogicSign",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(III)V",
+   "name": "displayWorkbenchScreen",
+   "owner": "net/minecraft/core/entity/player/Player",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "displayWorkbenchScreen"
+  },
+  {
+   "desc": "(III)V",
+   "name": "displayMobPickerScreen",
+   "owner": "net/minecraft/core/entity/player/Player",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "displayMobPickerScreen"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicStairsPainted",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicTrapDoorPainted",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicDoorPainted",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicFenceGatePainted",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "accumulate",
+   "owner": "net/minecraft/core/block/BlockLogicLayerSnow",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "accumulate"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "canBeansGrow",
+   "owner": "net/minecraft/core/block/BlockLogicLeavesCacao",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "canBeansGrow"
+  },
+  {
+   "desc": "(IIILnet/minecraft/core/util/helper/Side;DD)V",
+   "name": "hitBlock",
+   "owner": "net/minecraft/client/player/controller/PlayerControllerMP",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;DD)V",
+   "tname": "hitBlock"
+  },
+  {
+   "desc": "(IIILnet/minecraft/core/util/helper/Side;DD)V",
+   "name": "sendStartDigPacket",
+   "owner": "net/minecraft/client/player/controller/PlayerControllerMP",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;DD)V",
+   "tname": "sendStartDigPacket"
+  },
+  {
+   "desc": "(IIILnet/minecraft/core/util/helper/Side;DD)V",
+   "name": "sendDestroyBlockPacket",
+   "owner": "net/minecraft/client/player/controller/PlayerControllerMP",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;DD)V",
+   "tname": "sendDestroyBlockPacket"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/BlockLogicPumpkinRedstone",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/BlockLogicFlag",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Lnet/minecraft/core/util/phys/BoundingVolume;",
+   "name": "getBoundingVolume",
+   "owner": "net/minecraft/core/block/Block",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/util/phys/BoundingVolume;",
+   "tname": "getBoundingVolume"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/Block",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "isClimbable",
+   "owner": "net/minecraft/core/block/Block",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isClimbable"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/BlockLogicDoor",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/BlockLogicIce",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(III)Lnet/minecraft/core/block/entity/TileEntity;",
+   "name": "getTileEntity",
+   "owner": "net/minecraft/core/world/chunk/ChunkCache",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/block/entity/TileEntity;",
+   "tname": "getTileEntity"
+  },
+  {
+   "desc": "(III)Z",
+   "name": "getBlockLitInteriorSurface",
+   "owner": "net/minecraft/core/world/chunk/ChunkCache",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "getBlockLitInteriorSurface"
+  },
+  {
+   "desc": "(IIII)F",
+   "name": "getBrightness",
+   "owner": "net/minecraft/core/world/chunk/ChunkCache",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;I)F",
+   "tname": "getBrightness"
+  },
+  {
+   "desc": "(III)F",
+   "name": "getLightBrightness",
+   "owner": "net/minecraft/core/world/chunk/ChunkCache",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)F",
+   "tname": "getLightBrightness"
+  },
+  {
+   "desc": "(III)Lnet/minecraft/core/block/material/Material;",
+   "name": "getBlockMaterial",
+   "owner": "net/minecraft/core/world/chunk/ChunkCache",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/block/material/Material;",
+   "tname": "getBlockMaterial"
+  },
+  {
+   "desc": "(III)Z",
+   "name": "isBlockOpaqueCube",
+   "owner": "net/minecraft/core/world/chunk/ChunkCache",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isBlockOpaqueCube"
+  },
+  {
+   "desc": "(III)Z",
+   "name": "isBlockNormalCube",
+   "owner": "net/minecraft/core/world/chunk/ChunkCache",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isBlockNormalCube"
+  },
+  {
+   "desc": "(III)Lnet/minecraft/core/world/biome/Biome;",
+   "name": "getBlockBiome",
+   "owner": "net/minecraft/core/world/chunk/ChunkCache",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/world/biome/Biome;",
+   "tname": "getBlockBiome"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "fizz",
+   "owner": "net/minecraft/core/block/BlockLogicFluid",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "fizz"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "canMossSpread",
+   "owner": "net/minecraft/core/block/BlockLogicMoss",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "canMossSpread"
+  },
+  {
+   "desc": "(III)F",
+   "name": "getBlockPathWeight",
+   "owner": "net/minecraft/core/entity/monster/MobMonster",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)F",
+   "tname": "getBlockPathWeight"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicSignPainted",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getDefaultOrientation",
+   "owner": "net/minecraft/core/block/BlockLogicTorch",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getDefaultOrientation"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "setDefaultDirection",
+   "owner": "net/minecraft/core/block/BlockLogicRotatable",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "setDefaultDirection"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicPortal",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Lnet/minecraft/core/util/helper/DyeColor;",
+   "name": "getColor",
+   "owner": "net/minecraft/core/block/BlockLogicPortal",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/util/helper/DyeColor;",
+   "tname": "getColor"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "<init>",
+   "owner": "net/minecraft/core/block/BlockLogicRail$Rail",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "<init>"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "isLegacyChest",
+   "owner": "net/minecraft/core/block/BlockLogicChestLegacy",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isLegacyChest"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicPressurePlatePainted",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "invertLamp",
+   "owner": "net/minecraft/core/block/BlockLogicLamp",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "invertLamp"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "removeDye",
+   "owner": "net/minecraft/core/block/BlockLogicLamp",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "removeDye"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "inLava",
+   "owner": "net/minecraft/core/block/BlockLogicPumice",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "inLava"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "inWater",
+   "owner": "net/minecraft/core/block/BlockLogicPumice",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "inWater"
+  },
+  {
+   "desc": "(IIIII)V",
+   "name": "destroy",
+   "owner": "net/minecraft/client/render/ParticleEngine",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;II)V",
+   "tname": "destroy"
+  },
+  {
+   "desc": "(IIILnet/minecraft/core/util/helper/Side;)V",
+   "name": "crack",
+   "owner": "net/minecraft/client/render/ParticleEngine",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;)V",
+   "tname": "crack"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "checkAlive",
+   "owner": "net/minecraft/core/block/BlockLogicFlower",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "checkAlive"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/BlockLogicLanternFirefly",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "isClimbable",
+   "owner": "net/minecraft/core/block/BlockLogicRope",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isClimbable"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Lnet/minecraft/core/util/phys/BoundingVolume;",
+   "name": "getBoundingVolume",
+   "owner": "net/minecraft/core/block/BlockLogic",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/util/phys/BoundingVolume;",
+   "tname": "getBoundingVolume"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/BlockLogic",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "isClimbable",
+   "owner": "net/minecraft/core/block/BlockLogic",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isClimbable"
+  },
+  {
+   "desc": "(III)Lnet/minecraft/core/block/entity/TileEntity;",
+   "name": "getTileEntity",
+   "owner": "net/minecraft/core/world/BlocksContainer",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/block/entity/TileEntity;",
+   "tname": "getTileEntity"
+  },
+  {
+   "desc": "(IIII)F",
+   "name": "getBrightness",
+   "owner": "net/minecraft/core/world/BlocksContainer",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;I)F",
+   "tname": "getBrightness"
+  },
+  {
+   "desc": "(III)F",
+   "name": "getLightBrightness",
+   "owner": "net/minecraft/core/world/BlocksContainer",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)F",
+   "tname": "getLightBrightness"
+  },
+  {
+   "desc": "(III)Lnet/minecraft/core/block/material/Material;",
+   "name": "getBlockMaterial",
+   "owner": "net/minecraft/core/world/BlocksContainer",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/block/material/Material;",
+   "tname": "getBlockMaterial"
+  },
+  {
+   "desc": "(III)Z",
+   "name": "isBlockOpaqueCube",
+   "owner": "net/minecraft/core/world/BlocksContainer",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isBlockOpaqueCube"
+  },
+  {
+   "desc": "(III)Z",
+   "name": "isBlockNormalCube",
+   "owner": "net/minecraft/core/world/BlocksContainer",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isBlockNormalCube"
+  },
+  {
+   "desc": "(III)Lnet/minecraft/core/world/biome/Biome;",
+   "name": "getBlockBiome",
+   "owner": "net/minecraft/core/world/BlocksContainer",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/world/biome/Biome;",
+   "tname": "getBlockBiome"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "isClimbable",
+   "owner": "net/minecraft/core/block/BlockLogicTrapDoor",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isClimbable"
+  },
+  {
+   "desc": "(III)Lnet/minecraft/core/world/biome/Biome;",
+   "name": "getBlockBiome",
+   "owner": "net/minecraft/core/world/World",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/world/biome/Biome;",
+   "tname": "getBlockBiome"
+  },
+  {
+   "desc": "(III)Lnet/minecraft/core/block/material/Material;",
+   "name": "getBlockMaterial",
+   "owner": "net/minecraft/core/world/World",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/block/material/Material;",
+   "tname": "getBlockMaterial"
+  },
+  {
+   "desc": "(IIIZ)I",
+   "name": "getBlockLightValue_do",
+   "owner": "net/minecraft/core/world/World",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;Z)I",
+   "tname": "getBlockLightValue_do"
+  },
+  {
+   "desc": "(IIII)F",
+   "name": "getBrightness",
+   "owner": "net/minecraft/core/world/World",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;I)F",
+   "tname": "getBrightness"
+  },
+  {
+   "desc": "(III)F",
+   "name": "getLightBrightness",
+   "owner": "net/minecraft/core/world/World",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)F",
+   "tname": "getLightBrightness"
+  },
+  {
+   "desc": "(III)Lnet/minecraft/core/block/entity/TileEntity;",
+   "name": "getTileEntity",
+   "owner": "net/minecraft/core/world/World",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/block/entity/TileEntity;",
+   "tname": "getTileEntity"
+  },
+  {
+   "desc": "(IIILnet/minecraft/core/block/entity/TileEntity;)V",
+   "name": "setTileEntity",
+   "owner": "net/minecraft/core/world/World",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/block/entity/TileEntity;)V",
+   "tname": "setTileEntity"
+  },
+  {
+   "desc": "(III)Z",
+   "name": "isBlockOpaqueCube",
+   "owner": "net/minecraft/core/world/World",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isBlockOpaqueCube"
+  },
+  {
+   "desc": "(III)Z",
+   "name": "isBlockNormalCube",
+   "owner": "net/minecraft/core/world/World",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isBlockNormalCube"
+  },
+  {
+   "desc": "(III)F",
+   "name": "getBlockPathWeight",
+   "owner": "net/minecraft/core/entity/monster/MobGiant",
+   "tdesc": "(Lnet/minecraft/core/world/pos/TilePosc;)F",
+   "tname": "getBlockPathWeight"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)I",
+   "name": "getPistonPushReaction",
+   "owner": "net/minecraft/core/block/BlockLogicRail",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)I",
+   "tname": "getPistonPushReaction"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "setBurnResult",
+   "owner": "net/minecraft/core/block/BlockLogicFire",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "setBurnResult"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "isValidFireLocation",
+   "owner": "net/minecraft/core/block/BlockLogicFire",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isValidFireLocation"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "triggerNote",
+   "owner": "net/minecraft/core/block/BlockLogicNote",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "triggerNote"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "inWater",
+   "owner": "net/minecraft/core/block/BlockLogicSponge",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "inWater"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "inHot",
+   "owner": "net/minecraft/core/block/BlockLogicSponge",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "inHot"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "name": "isClimbable",
+   "owner": "net/minecraft/core/block/BlockLogicLadder",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "tname": "isClimbable"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "accumulate",
+   "owner": "net/minecraft/core/block/BlockLogicLayerLeaves",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "accumulate"
+  },
+  {
+   "desc": "(Lnet/minecraft/core/world/World;III)V",
+   "name": "ejectRecord",
+   "owner": "net/minecraft/core/block/BlockLogicJukebox",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V",
+   "tname": "ejectRecord"
+  },
+  {
+   "owner": "net/minecraft/core/block/Block",
+   "name": "getBlockBoundsFromState",
+   "desc": "(Lnet/minecraft/core/world/WorldSource;III)Lnet/minecraft/core/util/phys/AABB;",
+   "tname": "getBoundsFromState",
+   "tdesc": "(Lnet/minecraft/core/world/WorldSource;Lnet/minecraft/core/world/pos/TilePosc;)Lorg/joml/primitives/AABBdc;"
+  },
+  {
+   "owner": "net/minecraft/core/block/Block",
+   "name": "canBlockStay",
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "tname": "canPlaceAt",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z"
+  },
+  {
+   "owner": "net/minecraft/core/block/Block",
+   "name": "onBlockPlacedByMob",
+   "desc": "(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/util/helper/Side;Lnet/minecraft/core/entity/Mob;DD)V",
+   "tname": "onPlacedByMob",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;Lnet/minecraft/core/entity/Mob;DD)V"
+  },
+  {
+   "owner": "net/minecraft/core/block/BlockLogic",
+   "name": "canBlockStay",
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "tname": "canPlaceAt",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z"
+  },
+  {
+   "owner": "net/minecraft/core/block/BlockLogic",
+   "name": "canPlaceBlockAt",
+   "desc": "(Lnet/minecraft/core/world/World;III)Z",
+   "tname": "canPlaceAt",
+   "tdesc": "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z"
+  }
+ ],
+ "method_redirects": [
+  {
+   "desc": "()I",
+   "name": "getOffsetX",
+   "new_name": "offsetX",
+   "new_owner": "net/minecraft/core/util/helper/Direction",
+   "owner": "net/minecraft/core/util/helper/Direction",
+   "owner73": "net/minecraft/core/util/helper/Direction",
+   "static": false
+  },
+  {
+   "desc": "()I",
+   "name": "getOffsetY",
+   "new_name": "offsetY",
+   "new_owner": "net/minecraft/core/util/helper/Direction",
+   "owner": "net/minecraft/core/util/helper/Direction",
+   "owner73": "net/minecraft/core/util/helper/Direction",
+   "static": false
+  },
+  {
+   "desc": "()I",
+   "name": "getOffsetZ",
+   "new_name": "offsetZ",
+   "new_owner": "net/minecraft/core/util/helper/Direction",
+   "owner": "net/minecraft/core/util/helper/Direction",
+   "owner73": "net/minecraft/core/util/helper/Direction",
+   "static": false
+  },
+  {
+   "desc": "(J)I",
+   "name": "nameColor",
+   "new_name": "titleColor",
+   "new_owner": "net/minecraft/client/gui/toasts/IToastable",
+   "owner": "net/minecraft/client/gui/toasts/IToastable",
+   "owner73": "net/minecraft/client/gui/toasts/IToastable",
+   "static": false
+  },
+  {
+   "desc": "()V",
+   "name": "<clinit>",
+   "new_name": "<init>",
+   "new_owner": "net/minecraft/client/render/tileentity/TileEntityRendererFlag",
+   "owner": "net/minecraft/client/render/tileentity/TileEntityRendererFlag",
+   "owner73": "net/minecraft/client/render/tileentity/TileEntityRendererFlag",
+   "static": false
+  },
+  {
+   "desc": "(Ljava/lang/String;)V",
+   "name": "sendStatusMessage",
+   "new_name": "sendChatMessage",
+   "new_owner": "net/minecraft/client/entity/player/PlayerLocal",
+   "owner": "net/minecraft/client/entity/player/PlayerLocal",
+   "owner73": "net/minecraft/client/entity/player/PlayerLocal",
+   "static": false
+  },
+  {
+   "desc": "(J)I",
+   "name": "nameColor",
+   "new_name": "titleColor",
+   "new_owner": "net/minecraft/client/gui/toasts/AchievementToast",
+   "owner": "net/minecraft/client/gui/toasts/AchievementToast",
+   "owner73": "net/minecraft/client/gui/toasts/AchievementToast",
+   "static": false
+  },
+  {
+   "desc": "(Lnet/minecraft/core/entity/Entity;)Z",
+   "name": "sendDeathMessage",
+   "new_name": "sendsDeathMessage",
+   "new_owner": "net/minecraft/core/entity/Mob",
+   "owner": "net/minecraft/core/entity/Mob",
+   "owner73": "net/minecraft/core/entity/Mob",
+   "static": false
+  },
+  {
+   "desc": "()V",
+   "name": "<clinit>",
+   "new_name": "<init>",
+   "new_owner": "net/minecraft/core/net/packet/PacketPingHandshake",
+   "owner": "net/minecraft/core/net/packet/PacketPingHandshake",
+   "owner73": "net/minecraft/core/net/packet/PacketPingHandshake",
+   "static": false
+  },
+  {
+   "desc": "(Ljava/lang/String;)V",
+   "name": "loadTexture",
+   "new_name": "bindTexture",
+   "new_owner": "net/minecraft/client/render/tileentity/TileEntityRenderer",
+   "owner": "net/minecraft/client/render/tileentity/TileEntityRenderer",
+   "owner73": "net/minecraft/client/render/tileentity/TileEntityRenderer",
+   "static": false
+  },
+  {
+   "desc": "(Lcom/mojang/nbt/tags/CompoundTag;)V",
+   "name": "readFlagNBT",
+   "new_name": "copyFlagNBT",
+   "new_owner": "net/minecraft/core/block/entity/TileEntityFlag",
+   "owner": "net/minecraft/core/block/entity/TileEntityFlag",
+   "owner73": "net/minecraft/core/block/entity/TileEntityFlag",
+   "static": false
+  },
+  {
+   "desc": "(Lnet/minecraft/core/entity/Entity;)Z",
+   "name": "sendDeathMessage",
+   "new_name": "sendsDeathMessage",
+   "new_owner": "net/minecraft/core/entity/player/Player",
+   "owner": "net/minecraft/core/entity/player/Player",
+   "owner73": "net/minecraft/core/entity/player/Player",
+   "static": false
+  },
+  {
+   "desc": "()V",
+   "name": "<clinit>",
+   "new_name": "<init>",
+   "new_owner": "net/minecraft/client/render/tileentity/TileEntityRendererSign$BufferedTextMeshRenderer",
+   "owner": "net/minecraft/client/render/tileentity/TileEntityRendererSign$BufferedTextMeshRenderer",
+   "owner73": "net/minecraft/client/render/tileentity/TileEntityRendererSign$BufferedTextMeshRenderer",
+   "static": false
+  },
+  {
+   "desc": "()V",
+   "name": "<clinit>",
+   "new_name": "<init>",
+   "new_owner": "net/minecraft/core/world/generate/LargeFeature",
+   "owner": "net/minecraft/core/world/generate/LargeFeature",
+   "owner73": "net/minecraft/core/world/generate/LargeFeature",
+   "static": false
+  },
+  {
+   "desc": "(I)V",
+   "name": "changeCurrentItem",
+   "new_name": "changeCurrentSlot",
+   "new_owner": "net/minecraft/core/player/inventory/container/ContainerInventory",
+   "owner": "net/minecraft/core/player/inventory/container/ContainerInventory",
+   "owner73": "net/minecraft/core/player/inventory/container/ContainerInventory",
+   "static": false
+  },
+  {
+   "desc": "()Z",
+   "name": "currentItemLocked",
+   "new_name": "currentSlotLocked",
+   "new_owner": "net/minecraft/core/player/inventory/container/ContainerInventory",
+   "owner": "net/minecraft/core/player/inventory/container/ContainerInventory",
+   "owner73": "net/minecraft/core/player/inventory/container/ContainerInventory",
+   "static": false
+  },
+  {
+   "desc": "()I",
+   "name": "getTotalArmourPoints",
+   "new_name": "getTotalArmorPoints",
+   "new_owner": "net/minecraft/core/player/inventory/container/ContainerInventory",
+   "owner": "net/minecraft/core/player/inventory/container/ContainerInventory",
+   "owner73": "net/minecraft/core/player/inventory/container/ContainerInventory",
+   "static": false
+  },
+  {
+   "desc": "(Lnet/minecraft/core/entity/Entity;)Z",
+   "name": "sendDeathMessage",
+   "new_name": "sendsDeathMessage",
+   "new_owner": "net/minecraft/core/entity/animal/MobWolf",
+   "owner": "net/minecraft/core/entity/animal/MobWolf",
+   "owner73": "net/minecraft/core/entity/animal/MobWolf",
+   "static": false
+  },
+  {
+   "desc": "(Lnet/minecraft/core/block/Block;)Lnet/minecraft/core/block/Block;",
+   "name": "getStoneBlock",
+   "new_name": "getMossBlock",
+   "new_owner": "net/minecraft/core/block/BlockLogicMoss",
+   "owner": "net/minecraft/core/block/BlockLogicMoss",
+   "owner73": "net/minecraft/core/block/BlockLogicMoss",
+   "static": true
+  },
+  {
+   "desc": "()V",
+   "name": "<clinit>",
+   "new_name": "<init>",
+   "new_owner": "net/minecraft/client/render/font/FontRendererDefault",
+   "owner": "net/minecraft/client/render/font/FontRendererDefault",
+   "owner73": "net/minecraft/client/render/font/FontRendererDefault",
+   "static": false
+  },
+  {
+   "desc": "()Z",
+   "name": "isPermaDeath",
+   "new_name": "hasPermaDeath",
+   "new_owner": "net/minecraft/core/player/gamemode/Gamemode",
+   "owner": "net/minecraft/core/player/gamemode/Gamemode",
+   "owner73": "net/minecraft/core/player/gamemode/Gamemode",
+   "static": false
+  },
+  {
+   "desc": "()Z",
+   "name": "areMobsHostile",
+   "new_name": "hasHostileMobs",
+   "new_owner": "net/minecraft/core/player/gamemode/Gamemode",
+   "owner": "net/minecraft/core/player/gamemode/Gamemode",
+   "owner73": "net/minecraft/core/player/gamemode/Gamemode",
+   "static": false
+  },
+  {
+   "desc": "([Lnet/minecraft/core/world/weather/Weather;)Lnet/minecraft/core/world/biome/Biome;",
+   "name": "setBlockedWeathers",
+   "new_name": "withBlockedWeathers",
+   "new_owner": "net/minecraft/core/world/biome/Biome",
+   "owner": "net/minecraft/core/world/biome/Biome",
+   "owner73": "net/minecraft/core/world/biome/Biome",
+   "static": false
+  },
+  {
+   "desc": "(IIIIII)V",
+   "name": "markDirty",
+   "new_name": "setDirty",
+   "new_owner": "net/minecraft/client/render/RenderGlobal",
+   "owner": "net/minecraft/client/render/RenderGlobal",
+   "owner73": "net/minecraft/client/render/RenderGlobal",
+   "static": false
+  },
+  {
+   "desc": "()Lnet/minecraft/core/block/entity/TileEntity;",
+   "name": "getMovedEntity",
+   "new_name": "getTileEntity",
+   "new_owner": "net/minecraft/core/block/piston/TileEntityMovingPistonBlock",
+   "owner": "net/minecraft/core/block/piston/TileEntityMovingPistonBlock",
+   "owner73": "net/minecraft/core/block/piston/TileEntityMovingPistonBlock",
+   "static": false
+  },
+  {
+   "desc": "(Lnet/minecraft/core/util/collection/NamespaceID;)Ljava/lang/String;",
+   "name": "getSourceImagePath",
+   "new_name": "getSourceImageId",
+   "new_owner": "net/minecraft/client/render/texture/stitcher/AtlasStitcher",
+   "owner": "net/minecraft/client/render/texture/stitcher/AtlasStitcher",
+   "owner73": "net/minecraft/client/render/texture/stitcher/AtlasStitcher",
+   "static": false
+  },
+  {
+   "desc": "(F)F",
+   "name": "getBrightness",
+   "new_name": "calcBrightness",
+   "new_owner": "net/minecraft/client/render/particle/ParticleFirefly",
+   "owner": "net/minecraft/client/render/particle/ParticleFirefly",
+   "owner73": "net/minecraft/client/entity/particle/ParticleFirefly",
+   "static": false
+  },
+  {
+   "desc": "(F)F",
+   "name": "getBrightness",
+   "new_name": "calcBrightness",
+   "new_owner": "net/minecraft/client/render/particle/ParticleFlame",
+   "owner": "net/minecraft/client/render/particle/ParticleFlame",
+   "owner73": "net/minecraft/client/entity/particle/ParticleFlame",
+   "static": false
+  },
+  {
+   "desc": "(F)F",
+   "name": "getBrightness",
+   "new_name": "calcBrightness",
+   "new_owner": "net/minecraft/client/render/particle/ParticleFluidDrip",
+   "owner": "net/minecraft/client/render/particle/ParticleFluidDrip",
+   "owner73": "net/minecraft/client/entity/particle/ParticleFluidDrip",
+   "static": false
+  },
+  {
+   "desc": "(F)F",
+   "name": "getBrightness",
+   "new_name": "calcBrightness",
+   "new_owner": "net/minecraft/client/render/particle/ParticleLava",
+   "owner": "net/minecraft/client/render/particle/ParticleLava",
+   "owner73": "net/minecraft/client/entity/particle/ParticleLava",
+   "static": false
+  },
+  {
+   "desc": "(F)F",
+   "name": "getBrightness",
+   "new_name": "calcBrightness",
+   "new_owner": "net/minecraft/client/render/particle/ParticlePortal",
+   "owner": "net/minecraft/client/render/particle/ParticlePortal",
+   "owner73": "net/minecraft/client/entity/particle/ParticlePortal",
+   "static": false
+  },
+  {
+   "desc": "()V",
+   "name": "<clinit>",
+   "new_name": "<init>",
+   "new_owner": "net/minecraft/client/render/block/model/RenderBlocks",
+   "owner": "net/minecraft/client/render/block/model/RenderBlocks",
+   "owner73": "net/minecraft/client/render/RenderBlocks",
+   "static": false
+  },
+  {
+   "owner73": "net/minecraft/client/sound/SoundRepository",
+   "owner": "net/minecraft/client/sound/SoundRepository",
+   "new_owner": "net/minecraft/client/sound/SoundRepository",
+   "name": "registerNamespace",
+   "new_name": "namespaceAdded",
+   "desc": "(Ljava/lang/String;)V",
+   "static": false
+  },
+  {
+   "desc": "(Lnet/minecraft/client/render/tessellator/TessellatorGeneral;Lnet/minecraft/core/entity/Entity;DDDFF)V",
+   "name": "renderPreview",
+   "new_name": "render",
+   "new_owner": "net/minecraft/client/render/entity/MobRenderer",
+   "owner": "net/minecraft/client/render/entity/MobRenderer",
+   "owner73": "net/minecraft/client/render/entity/MobRenderer",
+   "static": false
+  },
+  {
+   "desc": "()Z",
+   "name": "consumeBlocks",
+   "new_name": "hasBlockConsumption",
+   "new_owner": "net/minecraft/core/player/gamemode/Gamemode",
+   "owner": "net/minecraft/core/player/gamemode/Gamemode",
+   "owner73": "net/minecraft/core/player/gamemode/Gamemode",
+   "static": false
+  },
+  {
+   "desc": "(Lnet/minecraft/core/entity/Mob;)Lnet/minecraft/core/util/helper/Direction;",
+   "name": "getHorizontalDirection",
+   "new_name": "getHorizontalLockable",
+   "new_owner": "net/minecraft/core/util/helper/Direction",
+   "owner": "net/minecraft/core/util/helper/Direction",
+   "owner73": "net/minecraft/core/util/helper/Direction",
+   "static": false
+  },
+  {
+   "desc": "()I",
+   "name": "getId",
+   "new_name": "legacyIndex",
+   "new_owner": "net/minecraft/core/util/helper/Direction",
+   "owner": "net/minecraft/core/util/helper/Direction",
+   "owner73": "net/minecraft/core/util/helper/Direction",
+   "static": false
+  },
+  {
+   "desc": "()Lnet/minecraft/core/util/helper/Direction;",
+   "name": "getOpposite",
+   "new_name": "opposite",
+   "new_owner": "net/minecraft/core/util/helper/Direction",
+   "owner": "net/minecraft/core/util/helper/Direction",
+   "owner73": "net/minecraft/core/util/helper/Direction",
+   "static": false
+  },
+  {
+   "desc": "()Lnet/minecraft/core/util/helper/Side;",
+   "name": "getSide",
+   "new_name": "side",
+   "new_owner": "net/minecraft/core/util/helper/Direction",
+   "owner": "net/minecraft/core/util/helper/Direction",
+   "owner73": "net/minecraft/core/util/helper/Direction",
+   "static": false
+  }
+ ],
+ "unresolved_classes": [
+  "net/minecraft/client/MinecraftApplet",
+  "net/minecraft/client/gui/ScreenConnectToIp",
+  "net/minecraft/client/gui/ScreenHudDesigner",
+  "net/minecraft/client/gui/ScreenHudDesigner$1",
+  "net/minecraft/client/gui/ScreenSelectServer$ServerSlot",
+  "net/minecraft/client/gui/createworld/CreateWorldPageRegistry",
+  "net/minecraft/client/gui/createworld/TextFieldComponent",
+  "net/minecraft/client/gui/createworld/WorldConfig",
+  "net/minecraft/client/render/CameraSorter",
+  "net/minecraft/client/render/ChunkRendererComparator",
+  "net/minecraft/client/render/DisplayList",
+  "net/minecraft/client/render/Polygon",
+  "net/minecraft/client/render/RenderBlockCache",
+  "net/minecraft/client/render/Vertex",
+  "net/minecraft/client/render/block/model/BlockModelActivator",
+  "net/minecraft/client/render/block/model/BlockModelAlgae",
+  "net/minecraft/client/render/block/model/BlockModelBasket",
+  "net/minecraft/client/render/block/model/BlockModelBed",
+  "net/minecraft/client/render/block/model/BlockModelBrazier",
+  "net/minecraft/client/render/block/model/BlockModelButtonPainted",
+  "net/minecraft/client/render/block/model/BlockModelCactus",
+  "net/minecraft/client/render/block/model/BlockModelCake",
+  "net/minecraft/client/render/block/model/BlockModelCandle",
+  "net/minecraft/client/render/block/model/BlockModelChest",
+  "net/minecraft/client/render/block/model/BlockModelChest$1",
+  "net/minecraft/client/render/block/model/BlockModelChestPainted",
+  "net/minecraft/client/render/block/model/BlockModelCropsPumpkin",
+  "net/minecraft/client/render/block/model/BlockModelCropsWheat",
+  "net/minecraft/client/render/block/model/BlockModelDoorGlass",
+  "net/minecraft/client/render/block/model/BlockModelDoorPainted",
+  "net/minecraft/client/render/block/model/BlockModelFarmland",
+  "net/minecraft/client/render/block/model/BlockModelFenceGatePainted",
+  "net/minecraft/client/render/block/model/BlockModelFencePainted",
+  "net/minecraft/client/render/block/model/BlockModelFlowerStackable",
+  "net/minecraft/client/render/block/model/BlockModelFurnace",
+  "net/minecraft/client/render/block/model/BlockModelIce",
+  "net/minecraft/client/render/block/model/BlockModelJar",
+  "net/minecraft/client/render/block/model/BlockModelLamp",
+  "net/minecraft/client/render/block/model/BlockModelLantern",
+  "net/minecraft/client/render/block/model/BlockModelLeavesCacao",
+  "net/minecraft/client/render/block/model/BlockModelLeavesCherryFlowering",
+  "net/minecraft/client/render/block/model/BlockModelOverlayLeaves",
+  "net/minecraft/client/render/block/model/BlockModelPebbles",
+  "net/minecraft/client/render/block/model/BlockModelPiePumpkin",
+  "net/minecraft/client/render/block/model/BlockModelPiston",
+  "net/minecraft/client/render/block/model/BlockModelPiston$1",
+  "net/minecraft/client/render/block/model/BlockModelPistonHead",
+  "net/minecraft/client/render/block/model/BlockModelPistonHead$1",
+  "net/minecraft/client/render/block/model/BlockModelPlanksPainted",
+  "net/minecraft/client/render/block/model/BlockModelPortal",
+  "net/minecraft/client/render/block/model/BlockModelPressurePlatePainted",
+  "net/minecraft/client/render/block/model/BlockModelPumice",
+  "net/minecraft/client/render/block/model/BlockModelRepeater",
+  "net/minecraft/client/render/block/model/BlockModelRope",
+  "net/minecraft/client/render/block/model/BlockModelSlabMarble",
+  "net/minecraft/client/render/block/model/BlockModelSlabPainted",
+  "net/minecraft/client/render/block/model/BlockModelSpikes",
+  "net/minecraft/client/render/block/model/BlockModelStairsPainted",
+  "net/minecraft/client/render/block/model/BlockModelStoneMossy"
+ ],
+ "member_renames": {
+  "methods": {
+   "getRandomWorldGenForTrees": "getTreeFeature",
+   "getSignal": "hasSignal"
+  },
+  "fields": {
+   "creativeItems": "creativeContents"
+  }
+ }
+}

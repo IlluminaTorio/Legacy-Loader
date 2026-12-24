@@ -1,0 +1,48 @@
+# Cobblestone Armour v1.0 (exact source tier1; stone brittle and heavy).
+[meta]
+id = "cobblearmour"
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cobblestone Helmet"
+description = "A helmet crafted from cobblestone."
+
+[[items]]
+# original durability 66; normal wear
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cobblestone Helmet"
+armor = { combat = 3, blast = 3.75, fire = 3.75, fall = 0.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cobblestone Chest Plate"
+description = "A chestplate crafted from cobblestone."
+
+[[items]]
+# original durability 96; normal wear
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cobblestone Chest Plate"
+armor = { combat = 8, blast = 10, fire = 10, fall = 2 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cobblestone Grieves"
+description = "Leggings crafted from cobblestone."
+
+[[items]]
+# original durability 90; normal wear
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cobblestone Grieves"
+armor = { combat = 6, blast = 7.5, fire = 7.5, fall = 1.5 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cobblestone Boots"
+description = "Boots crafted from cobblestone."
+
+[[items]]
+# original durability 78; normal wear
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cobblestone Boots"
+armor = { combat = 3, blast = 3.75, fire = 3.75, fall = 0.75 }
+

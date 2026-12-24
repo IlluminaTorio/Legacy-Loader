@@ -1,0 +1,221 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "mocreatures"
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Black Kitty Bed"
+matchMeta = 0
+description = "A black bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Blue Kitty Bed"
+matchMeta = 4
+description = "A blue bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Brown Kitty Bed"
+matchMeta = 3
+description = "A brown bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Cyan Kitty Bed"
+matchMeta = 6
+description = "A cyan bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Gray Kitty Bed"
+matchMeta = 8
+description = "A gray bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Green Kitty Bed"
+matchMeta = 2
+description = "A green bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "LightBlue Kitty Bed"
+matchMeta = 12
+description = "A light blue bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Light Blue Kitty Bed"
+matchMeta = 12
+description = "A light blue bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Lime Kitty Bed"
+matchMeta = 10
+description = "A lime bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Magenta Kitty Bed"
+matchMeta = 13
+description = "A magenta bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Orange Kitty Bed"
+matchMeta = 14
+description = "An orange bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Pink Kitty Bed"
+matchMeta = 9
+description = "A pink bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Purple Kitty Bed"
+matchMeta = 5
+description = "A purple bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Red Kitty Bed"
+matchMeta = 1
+description = "A red bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Silver Kitty Bed"
+matchMeta = 7
+description = "A light gray bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Light Gray Kitty Bed"
+matchMeta = 7
+description = "A light gray bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "White Kitty Bed"
+matchMeta = 15
+description = "A white bed for your pet cat."
+
+[[items]]
+# Source: mod_mocreatures AddName loop using km.a dye names
+legacyName = "*"
+matchName = "Yellow Kitty Bed"
+matchMeta = 11
+description = "A yellow bed for your pet cat."
+
+[[items]]
+# Source: native mocreatures, 201:mod_mocreatures.java:191
+legacyName = "*"
+matchName = "BigCat Claw"
+description = "A hefty claw from a big cat."
+
+[[items]]
+# Source: native mocreatures
+legacyName = "*"
+matchName = "Black Kitty Bed"
+description = "A comfy black bed for your feline friend."
+
+[[items]]
+# Source: native mocreatures, 201:mod_mocreatures.java:190
+legacyName = "*"
+matchName = "Fish Egg"
+description = "Put it in water to hatch a fish."
+
+[[items]]
+# Source: native mocreatures, 201:mod_mocreatures.java:188
+legacyName = "*"
+matchName = "Hay Stack"
+description = "A bundle of hay. Horses love the stuff!"
+
+[[items]]
+# Source: native mocreatures, 201:mod_mocreatures.java:185
+legacyName = "*"
+matchName = "Horse Saddle"
+description = "A saddle made to fit a horse."
+
+[[items]]
+# Source: 201:mod_mocreatures.java:194
+legacyName = "*"
+matchName = "Kitty Bed"
+description = "A comfy bed for your feline friend."
+
+[[items]]
+# Source: native mocreatures, 201:mod_mocreatures.java:195
+legacyName = "*"
+matchName = "Litter Box"
+description = "A little box to keep your kitty's business in one place."
+
+[[items]]
+# Source: native mocreatures, 201:mod_mocreatures.java:193
+legacyName = "*"
+matchName = "Medallion"
+description = "A shiny medallion for naming your new pet."
+
+[[items]]
+# Source: native mocreatures, 201:mod_mocreatures.java:197
+legacyName = "*"
+matchName = "Pet Food"
+description = "A hearty meal for your pets."
+
+[[items]]
+# Source: native mocreatures, 201:mod_mocreatures.java:198
+legacyName = "*"
+matchName = "Rope"
+description = "Used to lead certain animals around."
+
+[[items]]
+# Source: native mocreatures, 201:mod_mocreatures.java:187
+legacyName = "*"
+matchName = "Shark Egg"
+description = "A little shark waiting to hatch."
+
+[[items]]
+# Source: native mocreatures, 201:mod_mocreatures.java:186
+legacyName = "*"
+matchName = "Shark Teeth"
+description = "Sharp teeth plucked from a shark."
+
+[[items]]
+# Source: native mocreatures, 201:mod_mocreatures.java:189
+legacyName = "*"
+matchName = "Sugar Lump"
+description = "A little lump of sugar to share with your horse."
+
+[[items]]
+# Source: native mocreatures, 201:mod_mocreatures.java:192
+legacyName = "*"
+matchName = "Whip"
+description = "Used to tell your big cats to stand or sit."
+
+[[items]]
+# Source: native mocreatures, 201:mod_mocreatures.java:196
+legacyName = "*"
+matchName = "Wool Ball"
+description = "A little ball of yarn. Cats find it irresistible."
+

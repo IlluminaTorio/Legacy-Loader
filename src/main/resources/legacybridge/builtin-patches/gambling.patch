@@ -1,0 +1,19 @@
+# Source-audited descriptions and native BTA armor profiles.
+[meta]
+id = "gambling"
+
+[[blocks]]
+legacyName = "BlockIronbox"
+matchName = "Iron treasure chest"
+description = "Break to reveal a random iron-tier treasure."
+
+[[blocks]]
+legacyName = "BlockSilverbox"
+matchName = "Silver treasure chest"
+description = "Break to reveal a random silver-tier treasure."
+
+[[blocks]]
+legacyName = "BlockGoldbox"
+matchName = "Gold treasure chest"
+description = "Break to reveal a random gold-tier treasure."
+

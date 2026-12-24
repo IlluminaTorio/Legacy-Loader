@@ -1,0 +1,67 @@
+# Original Disco Torches Beta 1.7.3.
+[meta]
+id = "coalgel"
+
+[[blocks]]
+legacyName = "blacktorches_200"
+description = "A torch dyed black."
+
+[[blocks]]
+legacyName = "redtorches_201"
+description = "A torch dyed red."
+
+[[blocks]]
+legacyName = "bluetorches_202"
+description = "A torch dyed blue."
+
+[[blocks]]
+legacyName = "greentorches_203"
+description = "A torch dyed green."
+
+[[blocks]]
+legacyName = "whitetorches_204"
+description = "A torch dyed white."
+
+[[blocks]]
+legacyName = "browntorches_205"
+description = "A torch dyed brown."
+
+[[blocks]]
+legacyName = "orangetorches_206"
+description = "A torch dyed orange."
+
+[[blocks]]
+legacyName = "cyantorches_207"
+description = "A torch dyed cyan."
+
+[[blocks]]
+legacyName = "purpletorches_208"
+description = "A torch dyed purple."
+
+[[blocks]]
+legacyName = "graytorches_209"
+description = "A torch dyed gray."
+
+[[blocks]]
+legacyName = "lightbluetorches_210"
+description = "A torch dyed light blue."
+
+[[blocks]]
+legacyName = "pinktorches_211"
+description = "A torch dyed pink."
+
+[[blocks]]
+legacyName = "lightgreentorches_212"
+description = "A torch dyed light green."
+
+[[blocks]]
+legacyName = "magentatorches_213"
+description = "A torch dyed magenta."
+
+[[blocks]]
+legacyName = "yellowtorches_214"
+description = "A torch dyed yellow."
+
+[[items]]
+legacyName = "coalgel_2500"
+description = "Used to craft colored torches."

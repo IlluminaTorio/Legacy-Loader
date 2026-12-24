@@ -1,0 +1,1122 @@
+{
+  "format": "builtin patch syntax with exact name and optional matchMeta",
+  "BTA_style_source": {
+    "jar": "ll/build/deps/bta-client-8.0.1.jar; same assets in bta-server-8.0.1.jar",
+    "item_desc_lines": 273,
+    "tile_desc_lines": 745,
+    "style": "Short, concrete English sentence or fragment. Material/form/use; functional verbs and consistent material/color templates. Tool actions and machine operation in simple present. Occasional short flavor only where natural; no unsupported promises or stock prose copied.",
+    "total_desc_lines": 1018,
+    "distinct_descriptions": 750,
+    "mean_words": 6.29
+  },
+  "modules": {
+    "adobe": {
+      "entries": 10,
+      "metadata_entries": 0,
+      "blocks": 4,
+      "items": 6,
+      "described_entries": 10,
+      "armor_defaults": 0,
+      "sha256": "2707e9cc817dfaac5257536a1a3f9d6d28021ca877ce5ef209f7496cf151a44f"
+    },
+    "aether": {
+      "entries": 259,
+      "metadata_entries": 51,
+      "blocks": 60,
+      "items": 199,
+      "described_entries": 211,
+      "armor_defaults": 48,
+      "sha256": "b678ba03cbaa810eae52d2ffcaa07c55511697d9927cf59afb4e24849937c1ac"
+    },
+    "aetherextended": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 2,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "05b6a43749b9799d58f181c14290727c349b59a98170a8f16538a6d3aa2654f9"
+    },
+    "aetherv102": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "c0386a5251ccda2959c2c533ec5863c3da01a45ebde7714c31f288fd5d3705c6"
+    },
+    "alchemy": {
+      "entries": 83,
+      "metadata_entries": 25,
+      "blocks": 31,
+      "items": 52,
+      "described_entries": 71,
+      "armor_defaults": 12,
+      "sha256": "35a32d5351f382d07c4da9050dfac7018e95dfef920fc6ce7834625fd2957ec1"
+    },
+    "apothecarium": {
+      "entries": 57,
+      "metadata_entries": 0,
+      "blocks": 18,
+      "items": 39,
+      "described_entries": 57,
+      "armor_defaults": 0,
+      "sha256": "b3091e76b1b79ea6e5fe39658cb3e0a4a558a9644aa9cbd9e483e4956f91a1f6"
+    },
+    "appletree": {
+      "entries": 8,
+      "metadata_entries": 0,
+      "blocks": 4,
+      "items": 4,
+      "described_entries": 8,
+      "armor_defaults": 0,
+      "sha256": "c2c0ce53b9d004b26978eb96782edac30513c8eca70bc9c857035114020a83a4"
+    },
+    "arcticcamo": {
+      "entries": 8,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 8,
+      "described_entries": 8,
+      "armor_defaults": 8,
+      "sha256": "04d441e97bf9d9dd5b85e977fcad0f9b56e833756f8137e14a07e58d28afe645"
+    },
+    "armor": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 1,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "fecf6b850c5b643a9cf8640c5be84fb4b7d83e82b234d9232e51fd8bb07c5300"
+    },
+    "armorrepair": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "d4594e5598a056e2a1f86730817792c14101375da81143fca045c5da7954d350"
+    },
+    "armour": {
+      "entries": 34,
+      "metadata_entries": 0,
+      "blocks": 3,
+      "items": 31,
+      "described_entries": 34,
+      "armor_defaults": 12,
+      "sha256": "54a2adde09807ade37c4ef57b196762ab1ecdd506e671f57488c99468d786b7e"
+    },
+    "backpack": {
+      "entries": 4,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 4,
+      "described_entries": 2,
+      "armor_defaults": 2,
+      "sha256": "47de283ab2c43a06622b4025b11b113c9eb9e735b5e8f4c1aba48ea7d10578bf"
+    },
+    "beer": {
+      "entries": 34,
+      "metadata_entries": 0,
+      "blocks": 10,
+      "items": 24,
+      "described_entries": 34,
+      "armor_defaults": 0,
+      "sha256": "23d1f9366e300348efd88f2770c586e3b9305f0939affb196baac4abd6106754"
+    },
+    "betterblocks": {
+      "entries": 365,
+      "metadata_entries": 322,
+      "blocks": 192,
+      "items": 173,
+      "described_entries": 365,
+      "armor_defaults": 0,
+      "sha256": "cf6f8bb87cfd2ec259a770a156b01ff0a6cb363c720fa62c6687af7ee23a2a8a"
+    },
+    "betterboat": {
+      "entries": 1,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 1,
+      "described_entries": 1,
+      "armor_defaults": 0,
+      "sha256": "706b1ddfa2d23d16c514959898dfc22fbf844d4a7dda9c05733c51b2a70f4f8e"
+    },
+    "betterbread": {
+      "entries": 2,
+      "blocks": 0,
+      "items": 2,
+      "metadata_entries": 0,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "6bee17550aae471089976a1b8c0dafc5e914081683d70d21f3a535b9c0e60935"
+    },
+    "betterfood": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "2c40225ac3c465518f6136b66165c1002a716c354f21956672089d10f2fd5a65"
+    },
+    "birthstones": {
+      "entries": 31,
+      "metadata_entries": 0,
+      "blocks": 8,
+      "items": 23,
+      "described_entries": 31,
+      "armor_defaults": 8,
+      "sha256": "82dbca42605034f8a15ac681d54aa686ccaaf0eae6805e761fc0cf6213896977"
+    },
+    "blackarmor": {
+      "entries": 36,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 36,
+      "described_entries": 36,
+      "armor_defaults": 36,
+      "sha256": "0e53996d39e0253a17945820cbebaa8564331ef2ef6f10fe22dfd73b883295bc"
+    },
+    "blockglassdouble": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 1,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "e616c87f02c7d0abbc292b273c8b446336688cc6d5cabb21306b2ab1dfd6ce77"
+    },
+    "blockstorage": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 2,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "c3c0a9b28d87d1e3ea0ad05f95bb6ecebaf46b59c2bcb10d9ab815406f1b1c88"
+    },
+    "boatsnobreak_modv1": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "a97fd47430c8943d17bda5a67d25c38bdd5ce0d92cadacc937d4502416549e6f"
+    },
+    "bonetorch": {
+      "entries": 1,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 0,
+      "described_entries": 1,
+      "armor_defaults": 0,
+      "sha256": "d5d677be912f8a8aa95b26ee026aeff5a4ed58bc62aa1cfb785a37ea8a4d40cf"
+    },
+    "buildcraftbuilders": {
+      "entries": 5,
+      "metadata_entries": 0,
+      "blocks": 4,
+      "items": 1,
+      "described_entries": 5,
+      "armor_defaults": 0,
+      "sha256": "05025a6dc874d54f846a0b86d4ee7e2753ace670de66bbc1e2e2e1067df856a5"
+    },
+    "buildcraftcore": {
+      "entries": 6,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 6,
+      "described_entries": 6,
+      "armor_defaults": 0,
+      "sha256": "c87fabe7f7e07fa79c11b23fea1c9deef4938d9864c04aeea7276bb4e42d03c2"
+    },
+    "buildcraftenergy": {
+      "entries": 14,
+      "metadata_entries": 9,
+      "blocks": 7,
+      "items": 7,
+      "described_entries": 14,
+      "armor_defaults": 0,
+      "sha256": "dfb80405cc91e442f157e0a8bc4a51a35cd2245c7c36c7d70c8e70e044e61e24"
+    },
+    "buildcraftfactory": {
+      "entries": 7,
+      "metadata_entries": 0,
+      "blocks": 7,
+      "items": 0,
+      "described_entries": 7,
+      "armor_defaults": 0,
+      "sha256": "8f22b60b0c9ceb265a9d5085c8b1f47cd5695bb7951ce428edd00d8664e4bf16"
+    },
+    "buildcrafttransport": {
+      "entries": 7,
+      "metadata_entries": 0,
+      "blocks": 7,
+      "items": 0,
+      "described_entries": 7,
+      "armor_defaults": 0,
+      "sha256": "a3d0ae19a294aa47bb2fc51cf6f3a03a5aad9b5db1197bf92107da64660aa40e"
+    },
+    "caveshroom": {
+      "entries": 4,
+      "metadata_entries": 0,
+      "blocks": 2,
+      "items": 2,
+      "described_entries": 4,
+      "armor_defaults": 0,
+      "sha256": "b8358394b3a87bbc1e387bb37cccaaf62b0d4b26ca2e83f8be19e0f3071a0a6a"
+    },
+    "cctv": {
+      "entries": 3,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 2,
+      "described_entries": 3,
+      "armor_defaults": 0,
+      "sha256": "4da693caddbe8e6280cb551add0b10965bf2969399f22a3bba65fc377d3ca43c"
+    },
+    "chain": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 2,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "14e60442762252cba91cf75d61a15816029080b733f990c60a063667b97cb372"
+    },
+    "chestweb": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 1,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "da164c7af869bc634c7459548b81453d8caa9ca287143791a67721bae332e461"
+    },
+    "clayman": {
+      "entries": 9,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 9,
+      "described_entries": 9,
+      "armor_defaults": 0,
+      "sha256": "d662dcede2f819e55265ec383c2832b5d2e2a19335567d0f7f3e0904606d1503"
+    },
+    "coalgel": {
+      "entries": 16,
+      "blocks": 15,
+      "items": 1,
+      "metadata_entries": 0,
+      "described_entries": 16,
+      "armor_defaults": 0,
+      "sha256": "6885451784de5a4b0072e3c30c7113fa3018bfae31c6c2069bdc03e88fabc7c7"
+    },
+    "cobblearmour": {
+      "entries": 8,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 8,
+      "described_entries": 4,
+      "armor_defaults": 4,
+      "sha256": "f9f031864483af9b55f492edb606cc88914009d12ad35250dedc92d4a41c25c5"
+    },
+    "cocoatree": {
+      "entries": 7,
+      "metadata_entries": 0,
+      "blocks": 3,
+      "items": 4,
+      "described_entries": 7,
+      "armor_defaults": 0,
+      "sha256": "70a973f3d726561dde8ff4a2a15455f71fe908f5c6901e3eb627cac6b249e71a"
+    },
+    "conveyor": {
+      "entries": 22,
+      "metadata_entries": 0,
+      "blocks": 11,
+      "items": 11,
+      "described_entries": 22,
+      "armor_defaults": 0,
+      "sha256": "5218db8da056bfc81830bafcb323b1bc9327d5dc73bab7a1cf502e6e5eb1c4b5"
+    },
+    "crystalwing": {
+      "entries": 1,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 1,
+      "described_entries": 1,
+      "armor_defaults": 0,
+      "sha256": "ceb63382e2ffe14802a4f9ee82f94913b062b55a0b4467da2a0eaef3e9840dd0"
+    },
+    "death_chest_b173": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "8d9ad8c48cd51eebb42c374be640b3355e385565d15eb3fbaecad2e6308b1be6"
+    },
+    "dirtarmor": {
+      "entries": 8,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 8,
+      "described_entries": 4,
+      "armor_defaults": 4,
+      "sha256": "92003b12adf045209e22667db0ec9b76fcda2d184d5db693638f7087b1bb112f"
+    },
+    "doggytalents": {
+      "entries": 7,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 7,
+      "described_entries": 7,
+      "armor_defaults": 0,
+      "sha256": "8202f67a022a1b3ccd93c88216be7fbd16862ee4f15a7f5bebdedfe211f5844e"
+    },
+    "doubledoormodv2_b173": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "1445fbb16ebd7280008a74c6c091c4a992102f6796a9ee8159d0a11f514f6f52"
+    },
+    "dragonfruit": {
+      "entries": 1,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 1,
+      "described_entries": 1,
+      "armor_defaults": 0,
+      "sha256": "dd95ad741f693da029b7bac3b837ed0cfa2ea71ccf70f430ae0ecd5a899d73a5"
+    },
+    "eagle": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "59a65f31fa8b45b06ec65808f9979a10f2782533bc20326d03f9b5b286cf25e9"
+    },
+    "easychest": {
+      "entries": 25,
+      "metadata_entries": 4,
+      "blocks": 1,
+      "items": 24,
+      "described_entries": 25,
+      "armor_defaults": 0,
+      "sha256": "14680adf0aba9ab39ff79406d40f70c5d0837df49628f2379cd1b6d25643c294"
+    },
+    "ee": {
+      "entries": 45,
+      "metadata_entries": 0,
+      "blocks": 10,
+      "items": 35,
+      "described_entries": 41,
+      "armor_defaults": 4,
+      "sha256": "a5b78f900f790dc5390f54e689b58b16bf36080be047dac7e6e635e2c2c0dda1"
+    },
+    "fancypack": {
+      "entries": 335,
+      "metadata_entries": 294,
+      "blocks": 172,
+      "items": 163,
+      "described_entries": 335,
+      "armor_defaults": 0,
+      "sha256": "38d44cc41a3cdd55a51a3bbe1c2f91fa8910d9852950cb65d95a59fb104f7927"
+    },
+    "fcbetterthanwolves": {
+      "entries": 86,
+      "metadata_entries": 0,
+      "blocks": 34,
+      "items": 52,
+      "described_entries": 86,
+      "armor_defaults": 0,
+      "sha256": "5a726e9efb188fdca2f384873eddbcd650cb197111da22d3bae303d42f0c750d"
+    },
+    "food": {
+      "entries": 12,
+      "blocks": 0,
+      "items": 12,
+      "metadata_entries": 0,
+      "described_entries": 12,
+      "armor_defaults": 0,
+      "sha256": "d61d64206022751e116a4150de4e6f31008747e43f7e2d2b5adb85a14e522b9a"
+    },
+    "fossil": {
+      "entries": 45,
+      "blocks": 16,
+      "items": 29,
+      "metadata_entries": 0,
+      "described_entries": 44,
+      "armor_defaults": 1,
+      "sha256": "0bcc59767c80fba86a250b56af4c0dbd9e33590e03b6ed7f90286bd4f83c88ee"
+    },
+    "glowstonefarm": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 1,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "1d48708d2d7690547d2b2b5ca4563d63192bbd31abe7b512159dcab8cd447822"
+    },
+    "greybrick": {
+      "entries": 3,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 2,
+      "described_entries": 3,
+      "armor_defaults": 0,
+      "sha256": "0edec9d6e06afcda2ac416e68de2f21f3002c2ed53205fa07eb9fe27b4a6002a"
+    },
+    "hanging": {
+      "entries": 4,
+      "metadata_entries": 0,
+      "blocks": 2,
+      "items": 2,
+      "described_entries": 4,
+      "armor_defaults": 0,
+      "sha256": "892254c66dfdb25a04b96f374bcf014d14919469176f693d7c226d4bb13e3c12"
+    },
+    "heavyarmor": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "e97bb44385eda46a914195ef212148a24a1406a8a77d21b8a9127e59eeb5ffce"
+    },
+    "houseplants": {
+      "entries": 4,
+      "metadata_entries": 0,
+      "blocks": 2,
+      "items": 2,
+      "described_entries": 4,
+      "armor_defaults": 0,
+      "sha256": "e142ff0d0785173350a8e35a5ca1ff6afa0e72e2cc5de4f14d21bfad6f15e91a"
+    },
+    "ic2": {
+      "entries": 317,
+      "metadata_entries": 166,
+      "blocks": 93,
+      "items": 224,
+      "described_entries": 300,
+      "armor_defaults": 17,
+      "sha256": "a3ccac67f3cf5b5a865a89688755e1fee7f1f23d417d5ec69c1aa685f14abfbb"
+    },
+    "insta-furnace_b173": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "36d18411ad82498e708418e4c8e1e7f6a2885f580cbac606618720f1812dbe91"
+    },
+    "ironbars": {
+      "entries": 13,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 12,
+      "described_entries": 13,
+      "armor_defaults": 0,
+      "sha256": "83d8a0aed92353bf87ebb46407a662791dcd27d2620ecd30123ba51d093e65ba"
+    },
+    "ironfence": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 1,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "d939f869fece2bff48a22bea042e4978ab14cb7569feebd544e76d97efa44083"
+    },
+    "item": {
+      "entries": 47,
+      "blocks": 0,
+      "items": 47,
+      "metadata_entries": 0,
+      "described_entries": 47,
+      "armor_defaults": 0,
+      "sha256": "573d7b08304ec25aaadb0efd11a2d50a42be96c8f49006cec9afc16fa4923dd8"
+    },
+    "japanese": {
+      "entries": 8,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 8,
+      "described_entries": 8,
+      "armor_defaults": 0,
+      "sha256": "7c5a64f53f7d3904d0eb26cf2eb991103201930614072e203027167e696687e9"
+    },
+    "kaevator_beams": {
+      "entries": 1,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 1,
+      "described_entries": 1,
+      "armor_defaults": 0,
+      "sha256": "e2fbf9dfc43034544219327f895aa75dc766363d11c61ddb4b9d265c6ebacf7b"
+    },
+    "kaevator_corners": {
+      "entries": 682,
+      "metadata_entries": 0,
+      "blocks": 341,
+      "items": 341,
+      "described_entries": 682,
+      "armor_defaults": 0,
+      "sha256": "9061d3ba5da69bcbc02bf07f8dd8b4a2a3bd0512e5936f0c901db48865412e0e"
+    },
+    "kaevator_hedges": {
+      "entries": 4,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 3,
+      "described_entries": 4,
+      "armor_defaults": 0,
+      "sha256": "0b3d71d7b8458f11b75270d648ccab52819dea6cf725e98606882dcd6db00db2"
+    },
+    "kaevator_upstairs": {
+      "entries": 113,
+      "metadata_entries": 0,
+      "blocks": 56,
+      "items": 57,
+      "described_entries": 113,
+      "armor_defaults": 0,
+      "sha256": "221a5e3a0fa866fa420215a99d9743ab71d25996c17324de6762d4520259f9b9"
+    },
+    "kaevator_wallpaper": {
+      "entries": 1,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 1,
+      "described_entries": 1,
+      "armor_defaults": 0,
+      "sha256": "570e982013a1f85745b326544171a4976fa9574d95effd5a34bd306de80f5150"
+    },
+    "lamp": {
+      "entries": 4,
+      "metadata_entries": 0,
+      "blocks": 2,
+      "items": 2,
+      "described_entries": 4,
+      "armor_defaults": 0,
+      "sha256": "a12c2d00388bd78fb2e9325e28752ad87d8c85b31cc1fc09ee8068e4b6eab101"
+    },
+    "lavafurnace_b173": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "5600ea53fd695412f8acca7ad3eb8a83568c17d7ef448d54282d029363a6ad70"
+    },
+    "lazy_miner_exchange_b173": {
+      "entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "metadata_entries": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "c2f1f4368d55f937d418cec18c670b83d306aee3599d797e3a8df4b2b2d48681"
+    },
+    "letters": {
+      "entries": 52,
+      "metadata_entries": 0,
+      "blocks": 26,
+      "items": 26,
+      "described_entries": 52,
+      "armor_defaults": 0,
+      "sha256": "3e66e0b9d99f836bed667259b284e905004b8ed7a9acfbb01b170188c88a1c56"
+    },
+    "lians": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 1,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "ad668fac1487972092da73e7471762a6cdb913ab5cb640a1c91ddc1ad17375f9"
+    },
+    "lightdiamond": {
+      "entries": 12,
+      "metadata_entries": 0,
+      "blocks": 6,
+      "items": 6,
+      "described_entries": 12,
+      "armor_defaults": 0,
+      "sha256": "90a7ad98c3b73b6b96a016c364db2934cf21e030526d1c6e09d87c1c5ce50184"
+    },
+    "lightmod": {
+      "entries": 3,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 2,
+      "described_entries": 3,
+      "armor_defaults": 0,
+      "sha256": "1512987f9ca2e2c59ff23f8b7d497b257ab39531259ee9297e42a7b62d2c5351"
+    },
+    "lightpillars": {
+      "entries": 4,
+      "metadata_entries": 0,
+      "blocks": 2,
+      "items": 2,
+      "described_entries": 4,
+      "armor_defaults": 0,
+      "sha256": "5a200ce136393f293741c1ac390efcbc9dc66c97e328c4e5f9801847ae9d20ae"
+    },
+    "lightsensor": {
+      "entries": 2,
+      "blocks": 1,
+      "items": 1,
+      "metadata_entries": 0,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "974597f404a15f3ce8397b18340949b24275282e099fb6999b0f26d7b9449aee"
+    },
+    "liquidtank": {
+      "entries": 6,
+      "metadata_entries": 0,
+      "blocks": 3,
+      "items": 3,
+      "described_entries": 6,
+      "armor_defaults": 0,
+      "sha256": "e0f4debf267ac7a67e908edbb6f517eb446484eed772d88358562f1553dafdaf"
+    },
+    "machinecraft": {
+      "entries": 34,
+      "blocks": 15,
+      "items": 19,
+      "metadata_entries": 0,
+      "described_entries": 34,
+      "armor_defaults": 0,
+      "sha256": "7b79103cd0158282950bfec0e6cd790c2c6cc1c9f1e9798330a4c63a2aea8a20"
+    },
+    "makeshiftfire": {
+      "entries": 8,
+      "blocks": 0,
+      "items": 8,
+      "metadata_entries": 0,
+      "described_entries": 8,
+      "armor_defaults": 0,
+      "sha256": "69c4b052bf69f8abb2152c768868fcdc80786049bff50f481d9f33f17ff2d623"
+    },
+    "millenaire": {
+      "entries": 62,
+      "metadata_entries": 6,
+      "blocks": 10,
+      "items": 52,
+      "described_entries": 58,
+      "armor_defaults": 4,
+      "sha256": "d3073dd146e25d2530037d5a09b95b8eae01ca7e7dc9e67fca6e5e2c7182a744"
+    },
+    "minefactory": {
+      "entries": 6,
+      "metadata_entries": 0,
+      "blocks": 4,
+      "items": 2,
+      "described_entries": 6,
+      "armor_defaults": 0,
+      "sha256": "a344d128fe132081764a30726d4936d79e21cfb1a565c9d26e79b611a945ed6d"
+    },
+    "mocreatures": {
+      "entries": 33,
+      "blocks": 0,
+      "items": 33,
+      "metadata_entries": 18,
+      "described_entries": 33,
+      "armor_defaults": 0,
+      "sha256": "2a8956b4044febefe7a8e2d972185ddf5a262c50f829b9c8f7ec16ad08685791"
+    },
+    "moonarmor": {
+      "entries": 4,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 4,
+      "described_entries": 4,
+      "armor_defaults": 4,
+      "sha256": "2f8ccdeb90b30855b62ed07d95aed1147797e03e394b7e3a824eac0ad559439e"
+    },
+    "moreglass": {
+      "entries": 13,
+      "metadata_entries": 0,
+      "blocks": 13,
+      "items": 0,
+      "described_entries": 13,
+      "armor_defaults": 0,
+      "sha256": "c727e7ca933012ccaa2eaa852aadc4c92f09dbfd7717bc4710a2f9fed98cb350"
+    },
+    "morehealth": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 2,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "e3a7ec3dee98d17fa3657b4ba7d3913d55993c101c309f27e0d5684fa24fb36d"
+    },
+    "moreores": {
+      "entries": 273,
+      "metadata_entries": 128,
+      "blocks": 90,
+      "items": 183,
+      "described_entries": 243,
+      "armor_defaults": 30,
+      "sha256": "fe925e44600027236c90a38e5a15fa7c4a28a4f7a251fd784d9521a9da0847c4"
+    },
+    "nether": {
+      "entries": 141,
+      "metadata_entries": 0,
+      "blocks": 34,
+      "items": 107,
+      "described_entries": 129,
+      "armor_defaults": 12,
+      "sha256": "79a3e5b6f3dd3db78fc3e148b6479dbd15625217dc542104a1647ba3c5199bfd"
+    },
+    "oacore": {
+      "entries": 9,
+      "blocks": 2,
+      "items": 7,
+      "metadata_entries": 0,
+      "described_entries": 9,
+      "armor_defaults": 0,
+      "sha256": "2277f1ba93793eafa08044b3e864c744c907624404a8ca24cd2c7baf4dd084b8"
+    },
+    "old_ladders_b1": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "b8498a04be244c5e048efb1b56864a1dc97c26fab4cc1d142eda904ca95592ed"
+    },
+    "onewayglass": {
+      "entries": 6,
+      "metadata_entries": 0,
+      "blocks": 3,
+      "items": 3,
+      "described_entries": 6,
+      "armor_defaults": 0,
+      "sha256": "5235878254cb160417cfed1c0cb65d0a6ea463fffc3e88cc95157181ba49bf54"
+    },
+    "ore": {
+      "entries": 9,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 8,
+      "described_entries": 9,
+      "armor_defaults": 0,
+      "sha256": "72d029e372954a305910899afe2c66b677114904659d5edb44da012a846dc70f"
+    },
+    "oretrees": {
+      "entries": 5,
+      "metadata_entries": 0,
+      "blocks": 2,
+      "items": 3,
+      "described_entries": 5,
+      "armor_defaults": 0,
+      "sha256": "d1b3823d1f23481c59b4b08818da0e73c7d6b6406b88ae697832b1e5e040d8dc"
+    },
+    "pamfood": {
+      "entries": 149,
+      "metadata_entries": 0,
+      "blocks": 17,
+      "items": 132,
+      "described_entries": 149,
+      "armor_defaults": 0,
+      "sha256": "7cbd04bc90be34c81ae4fd157ffe9bd7c78ad5d35500879320650b675187d536"
+    },
+    "powerarmor": {
+      "entries": 8,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 8,
+      "described_entries": 8,
+      "armor_defaults": 8,
+      "sha256": "42e009bd07f13e8ee37f082530b83d4dcb2a65d618d7ed05d38ddbad4ce79123"
+    },
+    "quickheal": {
+      "entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "metadata_entries": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "acc81367f9515e4a6aea48dd9f5240184cfc0e4852003f310b557405606eaae4"
+    },
+    "recycling": {
+      "entries": 1,
+      "blocks": 0,
+      "items": 1,
+      "metadata_entries": 0,
+      "described_entries": 1,
+      "armor_defaults": 0,
+      "sha256": "70dbcd4c2620698a3559b28c9d720258d23a1ed234359f2f5c263d11f0a7a3b8"
+    },
+    "redpowerarray": {
+      "entries": 10,
+      "metadata_entries": 6,
+      "blocks": 7,
+      "items": 3,
+      "described_entries": 10,
+      "armor_defaults": 0,
+      "sha256": "fb718459722f94e2c1ce0a9ebf2f916c6e86a5482b87090a4eddf6a2f30a8fcb"
+    },
+    "redpowercore": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "6323604b7d76a0e317b339e4850ef716523d2af0b026e510421507b84af1a9fe"
+    },
+    "redpowerlighting": {
+      "entries": 51,
+      "metadata_entries": 48,
+      "blocks": 18,
+      "items": 33,
+      "described_entries": 51,
+      "armor_defaults": 0,
+      "sha256": "b14aa416a96dbebdc62e54282ebf453b6ef788b6044e135eb7718e4615348bf7"
+    },
+    "redpowerlogic": {
+      "entries": 89,
+      "metadata_entries": 62,
+      "blocks": 33,
+      "items": 56,
+      "described_entries": 89,
+      "armor_defaults": 0,
+      "sha256": "89310da2b3a8377b0c1db1c4afbd21f3453e451a3b5900fb57ec8dd179b995f2"
+    },
+    "redpowerwiring": {
+      "entries": 1740,
+      "metadata_entries": 1731,
+      "blocks": 579,
+      "items": 1161,
+      "described_entries": 1740,
+      "armor_defaults": 0,
+      "sha256": "594ecde48ed486131a3302f0ab3b75eecf81f37cd05c71ac794d09a0b134b0d2"
+    },
+    "redsarmor": {
+      "entries": 8,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 8,
+      "described_entries": 4,
+      "armor_defaults": 4,
+      "sha256": "9b6b675a90070bb711116aa76bb9d2eadd43c218bbf30473b672ae08b80d4e33"
+    },
+    "refreshing_beds_b173": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "f49c1409487bd418662f63afe4ab78426aecc0e041c648d409568a093ca9ad3d"
+    },
+    "sapi": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "2b193b1bbd7bc7735fdff58eab9a298141dd738117b92dda4581f33de4d9c4d0"
+    },
+    "savepointchest": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 1,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "966ae66e09d7bfff7162bf4b0ba73f19781f02f387cf686dc6a6936a20f381f3"
+    },
+    "scottoolsv10": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "3b74a93b5b4852f1fdbd88f6b9e1f6f3cc4fdc4c39212c98bc62dd478d7ab8df"
+    },
+    "shards": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 2,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "53a6d23ef6a5ff8576f4adc68af4c7238821888bf98d8b2b0d58e54d66887f03"
+    },
+    "shelf": {
+      "entries": 34,
+      "metadata_entries": 32,
+      "blocks": 17,
+      "items": 17,
+      "described_entries": 34,
+      "armor_defaults": 0,
+      "sha256": "f82b4ad2aaa807179bfa5681de3c3bbd11682d7752ca20d2f3936a58fde14ce3"
+    },
+    "something": {
+      "entries": 22,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 22,
+      "described_entries": 22,
+      "armor_defaults": 8,
+      "sha256": "be60dcd2aa5d609171420fdb0511d3bca8d324e424b36b3408469529127657ce"
+    },
+    "specialarmor": {
+      "entries": 14,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 14,
+      "described_entries": 14,
+      "armor_defaults": 11,
+      "sha256": "b5e240f977edd478169370bcccc38c478b18a49df8872e0c93c28d215bba0a12"
+    },
+    "sponges": {
+      "entries": 4,
+      "metadata_entries": 0,
+      "blocks": 2,
+      "items": 2,
+      "described_entries": 4,
+      "armor_defaults": 0,
+      "sha256": "8dfd8ed3c8cbd98311cd11533280a29094a1b9cedbc7121cb47241b5e28eb556"
+    },
+    "starflower": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 1,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "b0e60778cdb89d4580984c32838f56231fbf940906b1ab21d075f1cd72df1dbc"
+    },
+    "steelchest": {
+      "entries": 2,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 1,
+      "described_entries": 2,
+      "armor_defaults": 0,
+      "sha256": "0615218b98ad5adf332c051d327a7f5268e7ae77594b4ba5114eb155749fb141"
+    },
+    "swat": {
+      "entries": 4,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 4,
+      "described_entries": 4,
+      "armor_defaults": 4,
+      "sha256": "79186067015e543a0d4fbe118b658d90510612109923c5cf81b1c9b83ff129c1"
+    },
+    "tmimmodspbase": {
+      "entries": 0,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 0,
+      "described_entries": 0,
+      "armor_defaults": 0,
+      "sha256": "2e550de685c9f971132d44514aa0532ab64f81ff87e9de1f4a5507edbbae5e0f"
+    },
+    "train": {
+      "entries": 43,
+      "metadata_entries": 0,
+      "blocks": 8,
+      "items": 35,
+      "described_entries": 43,
+      "armor_defaults": 0,
+      "sha256": "9acc64547256f285b885d0cf61d9285e0f62f2f97d23f15f7569f6879a1047ee"
+    },
+    "trapdoors": {
+      "entries": 4,
+      "metadata_entries": 0,
+      "blocks": 2,
+      "items": 2,
+      "described_entries": 4,
+      "armor_defaults": 0,
+      "sha256": "d383d5d299eb568a946a04e3f0eba58053d1cd6e25c989be0d0f43e38e61f039"
+    },
+    "washingmachine": {
+      "entries": 5,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 4,
+      "described_entries": 5,
+      "armor_defaults": 0,
+      "sha256": "fafd8e26745664c25929254a92285a1f53406e86b7d63d87327ac1fb352a0226"
+    },
+    "weaponmod": {
+      "entries": 42,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 42,
+      "described_entries": 42,
+      "armor_defaults": 0,
+      "sha256": "711acdc8558a33b01b6a99c76fb235ee0a2e047fb7b001901935c201a8cdf69f"
+    },
+    "wolfvariations": {
+      "entries": 17,
+      "metadata_entries": 0,
+      "blocks": 1,
+      "items": 16,
+      "described_entries": 17,
+      "armor_defaults": 0,
+      "sha256": "d449c5c7845a298e976d90742390b3f70a1a20abfbd570957808faad604cd734"
+    },
+    "woolarmor": {
+      "entries": 64,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 64,
+      "described_entries": 64,
+      "armor_defaults": 64,
+      "sha256": "6c1215945cb74901eaf7a241f8dd7fec4793dd71ffcd15f3e7816590b8ad7bf6"
+    },
+    "zlkmorefood": {
+      "entries": 4,
+      "blocks": 1,
+      "items": 3,
+      "metadata_entries": 0,
+      "described_entries": 4,
+      "armor_defaults": 0,
+      "sha256": "f418dc240f8258de7cfc466e4c8f65ecbbfec9a1448704aff48515fe11b1db68"
+    },
+    "zombiesarecool": {
+      "entries": 16,
+      "metadata_entries": 0,
+      "blocks": 0,
+      "items": 16,
+      "described_entries": 16,
+      "armor_defaults": 0,
+      "sha256": "2b17f1c9e2c03ebd767f15ea2ff10c1a4769a0a4b4f6a9b0fc6bcf6d372c88b6"
+    }
+  },
+  "sources": "catalog-described.json and variants-described.json include original/native evidence; no launch in child, runtime integration and visual testing by root.",
+  "namespace_aliases": {
+    "trivia": "aether"
+  },
+  "namespace_alias_scope": "Only when the original Aether archive is loaded; Aether Extended own two items use aetherextended.",
+  "total_entries": 5846,
+  "runtime_adjustment": "Build520: Tmim library, Chains, WoolArmor, Dragonfruit, LightBlocks, ArmorRepair, Washing, Glowing Mushrooms, SpecialArmor, LavaFurnace and HousePlants. Build521: Power/SWAT precise armor, Japanese source spawn, ClimbVines/StarFlower native height, Insta-Furnace source base edit, Double Glazed Glass. Exact Conveyor3.8 source automation, original IronCraft RAR gated extraction, ScotTools library metadata, original Moon armor source callbacks/zero wear. Build522: Conveyor3.7 exact variant, NewFood&Armor source role balance, Adobe composite and standalone, GreyBricks, ScotTools native API, HeavyArmor metadata, RefreshingBeds, OneWayGlass, BoatsNoBreak, LiquidTanks. Build523: Emerald Tools exact gems/armor/old save migration, BetterFood native safe cap semantics, ChestWeb cross-dimension storage (SAPI metadata), Cocoa source, Lamp two source archives, LightMod source creature, OldLadders base edit, Shards independent gates, Sponges base/alias, Armored Zombies, BetterBoat native source renderer and hurt marker. Build524: exact Machine Craft, Obsidian tools, ZLK More Food, QuickHeal and Light Sensor source guards and patches. Build525: exact Makeshift Tools, OA Replicator, Lazy Miner Exchange, BRH Food & Drink, Disco Torches, RecyclingMod and Better Bread native compatibility and descriptions.",
+  "described_entries": 5704,
+  "total_armor_profiles": 305,
+  "armor_defaults": "Direct four final per-piece percentages, matching exact original class/name; preserve TSV wear/charge mode, durability and special callbacks; explicit user patches still win."
+}

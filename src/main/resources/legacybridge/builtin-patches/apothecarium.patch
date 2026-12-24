@@ -1,0 +1,288 @@
+# Built-in BTA-style descriptions. Based on original Apothecarium 1.30 classes and bundled documentation.
+[meta]
+id = "apothecarium"
+
+[[blocks]]
+legacyName = "*"
+matchName = "Novice Alchemist Cauldron"
+description = "Brews potions using two reagents, fuel and empty vials."
+
+[[blocks]]
+legacyName = "*"
+matchName = "alchemyCaldronT1"
+description = "Brews potions using two reagents, fuel and empty vials."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Adept Alchemist Cauldron"
+description = "Brews potions using up to three reagents, fuel and empty vials."
+
+[[blocks]]
+legacyName = "*"
+matchName = "alchemyCaldronT2"
+description = "Brews potions using up to three reagents, fuel and empty vials."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Master Alchemist Cauldron"
+description = "Brews potions using up to four reagents, fuel and empty vials."
+
+[[blocks]]
+legacyName = "*"
+matchName = "alchemyCaldronT3"
+description = "Brews potions using up to four reagents, fuel and empty vials."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Vial Dispenser"
+description = "Dispenses throwable vials when powered by redstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blockBounceGel"
+description = "A gel that bounces entities upwards."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blockSpeedGel"
+description = "A gel that speeds up entities moving across it."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blockSunGel"
+description = "A luminous gel that burns undead creatures."
+
+[[blocks]]
+legacyName = "*"
+matchName = "adhesive"
+description = "A sticky gel that slows entities moving across it."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Firebloom"
+description = "A rare herb used in alchemy."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Aqualass"
+description = "A rare herb used in alchemy."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Aerose"
+description = "A rare flower used in alchemy."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Glowcap"
+description = "A rare mushroom used in alchemy."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Combulb"
+description = "A rare herb used in alchemy."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Sorrowful Widow"
+description = "A rare flower used in alchemy."
+
+[[blocks]]
+legacyName = "*"
+matchName = "goldengrass"
+description = "A rare herb harvested for its leaves and roots."
+
+[[items]]
+legacyName = "*"
+matchName = "Empty Vial"
+description = "An empty glass vial used for brewing potions."
+
+[[items]]
+legacyName = "*"
+matchName = "Solid Rejects"
+description = "A byproduct of slime digestion that can be thrown."
+
+[[items]]
+legacyName = "*"
+matchName = "Philosopher's Stone"
+description = "Used to transmute iron into gold and stone into clay."
+
+[[items]]
+legacyName = "*"
+matchName = "Red Mushroom Spores"
+description = "Spores from red mushrooms, used as an alchemical reagent."
+
+[[items]]
+legacyName = "*"
+matchName = "Brown Mushroom Spores"
+description = "Spores from brown mushrooms, used as an alchemical reagent."
+
+[[items]]
+legacyName = "*"
+matchName = "Repugnant Ooze"
+description = "A slime byproduct used as an alchemical reagent."
+
+[[items]]
+legacyName = "*"
+matchName = "Purified Ooze"
+description = "A slime byproduct used as an alchemical reagent."
+
+[[items]]
+legacyName = "*"
+matchName = "Crystallized Slime"
+description = "A slime byproduct used as an alchemical reagent."
+
+[[items]]
+legacyName = "*"
+matchName = "Firebloom Leaf"
+description = "A leaf from a firebloom, used as an alchemical reagent."
+
+[[items]]
+legacyName = "*"
+matchName = "Aqualass Nectar"
+description = "Nectar from an aqualass, used as an alchemical reagent."
+
+[[items]]
+legacyName = "*"
+matchName = "Handful of Aerose Petals"
+description = "Petals from an aerose, used as an alchemical reagent."
+
+[[items]]
+legacyName = "*"
+matchName = "Glowspores"
+description = "Spores from a glowcap, used as an alchemical reagent."
+
+[[items]]
+legacyName = "*"
+matchName = "Widow Tear"
+description = "A reagent obtained from a sorrowful widow."
+
+[[items]]
+legacyName = "*"
+matchName = "Goldengrass"
+description = "Leaves from goldengrass, used as an alchemical reagent."
+
+[[items]]
+legacyName = "*"
+matchName = "Goldengrass Roots"
+description = "Roots from goldengrass, used as an alchemical reagent."
+
+[[items]]
+legacyName = "*"
+matchName = "Comberry"
+description = "A berry that can be used to light fires."
+
+[[items]]
+legacyName = "*"
+matchName = "Failed Chemical"
+description = "A failed potion that can be used as an alchemical reagent."
+
+[[items]]
+legacyName = "*"
+matchName = "Healing Potion"
+description = "A potion that restores health when drunk."
+
+[[items]]
+legacyName = "*"
+matchName = "Combustion Vial"
+description = "A throwable vial that creates an explosion on impact."
+
+[[items]]
+legacyName = "*"
+matchName = "Acid Poison Vial"
+description = "A throwable vial that poisons creatures on impact."
+
+[[items]]
+legacyName = "*"
+matchName = "Antidote Potion"
+description = "A potion that protects against acid poison."
+
+[[items]]
+legacyName = "*"
+matchName = "Fertilizer Chemical"
+description = "A chemical that fertilizes plants and may produce rare herbs."
+
+[[items]]
+legacyName = "*"
+matchName = "Slime Core Vial"
+description = "A throwable vial that summons or enlarges slimes."
+
+[[items]]
+legacyName = "*"
+matchName = "Bounce Gel Vial"
+description = "A throwable vial that spreads bounce gel on impact."
+
+[[items]]
+legacyName = "*"
+matchName = "Sun Gel Vial"
+description = "A throwable vial that spreads sun gel on impact."
+
+[[items]]
+legacyName = "*"
+matchName = "Adhesive Vial"
+description = "A throwable vial that spreads adhesive gel on impact."
+
+[[items]]
+legacyName = "*"
+matchName = "Speed Gel Vial"
+description = "A throwable vial that spreads speed gel on impact."
+
+[[items]]
+legacyName = "*"
+matchName = "Featherfall Potion"
+description = "A potion that slows falling and prevents fall damage."
+
+[[items]]
+legacyName = "*"
+matchName = "Waterbreath Potion"
+description = "A potion that allows you to breathe underwater."
+
+[[items]]
+legacyName = "*"
+matchName = "Elixir of Life"
+description = "A potion that briefly protects you from damage. Drinking another while active is fatal."
+
+[[items]]
+legacyName = "*"
+matchName = "Quickswim Potion"
+description = "A potion that increases swimming speed."
+
+[[items]]
+legacyName = "*"
+matchName = "Regeneration Potion"
+description = "A potion that gradually restores health."
+
+[[items]]
+legacyName = "*"
+matchName = "Stormburst Vial"
+description = "A throwable vial that summons lightning on impact."
+
+[[items]]
+legacyName = "*"
+matchName = "Flameburst Vial"
+description = "A throwable vial that sets the area of impact on fire."
+
+[[items]]
+legacyName = "*"
+matchName = "Frostburst Vial"
+description = "A throwable vial that freezes the area of impact."
+
+[[items]]
+legacyName = "*"
+matchName = "Airburst Vial"
+description = "A throwable vial that pushes entities away and extinguishes fires."
+
+[[items]]
+legacyName = "*"
+matchName = "Flameguard Potion"
+description = "A potion that protects against fire damage."
+
+[[items]]
+legacyName = "*"
+matchName = "Fetid Vial"
+description = "A throwable vial that confuses creatures and can tame small slimes."
+
+[[items]]
+legacyName = "*"
+matchName = "Strange Chemical"
+description = "A mysterious chemical."

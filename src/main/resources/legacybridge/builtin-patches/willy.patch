@@ -1,0 +1,744 @@
+# Source-audited descriptions and native BTA armor profiles.
+[meta]
+id = "willy"
+
+[[items]]
+legacyName = "ItemZombie"
+matchName = "Zombie"
+description = "Used to craft a zombie supply crate."
+
+[[items]]
+legacyName = "ItemCreeper"
+matchName = "Creeper"
+description = "Used to craft a creeper supply crate."
+
+[[items]]
+legacyName = "ItemSheep"
+matchName = "Sheep"
+description = "Used to craft a sheep supply crate."
+
+[[items]]
+legacyName = "ItemChicken"
+matchName = "Chicken"
+description = "Used to craft a chicken supply crate."
+
+[[items]]
+legacyName = "ItemCow"
+matchName = "Cow"
+description = "Used to craft a cow supply crate."
+
+[[items]]
+legacyName = "ItemGhast"
+matchName = "Ghast"
+description = "Used to craft a ghast supply crate."
+
+[[items]]
+legacyName = "ItemPig"
+matchName = "Pig"
+description = "Used to craft a pig supply crate."
+
+[[items]]
+legacyName = "ItemPigZombie"
+matchName = "Pig Zombie"
+description = "Used to craft a pig zombie supply crate."
+
+[[items]]
+legacyName = "ItemSkeleton"
+matchName = "Skeleton"
+description = "Used to craft a skeleton supply crate."
+
+[[items]]
+legacyName = "ItemSlime"
+matchName = "Slime"
+description = "Used to craft a slime supply crate."
+
+[[items]]
+legacyName = "ItemSpider"
+matchName = "Spider"
+description = "Used to craft a spider supply crate."
+
+[[items]]
+legacyName = "ItemSquid"
+matchName = "Squid"
+description = "Used to craft a squid supply crate."
+
+[[items]]
+legacyName = "ItemWolf"
+matchName = "Wolf"
+description = "Used to craft a wolf supply crate."
+
+[[items]]
+legacyName = "ItemZombieflesh"
+matchName = "Zombie Flesh"
+description = "Used to craft the zombie costume."
+
+[[items]]
+legacyName = "ItemZombiebrain"
+matchName = "Zombie Brain"
+description = "Used to craft the zombie hat."
+
+[[items]]
+legacyName = "ItemCreeperface"
+matchName = "Creeper Head"
+description = "Used to craft the creeper mask."
+
+[[items]]
+legacyName = "ItemCreeperskin"
+matchName = "Creeper Hide"
+description = "Used to craft the creeper costume."
+
+[[items]]
+legacyName = "ItemChickenbeak"
+matchName = "Chicken Beak"
+description = "Used to craft the chicken hat."
+
+[[items]]
+legacyName = "ItemCowhorn"
+matchName = "Cow Horn"
+description = "A horn found inside cow supply crates."
+
+[[items]]
+legacyName = "ItemMilkvile"
+matchName = "Milk Vile"
+description = "A vial of milk used to craft cake."
+
+[[items]]
+legacyName = "ItemTanleather"
+matchName = "Tan Leather"
+description = "Used to craft the cow costume."
+
+[[items]]
+legacyName = "ItemGhasttentacle"
+matchName = "Ghast Tentacle"
+description = "Used to craft the ghast costume."
+
+[[items]]
+legacyName = "ItemGhasteye"
+matchName = "Ghast Eye"
+description = "Used to craft the ghast mask."
+
+[[items]]
+legacyName = "ItemPzmeat"
+matchName = "Zombie Pork"
+description = "Used to craft the pig zombie costume."
+
+[[items]]
+legacyName = "ItemBoneshard"
+matchName = "Bone Shard"
+description = "Used to craft the skeleton costume."
+
+[[items]]
+legacyName = "ItemSpidereye"
+matchName = "Spider Eye"
+description = "Used to craft the spider eyepatch."
+
+[[items]]
+legacyName = "ItemSpiderleg"
+matchName = "Spider Leg"
+description = "Used to craft the spider costume."
+
+[[items]]
+legacyName = "ItemSquidtentacle"
+matchName = "Squid Tentacle"
+description = "Used to craft the squid costume."
+
+[[items]]
+legacyName = "ItemWolftooth"
+matchName = "Wolf Tooth"
+description = "Used to craft the wolf hat."
+
+[[items]]
+legacyName = "ItemWolffur"
+matchName = "Wolf Fur"
+description = "Used to craft the wolf costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Zombie Hat"
+description = "Headgear belonging to the zombie costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Zombie Hat"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Zombie Shirt"
+description = "Bodywear belonging to the zombie costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Zombie Shirt"
+armor = { combat = 18, blast = 18, fire = 18, fall = 18 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Zombie Trousers"
+description = "Legwear belonging to the zombie costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Zombie Trousers"
+armor = { combat = 13.5, blast = 13.5, fire = 13.5, fall = 13.5 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Zombie Shoes"
+description = "Footwear belonging to the zombie costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Zombie Shoes"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Creeper Mask"
+description = "Headgear belonging to the creeper costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Creeper Mask"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Creeper Body"
+description = "Bodywear belonging to the creeper costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Creeper Body"
+armor = { combat = 18, blast = 18, fire = 18, fall = 18 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Creeper Legs"
+description = "Legwear belonging to the creeper costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Creeper Legs"
+armor = { combat = 13.5, blast = 13.5, fire = 13.5, fall = 13.5 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Creeper Feet"
+description = "Footwear belonging to the creeper costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Creeper Feet"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Sheep Hat"
+description = "Headgear belonging to the sheep costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Sheep Hat"
+armor = { combat = 18, blast = 5.25, fire = 5.25, fall = 5.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Sheep Jumper"
+description = "Bodywear belonging to the sheep costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Sheep Jumper"
+armor = { combat = 48, blast = 14, fire = 14, fall = 14 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Sheep Trousers"
+description = "Legwear belonging to the sheep costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Sheep Trousers"
+armor = { combat = 36, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Sheep Shoes"
+description = "Footwear belonging to the sheep costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Sheep Shoes"
+armor = { combat = 18, blast = 5.25, fire = 5.25, fall = 5.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Chicken Hat"
+description = "Headgear belonging to the chicken costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Chicken Hat"
+armor = { combat = 18, blast = 5.25, fire = 5.25, fall = 5.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Chicken Body"
+description = "Bodywear belonging to the chicken costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Chicken Body"
+armor = { combat = 48, blast = 14, fire = 14, fall = 14 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Chicken Legs"
+description = "Legwear belonging to the chicken costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Chicken Legs"
+armor = { combat = 36, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Chicken Feet"
+description = "Footwear belonging to the chicken costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Chicken Feet"
+armor = { combat = 18, blast = 5.25, fire = 5.25, fall = 5.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cow Hat"
+description = "Headgear belonging to the cow costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cow Hat"
+armor = { combat = 18, blast = 5.25, fire = 5.25, fall = 5.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cow Shirt"
+description = "Bodywear belonging to the cow costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cow Shirt"
+armor = { combat = 48, blast = 14, fire = 14, fall = 14 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cow Trousers"
+description = "Legwear belonging to the cow costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cow Trousers"
+armor = { combat = 36, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cow Shoes"
+description = "Footwear belonging to the cow costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cow Shoes"
+armor = { combat = 18, blast = 5.25, fire = 5.25, fall = 5.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ghast Mask"
+description = "Headgear belonging to the ghast costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ghast Mask"
+armor = { combat = 9.9, blast = 9.9, fire = 18.6, fall = 9.9 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ghast Body"
+description = "Bodywear belonging to the ghast costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ghast Body"
+armor = { combat = 26.4, blast = 26.4, fire = 49.6, fall = 26.4 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ghast Tentacles"
+description = "Legwear belonging to the ghast costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ghast Tentacles"
+armor = { combat = 19.8, blast = 19.8, fire = 37.2, fall = 19.8 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ghast Shoes"
+description = "Footwear belonging to the ghast costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ghast Shoes"
+armor = { combat = 9.9, blast = 9.9, fire = 18.6, fall = 9.9 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pigs Snout"
+description = "Headgear belonging to the pig costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pigs Snout"
+armor = { combat = 18, blast = 5.25, fire = 5.25, fall = 5.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Body"
+description = "Bodywear belonging to the pig costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Body"
+armor = { combat = 48, blast = 14, fire = 14, fall = 14 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Legs"
+description = "Legwear belonging to the pig costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Legs"
+armor = { combat = 36, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Feet"
+description = "Footwear belonging to the pig costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Feet"
+armor = { combat = 18, blast = 5.25, fire = 5.25, fall = 5.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Zombie Mask"
+description = "Headgear belonging to the pig zombie costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Zombie Mask"
+armor = { combat = 9.9, blast = 9.9, fire = 18.6, fall = 9.9 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Zombie Body"
+description = "Bodywear belonging to the pig zombie costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Zombie Body"
+armor = { combat = 26.4, blast = 26.4, fire = 49.6, fall = 26.4 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Zombie Legs"
+description = "Legwear belonging to the pig zombie costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Zombie Legs"
+armor = { combat = 19.8, blast = 19.8, fire = 37.2, fall = 19.8 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Zombie Feet"
+description = "Footwear belonging to the pig zombie costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pig Zombie Feet"
+armor = { combat = 9.9, blast = 9.9, fire = 18.6, fall = 9.9 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Skeleton Skull"
+description = "Headgear belonging to the skeleton costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Skeleton Skull"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Skeleton Ribs"
+description = "Bodywear belonging to the skeleton costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Skeleton Ribs"
+armor = { combat = 18, blast = 18, fire = 18, fall = 18 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Skeleton Pelvis"
+description = "Legwear belonging to the skeleton costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Skeleton Pelvis"
+armor = { combat = 13.5, blast = 13.5, fire = 13.5, fall = 13.5 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Skeleton Feet"
+description = "Footwear belonging to the skeleton costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Skeleton Feet"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Slime Head"
+description = "Headgear belonging to the slime costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Slime Head"
+armor = { combat = 9.9, blast = 9.9, fire = 18.6, fall = 9.9 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Slime"
+description = "Bodywear belonging to the slime costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Slime"
+armor = { combat = 26.4, blast = 26.4, fire = 49.6, fall = 26.4 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Slime Legs"
+description = "Legwear belonging to the slime costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Slime Legs"
+armor = { combat = 19.8, blast = 19.8, fire = 37.2, fall = 19.8 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Slime Feet"
+description = "Footwear belonging to the slime costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Slime Feet"
+armor = { combat = 9.9, blast = 9.9, fire = 18.6, fall = 9.9 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Spider Eyepatch"
+description = "Headgear belonging to the spider costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Spider Eyepatch"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Spider Cape"
+description = "Bodywear belonging to the spider costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Spider Cape"
+armor = { combat = 18, blast = 18, fire = 18, fall = 18 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Spider Leggins"
+description = "Legwear belonging to the spider costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Spider Leggins"
+armor = { combat = 13.5, blast = 13.5, fire = 13.5, fall = 13.5 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Spider Shoes"
+description = "Footwear belonging to the spider costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Spider Shoes"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Squid Snorkel"
+description = "Headgear belonging to the squid costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Squid Snorkel"
+armor = { combat = 18, blast = 5.25, fire = 5.25, fall = 5.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Squid Oxygen Tank"
+description = "Bodywear belonging to the squid costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Squid Oxygen Tank"
+armor = { combat = 48, blast = 14, fire = 14, fall = 14 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Squid Leggins"
+description = "Legwear belonging to the squid costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Squid Leggins"
+armor = { combat = 36, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Squid Flippers"
+description = "Footwear belonging to the squid costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Squid Flippers"
+armor = { combat = 18, blast = 5.25, fire = 5.25, fall = 5.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Wolf Hat"
+description = "Headgear belonging to the wolf costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Wolf Hat"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Wolf Cape"
+description = "Bodywear belonging to the wolf costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Wolf Cape"
+armor = { combat = 18, blast = 18, fire = 18, fall = 18 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Wolf Trousers"
+description = "Legwear belonging to the wolf costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Wolf Trousers"
+armor = { combat = 13.5, blast = 13.5, fire = 13.5, fall = 13.5 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Wolf Shoes"
+description = "Footwear belonging to the wolf costume."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Wolf Shoes"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[blocks]]
+legacyName = "BlockZombie"
+matchName = "Zombie Crate"
+description = "Break to obtain a random assortment of zombie supplies."
+
+[[blocks]]
+legacyName = "BlockCreeper"
+matchName = "Creeper Crate"
+description = "Break to obtain a random assortment of creeper supplies."
+
+[[blocks]]
+legacyName = "BlockChicken"
+matchName = "Chicken Crate"
+description = "Break to obtain a random assortment of chicken supplies."
+
+[[blocks]]
+legacyName = "BlockSheep"
+matchName = "Sheep Crate"
+description = "Break to obtain a random assortment of sheep supplies."
+
+[[blocks]]
+legacyName = "BlockCow"
+matchName = "Cow Crate"
+description = "Break to obtain a random assortment of cow supplies."
+
+[[blocks]]
+legacyName = "BlockGhast"
+matchName = "Ghast Crate"
+description = "Break to obtain a random assortment of ghast supplies."
+
+[[blocks]]
+legacyName = "BlockPig"
+matchName = "Pig Crate"
+description = "Break to obtain a random assortment of pig supplies."
+
+[[blocks]]
+legacyName = "BlockPigZombie"
+matchName = "Pig Zombie Crate"
+description = "Break to obtain a random assortment of pig zombie supplies."
+
+[[blocks]]
+legacyName = "BlockSkeleton"
+matchName = "Skeleton Crate"
+description = "Break to obtain a random assortment of skeleton supplies."
+
+[[blocks]]
+legacyName = "BlockSlime"
+matchName = "Slime Crate"
+description = "Break to obtain a random assortment of slime supplies."
+
+[[blocks]]
+legacyName = "BlockSpider"
+matchName = "Spider Crate"
+description = "Break to obtain a random assortment of spider supplies."
+
+[[blocks]]
+legacyName = "BlockSquid"
+matchName = "Squid Crate"
+description = "Break to obtain a random assortment of squid supplies."
+
+[[blocks]]
+legacyName = "BlockWolf"
+matchName = "Wolf Crate"
+description = "Break to obtain a random assortment of wolf supplies."
+
+[[blocks]]
+legacyName = "BlockEmpty"
+matchName = "Empty Crate"
+description = "An empty supply crate."
+

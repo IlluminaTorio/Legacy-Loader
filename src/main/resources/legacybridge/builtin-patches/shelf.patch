@@ -1,0 +1,171 @@
+# Exact Shelf b173: original four material variants; orientation bits are world state.
+[meta]
+id = "shelf"
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 0
+description = "A shelf made from wood for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 1
+description = "A shelf made from wood for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 2
+description = "A shelf made from wood for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 3
+description = "A shelf made from wood for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 4
+description = "A shelf made from stone for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 5
+description = "A shelf made from stone for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 6
+description = "A shelf made from stone for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 7
+description = "A shelf made from stone for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 8
+description = "A shelf made from brick for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 9
+description = "A shelf made from brick for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 10
+description = "A shelf made from brick for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 11
+description = "A shelf made from brick for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 12
+description = "A shelf made from obsidian for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 13
+description = "A shelf made from obsidian for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 14
+description = "A shelf made from obsidian for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+matchMeta = 15
+description = "A shelf made from obsidian for displaying your favourite items."
+
+[[blocks]]
+legacyName = "shelf_102"
+description = "A shelf for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 0
+description = "A shelf made from wood for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 1
+description = "A shelf made from wood for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 2
+description = "A shelf made from wood for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 3
+description = "A shelf made from wood for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 4
+description = "A shelf made from stone for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 5
+description = "A shelf made from stone for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 6
+description = "A shelf made from stone for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 7
+description = "A shelf made from stone for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 8
+description = "A shelf made from brick for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 9
+description = "A shelf made from brick for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 10
+description = "A shelf made from brick for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 11
+description = "A shelf made from brick for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 12
+description = "A shelf made from obsidian for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 13
+description = "A shelf made from obsidian for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 14
+description = "A shelf made from obsidian for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+matchMeta = 15
+description = "A shelf made from obsidian for displaying your favourite items."
+
+[[items]]
+legacyName = "shelf_102"
+description = "A shelf for displaying your favourite items."

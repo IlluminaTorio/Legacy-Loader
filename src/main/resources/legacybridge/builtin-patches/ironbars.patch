@@ -1,0 +1,69 @@
+# Original IronCraft / mod_IronBars. Eleven items and one lamp.
+[meta]
+id = "ironbars"
+name = "IronCraft"
+
+[[blocks]]
+legacyName = "*"
+matchName = "Lava Lamp"
+description = "A decorative light source made with lava and iron."
+
+[[items]]
+legacyName = "*"
+matchName = "Lava Lamp"
+description = "A decorative light source made with lava and iron."
+
+[[items]]
+legacyName = "*"
+matchName = "Iron Bar"
+description = "Used to craft tools with iron handles."
+
+[[items]]
+legacyName = "*"
+matchName = "Iron Handle Pickaxe"
+description = "An iron pickaxe with a durable iron handle."
+
+[[items]]
+legacyName = "*"
+matchName = "Iron Handle Shovel"
+description = "An iron shovel with a durable iron handle."
+
+[[items]]
+legacyName = "*"
+matchName = "Iron Handle Axe"
+description = "An iron axe with a durable iron handle."
+
+[[items]]
+legacyName = "*"
+matchName = "Iron Handle Hoe"
+description = "An iron hoe with a durable iron handle."
+
+[[items]]
+legacyName = "*"
+matchName = "Iron Handle Sword"
+description = "An iron sword with a durable iron handle."
+
+[[items]]
+legacyName = "*"
+matchName = "Reaper"
+description = "A powerful sword crafted from tempered reaper metal."
+
+[[items]]
+legacyName = "*"
+matchName = "Reaper Metal"
+description = "Smelt in a furnace to produce tempered reaper metal."
+
+[[items]]
+legacyName = "*"
+matchName = "Tempered Reaper Metal"
+description = "A hardened metal used to craft the reaper."
+
+[[items]]
+legacyName = "*"
+matchName = "Iron Arrow"
+description = "An arrow used by the iron bow."
+
+[[items]]
+legacyName = "*"
+matchName = "Iron Bow"
+description = "A bow that uses iron arrows."

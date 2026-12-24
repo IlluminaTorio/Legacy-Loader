@@ -1,0 +1,4385 @@
+v1	official	named
+c	aa	net/minecraft/src/Container
+c	ab	net/minecraft/src/GuiButton
+c	ac	net/minecraft/src/Block
+c	ae	net/minecraft/core/entity/Entity
+c	ag	net/minecraft/core/block/entity/TileEntity
+c	ah	net/minecraft/src/Block
+c	aj	net/minecraft/src/StepSoundSand
+c	ak	net/minecraft/src/Block
+c	al	net/minecraft/src/StepSoundStone
+c	ar	net/minecraft/core/entity/Entity
+c	au	net/minecraft/src/ItemPickaxe
+c	aw	net/minecraft/src/TextureFX
+c	az	net/minecraft/core/block/entity/TileEntityDispenser
+c	bb	net/minecraft/src/RenderItem
+c	bc	net/minecraft/core/item/ItemBucket
+c	be	net/minecraft/src/WorldGenFlowers
+c	bg	net/minecraft/core/entity/Entity
+c	bi	net/minecraft/src/Item
+c	bj	net/minecraft/core/entity/SpawnListEntry
+c	bk	net/minecraft/src/Block
+c	bl	net/minecraft/src/ItemShears
+c	bm	net/minecraft/src/ContainerFurnace
+c	bp	net/minecraft/core/entity/Entity
+c	br	net/minecraft/core/world/chunk/ChunkCoordinates
+c	bs	net/minecraft/src/Block
+c	bt	net/minecraft/src/Vec3D
+c	bu	net/minecraft/src/EnumToolMaterial
+c	bv	net/minecraft/src/Block
+c	bw	net/minecraft/src/Render
+c	bx	net/minecraft/core/entity/Entity
+c	by	net/minecraft/core/entity/Entity
+c	bz	net/minecraft/core/item/ItemSoup
+c	c	net/minecraft/core/entity/Entity
+c	cb	net/minecraft/client/render/PanelCrashReport
+c	cd	net/minecraft/src/ContainerChest
+c	ce	net/minecraft/src/GuiScreen
+c	cf	net/minecraft/core/entity/Entity
+c	ch	net/minecraft/src/GuiScreen
+c	ci	net/minecraft/src/GuiScreen
+c	cj	net/minecraft/core/achievement/stat/StatsSyncher
+c	ck	net/minecraft/src/ItemBlock
+c	cm	net/minecraft/core/world/save/legacy/ChunkFolderPattern
+c	cn	net/minecraft/core/entity/Entity
+c	co	net/minecraft/src/GuiScreen
+c	cp	net/minecraft/src/Item
+c	cr	net/minecraft/core/entity/Entity
+c	cs	net/minecraft/core/item/ItemFishingRod
+c	ct	net/minecraft/src/StepSound
+c	cu	net/minecraft/client/input/MouseFilter
+c	cv	net/minecraft/src/RenderBlocks
+c	cy	net/minecraft/core/block/entity/TileEntityMobSpawner
+c	cz	net/minecraft/client/net/thread/ThreadDownloadResources
+c	da	net/minecraft/src/GuiScreen
+c	db	net/minecraft/src/Block
+c	dc	net/minecraft/core/entity/player/Player
+c	dd	net/minecraft/src/Block
+c	de	net/minecraft/src/GuiScreen
+c	dg	net/minecraft/src/Render
+c	dk	net/minecraft/src/WorldRenderer
+c	dl	net/minecraft/core/entity/player/Player
+c	dm	net/minecraft/core/item/ItemSnowball
+c	dn	net/minecraft/src/EffectRenderer
+c	dp	net/minecraft/src/Block
+c	dq	net/minecraft/src/ItemTool
+c	ds	net/minecraft/src/RenderLiving
+c	du	net/minecraft/src/GuiScreen
+c	dv	net/minecraft/src/GuiScreen
+c	dw	net/minecraft/src/Container
+c	dy	net/minecraft/src/Render
+c	dz	net/minecraft/core/world/save/legacy/ChunkFile
+c	e	net/minecraft/src/Block
+c	eb	net/minecraft/src/EnumSkyBlock
+c	ec	net/minecraft/src/ICrafting
+c	ee	net/minecraft/src/Block
+c	eg	net/minecraft/core/block/entity/TileEntity
+c	ei	net/minecraft/src/WorldInfo
+c	em	net/minecraft/core/entity/player/Player
+c	en	net/minecraft/src/Item
+c	eo	net/minecraft/src/Block
+c	eq	net/minecraft/src/AxisAlignedBB
+c	er	net/minecraft/src/WorldGenDungeons
+c	es	net/minecraft/src/RenderLiving
+c	ew	net/minecraft/core/world/chunk/ChunkCache
+c	ex	net/minecraft/src/GuiScreen
+c	ey	net/minecraft/src/FurnaceRecipes
+c	fb	net/minecraft/src/Block
+c	fc	net/minecraft/src/Block
+c	fd	net/minecraft/core/world/World
+c	fe	net/minecraft/src/Render
+c	fg	net/minecraft/core/entity/Entity
+c	fi	net/minecraft/src/Block
+c	fj	net/minecraft/src/GuiScreen
+c	fk	net/minecraft/src/Block
+c	fl	net/minecraft/src/WorldGenMinable
+c	fo	net/minecraft/src/Block
+c	fr	net/minecraft/core/entity/Entity
+c	ft	net/minecraft/src/GuiScreen
+c	fu	net/minecraft/src/GuiScreen
+c	fy	net/minecraft/client/render/canvas/CanvasMojangLogo
+c	fz	net/minecraft/core/entity/vehicle/EntityBoat
+c	ga	net/minecraft/src/GuiScreen
+c	gb	net/minecraft/core/entity/Entity
+c	gc	net/minecraft/src/GuiScreen
+c	ge	net/minecraft/client/GLAllocation
+c	gg	net/minecraft/src/GuiScreen
+c	gh	net/minecraft/src/GuiScreen
+c	gi	net/minecraft/core/entity/Entity
+c	gk	net/minecraft/src/Block
+c	gl	net/minecraft/core/entity/Entity
+c	gm	net/minecraft/src/Item
+c	gn	net/minecraft/src/Render
+c	go	net/minecraft/src/Item
+c	gp	net/minecraft/src/Slot
+c	gq	net/minecraft/src/GuiContainer
+c	gr	net/minecraft/core/player/Session
+c	gs	net/minecraft/core/entity/player/Player
+c	gv	net/minecraft/src/RenderLiving
+c	gy	net/minecraft/core/entity/Entity
+c	gz	net/minecraft/core/entity/Entity
+c	h	net/minecraft/src/Block
+c	hb	net/minecraft/src/Block
+c	he	net/minecraft/src/Block
+c	hf	net/minecraft/core/MD5String
+c	hk	net/minecraft/src/CraftingManager
+c	hl	net/minecraft/core/entity/EntityItem
+c	hn	com/mojang/nbt/tags/ByteArrayTag
+c	hp	net/minecraft/src/GuiContainer
+c	hu	net/minecraft/src/ItemDoor
+c	hw	net/minecraft/src/ColorizerWater
+c	hy	net/minecraft/core/block/entity/TileEntity
+c	hz	net/minecraft/core/world/save/mcregion/RegionFileChunkBuffer
+c	ia	net/minecraft/src/ColorizerGrass
+c	id	net/minecraft/src/GuiContainer
+c	ie	net/minecraft/src/Item
+c	ii	net/minecraft/core/entity/Entity
+c	ij	com/mojang/nbt/tags/Tag
+c	ik	net/minecraft/client/render/texturepack/TexturePackList
+c	im	net/minecraft/core/entity/Entity
+c	in	net/minecraft/core/util/helper/MathHelper
+c	io	net/minecraft/client/sound/CodecMus
+c	ip	net/minecraft/src/RenderLiving
+c	it	net/minecraft/src/ContainerWorkbench
+c	iv	net/minecraft/src/GuiScreen
+c	ix	net/minecraft/src/InventoryPlayer
+c	iy	net/minecraft/client/render/MapItemRenderer
+c	iz	net/minecraft/src/ItemStack
+c	jb	net/minecraft/src/Block
+c	jc	net/minecraft/core/entity/EntityDispatcher
+c	je	net/minecraft/core/block/entity/TileEntity
+c	jh	net/minecraft/src/ColorizerFoliage
+c	ji	net/minecraft/src/RenderEngine
+c	jk	net/minecraft/src/GuiScreen
+c	jl	net/minecraft/core/achievement/stat/StatList
+c	jo	net/minecraft/core/entity/Entity
+c	jp	net/minecraft/src/Block
+c	jq	net/minecraft/src/Block
+c	jr	net/minecraft/src/Block
+c	js	net/minecraft/core/block/entity/TileEntityChest
+c	ju	net/minecraft/core/entity/Entity
+c	jw	net/minecraft/src/Block
+c	kc	net/minecraft/core/entity/Entity
+c	kd	net/minecraft/src/BiomeGenBase
+c	ke	net/minecraft/src/GuiButton
+c	ki	net/minecraft/core/net/packet/Packet
+c	kl	net/minecraft/src/Render
+c	km	net/minecraft/core/item/ItemDye
+c	ko	net/minecraft/src/ModelBase
+c	ks	net/minecraft/src/Block
+c	kv	net/minecraft/src/GameSettings
+c	kw	net/minecraft/client/render/particle/Particle
+c	l	net/minecraft/src/Block
+c	la	net/minecraft/src/ItemHoe
+c	le	net/minecraft/src/BlockDoor
+c	lf	net/minecraft/core/world/pathfinder/Path
+c	lg	net/minecraft/src/GuiScreen
+c	lh	com/mojang/nbt/tags/EndTag
+c	li	net/minecraft/core/world/chunk/EmptyChunk
+c	lk	net/minecraft/src/EnumCreatureType
+c	ll	net/minecraft/client/render/tileentity/TileEntityRenderer
+c	lm	net/minecraft/core/world/chunk/Chunk
+c	ln	net/minecraft/src/Material
+c	lp	net/minecraft/core/item/ItemBed
+c	lq	net/minecraft/src/GuiScreen
+c	ls	net/minecraft/core/entity/Mob
+f	ls	Z	ah	dead
+c	lv	net/minecraft/src/Item
+c	lw	net/minecraft/src/IInventory
+c	lx	net/minecraft/core/entity/Entity
+c	ly	net/minecraft/src/Block
+c	m	net/minecraft/src/RenderLiving
+c	mb	net/minecraft/src/Render
+c	mc	net/minecraft/src/Render
+c	md	net/minecraft/src/Render
+c	me	net/minecraft/src/RenderLiving
+c	mg	net/minecraft/src/GuiScreen
+c	mh	net/minecraft/core/UnexpectedThrowable
+c	mi	com/mojang/nbt/tags/LongTag
+c	mj	net/minecraft/src/RenderLiving
+c	mk	net/minecraft/client/render/LoadingScreenRenderer
+c	mm	net/minecraft/client/world/WorldClientUnmapped?
+c	mo	net/minecraft/core/item/ItemEgg
+c	mr	net/minecraft/src/Item
+c	mt	net/minecraft/src/Block
+c	mu	net/minecraft/core/entity/Entity
+c	n	net/minecraft/src/RenderGlobal
+c	ne	net/minecraft/src/Block
+c	ni	net/minecraft/src/Block
+c	nj	net/minecraft/src/GuiScreen
+c	nk	net/minecraft/src/Block
+c	nl	net/minecraft/core/world/save/ISaveFormat
+c	nr	net/minecraft/src/Block
+c	nt	net/minecraft/core/entity/Entity
+c	nu	com/mojang/nbt/tags/CompoundTag
+c	nw	net/minecraft/src/Tessellator
+c	nx	net/minecraft/src/Block
+c	ny	net/minecraft/core/achievement/Achievement
+c	oa	net/minecraft/src/Block
+c	ob	net/minecraft/client/player/controller/PlayerController
+c	oi	net/minecraft/src/Block
+c	ok	net/minecraft/core/world/chunk/provider/ChunkProvider
+c	om	net/minecraft/src/Block
+c	on	net/minecraft/src/Render
+c	oo	net/minecraft/src/GuiContainer
+c	op	net/minecraft/src/EntityPortalFX
+c	oq	net/minecraft/src/Block
+c	or	net/minecraft/src/Block
+c	os	net/minecraft/client/player/controller/PlayerControllerSP
+c	ot	net/minecraft/src/Block
+c	ou	net/minecraft/core/block/material/MaterialPortal
+c	ov	net/minecraft/src/GuiContainer
+c	ow	net/minecraft/src/TileEntity
+c	oz	net/minecraft/src/GuiScreen
+c	p	com/mojang/nbt/tags/FloatTag
+c	pa	net/minecraft/src/TexturePackBase
+c	pb	net/minecraft/core/entity/Entity
+c	pc	net/minecraft/src/Block
+c	pf	net/minecraft/core/net/NetworkManager
+c	pg	net/minecraft/src/WorldGenerator
+c	ph	net/minecraft/src/Block
+c	pi	net/minecraft/src/Render
+c	pl	net/minecraft/src/Render
+c	po	net/minecraft/core/block/entity/TileEntity
+c	pp	com/mojang/nbt/tags/IntTag
+c	pq	net/minecraft/src/RenderLiving
+c	pt	net/minecraft/src/Block
+c	pv	net/minecraft/src/SlotArmor
+c	px	net/minecraft/client/render/entity/EntityRenderer
+c	py	net/minecraft/core/Timer
+c	qb	net/minecraft/src/KeyBinding
+c	qd	net/minecraft/src/ItemSword
+c	qh	net/minecraft/src/GuiScreen
+c	qj	net/minecraft/core/world/save/mcregion/RegionFile
+c	qk	net/minecraft/src/Item
+c	qm	net/minecraft/core/entity/Entity
+c	qp	com/mojang/nbt/tags/ByteTag
+c	qq	net/minecraft/client/ScaledResolution
+c	qr	net/minecraft/src/Item
+c	qt	net/minecraft/src/GuiScreen
+c	qu	net/minecraft/core/entity/Entity
+c	qv	net/minecraft/core/entity/EntityPainting
+c	qw	net/minecraft/core/entity/Entity
+c	qx	net/minecraft/core/world/Explosion
+c	qy	net/minecraft/core/NextTickListEntry
+c	qz	net/minecraft/core/item/ItemBow
+c	ra	net/minecraft/client/render/ItemRenderer
+c	rd	net/minecraft/src/Block
+c	ri	net/minecraft/src/Block
+c	rj	net/minecraft/core/world/save/mcregion/RegionFileCache
+c	rk	net/minecraft/core/item/ItemSeeds
+c	rl	net/minecraft/core/item/ItemMinecart
+c	rn	net/minecraft/src/Block
+c	ro	net/minecraft/src/GuiTextField
+c	rp	net/minecraft/src/Block
+c	rq	net/minecraft/src/GuiScreen
+c	rs	net/minecraft/core/world/save/legacy/ChunkFilePattern
+c	ru	net/minecraft/src/Block
+c	rw	net/minecraft/src/BlockContainer
+c	rx	net/minecraft/core/item/ItemCoal
+c	rz	net/minecraft/src/Block
+c	sa	net/minecraft/core/item/ItemSaddle
+c	sg	net/minecraft/core/block/material/MaterialLiquid
+c	sh	net/minecraft/src/ContainerDispenser
+c	sj	net/minecraft/client/render/font/FontRenderer
+c	sk	net/minecraft/core/block/entity/TileEntityFurnace
+c	sl	net/minecraft/core/entity/Entity
+c	sm	net/minecraft/src/Block
+c	sn	net/minecraft/core/entity/Entity
+c	sp	com/mojang/nbt/tags/ListTag
+c	ss	net/minecraft/src/Block
+c	su	net/minecraft/src/GuiScreen
+c	sw	net/minecraft/core/net/ChatLine
+c	sy	net/minecraft/core/entity/Entity
+c	sz	com/mojang/nbt/tags/DoubleTag
+c	ta	net/minecraft/src/ItemAxe
+c	tb	net/minecraft/src/Render
+c	tc	net/minecraft/src/Block
+c	tg	net/minecraft/client/render/terrain/RenderList
+c	th	net/minecraft/src/RenderManager
+c	tj	net/minecraft/client/net/thread/ThreadDownloadImage
+c	tk	net/minecraft/core/entity/Entity
+c	tl	net/minecraft/src/Block
+c	tn	net/minecraft/core/block/entity/TileEntity
+c	to	net/minecraft/core/world/chunk/ChunkLoader
+c	tr	net/minecraft/src/Item
+c	u	net/minecraft/src/RenderHelper
+c	ub	net/minecraft/client/gui/Gui
+c	ue	net/minecraft/src/GuiContainer
+c	uj	net/minecraft/src/Block
+c	uk	net/minecraft/core/block/entity/TileEntity
+c	ul	com/mojang/nbt/tags/ShortTag
+c	um	net/minecraft/src/Block
+c	uo	net/minecraft/src/MovementInput
+c	up	net/minecraft/src/GuiScreen
+c	uq	net/minecraft/src/GuiIngame
+c	us	net/minecraft/core/MinecraftException
+c	ut	net/minecraft/src/Block
+c	uu	net/minecraft/src/Block
+c	uv	net/minecraft/client/world/chunk/provider/ChunkProviderClient
+c	uw	net/minecraft/core/entity/Entity
+c	uy	net/minecraft/src/Item
+c	uz	net/minecraft/core/entity/Entity
+c	v	net/minecraft/src/RenderLiving
+c	va	net/minecraft/src/RenderLiving
+c	vc	net/minecraft/core/item/ItemSign
+c	vd	net/minecraft/core/item/ItemBoat
+c	ve	net/minecraft/src/Block
+c	vf	net/minecraft/src/MovingObjectPosition
+c	vg	net/minecraft/src/Block
+c	vl	net/minecraft/src/Block
+c	vm	net/minecraft/src/Block
+c	vp	net/minecraft/src/TexturePackBase
+c	vq	net/minecraft/src/SlotFurnace
+c	vu	net/minecraft/src/GuiScreen
+c	vv	net/minecraft/core/entity/Entity
+c	vx	net/minecraft/src/GuiScreen
+c	vz	net/minecraft/src/GuiScreen
+c	wa	net/minecraft/src/ItemArmor
+c	wb	net/minecraft/src/Block
+c	wc	net/minecraft/src/ItemSpade
+c	we	net/minecraft/src/RenderLiving
+c	wf	net/minecraft/core/world/chunk/ChunkPosition
+c	wh	net/minecraft/core/entity/Entity
+c	wo	net/minecraft/src/Block
+c	wp	net/minecraft/src/Block
+c	wq	net/minecraft/core/entity/Entity
+c	wr	net/minecraft/core/item/ItemMap
+c	wv	net/minecraft/client/render/canvas/CanvasCrashReport
+c	ww	net/minecraft/core/entity/animal/MobChicken
+f	ww	I	i	eggTimer
+c	x	net/minecraft/src/GuiScreen
+c	xb	com/mojang/nbt/tags/StringTag
+c	xd	net/minecraft/core/entity/Entity
+c	xf	net/minecraft/src/Block
+c	xk	net/minecraft/client/player/controller/PlayerControllerMP
+c	xm	net/minecraft/src/GuiScreen
+c	xn	net/minecraft/core/entity/Entity
+c	xp	net/minecraft/src/IBlockAccess
+c	xq	net/minecraft/src/Block
+c	xr	net/minecraft/src/Block
+c	xt	net/minecraft/core/entity/Entity
+c	xv	net/minecraft/src/WorldChunkManager
+c	xw	net/minecraft/src/EntityFX
+c	xx	net/minecraft/core/MinecraftError
+c	xy	net/minecraft/src/RenderLiving
+c	xz	net/minecraft/core/entity/Entity
+c	ya	net/minecraft/core/entity/Entity
+c	yc	net/minecraft/src/GuiScreen
+c	yd	net/minecraft/core/achievement/stat/StatBasic
+c	ye	net/minecraft/src/Item
+c	yg	net/minecraft/src/RenderLiving
+c	yh	net/minecraft/src/WorldGenTrees
+c	yi	net/minecraft/src/Block
+c	yk	net/minecraft/core/block/entity/TileEntitySign
+c	yl	net/minecraft/core/entity/vehicle/EntityMinecart
+c	ym	net/minecraft/core/item/ItemPainting
+c	yn	net/minecraft/client/render/camera/ICamera
+c	yq	net/minecraft/src/BlockFire
+c	ys	net/minecraft/src/Block
+c	yu	net/minecraft/core/entity/Entity
+c	yw	net/minecraft/src/ItemFood
+c	yx	net/minecraft/src/RenderLiving
+c	yy	net/minecraft/core/world/chunk/ChunkCoordinates
+m	Minecraft	()V	A	clickMiddleMouseButton
+f	Minecraft	Lyo;	B	sndManager
+m	Minecraft	()V	C	forceReload
+f	Minecraft	Lik;	D	texturePackList
+f	Minecraft	I	G	numRecordedFrameTimes
+f	Minecraft	J	H	hasPaidCheckTime
+f	Minecraft	Z	J	running
+f	Minecraft	Z	L	isTakingScreenshot
+f	Minecraft	Z	N	inGameHasFocus
+f	Minecraft	Z	O	isRaining
+f	Minecraft	J	P	systemTime
+f	Minecraft	Z	R	hasCrashed
+f	Minecraft	Lpy;	T	timer
+f	Minecraft	Lcz;	U	downloadResourcesThread
+f	Minecraft	I	V	ticksRan
+f	Minecraft	Ljava/io/File;	Z	mcDataDir
+m	Minecraft	()V	a	startGame
+m	Minecraft	(I)V	a	clickMouse
+m	Minecraft	(II)V	a	resize
+m	Minecraft	(Ljava/lang/String;)Ljava/io/File;	a	getAppDir
+m	Minecraft	(Ljava/lang/String;I)V	a	setServer
+m	Minecraft	(Ljava/lang/String;Ljava/lang/String;J)V	a	startWorld
+m	Minecraft	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V	a	startMainThread
+m	Minecraft	(ZI)V	a	respawn
+f	Minecraft	Ljava/lang/String;	ab	serverName
+f	Minecraft	I	ac	serverPort
+f	Minecraft	I	ag	mouseTicksRan
+f	Minecraft	I	ah	joinPlayerCounter
+m	Minecraft	()Ljava/io/File;	b	getMinecraftDir
+m	Minecraft	(Lmh;)V	b	onMinecraftCrash
+f	Minecraft	Lob;	c	playerController
+m	Minecraft	()V	d	shutdownMinecraftApplet
+m	Minecraft	()V	f	shutdown
+m	Minecraft	()V	g	setIngameFocus
+f	Minecraft	Ln;	g	renderGlobal
+m	Minecraft	()V	h	setIngameNotInFocus
+f	Minecraft	Ldc;	h	thePlayer
+m	Minecraft	()V	i	displayInGameMenu
+m	Minecraft	()V	k	runTick
+f	Minecraft	Lgr;	k	session
+m	Minecraft	()Z	l	isMultiplayerWorld
+f	Minecraft	Ljava/lang/String;	l	minecraftUri
+m	Minecraft	()V	m	usePortal
+m	Minecraft	([Ljava/lang/String;)V	main	main
+f	Minecraft	Z	n	hideQuitButton
+f	Minecraft	Z	o	isGamePaused
+f	Minecraft	Lda;	r	currentScreen
+m	Minecraft	()V	run	run
+m	Minecraft	()Lnb;	s	getSendQueue
+f	Minecraft	Lmk;	s	loadingScreen
+f	Minecraft	Z	w	skipRenderWorld
+m	Minecraft	()V	x	loadScreen
+m	Minecraft	()Lpd;	y	getOs
+f	Minecraft	Lvf;	y	objectMouseOver
+m	Minecraft	()V	z	screenshotListener
+m	MinecraftApplet	()V	a	startMainThread
+f	MinecraftApplet	Ljava/awt/Canvas;	a	mcCanvas
+m	MinecraftApplet	()V	b	shutdown
+f	MinecraftApplet	LMinecraft;	b	mc
+m	MinecraftApplet	()V	c	clearApplet
+f	MinecraftApplet	Ljava/lang/Thread;	c	mcThread
+m	MinecraftApplet	()V	destroy	destroy
+m	MinecraftApplet	()V	init	init
+m	MinecraftApplet	()V	start	start
+m	MinecraftApplet	()V	stop	stop
+f	a	I	a	playerEntityId
+f	a	I	b	targetEntity
+f	a	I	c	isLeftClick
+f	aa	Lmq;	a	craftMatrix
+f	aa	Llw;	b	craftResult
+f	aa	Z	c	isSinglePlayer
+m	ab	()Lht;	a	returnEnumOptions
+f	ab	Lht;	i	enumOptions
+m	ak	(Lfd;III)Z	a_	tryToCreatePortal
+m	am	(DDD)D	a	generateNoise
+m	am	(IDDD)D	a	grad
+f	am	D	a	xCoord
+m	am	(DDD)D	b	lerp
+f	am	D	b	yCoord
+f	am	D	c	zCoord
+f	am	[I	d	permutations
+m	as	(Lnu;Ljava/io/OutputStream;)V	a	writeGzippedCompoundToOutputStream
+f	at	[Lat;	$VALUES	$VALUES
+f	at	Lat;	a	OBJECT
+f	at	Lat;	b	ARRAY
+f	at	Lat;	c	STRING
+f	at	Lat;	d	NUMBER
+f	at	Lat;	e	TRUE
+f	at	Lat;	f	FALSE
+f	at	Lat;	g	NULL
+m	at	(Ljava/lang/String;)Lat;	valueOf	valueOf
+m	at	()[Lat;	values	values
+f	au	[Luu;	bk	blocksEffectiveAgainst
+f	av	LMinecraft;	g	mc
+f	av	[I	h	compassIconImageData
+m	aw	()V	a	onTick
+m	aw	(Lji;)V	a	bindImage
+f	aw	[B	a	imageData
+f	aw	I	b	iconIndex
+f	aw	Z	c	anaglyphEnabled
+f	aw	I	d	textureId
+f	aw	I	e	tileSize
+f	aw	I	f	tileImage
+f	az	[Liz;	a	dispenserContents
+m	az	()Liz;	b	getRandomStackFromInventory
+m	b	(I)Ljava/lang/String;	a	getGuid
+f	b	Lb;	a	instance
+f	b	Ljava/util/Map;	b	guidMap
+m	bb	(IIIIII)V	a	renderTexturedQuad
+m	bb	(Lhl;DDDFF)V	a	doRenderItem
+m	bb	(Lnw;IIIII)V	a	renderQuad
+m	bb	(Lsj;Lji;IIIII)V	a	drawItemIntoGui
+m	bb	(Lsj;Lji;Liz;II)V	a	renderItemIntoGUI
+f	bb	Z	a	field_27004_a
+m	bb	(Lsj;Lji;Liz;II)V	b	renderItemOverlayIntoGUI
+f	bb	Lcv;	e	renderBlocks
+f	bb	Ljava/util/Random;	f	random
+m	bd	()Ljava/io/File;	a	getMinecraftDir
+m	bd	(I)V	a	setTimeOfDay
+m	bd	(II)Lre;	a	getImageBuffer
+m	bd	(Lbd;)Z	a	isRunning
+m	bd	(Ljava/awt/Graphics2D;)V	a	drawScreen
+m	bd	(Ljava/lang/String;)Ljava/io/File;	a	getAppDir
+m	bd	(Ljava/lang/String;)V	b	loadWorld
+f	bd	I	b	zoomLevel
+m	bd	()V	c	exit
+f	bd	Z	c	displayHelpText
+m	bd	()V	d	showNextBuffer
+f	bd	Lfd;	d	worldObj
+m	bd	()Ljn;	e	getOs
+f	bd	Ljava/io/File;	e	dataFolder
+f	bd	Z	f	running
+f	bd	Ljava/util/List;	g	imageBufferList
+f	bd	[[Lre;	h	imageBuffers
+f	bd	I	k	xPosition
+m	bd	(Ljava/awt/event/KeyEvent;)V	keyPressed	keyPressed
+m	bd	(Ljava/awt/event/KeyEvent;)V	keyReleased	keyReleased
+m	bd	(Ljava/awt/event/KeyEvent;)V	keyTyped	keyTyped
+f	bd	I	l	yPosition
+m	bd	(Ljava/awt/event/MouseEvent;)V	mouseClicked	mouseClicked
+m	bd	(Ljava/awt/event/MouseEvent;)V	mouseDragged	mouseDragged
+m	bd	(Ljava/awt/event/MouseEvent;)V	mouseEntered	mouseEntered
+m	bd	(Ljava/awt/event/MouseEvent;)V	mouseExited	mouseExited
+m	bd	(Ljava/awt/event/MouseEvent;)V	mouseMoved	mouseMoved
+m	bd	(Ljava/awt/event/MouseEvent;)V	mousePressed	mousePressed
+m	bd	(Ljava/awt/event/MouseEvent;)V	mouseReleased	mouseReleased
+m	bd	(Ljava/awt/Graphics;)V	paint	paint
+m	bd	(Ljava/awt/Graphics;)V	update	update
+f	be	I	a	plantBlockId
+m	bf	(Lfd;II)Llm;	a	loadChunk
+m	bf	(Lfd;Llm;)V	a	saveChunk
+m	bf	()V	b	saveExtraData
+m	bf	(Lfd;Llm;)V	b	saveExtraChunkData
+f	bh	Ljava/lang/String;	a	soundName
+f	bh	Ljava/net/URL;	b	soundUrl
+f	bj	Ljava/lang/Class;	a	entityClass
+m	bk	(Z)V	a	setGraphicsLevel
+f	bk	[I	a	adjacentTreeBlocks
+f	bk	I	c	baseIndexInPNG
+m	bk	(Lfd;III)V	h	removeLeaves
+f	bm	Lsk;	a	furnace
+f	bm	I	b	cookTime
+f	bm	I	c	burnTime
+f	bm	I	h	itemBurnTime
+m	br	(III)D	a	getSqDistanceTo
+m	br	(Lbr;)I	a	compareChunkCoordinate
+f	br	I	a	x
+f	br	I	b	y
+f	br	I	c	z
+m	br	(Ljava/lang/Object;)I	compareTo	compareTo
+m	br	(Ljava/lang/Object;)Z	equals	equals
+m	br	()I	hashCode	hashCode
+f	bs	Z	a	field_468_a
+m	bs	(Lfd;III)V	h	func_320_h
+m	bs	(Lfd;III)V	i	sparkle
+m	bt	()V	a	func_28215_a
+m	bt	(DDD)Lbt;	a	createVectorHelper
+m	bt	(F)V	a	rotateAroundX
+m	bt	(Lbt;)Lbt;	a	subtract
+m	bt	(Lbt;D)Lbt;	a	getIntermediateWithXValue
+f	bt	D	a	xCoord
+m	bt	()V	b	initialize
+m	bt	(DDD)Lbt;	b	createVector
+m	bt	(F)V	b	rotateAroundY
+m	bt	(Lbt;)Lbt;	b	crossProduct
+m	bt	(Lbt;D)Lbt;	b	getIntermediateWithYValue
+f	bt	D	b	yCoord
+m	bt	()Lbt;	c	normalize
+m	bt	(DDD)Lbt;	c	addVector
+m	bt	(Lbt;)D	c	distanceTo
+m	bt	(Lbt;D)Lbt;	c	getIntermediateWithZValue
+f	bt	D	c	zCoord
+m	bt	()D	d	lengthVector
+m	bt	(DDD)D	d	squareDistanceTo
+m	bt	(Lbt;)D	d	squareDistanceTo
+f	bt	Ljava/util/List;	d	vectorList
+m	bt	(DDD)Lbt;	e	setComponents
+f	bt	I	e	nextVector
+f	bu	[Lbu;	$VALUES	$VALUES
+m	bu	()I	a	getMaxUses
+f	bu	Lbu;	a	WOOD
+m	bu	()F	b	getEfficiencyOnProperMaterial
+f	bu	Lbu;	b	STONE
+m	bu	()I	c	getDamageVsEntity
+f	bu	Lbu;	c	IRON
+m	bu	()I	d	getHarvestLevel
+f	bu	Lbu;	d	EMERALD
+f	bu	Lbu;	e	GOLD
+f	bu	I	f	harvestLevel
+f	bu	I	g	maxUses
+f	bu	F	h	efficiencyOnProperMaterial
+f	bu	I	i	damageVsEntity
+f	bu	[Lbu;	j	allToolMaterials
+m	bu	(Ljava/lang/String;)Lbu;	valueOf	valueOf
+m	bu	()[Lbu;	values	values
+f	bv	Lrt;	a	triggerMobType
+m	bv	(Lfd;III)V	h	setStateIfMobInteractsWithPlate
+m	bw	()Lsj;	a	getFontRendererFromRenderManager
+m	bw	(Leq;)V	a	renderAABB
+m	bw	(Leq;DDD)V	a	renderOffsetAABB
+m	bw	(Ljava/lang/String;)V	a	loadTexture
+m	bw	(Ljava/lang/String;Ljava/lang/String;)Z	a	loadDownloadableImageTexture
+m	bw	(Lsn;DDDF)V	a	renderEntityOnFire
+m	bw	(Lsn;DDDFF)V	a	doRender
+m	bw	(Lth;)V	a	setRenderManager
+m	bw	(Luu;DDDIIIFFDDD)V	a	renderShadowOnBlock
+f	bw	Lko;	a	modelBase
+m	bw	()Lfd;	b	getWorldFromRenderManager
+m	bw	(Lsn;DDDFF)V	b	doRenderShadowAndFire
+f	bw	Lth;	b	renderManager
+m	bw	(Lsn;DDDFF)V	c	renderShadow
+f	bw	F	c	shadowSize
+f	bw	F	d	field_194_c
+f	bw	Lcv;	e	renderBlocks
+m	cc	(D)I	a	wrap
+f	cd	Llw;	a	lowerChestInventory
+f	cd	I	b	numRows
+f	ce	Ljava/lang/String;	a	message1
+f	ce	Ljava/lang/String;	i	message2
+f	ci	Ldv;	a	slotGuiStats
+m	cl	()Z	a	unload100OldestChunks
+m	cl	(II)Z	a	chunkExists
+m	cl	(Lcl;II)V	a	populate
+m	cl	(ZLyb;)Z	a	saveChunks
+m	cl	()Z	b	canSave
+m	cl	(II)Llm;	b	provideChunk
+m	cl	()Ljava/lang/String;	c	makeString
+m	cl	(II)Llm;	c	prepareChunk
+m	cm	(Ljava/io/File;Ljava/lang/String;)Z	accept	accept
+f	co	Ljava/lang/String;	a	screenTitle
+f	co	Lda;	i	parentScreen
+f	co	Lkv;	j	options
+f	co	[Lht;	l	relevantOptions
+m	cq	(Lfd;II)Lwf;	a	getRandomSpawningPointInChunk
+m	cq	(Lfd;Ljava/util/List;)Z	a	performSleepSpawning
+m	cq	(Lfd;ZZ)I	a	performSpawning
+m	cq	(Llk;Lfd;III)Z	a	canCreatureTypeSpawnAtLocation
+m	cq	(Lls;Lfd;FFF)V	a	creatureSpecificInit
+f	cq	[Ljava/lang/Class;	a	nightSpawnEntities
+f	cq	Ljava/util/Set;	b	eligibleChunksForSpawning
+m	ct	()Ljava/lang/String;	a	stepSoundDir
+f	ct	Ljava/lang/String;	a	field_1678_a
+m	ct	()F	b	getVolume
+f	ct	F	b	field_1677_b
+m	ct	()F	c	getPitch
+f	ct	F	c	field_1679_c
+m	ct	()Ljava/lang/String;	d	stepSoundDir2
+f	cv	F	A	field_22371_s
+f	cv	F	B	field_22370_t
+f	cv	F	C	field_22369_u
+f	cv	F	D	field_22368_v
+f	cv	F	E	field_22367_w
+f	cv	F	F	field_22366_x
+f	cv	F	G	field_22365_y
+f	cv	F	H	field_22364_z
+f	cv	F	I	field_22362_A
+f	cv	F	J	field_22360_B
+f	cv	F	K	field_22358_C
+f	cv	F	L	field_22356_D
+f	cv	F	M	field_22354_E
+f	cv	F	N	field_22353_F
+f	cv	I	O	field_22352_G
+f	cv	F	P	colorRedTopLeft
+f	cv	F	Q	colorRedBottomLeft
+f	cv	F	R	colorRedBottomRight
+f	cv	F	S	colorRedTopRight
+f	cv	F	T	colorGreenTopLeft
+f	cv	F	U	colorGreenBottomLeft
+f	cv	F	V	colorGreenBottomRight
+f	cv	F	W	colorGreenTopRight
+f	cv	F	X	colorBlueTopLeft
+f	cv	F	Y	colorBlueBottomLeft
+f	cv	F	Z	colorBlueBottomRight
+m	cv	(DDDDDDFD)V	a	func_31076_a
+m	cv	(I)Z	a	renderItemIn3d
+m	cv	(IIILln;)F	a	func_1224_a
+m	cv	(Lpc;III)Z	a	renderBlockMinecartTrack
+m	cv	(Luu;DDDDD)V	a	renderTorchAtAngle
+m	cv	(Luu;DDDI)V	a	renderBottomFace
+m	cv	(Luu;IDDD)V	a	renderCrossedSquares
+m	cv	(Luu;IF)V	a	renderBlockOnInventory
+m	cv	(Luu;III)V	a	func_31075_a
+m	cv	(Luu;IIIFFF)Z	a	renderStandardBlockWithAmbientOcclusion
+m	cv	(Luu;IIII)V	a	renderBlockUsingTexture
+m	cv	(Luu;IIIZ)V	a	func_31079_a
+m	cv	(Luu;Lfd;III)V	a	renderBlockFallingSand
+f	cv	Z	a	fancyGrass
+f	cv	F	aa	colorBlueTopRight
+f	cv	Z	ab	field_22339_T
+f	cv	Z	ac	field_22338_U
+f	cv	Z	ad	field_22337_V
+f	cv	Z	ae	field_22336_W
+f	cv	Z	af	field_22335_X
+f	cv	Z	ag	field_22334_Y
+f	cv	Z	ah	field_22333_Z
+f	cv	Z	ai	field_22363_aa
+f	cv	Z	aj	field_22361_ab
+f	cv	Z	ak	field_22359_ac
+f	cv	Z	al	field_22357_ad
+f	cv	Z	am	field_22355_ae
+m	cv	(DDDDDDFD)V	b	func_31081_b
+m	cv	(Luu;DDDI)V	b	renderTopFace
+m	cv	(Luu;IDDD)V	b	func_1245_b
+m	cv	(Luu;III)Z	b	renderBlockByRenderType
+m	cv	(Luu;IIIFFF)Z	b	renderStandardBlockWithColorMultiplier
+m	cv	(Luu;IIIZ)Z	b	func_31074_b
+f	cv	Z	b	field_31088_b
+m	cv	(DDDDDDFD)V	c	func_31077_c
+m	cv	(Luu;DDDI)V	c	renderEastFace
+m	cv	(Luu;III)Z	c	renderBlockTorch
+m	cv	(Luu;IIIFFF)Z	c	func_1230_b
+m	cv	(Luu;IIIZ)Z	c	func_31080_c
+f	cv	Lxp;	c	blockAccess
+m	cv	(Luu;DDDI)V	d	renderWestFace
+m	cv	(Luu;III)V	d	func_31078_d
+f	cv	I	d	overrideBlockTexture
+m	cv	(Luu;DDDI)V	e	renderNorthFace
+m	cv	(Luu;III)Z	e	renderBlockLever
+f	cv	Z	e	flipTexture
+m	cv	(Luu;DDDI)V	f	renderSouthFace
+m	cv	(Luu;III)Z	f	renderBlockFire
+f	cv	Z	f	renderAllFaces
+m	cv	(Luu;III)Z	g	renderBlockRedstoneWire
+f	cv	I	g	field_31087_g
+m	cv	(Luu;III)Z	h	renderBlockLadder
+f	cv	I	h	field_31086_h
+m	cv	(Luu;III)Z	i	renderBlockReed
+f	cv	I	i	field_31085_i
+m	cv	(Luu;III)Z	j	renderBlockCrops
+f	cv	I	j	field_31084_j
+m	cv	(Luu;III)Z	k	renderBlockFluids
+f	cv	I	k	field_31083_k
+m	cv	(Luu;III)Z	l	renderStandardBlock
+f	cv	I	l	field_31082_l
+m	cv	(Luu;III)Z	m	renderBlockCactus
+f	cv	Z	m	enableAO
+m	cv	(Luu;III)Z	n	renderBlockFence
+f	cv	F	n	lightValueOwn
+m	cv	(Luu;III)Z	o	renderBlockStairs
+f	cv	F	o	aoLightValueXNeg
+m	cv	(Luu;III)Z	p	renderBlockDoor
+f	cv	F	p	aoLightValueYNeg
+m	cv	(Luu;III)Z	q	renderBlockBed
+f	cv	F	q	aoLightValueZNeg
+m	cv	(Luu;III)Z	r	renderBlockRepeater
+f	cv	F	r	aoLightValueXPos
+f	cv	F	s	aoLightValueYPos
+f	cv	F	t	aoLightValueZPos
+f	cv	F	u	field_22377_m
+f	cv	F	v	field_22376_n
+f	cv	F	w	field_22375_o
+f	cv	F	x	field_22374_p
+f	cv	F	y	field_22373_q
+f	cv	F	z	field_22372_r
+f	cw	[Lcw;	$VALUES	$VALUES
+f	cw	Lcw;	a	OK
+f	cw	Lcw;	b	NOT_POSSIBLE_HERE
+f	cw	Lcw;	c	NOT_POSSIBLE_NOW
+f	cw	Lcw;	d	TOO_FAR_AWAY
+f	cw	Lcw;	e	OTHER_PROBLEM
+m	cw	(Ljava/lang/String;)Lcw;	valueOf	valueOf
+m	cw	()[Lcw;	values	values
+m	cx	()Z	a	checkARBOcclusion
+f	cx	Z	a	tryCheckOcclusionCapable
+m	cy	(Ljava/lang/String;)V	a	setMobId
+f	cy	I	a	delay
+m	cy	()Z	b	anyPlayerInRange
+f	cy	D	b	yaw
+f	cy	D	c	yaw2
+m	cy	()V	d	updateDelay
+f	cz	Ljava/io/File;	a	resourcesFolder
+f	cz	LMinecraft;	b	mc
+m	d	()Z	a	isAssigned
+m	d	(Ld;)F	a	distanceTo
+f	d	I	a	xCoord
+f	d	I	b	yCoord
+f	d	I	c	zCoord
+f	d	I	d	index
+f	d	F	e	totalPathDistance
+f	d	F	f	distanceToNext
+f	d	F	g	distanceToTarget
+f	d	Ld;	h	previous
+f	d	Z	i	isFirst
+f	d	I	j	hash
+m	da	()V	a	updateScreen
+m	da	(CI)V	a	keyTyped
+m	da	(I)V	a	drawWorldBackground
+m	da	(IIF)V	a	drawScreen
+m	da	(III)V	a	mouseClicked
+m	da	(Lke;)V	a	actionPerformed
+m	da	(Lnet/minecraft/client/Minecraft;II)V	a	setWorldAndResolution
+m	da	(ZI)V	a	deleteWorld
+f	da	Lke;	a	selectedButton
+m	da	()V	b	initGui
+m	da	(I)V	b	drawBackground
+m	da	(III)V	b	mouseMovedOrUp
+f	da	LMinecraft;	b	mc
+m	da	()Z	c	doesGuiPauseGame
+f	da	I	c	width
+m	da	()Ljava/lang/String;	d	getClipboardString
+f	da	I	d	height
+m	da	()V	e	handleInput
+f	da	Ljava/util/List;	e	controlList
+m	da	()V	f	handleMouseInput
+f	da	Z	f	allowUserInput
+m	da	()V	g	handleKeyboardInput
+f	da	Lsj;	g	fontRenderer
+m	da	()V	h	onGuiClosed
+f	da	Ldu;	h	guiParticles
+m	da	()V	i	drawDefaultBackground
+m	da	()V	j	selectNextField
+m	db	(Lfd;IIIZ)Z	a	checkForBurnout
+f	db	Z	a	torchActive
+f	db	Ljava/util/List;	b	torchUpdates
+m	db	(Lfd;III)Z	h	isIndirectlyPowered
+m	dc	(IZ)V	a	setSharedFlag
+f	de	Lft;	a	parentTexturePackGui
+f	dg	I	a	itemIconIndex
+m	dh	()V	a	incrementPathIndex
+m	dh	(Lsn;)Lbt;	a	getPosition
+f	dh	I	a	pathLength
+m	dh	()Z	b	isFinished
+f	dh	[Ld;	b	points
+f	dh	I	c	pathIndex
+f	di	I	a	collectedEntityId
+f	di	I	b	collectorEntityId
+f	dk	Z	A	isChunkLit
+f	dk	Ljava/util/List;	B	tileEntityRenderers
+f	dk	I	C	glRenderList
+f	dk	Lnw;	D	tessellator
+f	dk	Z	E	isInitialized
+f	dk	Ljava/util/List;	F	tileEntities
+m	dk	()V	a	updateRenderer
+m	dk	(I)I	a	getGLCallListForPass
+m	dk	(III)V	a	setPosition
+m	dk	(Lsn;)F	a	distanceToEntitySquared
+m	dk	(Lyn;)V	a	updateInFrustrum
+f	dk	Lfd;	a	worldObj
+m	dk	()V	b	setDontDraw
+f	dk	I	b	chunksUpdated
+m	dk	()V	c	func_1204_c
+f	dk	I	c	posX
+m	dk	()V	d	callOcclusionQueryList
+f	dk	I	d	posY
+m	dk	()Z	e	skipAllRenderPasses
+f	dk	I	e	posZ
+m	dk	()V	f	markDirty
+f	dk	I	f	sizeWidth
+m	dk	()V	g	setupGLTranslation
+f	dk	I	g	sizeHeight
+f	dk	I	h	sizeDepth
+f	dk	I	i	posXMinus
+f	dk	I	j	posYMinus
+f	dk	I	k	posZMinus
+f	dk	I	l	posXClip
+f	dk	I	m	posYClip
+f	dk	I	n	posZClip
+f	dk	Z	o	isInFrustum
+f	dk	[Z	p	skipRenderPass
+f	dk	I	q	posXPlus
+f	dk	I	r	posYPlus
+f	dk	I	s	posZPlus
+f	dk	F	t	rendererRadius
+f	dk	Z	u	needsUpdate
+f	dk	Leq;	v	rendererBoundingBox
+f	dk	I	w	chunkIndex
+f	dk	Z	x	isVisible
+f	dk	Z	y	isWaitingOnOcclusionQuery
+f	dk	I	z	glOcclusionQuery
+m	dl	(I)V	e_	burn
+m	dn	()V	a	updateEffects
+m	dn	(IIII)V	a	addBlockHitEffects
+m	dn	(IIIII)V	a	addBlockDestroyEffects
+m	dn	(Lfd;)V	a	clearEffects
+m	dn	(Lsn;F)V	a	renderParticles
+m	dn	(Lxw;)V	a	addEffect
+f	dn	Lfd;	a	worldObj
+m	dn	()Ljava/lang/String;	b	getStatistics
+m	dn	(Lsn;F)V	b	renderLitParticles
+f	dn	[Ljava/util/List;	b	fxLayers
+f	dn	Lji;	c	renderer
+f	dn	Ljava/util/Random;	d	rand
+m	do	(Ljava/lang/String;)Ljava/lang/String;	a	translateToLocal
+m	do	(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;	a	translateToLocalFormatted
+f	do	Lnh;	a	localizedName
+f	dq	Lbu;	a	toolMaterial
+f	dq	[Luu;	bk	blocksEffectiveAgainst
+f	dq	F	bl	efficiencyOnProperMaterial
+f	dq	I	bm	damageVsEntity
+m	dr	(DDDDDD)Z	a	isBoxInFrustum
+f	dr	[[F	a	frustum
+f	dr	[F	b	projectionMatrix
+f	dr	[F	c	modelviewMatrix
+f	dr	[F	d	clippingMatrix
+m	ds	(Lgs;DDD)V	a	renderName
+m	ds	(Lgs;DDDFF)V	a	renderPlayer
+m	ds	(Lgs;F)V	a	renderSpecials
+m	ds	(Lgs;FFF)V	a	func_22017_a
+m	ds	(Lgs;IF)Z	a	setArmorModel
+f	ds	Lfh;	a	modelBipedMain
+m	ds	()V	b	drawFirstPersonHand
+m	ds	(Lgs;DDD)V	b	func_22016_b
+m	ds	(Lgs;F)V	b	func_186_b
+f	ds	Lfh;	g	modelArmorChestplate
+f	ds	Lfh;	h	modelArmor
+f	ds	[Ljava/lang/String;	i	armorFilenamePrefix
+m	dt	()I	a	getRecipeSize
+m	dt	(Lmq;)Z	a	matches
+m	dt	()Liz;	b	getRecipeOutput
+m	dt	(Lmq;)Liz;	b	getCraftingResult
+m	du	()V	a	func_25088_a
+m	du	(F)V	a	draw
+f	du	Ljava/util/List;	a	particles
+f	du	LMinecraft;	b	mc
+m	dv	(II)V	a	drawButtonBackground
+m	dv	(Ldv;)Lnet/minecraft/client/Minecraft;	a	getMinecraft
+m	dv	(Ldv;III)V	a	drawItemSprite
+m	dv	(Ldv;IIII)V	a	drawSprite
+m	dv	(Ldv;IIIIII)V	a	drawGradientRect
+f	dv	Lda;	a	parentGui
+m	dv	(Ldv;)Lsj;	b	getFontRenderer1
+m	dv	(Ldv;IIIIII)V	b	drawGradientRect1
+m	dv	(III)V	c	drawItemSprite
+m	dv	(IIII)V	c	drawSprite
+m	dv	(Ldv;)Lxi;	c	getStatsFileWriter
+m	dv	(Ldv;)Lsj;	d	getFontRenderer2
+m	dv	(Ldv;)Lsj;	e	getFontRenderer3
+m	dv	(Ldv;)Lnet/minecraft/client/Minecraft;	f	getMinecraft1
+m	dv	(Ldv;)Lnet/minecraft/client/Minecraft;	g	getMinecraft2
+m	dv	(Ldv;)Lsj;	h	getFontRenderer4
+m	dv	(Ldv;)Lsj;	i	getFontRenderer5
+f	dv	Ljava/lang/String;	i	statsTitle
+m	dv	(Ldv;)Lsj;	j	getFontRenderer6
+f	dv	Lbb;	j	renderItem
+m	dv	()V	k	addHeaderButtons
+m	dv	(Ldv;)Lsj;	k	getFontRenderer7
+m	dv	(Ldv;)Lsj;	l	getFontRenderer8
+f	dv	Lsu;	l	slotGeneral
+m	dv	(Ldv;)Lsj;	m	getFontRenderer9
+f	dv	Lci;	m	slotItem
+m	dv	(Ldv;)Lsj;	n	getFontRenderer10
+f	dv	Lga;	n	slotBlock
+m	dv	(Ldv;)Lsj;	o	getFontRenderer11
+f	dv	Lxi;	o	statFileWriter
+f	dv	Llg;	p	selectedSlot
+m	dw	()V	a	updateCraftingResults
+m	dw	(I)Liz;	a	getStackInSlot
+m	dw	(II)V	a	updateProgressBar
+m	dw	(IIZLgs;)Liz;	a	slotClick
+m	dw	(ILiz;)V	a	putStackInSlot
+m	dw	(Lgp;)V	a	addSlot
+m	dw	(Lgs;)V	a	onCraftGuiClosed
+m	dw	(Lix;)S	a	getNextTransactionID
+m	dw	(Liz;IIZ)V	a	mergeItemStack
+m	dw	(Llw;)V	a	onCraftMatrixChanged
+m	dw	(S)V	a	func_20113_a
+m	dw	([Liz;)V	a	putStacksInSlots
+f	dw	S	a	transactionID
+m	dw	(I)Lgp;	b	getSlot
+m	dw	(Lgs;)Z	b	isUsableByPlayer
+m	dw	(S)V	b	func_20110_b
+f	dw	Ljava/util/Set;	b	playerList
+f	dw	Ljava/util/List;	d	inventoryItemStacks
+f	dw	Ljava/util/List;	e	slots
+f	dw	I	f	windowId
+f	dw	Ljava/util/List;	g	crafters
+f	dx	[Ldx;	a	mapColorArray
+f	dx	Ldx;	b	airColor
+f	dx	Ldx;	c	grassColor
+f	dx	Ldx;	d	sandColor
+f	dx	Ldx;	e	clothColor
+f	dx	Ldx;	f	tntColor
+f	dx	Ldx;	g	iceColor
+f	dx	Ldx;	h	ironColor
+f	dx	Ldx;	i	foliageColor
+f	dx	Ldx;	j	snowColor
+f	dx	Ldx;	k	clayColor
+f	dx	Ldx;	l	dirtColor
+f	dx	Ldx;	m	stoneColor
+f	dx	Ldx;	n	waterColor
+f	dx	Ldx;	o	woodColor
+f	dx	I	p	colorValue
+f	dx	I	q	colorIndex
+m	dy	(Lqv;DDDFF)V	a	func_158_a
+m	dy	(Lqv;FF)V	a	func_160_a
+m	dy	(Lqv;IIII)V	a	func_159_a
+f	dy	Ljava/util/Random;	a	rand
+f	e	Ljava/util/Random;	a	random
+m	e	(Lfd;III)Z	h	isThereANeighborChest
+f	eb	[Leb;	$VALUES	$VALUES
+f	eb	Leb;	a	Sky
+f	eb	Leb;	b	Block
+f	eb	I	c	defaultLightValue
+f	eb	[Leb;	d	allSkyBlocks
+m	eb	(Ljava/lang/String;)Leb;	valueOf	valueOf
+m	eb	()[Leb;	values	values
+m	ec	(Ldw;II)V	a	updateCraftingInventoryInfo
+m	ec	(Ldw;ILiz;)V	a	sendSlotContents
+m	ee	(I)I	d	getBlockFromDye
+m	ee	(I)I	e	getDyeFromBlock
+f	ef	I	a	xPosition
+f	ef	I	b	yPosition
+f	ef	I	c	zPosition
+f	ef	I	d	xSize
+f	ef	I	e	ySize
+f	ef	I	f	zSize
+f	ef	[B	g	chunk
+f	ef	I	h	chunkSize
+m	ei	()Lnu;	a	getNBTTagCompound
+m	ei	(I)V	a	setSpawnX
+m	ei	(III)V	a	setSpawn
+m	ei	(J)V	a	setWorldTime
+m	ei	(Ljava/lang/String;)V	a	setWorldName
+m	ei	(Ljava/util/List;)Lnu;	a	getNBTTagCompoundWithPlayer
+m	ei	(Lnu;)V	a	setPlayerNBTTagCompound
+m	ei	(Lnu;Lnu;)V	a	updateTagCompound
+m	ei	(Z)V	a	setThundering
+f	ei	J	a	randomSeed
+m	ei	()J	b	getRandomSeed
+m	ei	(I)V	b	setSpawnY
+m	ei	(J)V	b	setSizeOnDisk
+m	ei	(Z)V	b	setRaining
+f	ei	I	b	spawnX
+m	ei	()I	c	getSpawnX
+m	ei	(I)V	c	setSpawnZ
+f	ei	I	c	spawnY
+m	ei	()I	d	getSpawnY
+m	ei	(I)V	d	setSaveVersion
+f	ei	I	d	spawnZ
+m	ei	()I	e	getSpawnZ
+m	ei	(I)V	e	setThunderTime
+f	ei	J	e	worldTime
+m	ei	()J	f	getWorldTime
+m	ei	(I)V	f	setRainTime
+f	ei	J	f	lastTimePlayed
+m	ei	()J	g	getSizeOnDisk
+f	ei	J	g	sizeOnDisk
+m	ei	()Lnu;	h	getPlayerNBTTagCompound
+f	ei	Lnu;	h	playerTag
+m	ei	()I	i	getDimension
+f	ei	I	i	dimension
+m	ei	()Ljava/lang/String;	j	getWorldName
+f	ei	Ljava/lang/String;	j	levelName
+m	ei	()I	k	getSaveVersion
+f	ei	I	k	saveVersion
+m	ei	()J	l	getLastTimePlayed
+f	ei	Z	l	raining
+m	ei	()Z	m	getThundering
+f	ei	I	m	rainTime
+m	ei	()I	n	getThunderTime
+f	ei	Z	n	thundering
+m	ei	()Z	o	getRaining
+f	ei	I	o	thunderTime
+m	ei	()I	p	getRainTime
+f	ek	Ljava/awt/image/BufferedImage;	a	image
+f	ek	I	b	referenceCount
+f	ek	I	c	textureName
+f	ek	Z	d	textureSetupComplete
+f	ep	I	a	minDisplayColumn
+f	ep	I	b	minDisplayRow
+f	ep	I	c	maxDisplayColumn
+f	ep	I	d	maxDisplayRow
+f	ep	Ljava/util/List;	e	achievementList
+f	ep	Lny;	f	openInventory
+f	ep	Lny;	g	mineWood
+f	ep	Lny;	h	buildWorkBench
+f	ep	Lny;	i	buildPickaxe
+f	ep	Lny;	j	buildFurnace
+f	ep	Lny;	k	acquireIron
+f	ep	Lny;	l	buildHoe
+f	ep	Lny;	m	makeBread
+f	ep	Lny;	n	bakeCake
+f	ep	Lny;	o	buildBetterPickaxe
+f	ep	Lny;	p	cookFish
+f	ep	Lny;	q	onARail
+f	ep	Lny;	r	buildSword
+f	ep	Lny;	s	killEnemy
+f	ep	Lny;	t	killCow
+f	ep	Lny;	u	flyPig
+m	eq	()V	a	clearBoundingBoxes
+m	eq	(DDD)Leq;	a	addCoord
+m	eq	(DDDDDD)Leq;	a	getBoundingBox
+m	eq	(Lbt;)Z	a	isVecInside
+m	eq	(Lbt;Lbt;)Lvf;	a	calculateIntercept
+m	eq	(Leq;)Z	a	intersectsWith
+m	eq	(Leq;D)D	a	calculateXOffset
+f	eq	D	a	minX
+m	eq	()V	b	clearBoundingBoxPool
+m	eq	(DDD)Leq;	b	expand
+m	eq	(DDDDDD)Leq;	b	getBoundingBoxFromPool
+m	eq	(Lbt;)Z	b	isVecInYZ
+m	eq	(Leq;)V	b	setBB
+m	eq	(Leq;D)D	b	calculateYOffset
+f	eq	D	b	minY
+m	eq	()D	c	getAverageEdgeLength
+m	eq	(DDD)Leq;	c	getOffsetBoundingBox
+m	eq	(DDDDDD)Leq;	c	setBounds
+m	eq	(Lbt;)Z	c	isVecInXZ
+m	eq	(Leq;D)D	c	calculateZOffset
+f	eq	D	c	minZ
+m	eq	()Leq;	d	copy
+m	eq	(DDD)Leq;	d	offset
+m	eq	(Lbt;)Z	d	isVecInXY
+f	eq	D	d	maxX
+m	eq	(DDD)Leq;	e	contract
+f	eq	D	e	maxY
+f	eq	D	f	maxZ
+f	eq	Ljava/util/List;	g	boundingBoxes
+f	eq	I	h	numBoundingBoxesInUse
+m	er	(Ljava/util/Random;)Liz;	a	pickCheckLootItem
+m	er	(Ljava/util/Random;)Ljava/lang/String;	b	pickMobSpawner
+m	es	(Lxt;DDDFF)V	a	func_21008_a
+m	es	(Lxt;F)V	a	func_21005_a
+m	es	(Lxt;FFF)V	a	func_21007_a
+m	es	(Lxt;F)F	b	func_21006_b
+f	eu	I	a	healthMP
+f	ew	[[Llm;	c	chunkArray
+f	ex	Ljava/lang/String;	a	errorMessage
+f	ex	Ljava/lang/String;	i	errorDetail
+m	ey	()Ley;	a	smelting
+m	ey	(I)Liz;	a	getSmeltingResult
+m	ey	(ILiz;)V	a	addSmelting
+f	ey	Ley;	a	smeltingBase
+m	ey	()Ljava/util/Map;	b	getSmeltingList
+f	ey	Ljava/util/Map;	b	smeltingList
+f	ez	[Lps;	a	boatSides
+f	fc	Z	a	blockType
+f	fd	Z	B	isClientSide
+f	fd	Ljava/util/ArrayList;	K	collidingBoundingBoxes
+f	fd	Ljava/util/Set;	P	positionsToUpdate
+m	fd	(DDDD)Lgs;	a	getClosestPlayer
+m	fd	(DDDLjava/lang/String;FF)V	a	playSoundEffect
+m	fd	(IIIIII)Z	a	areBlocksLoaded
+m	fd	(IIIIII[B)V	a	setChunkData
+m	fd	(IIIIZI)Z	a	canBlockBePlacedAt
+m	fd	(IIIZ)I	a	getBlockLightValue_do
+m	fd	(J)V	a	setWorldTime
+m	fd	(Lbr;)V	a	setSpawnPoint
+m	fd	(Lbt;Leq;)F	a	getSeenPercent
+m	fd	(Leb;III)I	a	getSavedLightValue
+m	fd	(Leq;)Z	a	checkIfAABBIsClear
+m	fd	(Leq;Lln;Lsn;)Z	a	handleMaterialAcceleration
+m	fd	(Lgs;)V	a	spawnPlayerWithLoadedChunks
+m	fd	(Ljava/lang/Class;Leq;)Ljava/util/List;	a	getEntitiesWithinAABB
+m	fd	(Ljava/lang/String;)Lgs;	a	getPlayerEntityByName
+m	fd	(Lsn;)Z	a	addWeatherEffect
+m	fd	(Lsn;D)Lgs;	a	getClosestPlayerToEntity
+m	fd	(Lsn;DDDF)Lqx;	a	createExplosion
+m	fd	(Lsn;IIIF)Ldh;	a	getEntityPathToXYZ
+m	fd	(Lsn;Leq;)Ljava/util/List;	a	getCubes
+m	fd	(Lsn;Ljava/lang/String;FF)V	a	playSoundAtEntity
+m	fd	(Lsn;Lsn;F)Ldh;	a	getPathToEntity
+m	fd	(Lsn;Z)V	a	updateEntityWithOptionalForce
+m	fd	(Lyb;)V	a	saveWorldIndirectly
+m	fd	(ZLyb;)V	a	saveWorld
+f	fd	Z	a	scheduledUpdatesAreImmediate
+m	fd	()Lcl;	b	getChunkProvider
+m	fd	(F)F	b	getCelestialAngle
+m	fd	(II)Llm;	b	getChunkFromBlockCoords
+m	fd	(IIIII)Z	b	setBlockAndMetadataWithNotify
+m	fd	(IIIIII)V	b	markBlocksDirty
+m	fd	(Leb;IIII)V	b	setLightValue
+m	fd	(Leq;)Z	b	getIsAnyLiquid
+m	fd	(Leq;Lln;)Z	b	isAABBInMaterial
+m	fd	(Ljava/lang/Class;)I	b	countEntities
+m	fd	(Ljava/lang/String;)I	b	getUniqueDataId
+m	fd	(Lsn;)Z	b	entityJoinedWorld
+m	fd	(Lsn;Leq;)Ljava/util/List;	b	getEntitiesWithinAABBExcludingEntity
+m	fd	()V	c	getInitialSpawnLocation
+m	fd	(II)Llm;	c	getChunkFromChunkCoords
+m	fd	(Leq;)Z	c	isBoundingBoxBurning
+m	fd	(Lsn;)V	c	obtainEntitySkin
+m	fd	(II)I	d	getHeightValue
+m	fd	(III)Z	d	isAirBlock
+m	fd	(IIII)V	d	setBlockMetadataWithNotify
+m	fd	(Lsn;)V	d	releaseEntitySkin
+m	fd	(F)F	e	getStarBrightness
+m	fd	(II)I	e	findTopSolidBlock
+m	fd	(Lsn;)V	e	setEntityDead
+f	fd	Ljava/util/List;	e	weatherEffects
+m	fd	()Z	f	isDaytime
+m	fd	(IIII)Z	f	setBlockWithNotify
+m	fd	(Lsn;)V	f	updateEntity
+m	fd	()V	g	updateEntities
+m	fd	(IIII)V	g	notifyBlockChange
+m	fd	(Lsn;)V	g	joinEntityInSurroundings
+m	fd	(IIII)V	h	markBlocksDirtyVertical
+m	fd	(III)Z	i	isBlockLoaded
+m	fd	(IIII)V	i	notifyBlocksOfNeighborChange
+m	fd	()Z	j	updatingLighting
+m	fd	(III)V	j	markBlockNeedsUpdate
+m	fd	()V	l	tick
+m	fd	(III)Z	l	canBlockSeeTheSky
+m	fd	(III)I	m	getFullBlockLightValue
+m	fd	()V	n	updateBlocksAndPlayCaveSounds
+m	fd	(III)I	n	getBlockLightValue
+m	fd	()Ljava/util/List;	o	getLoadedEntityList
+m	fd	(III)Z	o	canExistingBlockSeeTheSky
+m	fd	()V	q	sendQuittingDisconnectingPacket
+m	fd	(III)V	q	randomDisplayUpdates
+m	fd	()V	r	checkSessionLock
+m	fd	(III)Z	r	isBlockGettingPowered
+f	fd	Ljava/util/Random;	r	rand
+m	fd	()J	s	getRandomSeed
+f	fd	Z	s	isNewWorld
+m	fd	()J	t	getWorldTime
+m	fd	(III)Z	t	canBlockBeRainedOn
+m	fd	()Lbr;	u	getSpawnPoint
+m	fd	()V	v	updateEntityList
+f	fd	Lcl;	v	chunkProvider
+f	fd	Z	y	findingSpawnPoint
+m	fd	()V	z	wakeUpAllPlayers
+m	fe	(Lfz;DDDFF)V	a	func_157_a
+f	fe	Lko;	a	modelBoat
+m	fh	(F)V	a	renderEars
+f	fh	Lps;	a	bipedHead
+m	fh	(F)V	b	renderCloak
+f	fh	Lps;	b	bipedHeadwear
+f	fh	Lps;	c	bipedBody
+f	fh	Lps;	d	bipedRightArm
+f	fh	Lps;	e	bipedLeftArm
+f	fh	Lps;	f	bipedRightLeg
+f	fh	Lps;	g	bipedLeftLeg
+f	fh	Lps;	h	bipedEars
+f	fh	Lps;	i	bipedCloak
+f	fh	Z	l	isSneak
+m	fj	(Lnl;Ljava/lang/String;)Ljava/lang/String;	a	generateUnusedFolderName
+f	fj	Lda;	a	parentGuiScreen
+f	fj	Lro;	i	textboxWorldName
+f	fj	Lro;	j	textboxSeed
+m	fj	()V	k	calcSaveDirName
+f	fj	Ljava/lang/String;	l	folderName
+f	fj	Z	m	createClicked
+f	fl	I	a	minableBlockId
+f	fl	I	b	numberOfBlocks
+m	fm	()Ljava/io/File;	a	getSaveDirectory
+f	fm	Ljava/util/logging/Logger;	a	logger
+f	fm	Ljava/io/File;	b	saveDirectory
+f	fm	Ljava/io/File;	c	playersDirectory
+f	fm	J	e	now
+m	fo	(Lfd;III)V	b_	func_28038_b_
+m	fo	(Lfd;IIII)V	f	ejectRecord
+m	fp	()Ljava/lang/String;	a	getAllowedCharacters
+f	fp	Ljava/lang/String;	a	allowedCharacters
+f	fp	[C	b	allowedCharactersArray
+f	fq	[I	a	enumOptionsMappingHelperArray
+m	ft	(Lft;)Lnet/minecraft/client/Minecraft;	a	getMinecraft
+f	ft	Lda;	a	guiScreen
+m	ft	(Lft;)Lnet/minecraft/client/Minecraft;	b	getMinecraft1
+m	ft	(Lft;)Lnet/minecraft/client/Minecraft;	c	getMinecraft2
+m	ft	(Lft;)Lnet/minecraft/client/Minecraft;	d	getMinecraft3
+m	ft	(Lft;)Lnet/minecraft/client/Minecraft;	e	getMinecraft4
+m	ft	(Lft;)Lnet/minecraft/client/Minecraft;	f	getMinecraft5
+m	ft	(Lft;)Lnet/minecraft/client/Minecraft;	g	getMinecraft6
+m	ft	(Lft;)Lnet/minecraft/client/Minecraft;	h	getMinecraft7
+m	ft	(Lft;)Lnet/minecraft/client/Minecraft;	i	getMinecraft8
+f	ft	I	i	refreshTimer
+m	ft	(Lft;)Lsj;	j	getFontRenderer
+f	ft	Ljava/lang/String;	j	fileLocation
+m	ft	(Lft;)Lsj;	k	getFontRenderer1
+m	ft	(Lft;)Lsj;	l	getFontRenderer2
+f	ft	Lde;	l	guiTexturePackSlot
+f	fu	Ljava/util/Random;	a	rand
+f	fu	F	i	updateCounter
+f	fu	Ljava/lang/String;	j	splashText
+f	fu	Lke;	l	multiplayerButton
+f	fv	Ljava/util/Random;	b	rand
+m	fw	(III)Ld;	a	openPoint
+m	fw	(Ld;Ld;)Ldh;	a	createEntityPath
+m	fw	(Lsn;DDDF)Ldh;	a	createEntityPathTo
+m	fw	(Lsn;IIIF)Ldh;	a	createEntityPathTo
+m	fw	(Lsn;IIILd;)I	a	getVerticalOffset
+m	fw	(Lsn;IIILd;I)Ld;	a	getSafePoint
+m	fw	(Lsn;Ld;Ld;Ld;F)Ldh;	a	addToPath
+m	fw	(Lsn;Lsn;F)Ldh;	a	createEntityPathTo
+f	fw	Lxp;	a	worldMap
+m	fw	(Lsn;Ld;Ld;Ld;F)I	b	findPathOptions
+f	fw	Llf;	b	path
+f	fw	Ljx;	c	pointMap
+f	fw	[Ld;	d	pathOptions
+f	fy	Ljava/awt/image/BufferedImage;	a	logo
+f	fz	I	a	boatCurrentDamage
+f	fz	I	b	boatTimeSinceHit
+f	fz	I	c	boatRockDirection
+f	ga	Ldv;	a	theStats
+f	gc	Ljava/lang/String;	a	message
+f	gc	I	i	updateCounter
+f	gc	Ljava/lang/String;	j	allowedCharacters
+f	ge	Ljava/util/List;	b	textureNames
+f	gg	Lnb;	a	netHandler
+f	gg	I	i	updateCounter
+m	gh	()V	k	wakeFromSleep
+f	gj	I	a	entityId
+f	gj	I	b	motionX
+f	gj	I	c	motionY
+f	gj	I	d	motionZ
+f	gk	Z	a	fallInstantly
+m	gk	(Lfd;III)Z	c_	canFallBelow
+m	gk	(Lfd;III)V	h	tryToFall
+f	gm	Lgm;	A	axeDiamond
+f	gm	Lgm;	B	stick
+f	gm	Lgm;	C	bowlEmpty
+f	gm	Lgm;	D	bowlSoup
+f	gm	Lgm;	E	swordGold
+f	gm	Lgm;	F	shovelGold
+f	gm	Lgm;	G	pickaxeGold
+f	gm	Lgm;	H	axeGold
+f	gm	Lgm;	I	silk
+f	gm	Lgm;	J	feather
+f	gm	Lgm;	K	gunpowder
+f	gm	Lgm;	L	hoeWood
+f	gm	Lgm;	M	hoeStone
+f	gm	Lgm;	N	hoeSteel
+f	gm	Lgm;	O	hoeDiamond
+f	gm	Lgm;	P	hoeGold
+f	gm	Lgm;	Q	seeds
+f	gm	Lgm;	R	wheat
+f	gm	Lgm;	S	bread
+f	gm	Lgm;	T	helmetLeather
+f	gm	Lgm;	U	plateLeather
+f	gm	Lgm;	V	legsLeather
+f	gm	Lgm;	W	bootsLeather
+f	gm	Lgm;	X	helmetChain
+f	gm	Lgm;	Y	plateChain
+f	gm	Lgm;	Z	legsChain
+m	gm	()Ljava/lang/String;	a	getItemName
+m	gm	(I)I	a	getIconFromDamage
+m	gm	(II)Lgm;	a	setIconCoord
+m	gm	(Lgm;)Lgm;	a	setContainerItem
+m	gm	(Liz;)Ljava/lang/String;	a	getItemNameIS
+m	gm	(Liz;IIIILls;)Z	a	onBlockDestroyed
+m	gm	(Liz;Lfd;Lgs;)Liz;	a	onItemRightClick
+m	gm	(Liz;Lfd;Lsn;IZ)V	a	onUpdate
+m	gm	(Liz;Lgs;Lfd;IIII)Z	a	onItemUse
+m	gm	(Liz;Lls;)V	a	saddleEntity
+m	gm	(Liz;Lls;Lls;)Z	a	hitEntity
+m	gm	(Liz;Luu;)F	a	getStrVsBlock
+m	gm	(Ljava/lang/String;)Lgm;	a	setItemName
+m	gm	(Lsn;)I	a	getDamageVsEntity
+m	gm	(Luu;)Z	a	canHarvestBlock
+m	gm	(Z)Lgm;	a	setHasSubtypes
+f	gm	I	a	maxDamage
+f	gm	Lgm;	aA	redstone
+f	gm	Lgm;	aB	snowball
+f	gm	Lgm;	aC	boat
+f	gm	Lgm;	aD	leather
+f	gm	Lgm;	aE	bucketMilk
+f	gm	Lgm;	aF	brick
+f	gm	Lgm;	aG	clay
+f	gm	Lgm;	aH	reed
+f	gm	Lgm;	aI	paper
+f	gm	Lgm;	aJ	book
+f	gm	Lgm;	aK	slimeBall
+f	gm	Lgm;	aL	minecartCrate
+f	gm	Lgm;	aM	minecartPowered
+f	gm	Lgm;	aN	egg
+f	gm	Lgm;	aO	compass
+f	gm	Lgm;	aP	fishingRod
+f	gm	Lgm;	aQ	pocketSundial
+f	gm	Lgm;	aR	lightStoneDust
+f	gm	Lgm;	aS	fishRaw
+f	gm	Lgm;	aT	fishCooked
+f	gm	Lgm;	aU	dyePowder
+f	gm	Lgm;	aV	bone
+f	gm	Lgm;	aW	sugar
+f	gm	Lgm;	aX	cake
+f	gm	Lgm;	aY	bed
+f	gm	Lgm;	aZ	redstoneRepeater
+f	gm	Lgm;	aa	bootsChain
+f	gm	Lgm;	ab	helmetSteel
+f	gm	Lgm;	ac	plateSteel
+f	gm	Lgm;	ad	legsSteel
+f	gm	Lgm;	ae	bootsSteel
+f	gm	Lgm;	af	helmetDiamond
+f	gm	Lgm;	ag	plateDiamond
+f	gm	Lgm;	ah	legsDiamond
+f	gm	Lgm;	ai	bootsDiamond
+f	gm	Lgm;	aj	helmetGold
+f	gm	Lgm;	ak	plateGold
+f	gm	Lgm;	al	legsGold
+f	gm	Lgm;	am	bootsGold
+f	gm	Lgm;	an	flint
+f	gm	Lgm;	ao	porkRaw
+f	gm	Lgm;	ap	porkCooked
+f	gm	Lgm;	aq	painting
+f	gm	Lgm;	ar	appleGold
+f	gm	Lgm;	as	sign
+f	gm	Lgm;	at	doorWood
+f	gm	Lgm;	au	bucketEmpty
+f	gm	Lgm;	av	bucketWater
+f	gm	Lgm;	aw	bucketLava
+f	gm	Lgm;	ax	minecartEmpty
+f	gm	Lgm;	ay	saddle
+f	gm	Lgm;	az	doorSteel
+m	gm	()Z	b	isFull3D
+m	gm	(I)I	b	getPlacedBlockMetadata
+m	gm	(Liz;)I	b	getIconIndex
+m	gm	(Liz;Lfd;Lgs;)V	b	onCreated
+f	gm	Ljava/util/Random;	b	itemRand
+f	gm	Lgm;	ba	cookie
+f	gm	Lwr;	bb	mapItem
+f	gm	Lbl;	bc	shears
+f	gm	Lgm;	bd	record13
+f	gm	Lgm;	be	recordCat
+f	gm	I	bf	shiftedIndex
+f	gm	I	bg	maxStackSize
+f	gm	I	bh	iconIndex
+f	gm	Z	bi	bFull3D
+f	gm	Z	bj	hasSubtypes
+f	gm	Lgm;	bk	containerItem
+f	gm	Ljava/lang/String;	bl	itemName
+m	gm	()Z	c	shouldRotateAroundWhenRendering
+m	gm	(I)Lgm;	c	setIconIndex
+f	gm	[Lgm;	c	itemsList
+m	gm	()I	d	getItemStackLimit
+m	gm	(I)Lgm;	d	setMaxStackSize
+f	gm	Lgm;	d	shovelSteel
+m	gm	()Z	e	getHasSubtypes
+m	gm	(I)Lgm;	e	setMaxDamage
+f	gm	Lgm;	e	pickaxeSteel
+m	gm	()I	f	getMaxDamage
+m	gm	(I)I	f	getColorFromDamage
+f	gm	Lgm;	f	axeSteel
+m	gm	()Z	g	isDamagable
+f	gm	Lgm;	g	flintAndSteel
+m	gm	()Lgm;	h	setFull3D
+f	gm	Lgm;	h	appleRed
+m	gm	()Lgm;	i	getContainerItem
+f	gm	Lgm;	i	bow
+m	gm	()Z	j	hasContainerItem
+f	gm	Lgm;	j	arrow
+m	gm	()Ljava/lang/String;	k	getStatName
+f	gm	Lgm;	k	coal
+f	gm	Lgm;	l	diamond
+f	gm	Lgm;	m	ingotIron
+f	gm	Lgm;	n	ingotGold
+f	gm	Lgm;	o	swordSteel
+f	gm	Lgm;	p	swordWood
+f	gm	Lgm;	q	shovelWood
+f	gm	Lgm;	r	pickaxeWood
+f	gm	Lgm;	s	axeWood
+f	gm	Lgm;	t	swordStone
+f	gm	Lgm;	u	shovelStone
+f	gm	Lgm;	v	pickaxeStone
+f	gm	Lgm;	w	axeStone
+f	gm	Lgm;	x	swordDiamond
+f	gm	Lgm;	y	shovelDiamond
+f	gm	Lgm;	z	pickaxeDiamond
+m	gn	(Lju;DDDFF)V	a	doRenderFallingSand
+f	gn	Lcv;	a	field_197_d
+m	gp	()Liz;	a	getStack
+m	gp	(I)Liz;	a	decrStackSize
+m	gp	(Liz;)V	a	onPickupFromSlot
+f	gp	I	a	slotNumber
+m	gp	()Z	b	getHasStack
+m	gp	(Liz;)Z	b	isItemValid
+f	gp	I	b	xDisplayPosition
+m	gp	()V	c	onSlotChanged
+m	gp	(Liz;)V	c	putStack
+f	gp	I	c	yDisplayPosition
+m	gp	()I	d	getSlotStackLimit
+f	gp	I	d	slotIndex
+m	gp	()I	e	getBackgroundIconIndex
+f	gp	Llw;	e	inventory
+f	gr	Ljava/lang/String;	b	username
+f	gr	Ljava/lang/String;	c	sessionId
+f	gs	Z	A	inPortal
+f	gs	F	B	timeInPortal
+m	gs	()I	C	getScore
+f	gs	F	C	prevTimeInPortal
+m	gs	()V	D	dropCurrentItem
+m	gs	()Liz;	G	lb$getCurrentEquippedItem
+m	gs	()V	H	destroyCurrentEquippedItem
+m	gs	()V	J	swingItem
+m	gs	()F	M	getBedOrientationInDegrees
+m	gs	()Z	O	isPlayerFullyAsleep
+m	gs	(Lhl;)V	a	joinEntityItemWithWorld
+m	gs	(Liz;)V	a	dropPlayerItem
+m	gs	(Lls;Z)V	a	alertWolves
+m	gs	(Luu;)F	a	getCurrentPlayerStrVsBlock
+m	gs	(Lvr;)V	a	triggerAchievement
+m	gs	(Lvr;I)V	a	addStat
+m	gs	(ZZZ)V	a	wakeUpPlayer
+f	gs	I	a	sleepTimer
+m	gs	()Z	am	isInBed
+m	gs	(III)Lcw;	b	lb$sleepLegacy
+m	gs	(Lsn;I)V	b	onItemPickup
+m	gs	(Luu;)Z	b	canHarvestBlock
+m	gs	(Lsn;)V	c	useCurrentItemOnEntity
+f	gs	Lix;	c	inventory
+m	gs	(Lsn;)V	d	attackTargetEntityWithCurrentItem
+f	gs	I	g	score
+m	gs	(DDD)V	i	addMovementStat
+m	gs	(DDD)V	j	addMountedMovementStat
+m	gs	(Lsn;)V	j	collideWithPlayer
+f	gs	Z	j	isSwinging
+f	gs	I	k	swingProgressInt
+f	gs	Ljava/lang/String;	l	username
+f	gs	I	m	dimension
+m	gs	()V	p_	respawnPlayer
+m	gs	()V	r	closeScreen
+f	gs	Z	u	sleeping
+f	gs	I	z	timeUntilPortal
+m	gt	(Ljava/lang/String;)Ljava/lang/String;	a	formatString
+m	gv	(Lko;)V	a	setRenderPassModel
+m	gv	(Lls;)F	a	getDeathMaxRotation
+m	gv	(Lls;DDD)V	a	passSpecialRender
+m	gv	(Lls;DDDFF)V	a	doRenderLiving
+m	gv	(Lls;F)V	a	preRenderCallback
+m	gv	(Lls;FF)I	a	getColorMultiplier
+m	gv	(Lls;FFF)V	a	rotateCorpse
+m	gv	(Lls;IF)Z	a	shouldRenderPass
+m	gv	(Lls;Ljava/lang/String;DDDI)V	a	renderLivingLabel
+m	gv	(Lls;DDD)V	b	func_22012_b
+m	gv	(Lls;F)V	b	renderEquippedItems
+m	gv	(Lls;IF)Z	b	func_27005_b
+m	gv	(Lls;F)F	c	func_170_d
+m	gv	(Lls;F)F	d	func_167_c
+f	gv	Lko;	e	mainModel
+f	gv	Lko;	f	renderPassModel
+f	gx	I	a	xPosition
+f	gx	I	b	yPosition
+f	gx	I	c	zPosition
+f	gx	I	d	direction
+f	gx	Liz;	e	itemStack
+m	h	()V	a	clearHeadTexture
+f	h	I	a	headTexture
+m	h	(I)V	a_	setHeadTexture
+m	h	(I)I	c	getDirectionMeta
+m	ha	(Lhk;)V	a	addRecipes
+f	ha	[[Ljava/lang/String;	a	recipePatterns
+f	ha	[[Ljava/lang/Object;	b	recipeItems
+m	hc	()V	a	saveAllData
+m	hc	(Lhm;)V	a	saveData
+m	hc	(Ljava/lang/Class;Ljava/lang/String;)Lhm;	a	loadData
+m	hc	(Ljava/lang/String;)I	a	getUniqueDataId
+m	hc	(Ljava/lang/String;Lhm;)V	a	setData
+m	hc	()V	b	loadIdCounts
+f	hc	Ljava/util/Map;	b	loadedDataMap
+f	hc	Ljava/util/List;	c	loadedDataList
+f	hc	Ljava/util/Map;	d	idCounts
+m	he	(Lfd;IIILjava/util/Random;)V	c	growTree
+f	hg	J	a	time
+f	hh	Lps;	a	udders
+f	hh	Lps;	b	horn1
+f	hh	Lps;	c	horn2
+m	hj	(Ljava/io/File;II)Ljava/lang/String;	a	saveScreenshot
+f	hj	Ljava/text/DateFormat;	a	dateFormat
+f	hj	Ljava/nio/ByteBuffer;	b	buffer
+f	hj	[B	c	pixelData
+f	hj	[I	d	imageData
+m	hk	()Lhk;	a	getInstance
+m	hk	(Liz;[Ljava/lang/Object;)V	a	addRecipe
+m	hk	(Lmq;)Liz;	a	findMatchingRecipe
+f	hk	Lhk;	a	instance
+m	hk	()Ljava/util/List;	b	getRecipeList
+m	hk	(Liz;[Ljava/lang/Object;)V	b	addShapelessRecipe
+f	hk	Ljava/util/List;	b	recipes
+f	hl	Liz;	a	item
+f	hl	I	b	age
+f	hl	I	f	health
+m	hm	()V	a	markDirty
+m	hm	(Lnu;)V	a	readFromNBT
+m	hm	(Z)V	a	setDirty
+m	hm	()Z	b	isDirty
+m	hm	(Lnu;)V	b	writeToNBT
+f	hm	Z	b	dirty
+f	ho	I	a	id
+f	hp	Llw;	l	upperChestInventory
+f	hp	Llw;	m	lowerChestInventory
+f	hp	I	n	inventoryRows
+f	hq	I	a	windowId
+f	hq	I	b	itemSlot
+f	hq	Liz;	c	myItemStack
+m	hr	()Lbh;	a	getRandomSound
+m	hr	(Ljava/lang/String;)Lbh;	a	getRandomSoundFromSoundPool
+m	hr	(Ljava/lang/String;Ljava/io/File;)Lbh;	a	addSound
+f	hr	I	a	numberOfSoundPoolEntries
+f	hr	Ljava/util/Random;	c	rand
+f	hr	Ljava/util/Map;	d	nameToSoundPoolEntriesMapping
+f	hr	Ljava/util/List;	e	allSoundPoolEntries
+f	hs	I	g	portalTickCounter
+f	hs	[[B	h	portalTextureData
+f	ht	[Lht;	$VALUES	$VALUES
+m	ht	()Z	a	getEnumFloat
+m	ht	(I)Lht;	a	getEnumOptions
+f	ht	Lht;	a	MUSIC
+m	ht	()Z	b	getEnumBoolean
+f	ht	Lht;	b	SOUND
+m	ht	()I	c	returnEnumOrdinal
+f	ht	Lht;	c	INVERT_MOUSE
+m	ht	()Ljava/lang/String;	d	getEnumString
+f	ht	Lht;	d	SENSITIVITY
+f	ht	Lht;	e	RENDER_DISTANCE
+f	ht	Lht;	f	VIEW_BOBBING
+f	ht	Lht;	g	ANAGLYPH
+f	ht	Lht;	h	ADVANCED_OPENGL
+f	ht	Lht;	i	FRAMERATE_LIMIT
+f	ht	Lht;	j	DIFFICULTY
+f	ht	Lht;	k	GRAPHICS
+f	ht	Lht;	l	AMBIENT_OCCLUSION
+f	ht	Lht;	m	GUI_SCALE
+f	ht	Z	n	enumFloat
+f	ht	Z	o	enumBoolean
+f	ht	Ljava/lang/String;	p	enumString
+m	ht	(Ljava/lang/String;)Lht;	valueOf	valueOf
+m	ht	()[Lht;	values	values
+f	hu	Lln;	a	doorMaterial
+m	hw	([I)V	a	setWaterBiomeColorizer
+f	hw	[I	a	waterBuffer
+m	hz	()V	close	close
+m	i	(Ljava/lang/String;)Ljava/io/InputStream;	a	getResourceAsStream
+f	i	Ljava/lang/String;	a	texturePackFileName
+m	i	()V	b	closeTexturePackFile
+f	i	Ljava/lang/String;	b	firstDescriptionLine
+m	i	(Lnet/minecraft/client/Minecraft;)V	c	bindThumbnailTexture
+f	i	Ljava/lang/String;	c	secondDescriptionLine
+m	ia	(DD)I	a	getGrassColor
+m	ia	([I)V	a	setGrassBiomeColorizer
+f	ia	[I	a	grassBuffer
+m	ib	(FF)Lib;	a	setTexturePosition
+f	ib	Lbt;	a	vector3D
+f	ib	F	b	texturePositionX
+f	ib	F	c	texturePositionY
+m	id	(F)V	a	drawGuiContainerBackgroundLayer
+m	id	(II)Lgp;	a	getSlotAtPosition
+m	id	(Lgp;)V	a	drawSlotInventory
+m	id	(Lgp;II)Z	a	getIsMouseOverSlot
+f	id	I	a	xSize
+f	id	I	i	ySize
+f	id	Ldw;	j	inventorySlots
+m	id	()V	k	drawGuiContainerForegroundLayer
+f	id	Lbb;	l	itemRenderer
+f	ig	D	a	xPosition
+f	ig	D	b	yPosition
+f	ig	D	c	zPosition
+f	ig	D	d	stance
+f	ig	F	e	yaw
+f	ig	F	f	pitch
+f	ig	Z	g	onGround
+f	ig	Z	h	moving
+f	ig	Z	i	rotating
+f	ih	Lfd;	c	worldObj
+f	ih	[I	d	basePos
+f	ih	I	f	height
+m	ij	()B	a	getType
+m	ij	(B)Lij;	a	createTagOfType
+m	ij	()Ljava/lang/String;	b	getKey
+m	ij	(B)Ljava/lang/String;	b	getTagName
+m	ik	(Li;)Z	a	setTexturePack
+m	ik	()Ljava/util/List;	b	availableTexturePacks
+f	ik	Ljava/util/List;	b	availableTexturePacks
+f	ik	Li;	c	defaultTexturePack
+f	ik	LMinecraft;	e	mc
+f	ik	Ljava/io/File;	f	texturePackDir
+f	il	Lps;	a	head
+f	il	Lps;	c	body
+f	il	Lps;	d	leg1
+f	il	Lps;	e	leg2
+f	il	Lps;	f	leg3
+f	il	Lps;	g	leg4
+m	in	(D)F	a	sqrt
+m	in	(DD)D	a	abs_max
+m	in	(F)F	a	sin
+m	in	(II)I	a	bucketInt
+m	in	(Ljava/lang/String;)Z	a	stringNullOrLengthZero
+f	in	[F	a	SIN_TABLE
+m	in	(F)F	b	cos
+m	in	(F)F	c	sqrt_float
+m	in	(F)I	d	floor_float
+m	in	(F)F	e	abs
+m	io	()Ljava/io/InputStream;	openInputStream	openInputStream
+m	ip	(Lww;DDDFF)V	a	renderChicken
+m	ip	(Lww;F)F	a	getWingRotation
+f	iq	[Liq;	$VALUES	$VALUES
+f	iq	Ljava/lang/String;	A	title
+f	iq	I	B	sizeX
+f	iq	I	C	sizeY
+f	iq	I	D	offsetX
+f	iq	I	E	offsetY
+f	iq	Liq;	a	Kebab
+f	iq	Liq;	b	Aztec
+f	iq	Liq;	c	Alban
+f	iq	Liq;	d	Aztec2
+f	iq	Liq;	e	Bomb
+f	iq	Liq;	f	Plant
+f	iq	Liq;	g	Wasteland
+f	iq	Liq;	h	Pool
+f	iq	Liq;	i	Courbet
+f	iq	Liq;	j	Sea
+f	iq	Liq;	k	Sunset
+f	iq	Liq;	l	Creebet
+f	iq	Liq;	m	Wanderer
+f	iq	Liq;	n	Graham
+f	iq	Liq;	o	Match
+f	iq	Liq;	p	Bust
+f	iq	Liq;	q	Stage
+f	iq	Liq;	r	Void
+f	iq	Liq;	s	SkullAndRoses
+f	iq	Liq;	t	Fighters
+f	iq	Liq;	u	Pointer
+f	iq	Liq;	v	Pigscene
+m	iq	(Ljava/lang/String;)Liq;	valueOf	valueOf
+m	iq	()[Liq;	values	values
+f	iq	Liq;	w	BurningSkull
+f	iq	Liq;	x	Skeleton
+f	iq	Liq;	y	DonkeyKong
+f	iq	I	z	maxArtTitleLength
+f	is	I	a	recipeOutputItemID
+f	is	I	b	recipeWidth
+f	is	I	c	recipeHeight
+f	is	[Liz;	d	recipeItems
+f	is	Liz;	e	recipeOutput
+f	it	Lmq;	a	craftMatrix
+f	it	Llw;	b	craftResult
+f	it	Lfd;	c	worldObj
+f	it	I	h	posX
+f	it	I	i	posY
+f	it	I	j	posZ
+m	iv	(I)Ljava/lang/String;	a	func_27263_a
+m	iv	(Ltw;II)V	a	func_27267_a
+m	iv	(Ltw;IIZ)V	a	func_27265_a
+m	iv	(I)Ltw;	b	func_27264_b
+f	iv	I	b	field_27268_b
+m	iv	(I)V	c	func_27266_c
+f	iv	Ljava/util/List;	c	field_27273_c
+f	iv	Ljava/util/Comparator;	d	field_27272_d
+f	iv	I	e	field_27271_e
+f	iv	I	f	field_27270_f
+f	iv	Ldv;	g	statsGui
+f	iw	I	a	windowId
+f	iw	I	b	inventoryType
+f	iw	Ljava/lang/String;	c	windowTitle
+f	iw	I	d	slotsCount
+m	ix	(IZ)V	a	setCurrentItem
+m	ix	(Liz;)Z	a	addItemStackToInventory
+m	ix	(Lsn;)I	a	getDamageVsEntity
+m	ix	(Lsp;)Lsp;	a	writeToNBT
+m	ix	(Luu;)F	a	getStrVsBlock
+f	ix	[Liz;	a	mainInventory
+m	ix	()Liz;	b	getCurrentItem
+m	ix	(I)V	b	changeCurrentItem
+m	ix	(Liz;)V	b	setItemStack
+m	ix	(Lsp;)V	b	readFromNBT
+m	ix	(Luu;)Z	b	canHarvestBlock
+f	ix	[Liz;	b	armorInventory
+m	ix	(I)Z	c	consumeInventoryItem
+m	ix	(Liz;)Z	c	hasItemStack
+f	ix	I	c	currentItem
+m	ix	(I)Liz;	d	armorItemInSlot
+m	ix	(Liz;)I	d	storeItemStack
+f	ix	Lgs;	d	player
+m	ix	()V	e	decrementAnimations
+m	ix	(I)V	e	damageArmor
+m	ix	(Liz;)I	e	storePartialItemStack
+f	ix	Z	e	inventoryChanged
+m	ix	()I	f	getTotalArmorValue
+m	ix	(I)I	f	getInventorySlotContainItem
+f	ix	Liz;	f	itemStack
+m	ix	()V	g	dropAllItems
+m	ix	()Liz;	i	getItemStack
+m	ix	()I	j	getFirstEmptyStack
+m	iz	()Lgm;	a	getItem
+m	iz	(I)Liz;	a	splitStack
+m	iz	(IIIILgs;)V	a	onDestroyBlock
+m	iz	(ILsn;)V	a	damageItem
+m	iz	(Lfd;Lgs;)Liz;	a	useItemRightClick
+m	iz	(Lfd;Lsn;IZ)V	a	updateAnimation
+m	iz	(Lgs;)V	a	onItemDestroyedByUse
+m	iz	(Lgs;Lfd;IIII)Z	a	useItem
+m	iz	(Liz;)Z	a	isItemEqual
+m	iz	(Liz;Liz;)Z	a	areItemStacksEqual
+m	iz	(Lls;)V	a	useItemOnEntity
+m	iz	(Lls;Lgs;)V	a	hitEntity
+m	iz	(Lnu;)Lnu;	a	writeToNBT
+m	iz	(Lsn;)I	a	getDamageVsEntity
+m	iz	(Luu;)F	a	getStrVsBlock
+f	iz	I	a	stackSize
+m	iz	()I	b	getIconIndex
+m	iz	(I)V	b	setItemDamage
+m	iz	(Lfd;Lgs;)V	b	onCrafting
+m	iz	(Liz;)Liz;	b	copyItemStack
+m	iz	(Lnu;)V	b	readFromNBT
+m	iz	(Luu;)Z	b	canHarvestBlock
+f	iz	I	b	animationsToGo
+m	iz	()I	c	getMaxStackSize
+m	iz	(Liz;)Z	c	isStackEqual
+f	iz	I	c	itemID
+m	iz	()Z	d	isStackable
+m	iz	(Liz;)Z	d	isItemStackEqual
+f	iz	I	d	itemDamage
+m	iz	()Z	e	isItemStackDamageable
+m	iz	()Z	f	getHasSubtypes
+m	iz	()Z	g	isItemDamaged
+m	iz	()I	h	getItemDamageForDisplay
+m	iz	()I	i	getItemDamage
+m	iz	()I	j	getMaxDamage
+m	iz	()Liz;	k	copy
+m	iz	()Ljava/lang/String;	l	getItemName
+m	jc	(ILfd;)Lsn;	a	createEntity
+m	jc	(Ljava/lang/String;Lfd;)Lsn;	a	createEntityInWorld
+m	jc	(Lnu;Lfd;)Lsn;	a	createEntityFromNBT
+f	jf	I	a	entityId
+f	jf	B	b	entityStatus
+f	jg	[Ljg;	$VALUES	$VALUES
+f	jg	Ljg;	a	TILE
+f	jg	Ljg;	b	ENTITY
+m	jg	(Ljava/lang/String;)Ljg;	valueOf	valueOf
+m	jg	()[Ljg;	values	values
+m	jh	()I	a	getFoliageColorPine
+m	jh	(DD)I	a	getFoliageColor
+m	jh	([I)V	a	setFoliageBiomeColorizer
+f	jh	[I	a	foliageBuffer
+m	jh	()I	b	getFoliageColorBirch
+m	jh	()I	c	getFoliageColorBasic
+m	ji	()V	a	updateDynamicTextures
+m	ji	(I)V	a	deleteTexture
+m	ji	(II)I	a	averageColor
+m	ji	(Law;)V	a	registerTextureFX
+m	ji	(Ljava/awt/image/BufferedImage;)I	a	allocateAndSetupTexture
+m	ji	(Ljava/awt/image/BufferedImage;I)V	a	setupTexture
+m	ji	(Ljava/awt/image/BufferedImage;[I)[I	a	func_28147_a
+m	ji	(Ljava/io/InputStream;)Ljava/awt/image/BufferedImage;	a	readTextureImage
+m	ji	(Ljava/lang/String;)[I	a	func_28149_a
+m	ji	(Ljava/lang/String;Ljava/lang/String;)I	a	getTextureForDownloadableImage
+m	ji	(Ljava/lang/String;Lnf;)Lek;	a	obtainImageData
+m	ji	([IIII)V	a	func_28150_a
+f	ji	Z	a	useMipmaps
+m	ji	()V	b	refreshTextures
+m	ji	(I)V	b	bindTexture
+m	ji	(II)I	b	weightedAverageColor
+m	ji	(Ljava/awt/image/BufferedImage;)[I	b	func_28148_b
+m	ji	(Ljava/lang/String;)I	b	getTexture
+f	ji	Ljava/util/HashMap;	b	textureMap
+m	ji	(Ljava/awt/image/BufferedImage;)Ljava/awt/image/BufferedImage;	c	unwrapImageByColumns
+m	ji	(Ljava/lang/String;)V	c	releaseImageData
+f	ji	Ljava/util/HashMap;	c	field_28151_c
+f	ji	Ljava/util/HashMap;	d	textureNameToImageMap
+f	ji	Ljava/nio/IntBuffer;	e	singleIntBuffer
+f	ji	Ljava/nio/ByteBuffer;	f	imageData
+f	ji	Ljava/util/List;	g	textureList
+f	ji	Ljava/util/Map;	h	urlToImageDataMap
+f	ji	Lkv;	i	options
+f	ji	Z	j	clampTexture
+f	ji	Z	k	blurTexture
+f	ji	Lik;	l	texturePack
+f	ji	Ljava/awt/image/BufferedImage;	m	missingTextureImage
+f	jj	[[I	c	bedDirection
+f	jk	Lda;	a	parentGuiScreen
+f	jk	Lro;	i	theGuiTextField
+f	jk	Ljava/lang/String;	j	worldName
+f	jl	Lvr;	A	playerKillsStat
+f	jl	Lvr;	B	fishCaughtStat
+f	jl	Lvr;	f	startGameStat
+f	jl	Lvr;	g	createWorldStat
+f	jl	Lvr;	h	loadWorldStat
+f	jl	Lvr;	i	joinMultiplayerStat
+f	jl	Lvr;	j	leaveGameStat
+f	jl	Lvr;	k	minutesPlayedStat
+f	jl	Lvr;	l	distanceWalkedStat
+f	jl	Lvr;	m	distanceSwumStat
+f	jl	Lvr;	n	distanceFallenStat
+f	jl	Lvr;	o	distanceClimbedStat
+f	jl	Lvr;	p	distanceFlownStat
+f	jl	Lvr;	q	distanceDoveStat
+f	jl	Lvr;	r	distanceByMinecartStat
+f	jl	Lvr;	s	distanceByBoatStat
+f	jl	Lvr;	t	distanceByPigStat
+f	jl	Lvr;	u	jumpStat
+f	jl	Lvr;	v	dropStat
+f	jl	Lvr;	w	damageDealtStat
+f	jl	Lvr;	x	damageTakenStat
+f	jl	Lvr;	y	deathsStat
+f	jl	Lvr;	z	mobKillsStat
+f	jm	I	a	entityId
+m	jm	()Ljava/util/List;	b	getMetadata
+f	jm	B	b	type
+f	jm	I	c	xPosition
+f	jm	I	d	yPosition
+f	jm	I	e	zPosition
+f	jm	B	f	yaw
+f	jm	B	g	pitch
+f	jm	Lud;	h	metaData
+f	jm	Ljava/util/List;	i	receivedMetadata
+f	jn	[Ljn;	$VALUES	$VALUES
+f	jn	Ljn;	a	linux
+f	jn	Ljn;	b	solaris
+f	jn	Ljn;	c	windows
+f	jn	Ljn;	d	macos
+f	jn	Ljn;	e	unknown
+m	jn	(Ljava/lang/String;)Ljn;	valueOf	valueOf
+m	jn	()[Ljn;	values	values
+f	jp	Z	a	localFlag
+m	jq	(ILfd;IIIZ)Z	a	canPushBlock
+f	jq	Z	a	isSticky
+f	jq	Z	b	ignoreUpdates
+m	jq	(Lfd;IIILgs;)I	c	determineOrientation
+m	jq	(I)I	d	getOrientation
+m	jq	(I)Z	e	isPowered
+m	jq	(Lfd;IIII)Z	f	isIndirectlyPowered
+m	jq	(Lfd;III)V	h	updatePistonState
+m	jq	(Lfd;IIII)Z	h	canExtend
+m	jq	()I	i	getPistonExtensionTexture
+m	jq	(Lfd;IIII)Z	i	tryExtend
+m	jr	(Lfd;III)Z	h	canSnowStay
+f	js	[Liz;	a	chestContents
+m	jt	()Ljava/lang/String;	toString	toString
+f	jv	I	a	xPosition
+f	jv	I	b	yPosition
+f	jv	I	c	zPosition
+f	jv	I	d	face
+f	jv	I	e	status
+m	jx	()V	a	clearMap
+m	jx	(I)Ljava/lang/Object;	a	lookup
+m	jx	(II)I	a	getSlotIndex
+m	jx	(IILjava/lang/Object;I)V	a	insert
+m	jx	(ILjava/lang/Object;)V	a	addKey
+m	jx	([Lwm;)V	a	copyTo
+f	jx	[Lwm;	a	slots
+m	jx	(I)Ljava/lang/Object;	b	removeObject
+f	jx	I	b	count
+m	jx	(I)Lwm;	c	removeEntry
+f	jx	I	c	threshold
+m	jx	(I)I	d	getHash
+f	jx	F	d	growFactor
+m	jx	(I)I	e	computeHash
+f	jx	I	e	versionStamp
+m	jx	(I)V	f	grow
+m	jy	(Lhk;)V	a	addRecipes
+f	kb	I	a	windowId
+f	kb	[Liz;	b	itemStack
+m	kd	()V	a	generateBiomeLookup
+m	kd	(DD)Lkd;	a	getBiomeFromLookup
+m	kd	(F)I	a	getSkyColorByTemp
+m	kd	(FF)Lkd;	a	getBiome
+m	kd	(I)Lkd;	a	setFillerBlockMetadata
+m	kd	(Ljava/lang/String;)Lkd;	a	setBiomeName
+m	kd	(Ljava/util/Random;)Lpg;	a	getRandomWorldGenForTrees
+m	kd	(Llk;)Ljava/util/List;	a	getSpawnableList
+f	kd	Lkd;	a	rainforest
+m	kd	()Lkd;	b	setEnableSnow
+m	kd	(I)Lkd;	b	setColor
+f	kd	Lkd;	b	swampland
+m	kd	()Z	c	getEnableSnow
+f	kd	Lkd;	c	seasonalForest
+m	kd	()Z	d	canSpawnLightningBolt
+f	kd	Lkd;	d	forest
+m	kd	()Lkd;	e	setDisableRain
+f	kd	Lkd;	e	savanna
+f	kd	Lkd;	f	shrubland
+f	kd	Lkd;	g	taiga
+f	kd	Lkd;	h	desert
+f	kd	Lkd;	i	plains
+f	kd	Lkd;	j	iceDesert
+f	kd	Lkd;	k	tundra
+f	kd	Lkd;	l	hell
+f	kd	Lkd;	m	sky
+f	kd	Ljava/lang/String;	n	biomeName
+f	kd	I	o	color
+f	kd	B	p	topBlock
+f	kd	B	q	fillerBlock
+f	kd	I	r	fillerBlockMetadata
+f	kd	Ljava/util/List;	s	spawnableMonsterList
+f	kd	Ljava/util/List;	t	spawnableCreatureList
+f	kd	Ljava/util/List;	u	spawnableWaterCreatureList
+f	kd	Z	v	enableSnow
+f	kd	Z	w	enableRain
+f	kd	[Lkd;	x	biomeLookupTable
+m	ke	(II)V	a	mouseReleased
+m	ke	(Lnet/minecraft/client/Minecraft;II)V	a	drawButton
+m	ke	(Z)I	a	getHoverState
+f	ke	I	a	width
+m	ke	(Lnet/minecraft/client/Minecraft;II)V	b	mouseDragged
+f	ke	I	b	height
+m	ke	(Lnet/minecraft/client/Minecraft;II)Z	c	mousePressed
+f	ke	I	c	xPosition
+f	ke	I	d	yPosition
+f	ke	Ljava/lang/String;	e	displayString
+f	ke	I	f	id
+f	ke	Z	g	enabled
+f	ke	Z	h	enabled2
+f	kg	LMinecraft;	a	mc
+f	kh	LMinecraft;	a	mc
+m	ki	(I)Lki;	a	getNewPacket
+m	ki	(IZZLjava/lang/Class;)V	a	addMapping
+m	ki	(Ljava/io/DataInputStream;Z)Lki;	a	readPacket
+m	ki	(Lki;Ljava/io/DataOutputStream;)V	a	writePacket
+f	ki	Ljava/util/Map;	a	packetIdToClassMap
+f	ki	Ljava/util/Map;	b	packetClassToIdMap
+f	ki	J	j	creationTimeMillis
+f	ki	Z	k	isChunkDataPacket
+f	kj	LMinecraft;	a	mc
+f	kj	Ljava/lang/Thread;	b	mcThread
+m	kj	(Ljava/awt/event/WindowEvent;)V	windowClosing	windowClosing
+m	kl	(Lcf;DDDFF)V	a	func_4012_a
+f	kn	[I	a	enumOSMappingArray
+m	ko	(FFFFFF)V	a	render
+m	ko	(Lls;FFF)V	a	setLivingAnimations
+m	ko	(FFFFFF)V	b	setRotationAngles
+f	ko	F	m	onGround
+f	ko	Z	n	isRiding
+f	kq	Ljava/awt/Frame;	a	mcFrame
+f	ku	LMinecraft;	g	mc
+f	ku	[I	h	watchIconImageData
+f	ku	[I	i	dialImageData
+f	kv	Z	A	thirdPersonView
+f	kv	Z	B	showDebugInfo
+f	kv	Ljava/lang/String;	C	lastServer
+f	kv	Z	D	noclip
+f	kv	Z	E	smoothCamera
+f	kv	Z	F	debugCamEnable
+f	kv	F	G	noclipRate
+f	kv	F	H	debugCamRate
+f	kv	I	I	guiScale
+f	kv	[Ljava/lang/String;	J	RENDER_DISTANCES
+f	kv	[Ljava/lang/String;	K	DIFFICULTIES
+f	kv	[Ljava/lang/String;	L	GUISCALES
+f	kv	[Ljava/lang/String;	M	LIMIT_FRAMERATES
+f	kv	Ljava/io/File;	N	optionsFile
+m	kv	()V	a	loadOptions
+m	kv	(I)Ljava/lang/String;	a	getKeyBindingDescription
+m	kv	(II)V	a	setKeyBinding
+m	kv	(Lht;)F	a	getOptionFloatValue
+m	kv	(Lht;F)V	a	setOptionFloatValue
+m	kv	(Lht;I)V	a	setOptionValue
+m	kv	(Ljava/lang/String;)F	a	parseFloat
+f	kv	F	a	musicVolume
+m	kv	()V	b	saveOptions
+m	kv	(I)Ljava/lang/String;	b	getOptionDisplayString
+m	kv	(Lht;)Z	b	getOptionOrdinalValue
+f	kv	F	b	soundVolume
+m	kv	(Lht;)Ljava/lang/String;	c	getKeyBinding
+f	kv	F	c	mouseSensitivity
+f	kv	Z	d	invertMouse
+f	kv	I	e	renderDistance
+f	kv	Z	f	viewBobbing
+f	kv	Z	g	anaglyph
+f	kv	Z	h	advancedOpengl
+f	kv	I	i	limitFramerate
+f	kv	Z	j	fancyGraphics
+f	kv	Z	k	ambientOcclusion
+f	kv	Ljava/lang/String;	l	skin
+f	kv	Lqb;	m	keyBindForward
+f	kv	Lqb;	n	keyBindLeft
+f	kv	Lqb;	o	keyBindBack
+f	kv	Lqb;	p	keyBindRight
+f	kv	Lqb;	q	keyBindJump
+f	kv	Lqb;	r	keyBindInventory
+f	kv	Lqb;	s	keyBindDrop
+f	kv	Lqb;	t	keyBindChat
+f	kv	Lqb;	u	keyBindToggleFog
+f	kv	Lqb;	v	keyBindSneak
+f	kv	[Lqb;	w	keyBindings
+f	kv	LMinecraft;	x	mc
+f	kv	I	y	difficulty
+f	kv	Z	z	hideGUI
+m	kx	(Llm;)V	a	saveExtraChunkData
+f	kx	I	a	lastQueriedChunkXPos
+m	kx	(Llm;)V	b	saveChunk
+f	kx	I	b	lastQueriedChunkZPos
+f	kx	Llm;	c	blankChunk
+m	kx	(II)V	d	setCurrentChunkOver
+f	kx	Lcl;	d	chunkProvider
+m	kx	(II)Z	e	canChunkExist
+f	kx	Lbf;	e	chunkLoader
+f	kx	[Llm;	f	chunks
+f	kx	Lfd;	g	worldObj
+f	kx	Llm;	h	lastQueriedChunk
+f	kx	I	i	curChunkX
+f	kx	I	j	curChunkY
+m	ky	(Ldt;Ldt;)I	a	compareRecipes
+f	ky	Lhk;	a	craftingManager
+f	ld	Ljava/io/File;	a	worldDir
+m	le	(Lfd;IIIZ)V	a	onPoweredBlockChange
+m	le	(I)V	d	setDoorRotation
+m	le	(I)I	e	getState
+m	le	(I)Z	f	isOpen
+m	lg	()I	a	getSize
+m	lg	(II)V	a	func_27255_a
+m	lg	(IIF)V	a	drawScreen
+m	lg	(IIII)V	a	overlayBackground
+m	lg	(IIIILnw;)V	a	drawSlot
+m	lg	(IILnw;)V	a	func_27260_a
+m	lg	(IZ)V	a	elementClicked
+m	lg	(Ljava/util/List;II)V	a	registerScrollButtons
+m	lg	(Lke;)V	a	actionPerformed
+m	lg	(Z)V	a	setShowSelectionBox
+m	lg	(ZI)V	a	func_27259_a
+f	lg	LMinecraft;	a	mc
+m	lg	()I	b	getContentHeight
+m	lg	(II)V	b	func_27257_b
+f	lg	I	b	width
+m	lg	()V	c	drawBackground
+m	lg	(II)I	c	func_27256_c
+f	lg	I	c	height
+m	lg	(I)Z	c_	isSelected
+m	lg	()V	d	bindAmountScrolled
+f	lg	I	d	right
+f	lg	I	e	left
+f	lg	I	f	scrollUpButtonID
+f	lg	I	g	scrollDownButtonID
+f	lg	I	h	top
+f	lg	I	i	bottom
+f	lg	I	j	posZ
+f	lg	F	k	initialClickY
+f	lg	F	l	scrollMultiplier
+f	lg	F	m	amountScrolled
+f	lg	I	n	selectedElement
+f	lg	J	o	lastClicked
+f	lg	Z	p	field_25123_p
+f	lg	Z	q	field_27262_q
+f	lg	I	r	field_27261_r
+f	lk	[Llk;	$VALUES	$VALUES
+m	lk	()Ljava/lang/Class;	a	getCreatureClass
+f	lk	Llk;	a	monster
+m	lk	()I	b	getMaxNumberOfCreature
+f	lk	Llk;	b	creature
+m	lk	()Lln;	c	getCreatureMaterial
+f	lk	Llk;	c	waterCreature
+m	lk	()Z	d	getPeacefulCreature
+f	lk	Ljava/lang/Class;	d	creatureClass
+f	lk	I	e	maxNumberOfCreature
+f	lk	Lln;	f	creatureMaterial
+f	lk	Z	g	isPeacefulCreature
+f	lk	[Llk;	h	allCreatureTypes
+m	lk	(Ljava/lang/String;)Llk;	valueOf	valueOf
+m	lk	()[Llk;	values	values
+m	lm	(II)Z	a	isAtLocation
+m	lm	(III)I	a	getBlockID
+m	lm	(IIII)Z	a	setBlockID
+m	lm	(IIIII)Z	a	setBlockIDWithMetadata
+m	lm	(Low;)V	a	addTileEntity
+m	lm	(Lsn;)V	a	addEntity
+m	lm	(Lsn;I)V	a	removeEntityAtIndex
+m	lm	(Z)Z	a	needsSaving
+m	lm	([BIIIIIII)I	a	setChunkData
+f	lm	Z	a	isLit
+m	lm	(II)I	b	getHeightValue
+m	lm	(III)I	b	getBlockMetadata
+m	lm	(IIII)V	b	setBlockMetadata
+m	lm	(Lsn;)V	b	removeEntity
+m	lm	(III)Z	c	canBlockSeeTheSky
+m	lm	()V	g	setChunkModified
+f	lm	[B	h	heightMap
+f	lm	Z	n	isTerrainPopulated
+f	lm	Z	o	isModified
+f	lm	Z	p	neverSave
+f	lm	Z	q	hasEntities
+f	lm	J	r	lastSaveTime
+f	ln	Lln;	A	web
+f	ln	Lln;	B	piston
+f	ln	Ldx;	C	materialMapColor
+f	ln	Z	D	canBurn
+f	ln	Z	E	groundCover
+f	ln	Z	F	isOpaque
+f	ln	Z	G	canHarvest
+f	ln	I	H	mobilityFlag
+m	ln	()Z	a	isSolid
+f	ln	Lln;	a	air
+m	ln	()Z	b	getCanBlockGrass
+f	ln	Lln;	b	grassMaterial
+m	ln	()Z	c	getIsSolid
+f	ln	Lln;	c	ground
+m	ln	()Z	d	getIsLiquid
+f	ln	Lln;	d	wood
+m	ln	()Z	e	getBurning
+f	ln	Lln;	e	rock
+m	ln	()Lln;	f	setIsGroundCover
+f	ln	Lln;	f	iron
+m	ln	()Z	g	getIsGroundCover
+f	ln	Lln;	g	water
+m	ln	()Z	h	getIsTranslucent
+f	ln	Lln;	h	lava
+m	ln	()Z	i	getIsHarvestable
+f	ln	Lln;	i	leaves
+m	ln	()I	j	getMaterialMobility
+f	ln	Lln;	j	plants
+m	ln	()Lln;	k	setNoPushMobility
+f	ln	Lln;	k	sponge
+m	ln	()Lln;	l	setImmovableMobility
+f	ln	Lln;	l	cloth
+m	ln	()Lln;	m	setIsTranslucent
+f	ln	Lln;	m	fire
+m	ln	()Lln;	n	setNoHarvest
+f	ln	Lln;	n	sand
+m	ln	()Lln;	o	setBurning
+f	ln	Lln;	o	circuits
+f	ln	Lln;	p	glass
+f	ln	Lln;	q	tnt
+f	ln	Lln;	r	coral
+f	ln	Lln;	s	ice
+f	ln	Lln;	t	snow
+f	ln	Lln;	u	builtSnow
+f	ln	Lln;	v	cactus
+f	ln	Lln;	w	clay
+f	ln	Lln;	x	pumpkin
+f	ln	Lln;	y	portal
+f	ln	Lln;	z	cakeMaterial
+f	lo	Lps;	a	body
+f	lo	[Lps;	b	tentacles
+m	lq	(Ljava/lang/String;I)I	a	parseIntWithDefault
+f	lq	Lda;	a	parentScreen
+f	lq	Lro;	i	serverTextBox
+f	lr	[Z	f	movementKeyStates
+f	lr	Lkv;	g	gameSettings
+f	ls	I	E	heartsHalvesLife
+m	ls	()Z	N	isPlayerSleeping
+m	ls	()V	R	jump
+m	ls	()V	T	playLivingSound
+f	ls	I	T	scoreValue
+m	ls	()V	V	spawnExplosionParticle
+f	ls	Z	V	isMultiplayerEntity
+f	ls	F	W	prevSwingProgress
+f	ls	F	X	swingProgress
+m	ls	()Z	Y	hasCurrentTarget
+m	ls	()Lsn;	Z	getCurrentTarget
+f	ls	I	Z	prevHealth
+m	ls	(Lsn;IDD)V	a	knockBack
+f	ls	I	a	livingSoundTime
+f	ls	F	aA	defaultPitch
+f	ls	F	aB	moveSpeed
+f	ls	I	aC	numTicksToChaseTarget
+m	ls	(FF)V	a_	moveEntityWithHeading
+f	ls	I	aa	hurtTime
+f	ls	I	ab	maxHurtTime
+f	ls	F	ac	attackedAtYaw
+f	ls	I	ad	deathTime
+f	ls	I	ae	attackTime
+f	ls	F	af	prevCameraPitch
+f	ls	I	an	newPosRotationIncrements
+f	ls	D	ao	newPosX
+f	ls	D	ap	newPosY
+f	ls	D	aq	newPosZ
+f	ls	D	ar	newRotationYaw
+f	ls	D	as	newRotationPitch
+f	ls	I	av	entityAge
+f	ls	F	aw	moveStrafing
+f	ls	F	ax	moveForward
+f	ls	F	ay	randomYawVelocity
+f	ls	Z	az	isJumping
+m	ls	(FFF)F	b	rotationLerp
+m	ls	(I)V	b	damageEntity
+m	ls	(Lsn;)V	b	onDeath
+f	ls	Lsn;	b	currentTarget
+m	ls	(I)V	c	heal
+m	ls	(F)F	d	getSwingProgress
+m	ls	()Z	d_	canBreatheUnderwater
+m	ls	(F)Lbt;	e	getPosition
+m	ls	(Lsn;)Z	e	canEntityBeSeen
+m	ls	()Ljava/lang/String;	g	getLivingSound
+m	ls	()Ljava/lang/String;	i	getDeathSound
+m	ls	()Ljava/lang/String;	j_	getHurtSound
+m	ls	()F	k	getSoundVolume
+m	ls	()I	l	getMaxSpawnedInChunk
+m	ls	()V	o	onLivingUpdate
+m	ls	()Z	u	canDespawn
+m	ls	()V	X	tryToDespawn
+m	ls	()Z	y	isMovementBlocked
+f	lv	I	a	spawnID
+m	lw	()I	a	getSizeInventory
+m	lw	(II)Liz;	a	decrStackSize
+m	lw	(ILiz;)V	a	setInventorySlotContents
+m	lw	(Lgs;)Z	a_	canInteractWith
+m	lw	()Ljava/lang/String;	c	getInvName
+m	lw	()I	d	getInventoryStackLimit
+m	lw	(I)Liz;	f_	getStackInSlot
+m	lw	()V	y_	onInventoryChanged
+m	m	(Lgb;F)V	a	updateCreeperScale
+m	m	(Lgb;FF)I	a	updateCreeperColorMultiplier
+m	m	(Lgb;IF)Z	a	func_27006_a
+f	m	Lko;	a	field_27008_a
+m	m	(Lgb;IF)Z	b	func_27007_b
+m	ma	()I	a	getDataValueId
+m	ma	(Ljava/lang/Object;)V	a	setObject
+m	ma	(Z)V	a	setWatching
+f	ma	I	a	objectType
+m	ma	()Ljava/lang/Object;	b	getObject
+f	ma	I	b	dataValueId
+m	ma	()I	c	getObjectType
+f	ma	Ljava/lang/Object;	c	watchedObject
+f	ma	Z	d	isWatching
+m	mc	(Lsl;DDDFF)V	a	renderArrow
+m	md	(Ldk;Ldk;)I	a	doCompare
+f	md	Lls;	a	baseEntity
+m	md	(Ljava/lang/Object;Ljava/lang/Object;)I	compare	compare
+m	me	(Lwh;IF)Z	a	renderSaddledPig
+f	mf	I	a	entityId
+f	mf	Ljava/lang/String;	b	name
+f	mf	I	c	xPosition
+f	mf	I	d	yPosition
+f	mf	I	e	zPosition
+f	mf	B	f	rotation
+f	mf	B	g	pitch
+f	mf	I	h	currentItem
+f	mg	Lrq;	a	parentWorldGui
+f	mh	Ljava/lang/String;	a	description
+f	mh	Ljava/lang/Throwable;	b	exception
+m	mj	(Luw;F)V	a	scaleSlime
+m	mj	(Luw;IF)Z	a	renderSlimePassModel
+f	mj	Lko;	a	scaleAmount
+f	mn	I	a	windowId
+f	mp	Ljava/lang/String;	a	username
+f	mq	[Liz;	a	stackList
+f	mq	Ldw;	c	eventHandler
+f	ms	I	a	clayBlockId
+f	ms	I	b	numberOfBlocks
+f	mv	I	a	windowId
+f	mv	I	b	progressBar
+f	mv	I	c	progressBarValue
+f	n	I	A	glSkyList2
+f	n	I	B	minBlockX
+f	n	I	C	minBlockY
+f	n	I	D	minBlockZ
+f	n	I	E	maxBlockX
+f	n	I	F	maxBlockY
+f	n	I	G	maxBlockZ
+f	n	I	H	renderDistance
+f	n	I	I	renderEntitiesStartupCounter
+f	n	I	J	countEntitiesTotal
+f	n	I	K	countEntitiesRendered
+f	n	I	L	countEntitiesHidden
+f	n	I	M	renderersLoaded
+f	n	I	N	renderersBeingClipped
+f	n	I	O	renderersBeingOccluded
+f	n	I	P	renderersBeingRendered
+f	n	I	Q	renderersSkippingRenderPass
+f	n	I	R	worldRenderersCheckIndex
+f	n	Ljava/util/List;	S	glRenderLists
+f	n	[Ltg;	T	allRenderLists
+m	n	()V	a	loadRenderers
+m	n	(DDDF)Z	a	hasCloudFog
+m	n	(F)V	a	renderSky
+m	n	(ID)V	a	renderAllRenderLists
+m	n	(II)V	a	checkOcclusionQueryResult
+m	n	(IIID)I	a	renderSortedRenderers
+m	n	(IIIIII)V	a	func_949_a
+m	n	(Lbt;Lyn;F)V	a	renderEntities
+m	n	(Leq;)V	a	drawOutlinedBoundingBox
+m	n	(Lfd;)V	a	changeWorld
+m	n	(Lgs;Lvf;ILiz;F)V	a	drawBlockBreaking
+m	n	(Lls;ID)I	a	sortAndRender
+m	n	(Lls;Z)Z	a	updateRenderers
+m	n	(Lyn;F)V	a	clipRenderersByFrustrum
+f	n	Ljava/util/List;	a	tileEntities
+m	n	()Ljava/lang/String;	b	getDebugInfoRenders
+m	n	(F)V	b	renderClouds
+m	n	(III)V	b	markRenderersForNewPosition
+m	n	(Lgs;Lvf;ILiz;F)V	b	drawSelectionBox
+f	n	[I	b	dummyBuf50k
+m	n	()Ljava/lang/String;	c	getDebugInfoEntities
+m	n	(F)V	c	renderCloudsFancy
+f	n	Ljava/nio/IntBuffer;	c	occlusionResult
+m	n	()V	d	updateClouds
+f	n	I	d	dummyInt0
+f	n	I	e	glDummyList
+m	n	()V	f	func_28137_f
+f	n	D	f	prevSortX
+m	n	()V	g	renderStars
+f	n	D	g	prevSortY
+f	n	D	h	prevSortZ
+f	n	F	i	damagePartialTime
+f	n	I	j	frustrumCheckOffset
+f	n	Lfd;	k	worldObj
+f	n	Lji;	l	renderEngine
+f	n	Ljava/util/List;	m	worldRenderersToUpdate
+f	n	[Ldk;	n	sortedWorldRenderers
+f	n	[Ldk;	o	worldRenderers
+f	n	I	p	renderChunksWide
+f	n	I	q	renderChunksTall
+f	n	I	r	renderChunksDeep
+f	n	I	s	glRenderListBase
+f	n	LMinecraft;	t	mc
+f	n	Lcv;	u	globalRenderBlocks
+f	n	Ljava/nio/IntBuffer;	v	glOcclusionQueryBase
+f	n	Z	w	occlusionEnabled
+f	n	I	x	cloudOffsetX
+f	n	I	y	starGLCallList
+f	n	I	z	glSkyList
+m	nb	()V	a	processReadPackets
+m	nb	(I)Lsn;	a	getEntityByID
+m	nb	()V	b	disconnect
+m	nb	(Lki;)V	b	addToSendQueue
+f	nb	Ljava/util/Random;	c	rand
+f	nb	Z	d	disconnected
+f	nb	Lpf;	e	netManager
+f	nb	LMinecraft;	f	mc
+f	nb	Lmm;	g	worldClient
+f	nd	I	a	entityId
+f	nd	I	b	xPosition
+f	nd	I	c	yPosition
+f	nd	I	d	zPosition
+f	nd	B	e	rotation
+f	nd	B	f	pitch
+f	nd	B	g	roll
+f	nd	I	h	itemID
+f	nd	I	i	count
+f	nd	I	l	itemDamage
+m	nf	(Ljava/awt/image/BufferedImage;)Ljava/awt/image/BufferedImage;	a	parseUserSkin
+m	ng	(Lhk;)V	a	addRecipes
+m	nh	()Lnh;	a	getInstance
+m	nh	(Ljava/lang/String;)Ljava/lang/String;	a	translateKey
+m	nh	(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;	a	translateKeyFormat
+f	nh	Lnh;	a	instance
+m	nh	(Ljava/lang/String;)Ljava/lang/String;	b	translateNamedKey
+f	nh	Ljava/util/Properties;	b	translateTable
+m	ni	(Lfd;III)V	d_	fertilize
+m	ni	(Lfd;III)F	i	getGrowthRate
+f	nj	Ljava/lang/String;	a	screenTitle
+f	nj	Lda;	i	parentGuiScreen
+f	nj	Lkv;	j	guiGameSettings
+f	nj	[Lht;	l	videoOptions
+m	nl	()V	c	flushCache
+f	nm	I	a	entityId
+f	nm	I	b	animate
+f	nn	Lps;	d	head
+f	nn	Lps;	e	body
+f	nn	Lps;	f	leg1
+f	nn	Lps;	g	leg2
+f	nn	Lps;	h	leg3
+f	nn	Lps;	i	leg4
+f	no	Lps;	a	slimeBodies
+f	no	Lps;	b	slimeRightEye
+f	no	Lps;	c	slimeLeftEye
+f	no	Lps;	d	slimeMouth
+f	np	[B	a	buffer
+f	np	Lio;	b	codec
+f	np	I	c	hash
+f	np	Ljava/io/InputStream;	d	inputStream
+m	np	([BII)I	read	read
+f	nq	[Lps;	a	sideModels
+f	nr	Z	b	graphicsLevel
+f	ns	I	a	entityId
+f	ns	I	b	vehicleEntityId
+m	nu	(Ljava/lang/String;B)V	a	putByte
+m	nu	(Ljava/lang/String;D)V	a	putDouble
+m	nu	(Ljava/lang/String;F)V	a	putFloat
+m	nu	(Ljava/lang/String;I)V	a	putInt
+m	nu	(Ljava/lang/String;J)V	a	putLong
+m	nu	(Ljava/lang/String;Lij;)V	a	put
+m	nu	(Ljava/lang/String;Ljava/lang/String;)V	a	putString
+m	nu	(Ljava/lang/String;Lnu;)V	a	putCompound
+m	nu	(Ljava/lang/String;S)V	a	putShort
+m	nu	(Ljava/lang/String;Z)V	a	putBoolean
+m	nu	(Ljava/lang/String;[B)V	a	putByteArray
+m	nu	(Ljava/lang/String;)Z	b	containsKey
+m	nu	()Ljava/util/Collection;	c	getTags
+m	nu	(Ljava/lang/String;)B	c	getByte
+m	nu	(Ljava/lang/String;)S	d	getShort
+m	nu	(Ljava/lang/String;)I	e	getInteger
+m	nu	(Ljava/lang/String;)J	f	getLong
+m	nu	(Ljava/lang/String;)F	g	getFloat
+m	nu	(Ljava/lang/String;)D	h	getDouble
+m	nu	(Ljava/lang/String;)Ljava/lang/String;	i	getString
+m	nu	(Ljava/lang/String;)[B	j	getByteArray
+m	nu	(Ljava/lang/String;)Lnu;	k	getCompound
+m	nu	(Ljava/lang/String;)Lsp;	l	getList
+m	nu	(Ljava/lang/String;)Z	m	getBoolean
+m	nv	(I)V	a	addPacket
+f	nv	I	a	totalPackets
+f	nv	J	b	totalBytes
+f	nw	I	A	vboCount
+f	nw	I	B	bufferSize
+m	nw	()V	a	draw
+m	nw	(DD)V	a	setTextureUV
+m	nw	(DDD)V	a	addVertex
+m	nw	(DDDDD)V	a	addVertexWithUV
+m	nw	(FFF)V	a	setColorOpaque_F
+m	nw	(FFFF)V	a	setColorRGBA_F
+m	nw	(I)V	a	startDrawing
+m	nw	(II)V	a	setColorRGBA_I
+m	nw	(III)V	a	setColorOpaque
+m	nw	(IIII)V	a	setColorRGBA
+f	nw	Lnw;	a	instance
+m	nw	()V	b	startDrawingQuads
+m	nw	(DDD)V	b	setTranslationD
+m	nw	(FFF)V	b	setNormal
+m	nw	(I)V	b	setColorOpaque_I
+f	nw	Z	b	convertQuadsToTriangles
+m	nw	()V	c	disableColor
+m	nw	(FFF)V	c	setTranslationF
+f	nw	Z	c	tryVBO
+m	nw	()V	d	reset
+f	nw	Ljava/nio/ByteBuffer;	d	byteBuffer
+f	nw	Ljava/nio/IntBuffer;	e	intBuffer
+f	nw	Ljava/nio/FloatBuffer;	f	floatBuffer
+f	nw	[I	g	rawBuffer
+f	nw	I	h	vertexCount
+f	nw	D	i	textureU
+f	nw	D	j	textureV
+f	nw	I	k	color
+f	nw	Z	l	hasColor
+f	nw	Z	m	hasTexture
+f	nw	Z	n	hasNormals
+f	nw	I	o	rawBufferIndex
+f	nw	I	p	addedVertices
+f	nw	Z	q	isColorDisabled
+f	nw	I	r	drawMode
+f	nw	D	s	xOffset
+f	nw	D	t	yOffset
+f	nw	D	u	zOffset
+f	nw	I	v	normal
+f	nw	Z	w	isDrawing
+f	nw	Z	x	useVBO
+f	nw	Ljava/nio/IntBuffer;	y	vertexBuffers
+f	nw	I	z	vboIndex
+m	nx	(Lfd;III)V	j	setNotStationary
+m	nx	(Lfd;III)Z	k	isFlammable
+m	ny	()Lny;	c	registerAchievement
+m	ny	()Ljava/lang/String;	e	getDescription
+f	ny	Lgt;	m	statStringFormatter
+f	nz	I	a	protocolVersion
+f	nz	Ljava/lang/String;	b	username
+f	nz	J	c	mapSeed
+f	nz	B	d	dimension
+f	o	Lps;	a	wolfHeadMain
+f	o	Lps;	b	wolfBody
+f	o	Lps;	c	wolfLeg1
+f	o	Lps;	d	wolfLeg2
+f	o	Lps;	e	wolfLeg3
+f	o	Lps;	f	wolfLeg4
+f	o	Lps;	g	wolfRightEar
+f	o	Lps;	h	wolfLeftEar
+f	o	Lps;	i	wolfSnout
+f	o	Lps;	j	wolfTail
+f	o	Lps;	k	wolfMane
+f	ob	LMinecraft;	a	mc
+m	ob	(Lfd;)Lgs;	b	createPlayer
+m	od	(Lhk;)V	a	addRecipes
+f	og	Ljava/lang/String;	a	name
+f	og	Llw;	b	upperChest
+f	og	Llw;	c	lowerChest
+m	oi	(Lfd;III)I	h	getOrientation
+m	oi	(Lfd;III)Z	i	checkForDrop
+f	oj	I	a	windowId
+f	om	I	a	numAdjacentSources
+m	om	(Lfd;IIIII)I	b	calculateFlowCost
+f	om	[Z	b	isOptimalFlowDirection
+f	om	[I	c	flowCost
+m	om	(Lfd;IIII)I	f	getSmallestFlowDecay
+m	om	(Lfd;IIII)V	h	flowIntoBlock
+m	om	(Lfd;III)V	j	updateFlow
+m	om	(Lfd;III)[Z	k	getOptimalFlowDirections
+m	om	(Lfd;III)Z	l	blockBlocksFlow
+m	om	(Lfd;III)Z	m	liquidCanDisplaceBlock
+m	on	(Lqw;DDDFF)V	a	func_153_a
+f	on	Lcv;	a	blockRenderer
+m	oq	(Lfd;IIIZ)V	a	onPoweredBlockChange
+m	oq	(I)V	d	setBlockBoundsForBlockRender
+m	oq	(I)Z	e	isTrapdoorOpen
+f	ov	Lsk;	l	furnaceInventory
+m	ow	(DDD)D	a	getDistanceFrom
+m	ow	(Ljava/lang/Class;Ljava/lang/String;)V	a	addMapping
+m	ow	(Lnu;)V	a	readAdditionalData
+f	ow	Ljava/util/Map;	a	nameToClassMap
+m	ow	(Lnu;)V	b	writeAdditionalData
+f	ow	Ljava/util/Map;	b	classToNameMap
+m	ow	(Lnu;)Low;	c	createAndLoadEntity
+f	ow	Lfd;	d	worldObj
+m	ow	()I	e	getBlockMetadata
+f	ow	I	e	xCoord
+m	ow	()Luu;	f	getBlockType
+f	ow	I	f	yCoord
+m	ow	()Z	g	isInvalid
+f	ow	I	g	zCoord
+f	ow	Z	h	field_31007_h
+m	ow	()V	i	invalidate
+m	ow	()V	j	validate
+m	ow	()V	n_	tick
+m	ow	()V	y_	onInventoryChanged
+f	oz	I	a	updateCounter2
+f	oz	I	i	updateCounter
+f	pa	Ljava/awt/image/BufferedImage;	f	texturePackThumbnail
+m	pc	(Lfd;IIIIZI)Z	a	isNeighborRailPowered
+m	pc	(Lfd;IIIZ)V	a	refreshTrackShape
+m	pc	(Lfd;IIIZII)Z	a	isRailPassingPower
+m	pc	(Lpc;)Z	a	isPoweredBlockRail
+f	pc	Z	a	isPowered
+m	pc	(I)Z	d	isRailBlock
+m	pc	(Lfd;III)Z	h	isRailBlockAt
+m	pc	()Z	i	getIsPowered
+f	pd	[Lpd;	$VALUES	$VALUES
+f	pd	Lpd;	a	linux
+f	pd	Lpd;	b	solaris
+f	pd	Lpd;	c	windows
+f	pd	Lpd;	d	macos
+f	pd	Lpd;	e	unknown
+m	pd	(Ljava/lang/String;)Lpd;	valueOf	valueOf
+m	pd	()[Lpd;	values	values
+f	pe	Ljava/lang/String;	a	message
+m	pf	()V	a	wakeThreads
+m	pf	(Ljava/lang/Exception;)V	a	onNetworkError
+m	pf	(Ljava/lang/String;[Ljava/lang/Object;)V	a	networkShutdown
+m	pf	(Lki;)V	a	addToSendQueue
+m	pf	()V	b	processReadPackets
+m	pf	()Z	d	sendPacket
+m	pf	()Z	e	readPacket
+f	pf	Ljava/lang/Thread;	r	writeThread
+f	pf	Ljava/lang/Thread;	s	readThread
+m	pg	(DDD)V	a	func_517_a
+m	pg	(Lfd;Ljava/util/Random;III)Z	a	generate
+m	ph	(Lfd;IIII)V	f	setStateIfMinecartInteractsWithRail
+m	pi	(Lc;DDDFF)V	a	func_27002_a
+m	pl	(Llx;DDDFF)V	a	func_4011_a
+m	pm	(III)V	a	markBlockAndNeighborsNeedsUpdate
+m	pm	(IIILow;)V	a	doNothingWithTileEntity
+m	pm	(Ljava/lang/String;DDDDDD)V	a	spawnParticle
+m	pm	(Ljava/lang/String;DDDFF)V	a	playSound
+m	pm	(Ljava/lang/String;III)V	a	playRecord
+m	pm	(Lsn;)V	a	obtainEntitySkin
+m	pm	(IIIIII)V	b	markBlockRangeNeedsUpdate
+m	pm	(Lsn;)V	b	releaseEntitySkin
+m	pm	()V	e	updateAllRenderers
+m	pq	(Lbp;F)V	a	func_4014_a
+m	ps	(F)V	a	render
+m	ps	(FFF)V	a	setRotationPoint
+m	ps	(FFFIII)V	a	addBox
+m	ps	(FFFIIIF)V	a	addBox
+f	ps	F	a	rotationPointX
+m	ps	(F)V	b	renderWithRotation
+f	ps	F	b	rotationPointY
+m	ps	(F)V	c	postRender
+f	ps	F	c	rotationPointZ
+m	ps	(F)V	d	compileDisplayList
+f	ps	F	d	rotateAngleX
+f	ps	F	e	rotateAngleY
+f	ps	F	f	rotateAngleZ
+f	ps	Z	g	mirror
+f	ps	Z	h	showModel
+f	ps	[Lib;	j	corners
+f	ps	[Ltz;	k	faces
+f	ps	I	l	textureOffsetX
+f	ps	I	m	textureOffsetY
+f	ps	Z	n	compiled
+f	ps	I	o	displayList
+m	px	(F)V	b	<init>
+m	py	()V	a	advanceTime
+f	py	F	a	ticksPerSecond
+f	py	I	b	frames
+f	q	LMinecraftApplet;	a	mainFrame
+f	qb	Ljava/lang/String;	a	keyDescription
+f	qb	I	b	keyCode
+f	qd	I	a	weaponDamage
+f	qh	I	a	updateCounter
+m	qj	(II)Ljava/io/DataInputStream;	a	getChunkDataInputStream
+f	qj	[B	a	emptySector
+m	qj	(II)Ljava/io/DataOutputStream;	b	getChunkDataOutputStream
+m	qj	(Ljava/lang/String;)V	b	debugln
+m	qj	(Ljava/lang/String;IILjava/lang/String;)V	b	debugln
+f	qj	Ljava/io/RandomAccessFile;	c	dataFile
+f	qn	Ljava/util/Random;	h	hellRNG
+f	qn	Lfd;	n	worldObj
+f	qo	Ljava/lang/String;	a	inventoryTitle
+f	qo	I	b	slotsCount
+f	qo	[Liz;	c	inventoryContents
+f	qq	I	d	scaledWidth
+f	qq	I	e	scaledHeight
+f	qs	I	a	window_Id
+f	qs	I	b	inventorySlot
+f	qs	I	c	mouseClick
+f	qs	S	d	action
+f	qs	Liz;	e	itemStack
+f	qt	Lda;	a	parentScreen
+f	qt	Ljava/lang/String;	i	message1
+f	qt	Ljava/lang/String;	j	message2
+f	qt	Ljava/lang/String;	l	buttonText1
+f	qt	Ljava/lang/String;	m	buttonText2
+f	qt	I	n	worldNumber
+f	qv	I	a	direction
+f	qv	Liq;	e	art
+f	qx	Z	a	isFlaming
+f	qx	D	b	explosionX
+f	qx	D	c	explosionY
+f	qx	D	d	explosionZ
+f	qx	Lsn;	e	exploder
+f	qx	F	f	explosionSize
+f	qx	Ljava/util/Set;	g	destroyedBlockPositions
+f	r	LMinecraftApplet;	a	mcApplet
+m	r	()V	addNotify	addNotify
+m	r	()V	removeNotify	removeNotify
+m	ra	()V	a	updateEquippedItem
+m	ra	(F)V	a	renderItemInFirstPerson
+m	ra	(FI)V	a	renderInsideOfBlock
+f	ra	LMinecraft;	a	mc
+m	ra	(F)V	b	renderOverlays
+f	ra	Liz;	b	itemToRender
+m	ra	(F)V	c	renderWarpedTextureOverlay
+m	ra	(F)V	d	renderFireInFirstPerson
+f	rc	I	a	xPosition
+f	rc	I	b	yPosition
+f	rc	I	c	zPosition
+f	re	Lfd;	b	worldObj
+f	rf	Lps;	a	signBoard
+f	rf	Lps;	b	signStick
+f	rg	I	a	entityId
+f	rg	I	b	xPosition
+f	rg	I	c	yPosition
+f	rg	I	d	zPosition
+f	rg	B	e	yaw
+f	rg	B	f	pitch
+m	ri	(Lfd;III)V	h	checkBlockCoordValid
+f	rj	Ljava/util/Map;	a	cache
+m	rj	(Ljava/io/File;II)I	b	getSizeDelta
+m	rj	(Ljava/io/File;II)Ljava/io/DataInputStream;	c	getChunkInputStream
+m	rj	(Ljava/io/File;II)Ljava/io/DataOutputStream;	d	getChunkOutputStream
+f	rl	I	a	minecartType
+f	rm	D	a	explosionX
+f	rm	D	b	explosionY
+f	rm	D	c	explosionZ
+f	rm	F	d	explosionSize
+f	rm	Ljava/util/Set;	e	destroyedBlockPositions
+m	ro	()Ljava/lang/String;	a	getText
+m	ro	(CI)V	a	textboxKeyTyped
+m	ro	(I)V	a	setMaxStringLength
+m	ro	(III)V	a	mouseClicked
+m	ro	(Ljava/lang/String;)V	a	setText
+m	ro	(Z)V	a	setFocused
+f	ro	Z	a	isFocused
+m	ro	()V	b	updateCursorCounter
+f	ro	Z	b	isEnabled
+m	ro	()V	c	drawTextBox
+f	ro	Lsj;	c	fontRenderer
+f	ro	I	d	xPos
+f	ro	I	e	yPos
+f	ro	I	f	width
+f	ro	I	g	height
+f	ro	Ljava/lang/String;	h	text
+f	ro	I	i	maxStringLength
+f	ro	I	j	cursorCounter
+f	ro	Lda;	l	parentGuiScreen
+m	rp	(Lxp;IIILln;)D	a	getFlowDirection
+m	rp	(Lxp;III)I	c	getEffectiveFlowDecay
+m	rp	(I)F	d	getPercentAir
+m	rp	(Lxp;III)Lbt;	e	getFlowVector
+m	rp	(Lfd;III)I	h	getFlowDecay
+m	rp	(Lfd;III)V	i	triggerLavaMixEffects
+m	rp	(Lfd;III)V	j	checkForHarden
+m	rq	(Lrq;)Ljava/util/List;	a	getSize
+m	rq	(Lrq;I)I	a	onElementSelected
+f	rq	Lda;	a	parentScreen
+m	rq	(Lrq;)I	b	getSelectedWorld
+m	rq	(I)Ljava/lang/String;	c	getSaveFileName
+m	rq	(Lrq;)Lke;	c	getSelectButton
+m	rq	(I)Ljava/lang/String;	d	getSaveName
+m	rq	(Lrq;)Lke;	d	getRenameButton
+m	rq	(I)V	e	selectWorld
+m	rq	(Lrq;)Lke;	e	getDeleteButton
+m	rq	(Lrq;)Ljava/lang/String;	f	getlocalizedWorldText
+m	rq	(Lrq;)Ljava/text/DateFormat;	g	getDateFormatter
+m	rq	(Lrq;)Ljava/lang/String;	h	getLocalizedMustConvertText
+f	rq	Ljava/lang/String;	i	screenTitle
+f	rq	Ljava/text/DateFormat;	j	dateFormatter
+m	rq	()V	k	initButtons
+m	rq	()V	l	loadSaves
+f	rq	Z	l	selected
+f	rq	I	m	selectedWorld
+f	rq	Ljava/util/List;	n	saveList
+f	rq	Lmg;	o	worldSlotContainer
+f	rq	Ljava/lang/String;	p	localizedWorldText
+f	rq	Ljava/lang/String;	q	localizedMustConvertText
+f	rq	Z	r	deleting
+f	rq	Lke;	s	buttonRename
+f	rq	Lke;	t	buttonSelect
+f	rq	Lke;	u	buttonDelete
+f	rr	[I	a	imageData
+f	rr	I	b	imageWidth
+f	rr	I	c	imageHeight
+m	rs	(Ljava/io/File;Ljava/lang/String;)Z	accept	accept
+f	rt	[Lrt;	$VALUES	$VALUES
+f	rt	Lrt;	a	everything
+f	rt	Lrt;	b	mobs
+f	rt	Lrt;	c	players
+m	rt	(Ljava/lang/String;)Lrt;	valueOf	valueOf
+m	rt	()[Lrt;	values	values
+f	rv	I	a	entityId
+m	rw	()Low;	a_	lb$getBlockEntityShim
+f	s	I	a	entityID
+f	s	I	b	slot
+f	s	I	c	itemID
+f	s	I	d	itemDamage
+f	sc	Lps;	a	spiderHead
+f	sc	Lps;	b	spiderNeck
+f	sc	Lps;	c	spiderBody
+f	sc	Lps;	d	spiderLeg1
+f	sc	Lps;	e	spiderLeg2
+f	sc	Lps;	f	spiderLeg3
+f	sc	Lps;	g	spiderLeg4
+f	sc	Lps;	h	spiderLeg5
+f	sc	Lps;	i	spiderLeg6
+f	sc	Lps;	j	spiderLeg7
+f	sc	Lps;	k	spiderLeg8
+f	se	I	a	xPosition
+f	se	I	b	yPosition
+f	se	Z	c	mode
+f	sh	Laz;	a	tileEntityDispenser
+f	si	Lgs;	a	entityplayerObj
+f	si	Liu;	d	mapDataObj
+m	sk	()Z	b	isBurning
+m	sk	(I)I	b	getCookProgressScaled
+m	sk	(I)I	c	getBurnTimeRemainingScaled
+f	sk	[Liz;	i	furnaceItemStacks
+m	sk	()V	k	smeltItem
+m	sk	()Z	l	canSmelt
+m	sm	(Lfd;IIIIII)V	a	calculateCurrentChanges
+f	sm	Z	a	wiresProvidePower
+f	sm	Ljava/util/Set;	b	blocksNeedingUpdate
+m	sm	(Lxp;IIII)Z	e	isPowerProviderOrWire
+m	sm	(Lfd;IIII)I	f	getMaxCurrentStrength
+m	sm	(Lfd;III)V	h	updateAndPropagateCurrentStrength
+m	sm	(Lfd;III)V	i	notifyWireNeighborsOfNeighborChange
+m	sn	()D	I	getRidingHeight
+m	sn	()V	K	remove
+m	sn	()V	U	baseTick
+m	sn	()Z	W	isAlive
+m	sn	(I)V	a	burn
+m	sn	(Lfd;)V	a	setWorld
+m	sn	(Lgs;)Z	a	interact
+m	sn	(Liz;F)Lhl;	a	dropItem
+m	sn	(Lln;)Z	a	isUnderLiquid
+m	sn	(Lls;)V	a	killed
+f	sn	Z	aX	onGround
+f	sn	Z	aZ	verticalCollision
+f	sn	Lsn;	aH	vehicle
+f	sn	Lsn;	aG	passenger
+f	dc	Lsn;	aH	vehicle
+f	gs	Lsn;	aH	vehicle
+f	ls	Lsn;	aH	vehicle
+m	sn	()Z	ag	isInWater
+m	sn	(DDD)V	b	move
+m	sn	(F)V	b	causeFallDamage
+m	sn	(FF)V	b	setSize
+m	sn	(II)Lhl;	b	dropItem
+m	sn	(Lgs;)V	b	playerTouch
+f	sn	F	bE	entityBrightness
+f	sn	Z	bF	addedToChunk
+f	sn	I	bG	chunkCoordX
+f	sn	I	bH	chunkCoordY
+f	sn	I	bI	chunkCoordZ
+f	sn	I	bJ	serverPosX
+f	sn	I	bK	serverPosY
+f	sn	I	bL	serverPosZ
+f	sn	Z	bM	ignoreFrustumCheck
+f	sn	F	bk	fallDistance
+m	sn	(DDDFF)V	c	moveTo
+m	sn	(DDDFF)V	setPositionAndRotation	moveTo
+f	sn	Z	isCollided	collision
+m	sn	(FF)V	c	setRot
+m	sn	(Lsn;I)V	c	awardKillScore
+m	sn	(DDD)V	d	move
+f	sn	D	d	entityRiderPitchDelta
+m	sn	(DDD)V	e	setPos
+f	sn	D	e	entityRiderYawDelta
+m	sn	(Lsn;)F	f	distanceTo
+m	sn	(DDD)D	g	distanceToSqr
+m	sn	(Lsn;)D	g	distanceToSqr
+m	sn	(DDD)D	h	distanceTo
+m	sn	(Lsn;)V	h	push
+m	sn	()Z	h_	isPickable
+m	sn	()Z	i_	isPushable
+m	sn	()Ljava/lang/String;	q_	getEntityTexture
+m	sn	()V	s_	rideTick
+m	sn	()Z	t	isSneaking
+m	sn	()F	w	getHeadHeight
+f	so	I	a	entityId
+f	so	I	b	xPosition
+f	so	I	c	yPosition
+f	so	I	d	zPosition
+f	so	I	h	type
+m	sp	(I)Lij;	a	tagAt
+m	sp	(Lij;)V	a	addTag
+f	sp	B	b	tagType
+m	sp	()I	c	tagCount
+m	sq	(II[BDDDFFFIID)V	a	releaseEntitySkin
+m	sr	(DDDDDD)Z	a	isBoxInFrustum
+f	sr	Ldr;	a	clippingHelper
+f	sr	D	b	xPosition
+f	sr	D	c	yPosition
+f	sr	D	d	zPosition
+f	ss	Luu;	a	modelBlock
+f	su	Ldv;	a	statsGui
+f	sw	Ljava/lang/String;	a	message
+f	sw	I	b	updateCounter
+f	ta	[Luu;	bk	blocksEffectiveAgainst
+m	tb	(Lyl;DDDFF)V	a	func_152_a
+f	tb	Lko;	a	modelMinecart
+m	tc	(ZLfd;III)V	a	updateFurnaceBlockState
+f	tc	Ljava/util/Random;	a	furnaceRand
+f	tc	Z	b	isActive
+f	tc	Z	c	keepFurnaceInventory
+m	tc	(Lfd;III)V	h	setDefaultDirection
+f	td	Lps;	a	head
+f	td	Lps;	b	body
+f	td	Lps;	c	rightLeg
+f	td	Lps;	d	leftLeg
+f	td	Lps;	e	rightWing
+f	td	Lps;	f	leftWing
+f	td	Lps;	g	bill
+f	td	Lps;	h	chin
+m	th	()Lsj;	a	getFontRenderer
+m	th	(DDD)D	a	func_851_a
+m	th	(Lfd;)V	a	func_852_a
+m	th	(Lfd;Lji;Lsj;Lls;Lkv;F)V	a	cacheActiveRenderInfo
+m	th	(Ljava/lang/Class;)Lbw;	a	getEntityClassRenderObject
+m	th	(Lsn;)Lbw;	a	getEntityRenderObject
+m	th	(Lsn;DDDFF)V	a	renderEntityWithPosYaw
+m	th	(Lsn;F)V	a	renderEntity
+f	th	Lth;	a	instance
+f	th	D	b	renderPosX
+f	th	D	c	renderPosY
+f	th	D	d	renderPosZ
+f	th	Lji;	e	renderEngine
+f	th	Lra;	f	itemRenderer
+f	th	Lfd;	g	worldObj
+f	th	Lls;	h	livingPlayer
+f	th	F	i	playerViewY
+f	th	F	j	playerViewX
+f	th	Lkv;	k	options
+f	th	D	l	field_1222_l
+f	th	D	m	field_1221_m
+f	th	D	n	field_1220_n
+f	th	Ljava/util/Map;	o	entityRenderMap
+f	th	Lsj;	p	fontRenderer
+m	ti	(La;)V	a	handleUseEntity
+m	ti	(Ldi;)V	a	handleCollect
+m	ti	(Lef;)V	a	handleMapChunk
+m	ti	(Leu;)V	a	handleHealth
+m	ti	(Lfa;)V	a	handleWeather
+m	ti	(Lgx;)V	a	handlePlace
+m	ti	(Lhg;)V	a	handleUpdateTime
+m	ti	(Lho;)V	a	handleBlockItemSwitch
+m	ti	(Lig;)V	a	handleFlying
+m	ti	(Ljava/lang/String;[Ljava/lang/Object;)V	a	handleErrorMessage
+m	ti	(Ljm;)V	a	handleMobSpawn
+m	ti	(Ljv;)V	a	handleBlockDig
+m	ti	(Lmf;)V	a	handleNamedEntitySpawn
+m	ti	(Lmp;)V	a	handleHandshake
+m	ti	(Lnd;)V	a	handlePickupSpawn
+m	ti	(Lnm;)V	a	handleArmAnimation
+m	ti	(Lnz;)V	a	handleLogin
+m	ti	(Lpe;)V	a	handleChat
+m	ti	(Lrc;)V	a	handleSpawnPosition
+m	ti	(Lrg;)V	a	handleEntityTeleport
+m	ti	(Lrv;)V	a	handleDestroyEntity
+m	ti	(Ls;)V	a	handlePlayerInventory
+m	ti	(Lse;)V	a	handlePreChunk
+m	ti	(Lso;)V	a	handleVehicleSpawn
+m	ti	(Ltv;)V	a	handleBlockChange
+m	ti	(Luh;)V	a	handleEntity
+m	ti	(Lui;)V	a	handleSignUpdate
+m	ti	(Lvw;)V	a	handleNotePlay
+m	ti	(Lwu;)V	a	handleMultiBlockChange
+m	ti	(Lyr;)V	a	handleKickDisconnect
+m	ti	()Z	c	isServerHandler
+m	ti	(Lki;)V	c	registerPacket
+m	tp	(Lhk;)V	a	addRecipes
+f	tp	[[Ljava/lang/Object;	a	recipeItems
+f	tr	Ljava/lang/String;	a	recordName
+f	ts	I	a	entityId
+f	ts	I	b	state
+f	tt	Liz;	a	recipeOutput
+f	tt	Ljava/util/List;	b	recipeItems
+f	tv	I	a	xPosition
+f	tv	I	b	yPosition
+f	tv	I	c	zPosition
+f	tv	I	d	type
+f	tv	I	e	metadata
+f	tx	Lbd;	a	isoCanvas
+m	tz	()V	a	flipFace
+m	tz	(Lnw;F)V	a	draw
+f	tz	[Lib;	a	vertexPositions
+f	tz	I	b	nVertices
+f	tz	Z	c	invertNormal
+m	u	()V	a	disableStandardItemLighting
+m	u	(DDDD)Ljava/nio/FloatBuffer;	a	func_1157_a
+m	u	(FFFF)Ljava/nio/FloatBuffer;	a	func_1156_a
+f	u	Ljava/nio/FloatBuffer;	a	field_1695_a
+m	u	()V	b	enableStandardItemLighting
+m	ub	(IIIII)V	a	drawRect
+m	ub	(IIIIII)V	a	drawGradientRect
+m	ub	(IIIIII)V	b	drawTexturedModalRect
+f	ub	F	k	zLevel
+m	ud	(I)B	a	getWatchableObjectByte
+m	ud	(ILjava/lang/Object;)V	a	addObject
+m	ud	(Ljava/io/DataInputStream;)Ljava/util/List;	a	readWatchableObjects
+m	ud	(Ljava/io/DataOutputStream;)V	a	writeWatchableObjects
+m	ud	(Ljava/io/DataOutputStream;Lma;)V	a	writeWatchableObject
+m	ud	(Ljava/util/List;)V	a	updateWatchedObjectsFromList
+m	ud	(Ljava/util/List;Ljava/io/DataOutputStream;)V	a	writeObjectsInListToStream
+f	ud	Ljava/util/HashMap;	a	dataTypes
+m	ud	(I)I	b	getWatchableObjectInt
+m	ud	(ILjava/lang/Object;)V	b	updateObject
+f	ud	Ljava/util/Map;	b	watchedObjects
+m	ud	(I)Ljava/lang/String;	c	getWatchableObjectString
+f	ud	Z	c	objectChanged
+f	ue	F	l	xSize_lo
+f	ue	F	m	ySize_lo
+m	uf	([DDDDIIIDDD)[D	a	generateNoiseOctaves
+f	uf	[Lam;	a	generatorCollection
+f	uh	I	a	entityId
+f	uh	B	b	xPosition
+f	uh	B	c	yPosition
+f	uh	B	d	zPosition
+f	uh	B	e	yaw
+f	uh	B	f	pitch
+f	uh	Z	g	rotating
+f	ui	I	a	xPosition
+f	ui	I	b	yPosition
+f	ui	I	c	zPosition
+f	ui	[Ljava/lang/String;	d	signLines
+f	uj	Ljava/lang/Class;	a	signEntityClass
+f	uj	Z	b	isFreestanding
+m	um	(Lfd;IIILgs;)V	c	eatCakeSlice
+m	uo	()V	a	resetKeyState
+m	uo	(IZ)V	a	checkKeyForMovementInput
+m	uo	(Lgs;)V	a	updatePlayerMoveState
+f	uo	F	a	moveStrafe
+f	uo	F	b	moveForward
+f	uo	Z	d	jump
+f	uo	Z	e	sneak
+f	up	Ljava/lang/String;	a	screenTitle
+f	up	Lda;	i	parentScreen
+f	up	Lkv;	j	options
+m	up	()I	k	func_20080_j
+f	up	I	l	buttonId
+m	uq	()V	a	updateTick
+m	uq	(FII)V	a	renderVignette
+m	uq	(FZII)V	a	renderGameOverlay
+m	uq	(II)V	a	renderPumpkinBlur
+m	uq	(IIIF)V	a	renderInventorySlot
+m	uq	(Ljava/lang/String;)V	a	addChatMessage
+f	uq	Ljava/lang/String;	a	field_933_a
+m	uq	()V	b	clearChatMessages
+m	uq	(FII)V	b	renderPortalOverlay
+m	uq	(Ljava/lang/String;)V	b	setRecordPlayingMessage
+f	uq	F	b	damageGuiPartialTime
+m	uq	(Ljava/lang/String;)V	c	addChatMessageTranslate
+f	uq	F	c	prevVignetteBrightness
+f	uq	Lbb;	d	itemRenderer
+f	uq	Ljava/util/List;	e	chatMessageList
+f	uq	Ljava/util/Random;	f	rand
+f	uq	LMinecraft;	g	mc
+f	uq	I	h	updateCounter
+f	uq	Ljava/lang/String;	i	recordPlaying
+f	uq	I	j	recordPlayingUpFor
+f	uq	Z	l	recordIsPlaying
+m	ut	(IIIZZ)Low;	a	getNewTileEntity
+m	ut	(Lfd;IIIIFI)Leq;	a	getAxisAlignedBB
+m	ut	(Lxp;III)Luk;	c	getTileEntityAtLocation
+f	uu	Luu;	A	bedrock
+f	uu	Luu;	B	waterMoving
+f	uu	Luu;	C	waterStill
+f	uu	Luu;	D	lavaMoving
+f	uu	Luu;	E	lavaStill
+f	uu	Luu;	F	sand
+f	uu	Luu;	G	gravel
+f	uu	Luu;	H	oreGold
+f	uu	Luu;	I	oreIron
+f	uu	Luu;	J	oreCoal
+f	uu	Luu;	K	wood
+f	uu	Lbk;	L	leaves
+f	uu	Luu;	M	sponge
+f	uu	Luu;	N	glass
+f	uu	Luu;	O	oreLapis
+f	uu	Luu;	P	blockLapis
+f	uu	Luu;	Q	dispenser
+f	uu	Luu;	R	sandStone
+f	uu	Luu;	S	musicBlock
+f	uu	Luu;	T	blockBed
+f	uu	Luu;	U	railPowered
+f	uu	Luu;	V	railDetector
+f	uu	Luu;	W	pistonStickyBase
+f	uu	Luu;	X	web
+f	uu	Lru;	Y	tallGrass
+f	uu	Ljb;	Z	deadBush
+m	uu	(Ljava/lang/String;)Ljava/lang/Class;	_mthclass$	_mthclass$
+m	uu	(F)Luu;	a	setLightValue
+m	uu	(FFFFFF)V	a	setBlockBounds
+m	uu	(I)I	a	getBlockTextureFromSide
+m	uu	(II)I	a	getBlockTextureFromSideAndMetadata
+m	uu	(ILjava/util/Random;)I	a	idDropped
+m	uu	(IZ)Z	a	canCollideCheck
+m	uu	(Lbt;)Z	a	isVecInsideYZBounds
+m	uu	(Lct;)Luu;	a	setStepSound
+m	uu	(Lfd;III)Z	a	canPlaceBlockAt
+m	uu	(Lfd;IIII)Z	a	canPlaceBlockOnSide
+m	uu	(Lfd;IIIIF)V	a	dropBlockAsItemWithChance
+m	uu	(Lfd;IIIII)V	a	playBlock
+m	uu	(Lfd;IIILbt;Lbt;)Lvf;	a	collisionRayTrace
+m	uu	(Lfd;IIILeq;Ljava/util/ArrayList;)V	a	getCollidingBoundingBoxes
+m	uu	(Lfd;IIILgs;)Z	a	blockActivated
+m	uu	(Lfd;IIILiz;)V	a	dropBlockAsItem_do
+m	uu	(Lfd;IIILjava/util/Random;)V	a	updateTick
+m	uu	(Lfd;IIILls;)V	a	onBlockPlacedBy
+m	uu	(Lfd;IIILsn;)V	a	onEntityCollidedWithBlock
+m	uu	(Lfd;IIILsn;Lbt;)V	a	velocityToAddToEntity
+m	uu	(Lfd;Lgs;IIII)V	a	harvestBlock
+m	uu	(Lgs;)F	a	blockStrength
+m	uu	(Ljava/lang/String;)Luu;	a	setBlockName
+m	uu	(Ljava/util/Random;)I	a	quantityDropped
+m	uu	(Lsn;)F	a	getExplosionResistance
+m	uu	(Lxp;III)V	a	setBlockBoundsBasedOnState
+m	uu	(Lxp;IIII)I	a	getBlockTexture
+f	uu	Ljava/lang/String;	a	blockName
+f	uu	Luu;	aA	crops
+f	uu	Luu;	aB	tilledField
+f	uu	Luu;	aC	stoneOvenIdle
+f	uu	Luu;	aD	stoneOvenActive
+f	uu	Luu;	aE	signPost
+f	uu	Luu;	aF	doorWood
+f	uu	Luu;	aG	ladder
+f	uu	Luu;	aH	rail
+f	uu	Luu;	aI	stairCompactCobblestone
+f	uu	Luu;	aJ	signWall
+f	uu	Luu;	aK	lever
+f	uu	Luu;	aL	pressurePlateStone
+f	uu	Luu;	aM	doorSteel
+f	uu	Luu;	aN	pressurePlatePlanks
+f	uu	Luu;	aO	oreRedstone
+f	uu	Luu;	aP	oreRedstoneGlowing
+f	uu	Luu;	aQ	torchRedstoneIdle
+f	uu	Luu;	aR	torchRedstoneActive
+f	uu	Luu;	aS	button
+f	uu	Luu;	aT	snow
+f	uu	Luu;	aU	ice
+f	uu	Luu;	aV	blockSnow
+f	uu	Luu;	aW	cactus
+f	uu	Luu;	aX	blockClay
+f	uu	Luu;	aY	reed
+f	uu	Luu;	aZ	jukebox
+f	uu	Luu;	aa	pistonBase
+f	uu	Lh;	ab	pistonExtension
+f	uu	Luu;	ac	cloth
+f	uu	Lut;	ad	pistonMoving
+f	uu	Lwb;	ae	plantYellow
+f	uu	Lwb;	af	plantRed
+f	uu	Lwb;	ag	mushroomBrown
+f	uu	Lwb;	ah	mushroomRed
+f	uu	Luu;	ai	blockGold
+f	uu	Luu;	aj	blockSteel
+f	uu	Luu;	ak	stairDouble
+f	uu	Luu;	al	stairSingle
+f	uu	Luu;	am	brick
+f	uu	Luu;	an	tnt
+f	uu	Luu;	ao	bookShelf
+f	uu	Luu;	ap	cobblestoneMossy
+f	uu	Luu;	aq	obsidian
+f	uu	Luu;	ar	torchWood
+f	uu	Lyq;	as	fire
+f	uu	Luu;	at	mobSpawner
+f	uu	Luu;	au	stairCompactPlanks
+f	uu	Luu;	av	chest
+f	uu	Luu;	aw	redstoneWire
+f	uu	Luu;	ax	oreDiamond
+f	uu	Luu;	ay	blockDiamond
+f	uu	Luu;	az	workbench
+m	uu	()I	b	getRenderType
+m	uu	(F)Luu;	b	setResistance
+m	uu	(I)I	b	getRenderColor
+m	uu	(Lbt;)Z	b	isVecInsideXZBounds
+m	uu	(Lfd;III)V	b	onBlockRemoval
+m	uu	(Lfd;IIII)V	b	onNeighborBlockChange
+m	uu	(Lfd;IIILgs;)V	b	onBlockClicked
+m	uu	(Lfd;IIILjava/util/Random;)V	b	randomDisplayTick
+m	uu	(Lfd;IIILsn;)V	b	onEntityWalking
+m	uu	(Lxp;III)I	b	colorMultiplier
+m	uu	(Lxp;IIII)Z	b	shouldSideBeRendered
+m	uu	(Z)Luu;	b	setTickOnLoad
+f	uu	Lln;	bA	blockMaterial
+f	uu	F	bB	slipperiness
+m	uu	()I	b_	getRenderBlockPass
+m	uu	(I)I	b_	damageDropped
+f	uu	Luu;	ba	fence
+f	uu	Luu;	bb	pumpkin
+f	uu	Luu;	bc	netherrack
+f	uu	Luu;	bd	slowSand
+f	uu	Luu;	be	glowStone
+f	uu	Lak;	bf	portal
+f	uu	Luu;	bg	pumpkinLantern
+f	uu	Luu;	bh	cake
+f	uu	Luu;	bi	redstoneRepeaterIdle
+f	uu	Luu;	bj	redstoneRepeaterActive
+f	uu	Luu;	bk	lockedChest
+f	uu	Luu;	bl	trapdoor
+f	uu	I	bm	blockIndexInTexture
+f	uu	I	bn	blockID
+f	uu	F	bo	blockHardness
+f	uu	F	bp	blockResistance
+f	uu	Z	bq	blockConstructorCalled
+f	uu	Z	br	enableStats
+f	uu	D	bs	minX
+f	uu	D	bt	minY
+f	uu	D	bu	minZ
+f	uu	D	bv	maxX
+f	uu	D	bw	maxY
+f	uu	D	bx	maxZ
+f	uu	Lct;	by	stepSound
+f	uu	F	bz	blockParticleGravity
+m	uu	()Z	c	isOpaqueCube
+m	uu	(F)Luu;	c	setHardness
+m	uu	(Lbt;)Z	c	isVecInsideXYBounds
+m	uu	(Lfd;III)V	c	onBlockAdded
+m	uu	(Lfd;IIII)V	c	onBlockDestroyedByPlayer
+m	uu	(Lxp;IIII)Z	c	isPoweringTo
+m	uu	()Z	d	renderAsNormalBlock
+m	uu	(Lfd;III)V	d	onBlockDestroyedByExplosion
+m	uu	(Lfd;IIII)Z	d	isIndirectlyPoweringTo
+m	uu	(Lxp;III)F	d	getBlockBrightness
+m	uu	(Lxp;IIII)Z	d	getIsBlockSolid
+f	uu	Lct;	d	soundPowderFootstep
+m	uu	()I	e	tickRate
+m	uu	(Lfd;III)Leq;	e	getCollisionBoundingBoxFromPool
+m	uu	(Lfd;IIII)V	e	onBlockPlaced
+f	uu	Lct;	e	soundWoodFootstep
+m	uu	()Z	f	canProvidePower
+m	uu	(Lfd;III)Leq;	f	getSelectedBoundingBoxFromPool
+f	uu	Lct;	f	soundGravelFootstep
+m	uu	()V	g	setBlockBoundsForItemRender
+m	uu	(I)Luu;	g	setLightOpacity
+m	uu	(Lfd;III)Z	g	canBlockStay
+m	uu	(Lfd;IIII)V	g	dropBlockAsItem
+f	uu	Lct;	g	soundGrassFootstep
+m	uu	()I	h	getMobilityFlag
+f	uu	Lct;	h	soundStoneFootstep
+f	uu	Lct;	i	soundMetalFootstep
+m	uu	()Luu;	j	disableNeighborNotifyOnMetadataChange
+f	uu	Lct;	j	soundGlassFootstep
+m	uu	()V	k	initializeBlock
+f	uu	Lct;	k	soundClothFootstep
+m	uu	()Luu;	l	setBlockUnbreakable
+f	uu	Lct;	l	soundSandFootstep
+m	uu	()F	m	getHardness
+f	uu	[Luu;	m	blocksList
+m	uu	()Ljava/lang/String;	n	translateBlockName
+f	uu	[Z	n	tickOnLoad
+m	uu	()Ljava/lang/String;	o	getBlockName
+f	uu	[Z	o	opaqueCubeLookup
+m	uu	()Z	p	getEnableStats
+f	uu	[Z	p	isBlockContainer
+m	uu	()Luu;	q	disableStats
+f	uu	[I	q	lightOpacity
+f	uu	[Z	r	canBlockGrass
+f	uu	[I	s	lightValue
+f	uu	[Z	t	setNeighborNotifyOnMetadataChange
+f	uu	Luu;	u	stone
+f	uu	Lwp;	v	grass
+m	uu	()Z	v_	isCollidable
+f	uu	Luu;	w	dirt
+f	uu	Luu;	x	cobblestone
+f	uu	Luu;	y	planks
+f	uu	Luu;	z	sapling
+f	uv	Llm;	a	blankChunk
+f	uv	Ljava/util/Map;	b	chunkMapping
+m	uw	(I)V	e	burn
+f	ux	I	a	entityId
+f	v	Lfh;	a	modelBipedMain
+m	va	(Lbx;DDDFF)V	a	renderCow
+m	vb	()Ljava/lang/String;	a	getFileName
+f	vb	Ljava/lang/String;	a	fileName
+m	vb	()Ljava/lang/String;	b	getDisplayName
+f	vb	Ljava/lang/String;	b	displayName
+m	ve	(Lfd;IIIZ)V	a	setBedOccupied
+f	ve	[[I	a	headBlockToFootBlockMap
+m	ve	(I)I	d	getDirectionFromMetadata
+m	ve	(I)Z	e	isBlockFootOfBed
+m	ve	(I)Z	f	isBedOccupied
+m	ve	(Lfd;IIII)Lbr;	f	getNearestEmptyChunkCoordinates
+m	ve	()V	r	setBounds
+f	vf	Ljg;	a	typeOfHit
+f	vf	I	b	blockX
+f	vf	I	c	blockY
+f	vf	I	d	blockZ
+f	vf	I	e	sideHit
+f	vf	Lbt;	f	hitVec
+f	vf	Lsn;	g	entityHit
+m	vl	(Lfd;III)Z	h	isCropsNearby
+m	vl	(Lfd;III)Z	i	isWaterNearby
+m	vm	(Lfd;III)Z	h	canPlaceTorchOn
+m	vm	(Lfd;III)Z	i	dropTorchIfCantStay
+m	vo	(I)V	a	setConnections
+m	vo	(III)Z	a	isMinecartTrack
+m	vo	(Lvo;)I	a	getNAdjacentTracks
+m	vo	(Lwf;)Lvo;	a	getMinecartTrackLogic
+f	vo	Lpc;	a	rail
+m	vo	()I	b	getAdjacentTracks
+m	vo	(III)Z	b	isInTrack
+m	vo	(Lvo;)Z	b	isConnectedTo
+f	vo	Lfd;	b	worldObj
+m	vo	(Lvo;)Z	c	handleKeyPress
+f	vo	I	c	trackX
+f	vo	I	d	trackY
+f	vo	I	e	trackZ
+f	vo	Z	f	isPoweredRail
+f	vo	Ljava/util/List;	g	connectedTracks
+f	vq	Lgs;	d	thePlayer
+f	vr	I	e	statId
+f	vr	Ljava/lang/String;	f	statName
+m	vr	()Lvr;	g	registerStat
+f	vr	Ljava/lang/String;	h	statGuid
+f	vs	I	k	tickCounter
+f	vt	I	a	entityId
+f	vt	I	b	xPosition
+f	vt	I	c	yPosition
+f	vt	I	d	zPosition
+f	vt	I	e	direction
+f	vt	Ljava/lang/String;	f	title
+m	vu	()V	a	updateAchievementWindow
+m	vu	(Lny;)V	a	queueTakenAchievement
+f	vu	LMinecraft;	a	theGame
+m	vu	()V	b	updateAchievementWindowScale
+m	vu	(Lny;)V	b	queueAchievementInformation
+f	vu	I	b	achievementWindowWidth
+f	vu	I	c	achievementWindowHeight
+f	vu	Ljava/lang/String;	d	achievementGetLocalText
+f	vu	Ljava/lang/String;	e	achievementStatName
+f	vu	Lny;	f	theAchievement
+f	vu	J	g	achievementTime
+f	vu	Lbb;	h	itemRender
+f	vu	Z	i	haveAchiement
+f	vw	I	a	xLocation
+f	vw	I	b	yLocation
+f	vw	I	c	zLocation
+f	vw	I	d	instrumentType
+f	vw	I	e	pitch
+m	vx	(Lvx;)Z	a	isCancelled
+m	vx	(Lvx;Lnb;)Lnb;	a	setNetClientHandler
+f	vx	Lnb;	a	clientHandler
+m	vx	(Lvx;)Lnb;	b	getNetClientHandler
+f	vx	Z	i	cancelled
+m	vy	()V	a	grabMouseCursor
+f	vy	I	a	deltaX
+m	vy	()V	b	ungrabMouseCursor
+f	vy	I	b	deltaY
+m	vy	()V	c	mouseXYChange
+f	vy	Lorg/lwjgl/input/Cursor;	d	cursor
+f	vz	F	i	sliderValue
+f	vz	Z	j	dragging
+f	vz	Lht;	l	idFloat
+m	w	()Ldr;	a	getInstance
+m	w	([[FI)V	a	normalize
+m	w	()V	b	init
+f	w	Lw;	e	instance
+f	w	Ljava/nio/FloatBuffer;	f	projectionMatrixBuffer
+f	w	Ljava/nio/FloatBuffer;	g	modelviewMatrixBuffer
+f	wa	I	a	armorLevel
+f	wa	I	bk	armorType
+f	wa	I	bl	damageReduceAmount
+f	wa	I	bm	renderIndex
+f	wa	[I	bn	damageReduceAmountArray
+f	wa	[I	bo	maxDamageArray
+m	wb	(I)Z	d	canThisPlantGrowOnThisBlockID
+m	wb	(Lfd;III)V	h	checkFlowerChange
+f	wc	[Luu;	bk	blocksEffectiveAgainst
+m	we	(Lgi;DDDFF)V	a	renderWolf
+m	we	(Lgi;F)F	a	func_25004_a
+m	we	(Lgi;F)V	b	func_25006_b
+f	wf	I	a	x
+f	wf	I	b	y
+f	wf	I	c	z
+m	wi	()Z	a	isValid
+m	wi	(III)I	a	getNibble
+m	wi	(IIII)V	a	setNibble
+f	wi	[B	a	data
+f	wl	[Liz;	a	stackResult
+m	wm	()I	a	getHash
+f	wm	I	a	hashEntry
+m	wm	()Ljava/lang/Object;	b	getValue
+f	wm	Ljava/lang/Object;	b	valueEntry
+f	wm	Lwm;	c	nextEntry
+f	wm	I	d	slotHash
+f	wn	Lps;	a	squidBody
+f	wn	[Lps;	b	squidTentacles
+f	wo	[D	a	repeaterTorchOffset
+f	wo	[I	b	field_22023_b
+f	wo	Z	c	isRepeaterPowered
+m	wo	(Lfd;IIII)Z	f	ignoreTick
+m	wt	(Lei;)V	a	saveWorldInfo
+m	wt	(Lei;Ljava/util/List;)V	a	saveWorldInfoAndPlayer
+m	wt	(Lxa;)Lbf;	a	getChunkLoader
+m	wt	()Lei;	c	loadWorldInfo
+f	wu	I	a	xPosition
+f	wu	I	b	zPosition
+f	wu	[S	c	coordinateArray
+f	wu	[B	d	typeArray
+f	wu	[B	e	metadataArray
+f	wu	I	f	size
+f	wz	LMinecraft;	a	mc
+f	wz	Ljava/lang/String;	b	hostName
+f	wz	I	c	port
+f	wz	Lvx;	d	connectingGui
+f	x	I	a	field_28098_a
+m	xa	()V	a	registerWorldChunkManager
+m	xa	(FF)[F	a	calcSunriseSunsetColors
+m	xa	(I)Lxa;	a	getProviderForDimension
+m	xa	(II)Z	a	canCoordinateBeSpawn
+m	xa	(JF)F	a	calculateCelestialAngle
+m	xa	(Lfd;)V	a	registerWorld
+f	xa	Lfd;	a	worldObj
+m	xa	()Lcl;	b	getChunkProvider
+f	xa	Lxv;	b	worldChunkMgr
+f	xa	Z	c	isNether
+m	xa	()F	d	getCloudHeight
+f	xa	Z	d	isHellWorld
+m	xa	()V	e	generateLightBrightnessTable
+f	xa	Z	e	hasNoSky
+m	xa	()Z	f	canRespawnHere
+f	xa	[F	f	lightBrightnessTable
+f	xa	I	g	worldType
+f	xa	[F	h	colorsSunriseSunset
+m	xc	(Lhk;)V	a	addRecipes
+f	xc	[[Ljava/lang/String;	a	recipePatterns
+f	xc	[[Ljava/lang/Object;	b	recipeItems
+f	xg	Lpf;	a	netManager
+m	xi	(Ljava/util/Map;Lvr;I)V	a	writeStatToMap
+m	xi	(Lny;)Z	a	hasAchievementUnlocked
+m	xi	(Lvr;)I	a	writeStat
+m	xi	(Lvr;I)V	a	readStat
+m	xi	()V	c	syncStats
+f	xi	Lcj;	d	statsSyncher
+f	xj	Lpf;	a	netManager
+m	xk	()V	e	syncCurrentPlayItem
+f	xl	Lpf;	a	netManager
+f	xm	I	a	achievementsPaneWidth
+m	xm	(IIF)V	b	drawAchievementScreen
+f	xm	I	i	achievementsPaneHeight
+f	xm	I	j	mouseX
+m	xm	()V	k	drawTitle
+f	xm	I	l	mouseY
+f	xm	D	m	xScrollO
+f	xm	D	n	yScrollO
+f	xm	D	o	xScrollP
+f	xm	D	p	yScrollP
+f	xm	D	q	xScrollTarget
+f	xm	D	r	yScrollTarget
+f	xm	I	s	X_MIN
+f	xm	I	t	Y_MIN
+f	xm	I	u	X_MAX
+f	xm	I	v	Y_MAX
+f	xm	I	w	isMouseButtonDown
+f	xm	Lxi;	x	statFileWriter
+f	xo	I	a	liquidBlockId
+m	xp	()Lxv;	a	getWorldChunkManager
+m	xp	(III)I	a	getBlockId
+m	xp	(IIII)F	a	getBrightness
+m	xp	(III)Low;	b	getBlockTileEntity
+m	xp	(III)F	c	getLightBrightness
+m	xp	(III)I	e	getBlockMetadata
+m	xp	(III)Lln;	f	getBlockMaterial
+m	xp	(III)Z	g	isBlockOpaqueCube
+m	xp	(III)Z	h	isBlockNormalCube
+f	xq	Ljava/util/Random;	a	random
+m	xq	(Lfd;IIILjava/util/Random;)V	c	dispenseItem
+m	xq	(Lfd;III)V	h	setDispenserDefaultDirection
+m	xr	(Lfd;III)Z	h	checkIfAttachedToBlock
+f	xu	I	a	x
+f	xu	I	b	y
+f	xu	I	c	z
+f	xu	J	d	updateTime
+m	xv	(II)Lkd;	a	getBiomeGenAt
+m	xv	(IIII)[Lkd;	a	getBiomeGenBaseAt
+m	xv	(Lyy;)Lkd;	a	getBiomeGenAtChunkCoord
+m	xv	([DIIII)[D	a	getTemperatures
+m	xv	([Lkd;IIII)[Lkd;	a	loadBlockGeneratorData
+f	xv	[D	a	temperature
+m	xv	(II)D	b	getTemperature
+f	xv	[D	b	humidity
+f	xv	[D	c	field_4196_c
+f	xv	[Lkd;	d	biomeGenBase
+f	xv	Lug;	e	field_4194_e
+f	xv	Lug;	f	field_4193_f
+f	xv	Lug;	g	field_4192_g
+m	xy	(Ldl;IF)Z	a	setWoolColorAndRender
+m	yb	(I)V	a	setLoadingProgress
+m	yb	(Ljava/lang/String;)V	d	displayLoadingString
+f	yc	Ljava/lang/String;	a	screenTitle
+f	yc	Lyk;	i	entitySign
+f	yc	I	j	updateCounter
+f	yc	I	l	editLine
+f	yc	Ljava/lang/String;	m	allowedCharacters
+m	yf	(II[B[Lkd;)V	a	replaceBlocksForBiome
+m	yf	(II[B[Lkd;[D)V	a	generateTerrain
+f	yf	Luf;	c	mobSpawnerNoise
+f	yf	Ljava/util/Random;	j	rand
+f	yf	Lfd;	p	worldObj
+f	yf	[D	r	sandNoise
+f	yf	[D	s	gravelNoise
+f	yf	[D	t	stoneNoise
+f	yf	[Lkd;	v	biomesForGeneration
+f	yf	[D	w	generatedTemperatures
+m	yg	(Lnt;F)V	a	preRenderScale
+f	yg	F	a	scale
+f	yk	[Ljava/lang/String;	a	signText
+f	yk	I	b	lineBeingEdited
+m	yo	()V	a	onSoundOptionsChanged
+m	yo	(Ljava/lang/String;FF)V	a	playSoundFX
+m	yo	(Ljava/lang/String;FFFFF)V	a	playStreaming
+m	yo	(Ljava/lang/String;Ljava/io/File;)V	a	addSound
+m	yo	(Lkv;)V	a	loadSoundSettings
+f	yo	Lpaulscode/sound/SoundSystem;	a	sndSystem
+m	yo	()V	b	closeMinecraft
+m	yo	(Ljava/lang/String;FFFFF)V	b	playSound
+m	yo	(Ljava/lang/String;Ljava/io/File;)V	b	addStreaming
+f	yo	Lhr;	b	soundPoolSounds
+m	yo	()V	c	playRandomMusicIfReady
+m	yo	(Ljava/lang/String;Ljava/io/File;)V	c	addMusic
+f	yo	Lhr;	c	soundPoolStreaming
+m	yo	()V	d	tryToSetLibraryAndCodecs
+f	yo	Lhr;	d	soundPoolMusic
+f	yo	Lkv;	f	options
+f	yo	Z	g	loaded
+f	yo	Ljava/util/Random;	h	rand
+f	yo	I	i	ticksBeforeMusic
+m	yq	(III)V	a	setBurnRate
+m	yq	(Lfd;IIIILjava/util/Random;I)V	a	tryToCatchBlockOnFire
+f	yq	[I	a	chanceToEncourageFire
+f	yq	[I	b	abilityToCatchFire
+m	yq	(Lxp;III)Z	c	canBlockCatchFire
+m	yq	(Lfd;IIII)I	f	getChanceToEncourageFire
+m	yq	(Lfd;III)Z	h	canNeighborCatchFire
+m	yq	(Lfd;III)I	i	getChanceOfNeighborsEncouragingFire
+f	yr	Ljava/lang/String;	a	reason
+f	ys	[Ljava/lang/String;	a	field_22037_a
+f	ys	Z	b	blockType
+f	yv	Llw;	d	craftMatrix
+f	yv	Lgs;	e	thePlayer
+f	yw	I	a	healAmount
+f	yw	Z	bk	isWolfsFavoriteMeat
+m	yw	()I	l	getHealAmount
+m	yw	()Z	m	getIsWolfsFavoriteMeat
+m	yx	(Lcn;)F	a	setSpiderDeathMaxRotation
+m	yx	(Lcn;IF)Z	a	setSpiderEyeBrightness
+m	z	(Lhk;)V	a	addRecipes
+f	z	[[Ljava/lang/String;	a	recipePatterns
+f	z	[[Ljava/lang/Object;	b	recipeItems
+c	ps	net/minecraft/client/model/ModelPart
+c	tz	net/minecraft/client/model/Quad
+c	ib	net/minecraft/client/model/Vertex
+c	MinecraftApplet	net/minecraft/src/MinecraftApplet
+c	MinecraftServer	net/minecraft/src/MinecraftServer
+c	a	net/minecraft/src/Packet7UseEntity
+c	ad	net/minecraft/src/J_JsonNodeDoesNotMatchJsonNodeSelectorException
+c	af	net/minecraft/src/Packet11PlayerPosition
+c	ai	net/minecraft/src/MapCoord
+c	am	net/minecraft/src/NoiseGeneratorPerlin
+c	an	net/minecraft/src/IChunkLoader
+c	ao	net/minecraft/src/EntityAnimal
+c	ap	net/minecraft/src/ItemCloth
+c	aq	net/minecraft/src/MaterialLogic
+c	as	net/minecraft/src/CompressedStreamTools
+c	at	net/minecraft/src/EnumJsonNodeType
+c	av	net/minecraft/src/StatTypeTime
+c	ax	net/minecraft/src/MapCoord
+c	ay	net/minecraft/src/ChunkCoordinates
+c	b	net/minecraft/src/AchievementMap
+c	ba	net/minecraft/src/J_LeafFunctor
+c	bd	net/minecraft/src/CanvasIsomPreview
+c	bf	net/minecraft/src/IChunkLoader
+c	bh	net/minecraft/src/ContainerChest
+c	bn	net/minecraft/src/EntitySpider
+c	bo	net/minecraft/src/ItemMapBase
+c	bq	net/minecraft/src/StatTypeSimple
+c	ca	net/minecraft/src/NoiseGenerator
+c	cc	net/minecraft/src/NoiseGenerator2
+c	cg	net/minecraft/src/BlockLadder
+c	cl	net/minecraft/src/IChunkProvider
+c	cq	net/minecraft/src/BlockCloth
+c	cw	net/minecraft/src/EnumStatus
+c	cx	net/minecraft/src/BlockStone
+c	d	net/minecraft/src/PathPoint
+c	df	net/minecraft/src/NoiseGenerator
+c	dh	net/minecraft/src/PathEntity
+c	di	net/minecraft/src/BlockPumpkin
+c	dj	net/minecraft/src/World
+c	do	net/minecraft/src/BlockGlass
+c	dr	net/minecraft/src/ClippingHelper
+c	dt	net/minecraft/src/IRecipe
+c	dx	net/minecraft/src/MapColor
+c	ea	net/minecraft/src/ModelSheep1
+c	ed	net/minecraft/src/J_JsonArrayNodeBuilder
+c	ef	net/minecraft/src/Packet28EntityVelocity
+c	eh	net/minecraft/src/EntityWolf
+c	ej	net/minecraft/src/ModelBase
+c	ek	net/minecraft/src/ImageBuffer
+c	el	net/minecraft/src/J_CompactJsonFormatter
+c	ep	net/minecraft/src/AchievementList
+c	et	net/minecraft/src/J_ThingWithPosition
+c	eu	net/minecraft/src/BlockSapling
+c	ev	net/minecraft/src/ConsoleLogManager
+c	ez	net/minecraft/src/EntityItem
+c	f	net/minecraft/src/BiomeGenTaiga
+c	fa	net/minecraft/src/MapDataBase
+c	ff	net/minecraft/src/EntityTrackerEntry
+c	fh	net/minecraft/src/ModelBase
+c	fm	net/minecraft/src/SaveHandler
+c	fn	net/minecraft/src/Packet61DoorChange
+c	fp	net/minecraft/src/ChatAllowedCharacters
+c	fq	net/minecraft/src/EnumOptionsMappingHelper
+c	fs	net/minecraft/src/BiomeGenDesert
+c	fv	net/minecraft/src/MapData
+c	fw	net/minecraft/src/Packet100OpenWindow
+c	fx	net/minecraft/src/WorldGenerator
+c	g	net/minecraft/src/BiomeGenTaiga
+c	gd	net/minecraft/src/EnumMovingObjectType
+c	gf	net/minecraft/src/Packet24MobSpawn
+c	gj	net/minecraft/src/BlockSnow
+c	gt	net/minecraft/src/IStatStringFormat
+c	gu	net/minecraft/src/ItemDye
+c	gw	net/minecraft/src/Empty1
+c	gx	net/minecraft/src/Packet15Place
+c	ha	net/minecraft/src/NetServerHandler
+c	hc	net/minecraft/src/BlockDoor
+c	hd	net/minecraft/src/Path
+c	hg	net/minecraft/src/EmptyChunk
+c	hh	net/minecraft/src/ModelBase
+c	hi	net/minecraft/src/Chunk
+c	hj	net/minecraft/src/Material
+c	hm	net/minecraft/src/GuiStatsListener
+c	ho	net/minecraft/src/MaterialTransparent
+c	hq	net/minecraft/src/EntityFish
+c	hr	net/minecraft/src/BlockGlowStone
+c	hs	net/minecraft/src/Packet0KeepAlive
+c	ht	net/minecraft/src/EnumOptions
+c	hv	net/minecraft/src/IInvBasic
+c	hx	net/minecraft/src/ItemEgg
+c	i	net/minecraft/src/TexturePackBase
+c	ic	net/minecraft/src/BlockOre
+c	if	net/minecraft/src/Packet21PickupSpawn
+c	ig	net/minecraft/src/BlockGravel
+c	ih	net/minecraft/src/RecipesDyes
+c	il	net/minecraft/src/ISaveFormat
+c	iq	net/minecraft/src/EnumArt
+c	ir	net/minecraft/src/PacketCounter
+c	is	net/minecraft/src/BlockStationary
+c	iu	net/minecraft/src/BlockSoulSand
+c	iw	net/minecraft/src/Packet100OpenWindow
+c	j	net/minecraft/src/BlockOreStorage
+c	ja	net/minecraft/src/J_JsonNumberNode
+c	jd	net/minecraft/src/BlockTrapDoor
+c	jf	net/minecraft/src/BlockDirt
+c	jg	net/minecraft/src/EnumMovingObjectType
+c	jj	net/minecraft/src/BlockRail
+c	jm	net/minecraft/src/Packet24MobSpawn
+c	jn	net/minecraft/src/BlockDetectorRail
+c	jt	net/minecraft/src/J_JsonNodeSelector
+c	jv	net/minecraft/src/Packet14BlockDig
+c	jx	net/minecraft/src/MCHash
+c	jy	net/minecraft/src/ItemCookie
+c	jz	net/minecraft/src/Packet17Sleep
+c	k	net/minecraft/src/NBTTagFloat
+c	ka	net/minecraft/src/ChunkProviderHell
+c	kb	net/minecraft/src/NBTTagByte
+c	kf	net/minecraft/src/EntityPainting
+c	kg	net/minecraft/src/EntityTNTPrimed
+c	kh	net/minecraft/src/Explosion
+c	kj	net/minecraft/src/GameWindowListener
+c	kk	net/minecraft/src/BiomeGenForest
+c	kn	net/minecraft/src/EnumOSMappingHelper
+c	kp	net/minecraft/src/ThreadCheckHasPaid
+c	kq	net/minecraft/src/MinecraftImpl
+c	kr	net/minecraft/src/ItemSeeds
+c	kt	net/minecraft/src/Packet60Explosion
+c	ku	net/minecraft/src/BlockWeb
+c	kx	net/minecraft/src/ChunkProviderLoadOrGenerate
+c	ky	net/minecraft/src/PropertyManager
+c	kz	net/minecraft/src/BlockTallGrass
+c	lb	net/minecraft/src/BlockContainer
+c	lc	net/minecraft/src/ItemCoal
+c	ld	net/minecraft/src/McRegionChunkLoader
+c	lj	net/minecraft/src/J_PositionTrackingPushbackReader
+c	lo	net/minecraft/src/BlockRedstoneWire
+c	lr	net/minecraft/src/MovementInputFromOptions
+c	lt	net/minecraft/src/J_JsonListenerToJdomAdapter
+c	lu	net/minecraft/src/BlockStairs
+c	lz	net/minecraft/src/BlockFurnace
+c	ma	net/minecraft/src/BiomeGenSwamp
+c	mf	net/minecraft/src/Packet20NamedEntitySpawn
+c	ml	net/minecraft/src/J_JsonFormatter
+c	mn	net/minecraft/src/Packet101CloseWindow
+c	mp	net/minecraft/src/NoiseGeneratorOctaves
+c	mq	net/minecraft/src/InventoryCrafting
+c	ms	net/minecraft/src/Packet130UpdateSign
+c	mv	net/minecraft/src/NBTTagShort
+c	mw	net/minecraft/src/BlockCake
+c	mx	net/minecraft/src/SaveOldDir
+c	my	net/minecraft/src/J_ObjectNodeContainer
+c	mz	net/minecraft/src/BlockPistonMoving
+c	na	net/minecraft/src/Block
+c	nb	net/minecraft/src/NetClientHandler
+c	nc	net/minecraft/src/J_FieldNodeContainer
+c	nd	net/minecraft/src/ItemLeaves
+c	nf	net/minecraft/src/ImageBuffer
+c	ng	net/minecraft/src/ItemSign
+c	nh	net/minecraft/src/StringTranslate
+c	nm	net/minecraft/src/Packet12PlayerLook
+c	nn	net/minecraft/src/ModelQuadraped
+c	no	net/minecraft/src/BlockFarmland
+c	np	net/minecraft/src/BlockTorch
+c	nq	net/minecraft/src/ModelMinecart
+c	ns	net/minecraft/src/Packet39AttachEntity
+c	nv	net/minecraft/src/Packet54PlayNoteBlock
+c	nz	net/minecraft/src/Packet1Login
+c	o	net/minecraft/src/ContainerPlayer
+c	oc	net/minecraft/src/EntityPig
+c	od	net/minecraft/src/PistonBlockTextures
+c	oe	net/minecraft/src/IStatType
+c	of	net/minecraft/src/InventoryCraftResult
+c	og	net/minecraft/src/InventoryLargeChest
+c	oh	net/minecraft/src/ConsoleLogFormatter
+c	oj	net/minecraft/src/BlockGrass
+c	ol	net/minecraft/src/ItemMap
+c	ox	net/minecraft/src/Packet9Respawn
+c	oy	net/minecraft/src/J_JsonObjectNodeList
+c	pd	net/minecraft/src/BlockLever
+c	pe	net/minecraft/src/Packet3Chat
+c	pj	net/minecraft/src/IProgressUpdate
+c	pk	net/minecraft/src/ChunkProviderGenerate
+c	pm	net/minecraft/src/IWorldAccess
+c	pn	net/minecraft/src/J_JsonFieldBuilder
+c	pr	net/minecraft/src/EntityMinecart
+c	pu	net/minecraft/src/ItemInWorldManager
+c	pw	net/minecraft/src/BlockStep
+c	pz	net/minecraft/src/EntityWeatherEffect
+c	q	net/minecraft/src/MinecraftAppletImpl
+c	qa	net/minecraft/src/ChunkCoordIntPair
+c	qc	net/minecraft/src/WorldGenHellLava
+c	qe	net/minecraft/src/J_JsonRootNode
+c	qf	net/minecraft/src/J_JsonObjectNodeSelector
+c	qg	net/minecraft/src/J_JsonElementNodeSelector
+c	qi	net/minecraft/src/J_JsonFieldNodeSelector
+c	ql	net/minecraft/src/Packet27Position
+c	qn	net/minecraft/src/ChunkProviderHell
+c	qo	net/minecraft/src/InventoryBasic
+c	qs	net/minecraft/src/Packet102WindowClick
+c	r	net/minecraft/src/CanvasMinecraftApplet
+c	rb	net/minecraft/src/BiomeGenForest
+c	rc	net/minecraft/src/Packet6SpawnPosition
+c	re	net/minecraft/src/IsoImageBuffer
+c	rf	net/minecraft/src/SignModel
+c	rg	net/minecraft/src/Packet34EntityTeleport
+c	rh	net/minecraft/src/WorldProviderSurface
+c	rm	net/minecraft/src/Packet60Explosion
+c	rr	net/minecraft/src/ImageBufferDownload
+c	rt	net/minecraft/src/EnumMobType
+c	rv	net/minecraft/src/Packet29DestroyEntity
+c	ry	net/minecraft/src/BiomeGenSky
+c	s	net/minecraft/src/Packet5PlayerInventory
+c	sb	net/minecraft/src/Packet32EntityLook
+c	sc	net/minecraft/src/ModelSpider
+c	sd	net/minecraft/src/TextureFlamesFX
+c	se	net/minecraft/src/Packet50PreChunk
+c	sf	net/minecraft/src/WorldGenGlowStone2
+c	si	net/minecraft/src/MapInfo
+c	so	net/minecraft/src/Packet23VehicleSpawn
+c	sq	net/minecraft/src/MapGenCaves
+c	sr	net/minecraft/src/Frustrum
+c	st	net/minecraft/src/MetadataChunkBlock
+c	sv	net/minecraft/src/Packet31RelEntityMove
+c	sx	net/minecraft/src/J_JsonObjectNodeBuilder
+c	t	net/minecraft/src/BiomeGenHell
+c	td	net/minecraft/src/ModelChicken
+c	te	net/minecraft/src/J_JsonNodeBuilders
+c	tf	net/minecraft/src/BiomeGenSwamp
+c	ti	net/minecraft/src/NetHandler
+c	tm	net/minecraft/src/WorldBlockPositionType
+c	tp	net/minecraft/src/RecipesIngots
+c	tq	net/minecraft/src/SaveFormatOld
+c	ts	net/minecraft/src/Packet19EntityAction
+c	tt	net/minecraft/src/ShapelessRecipes
+c	tu	net/minecraft/src/OsMap
+c	tv	net/minecraft/src/Packet53BlockChange
+c	tw	net/minecraft/src/StatCrafting
+c	tx	net/minecraft/src/ThreadRunIsoClient
+c	ty	net/minecraft/src/J_JsonFalseNodeBuilder
+c	ua	net/minecraft/src/J_JsonTrueNodeBuilder
+c	uc	net/minecraft/src/J_JsonNullNodeBuilder
+c	ud	net/minecraft/src/DataWatcher
+c	uf	net/minecraft/src/NoiseGeneratorOctaves
+c	ug	net/minecraft/src/NoiseGeneratorOctaves2
+c	uh	net/minecraft/src/Packet30Entity
+c	ui	net/minecraft/src/Packet130UpdateSign
+c	un	net/minecraft/src/TerrainTextureManager
+c	ur	net/minecraft/src/Teleporter
+c	ux	net/minecraft/src/Packet40EntityMetadata
+c	vb	net/minecraft/src/SaveFormatComparator
+c	vh	net/minecraft/src/Packet12PlayerLook
+c	vi	net/minecraft/src/ChunkBlockMap
+c	vj	net/minecraft/src/ThreadStatSyncherSend
+c	vk	net/minecraft/src/ThreadStatSyncherReceive
+c	vn	net/minecraft/src/J_JsonConstants
+c	vo	net/minecraft/src/RailLogic
+c	vr	net/minecraft/core/achievement/stat/Stat
+c	vs	net/minecraft/src/TextureWaterFX
+c	vt	net/minecraft/src/Packet25EntityPainting
+c	vw	net/minecraft/src/Packet54PlayNoteBlock
+c	vy	net/minecraft/src/MouseHelper
+c	w	net/minecraft/src/ClippingHelperImpl
+c	wd	net/minecraft/src/WorldProviderHell
+c	wg	net/minecraft/src/J_JsonListener
+c	wi	net/minecraft/src/NibbleArray
+c	wj	net/minecraft/src/PistonBlockTextures
+c	wk	net/minecraft/src/IStatType
+c	wl	net/minecraft/src/InventoryCraftResult
+c	wm	net/minecraft/src/MCHashEntry
+c	wn	net/minecraft/src/ModelSquid
+c	ws	net/minecraft/src/WorldGenTaiga2
+c	wt	net/minecraft/src/ISaveHandler
+c	wu	net/minecraft/src/Packet52MultiBlockChange
+c	wx	net/minecraft/src/WorldGenPumpkin
+c	wy	net/minecraft/src/SaveHandlerMP
+c	wz	net/minecraft/src/ThreadConnectToServer
+c	xa	net/minecraft/src/WorldProvider
+c	xc	net/minecraft/src/RecipesWeapons
+c	xe	net/minecraft/src/J_InvalidSyntaxException
+c	xg	net/minecraft/src/NetworkMasterThread
+c	xh	net/minecraft/src/ThreadCloseConnection
+c	xi	net/minecraft/src/StatFileWriter
+c	xj	net/minecraft/src/NetworkReaderThread
+c	xl	net/minecraft/src/NetworkWriterThread
+c	xo	net/minecraft/src/WorldGenLiquids
+c	xs	net/minecraft/src/WorldGenFire
+c	xu	net/minecraft/src/RedstoneUpdateInfo
+c	y	net/minecraft/src/J_JsonNodeList
+c	yb	net/minecraft/src/IProgressUpdate
+c	yf	net/minecraft/src/ChunkProviderGenerate
+c	yj	net/minecraft/src/BiomeGenRainforest
+c	yo	net/minecraft/src/SoundManager
+c	yp	net/minecraft/src/J_Functor
+c	yr	net/minecraft/src/Packet255KickDisconnect
+c	yt	net/minecraft/src/J_JsonEscapedString
+c	yv	net/minecraft/src/SlotCrafting
+c	z	net/minecraft/src/BlockPortal
+f	Minecraft	Lfd;	f	theWorld
+f	bk	I	a	blockID
+m	bx	()Z	a	isRemoved
+m	bx	()V	c	positionRider
+m	cj	(Ljava/io/File;Ljava/lang/String;Ljava/io/File;)V	a	renameFile
+m	cj	()Z	b	pendingSave
+m	ck	()I	a	getMaxDamage
+m	cu	()V	a	reset
+m	cu	(FF)F	a	getSmoothedDelta
+m	cy	()Ljava/lang/String;	a	getMobId
+m	dc	(Ljava/lang/String;)V	a	setNickname
+m	dc	(I)V	d_	burn
+m	dc	()V	o_	positionRider
+m	dc	()I	s	getNumArmorSlots
+m	dl	(DZ)V	b	checkFallDamage
+m	dl	()Z	s	isRemoved
+m	dp	()V	w	initializeBlock
+m	dq	()V	f	endSnapshot
+m	dz	()Ljava/io/File;	a	getChunkFile
+m	dz	(Ldz;)I	a	compareChunks
+f	dz	Ljava/io/File;	a	chunkFile
+m	ee	()V	a	initializeBlock
+m	ee	()Ljava/lang/String;	b	getKey
+f	ej	Lej;	A	axeDiamond
+f	ej	Lej;	B	stick
+f	ej	Lej;	C	bowlEmpty
+f	ej	Lej;	D	bowlSoup
+f	ej	Lej;	I	silk
+f	ej	Lej;	J	feather
+f	ej	Lej;	K	gunpowder
+f	ej	Lej;	L	hoeWood
+f	ej	Lej;	O	hoeDiamond
+f	ej	Lej;	Q	seeds
+f	ej	Lej;	R	wheat
+f	ej	Lej;	S	bread
+f	ej	Lej;	U	plateLeather
+f	ej	Lej;	X	helmetChain
+m	ej	()Ljava/lang/String;	a	getItemName
+m	ej	(II)Lej;	a	setIconCoord
+m	ej	(Lej;)Lej;	a	setContainerItem
+m	ej	(Ljava/lang/String;)Lej;	a	setItemName
+m	ej	(Lna;)Z	a	canHarvestBlock
+m	ej	(Z)Lej;	a	setHasSubtypes
+f	ej	I	a	maxDamage
+f	ej	Lej;	aA	redstone
+f	ej	Lej;	aB	snowball
+f	ej	Lej;	aD	leather
+f	ej	Lej;	aH	reed
+f	ej	Lej;	aI	paper
+f	ej	Lej;	aK	slimeBall
+f	ej	Lej;	aR	lightStoneDust
+f	ej	Lej;	aU	dyePowder
+f	ej	Lej;	aX	cake
+f	ej	Lej;	aa	bootsChain
+f	ej	Lej;	ac	plateSteel
+f	ej	Lej;	ae	bootsSteel
+f	ej	Lej;	aj	helmetGold
+f	ej	Lej;	am	bootsGold
+f	ej	Lej;	an	flint
+f	ej	Lej;	ap	porkCooked
+f	ej	Lej;	as	sign
+f	ej	Lej;	au	bucketEmpty
+f	ej	Lej;	av	bucketWater
+f	ej	Lej;	aw	bucketLava
+f	ej	Lej;	ax	minecartEmpty
+f	ej	Lej;	ay	saddle
+m	ej	(I)Lej;	b	setIconIndex
+f	ej	Ljava/util/Random;	b	itemRand
+f	ej	I	bf	shiftedIndex
+f	ej	I	bg	maxStackSize
+f	ej	I	bh	iconIndex
+f	ej	Z	bj	hasSubtypes
+f	ej	Lej;	bk	containerItem
+f	ej	Ljava/lang/String;	bl	itemName
+m	ej	()I	c	getItemStackLimit
+m	ej	(I)Lej;	c	setMaxStackSize
+f	ej	[Lej;	c	itemsList
+m	ej	()Z	d	getHasSubtypes
+m	ej	(I)Lej;	d	setMaxDamage
+m	ej	()I	e	getMaxDamage
+m	ej	()Z	f	isDamagable
+m	ej	()Lej;	g	setFull3D
+f	ej	Lej;	g	flintAndSteel
+m	ej	()Lej;	h	getContainerItem
+f	ej	Lej;	h	appleRed
+m	ej	()Z	i	hasContainerItem
+f	ej	Lej;	i	bow
+m	ej	()Ljava/lang/String;	j	getStatName
+f	ej	Lej;	j	arrow
+f	ej	Lej;	k	coal
+f	ej	Lej;	l	diamond
+f	ej	Lej;	m	ingotIron
+f	ej	Lej;	n	ingotGold
+f	ej	Lej;	p	swordWood
+f	ej	Lej;	t	swordStone
+f	ej	Lej;	x	swordDiamond
+f	ej	Lej;	y	shovelDiamond
+f	ej	Lej;	z	pickaxeDiamond
+m	em	()V	H	destroyCurrentEquippedItem
+m	em	()Z	M	isPlayerFullyAsleep
+m	em	(I)V	e	burn
+m	em	()Z	o	isInBed
+m	em	()V	w	swingItem
+m	fc	()Ljava/lang/String;	c	getKey
+m	fd	(I)Z	a	pauseScreenSave
+m	fd	(Lgs;III)Z	a	canMineBlock
+m	fd	(Lgs;IIIII)V	a	playBlockEvent
+m	fd	(Ljava/util/Collection;)V	a	addAllBlockEntities
+m	fd	(Ljava/util/List;)V	a	addLoadedEntities
+m	fd	(Lsn;B)V	a	sendTrackedEntityStatusUpdatePacket
+m	fd	(Z)Z	a	tickPendingTicks
+m	fd	(ZZ)V	a	allChanged
+m	fd	(Ljava/util/List;)V	b	unloadEntities
+m	fd	(IIII)Z	e	setBlockMetadata
+m	fd	(II)Z	f	isChunkLoaded
+m	fd	(III)V	p	removeBlockTileEntity
+m	fo	()Ljava/lang/String;	b	getKey
+f	fx	[Lfy;	a	mainInventory
+m	fx	(I)Z	b	consumeInventoryItem
+f	fx	[Lfy;	b	armorInventory
+f	fx	I	c	currentItem
+f	fx	Lem;	d	player
+f	fz	D	i	boatPitch
+f	fz	D	j	velocityX
+f	fz	D	k	velocityY
+f	fz	D	l	velocityZ
+m	gb	(I)V	e	burn
+m	gb	()Z	s	isRemoved
+m	ge	()V	a	deleteTextures
+m	ge	(I)V	b	deleteTexture
+m	gi	()Ljava/lang/String;	A	getEntityTexture
+m	gi	(I)Z	d	getSharedFlag
+m	go	()V	a	endSnapshot
+m	gs	()I	P	getSleepTimer
+m	gs	(III)V	a	setPlayerSleeping
+m	gs	(Laz;)V	a	displayDispenserScreen
+m	gs	(Lsk;)V	a	displayFurnaceScreen
+m	gs	(Lyk;)V	a	displaySignEditorScreen
+m	gs	(Ljava/lang/String;)V	b	setNickname
+m	gs	(I)V	e	burn
+m	gy	()V	a	positionRider
+m	hf	(Ljava/lang/String;)Ljava/lang/String;	a	getString
+f	hj	Lhj;	A	web
+m	hj	()Z	a	isSolid
+f	hj	Lhj;	a	air
+f	hj	Lhj;	b	grass
+m	hj	()Z	c	getIsSolid
+f	hj	Lhj;	c	ground
+f	hj	Lhj;	d	wood
+f	hj	Lhj;	e	rock
+f	hj	Lhj;	f	iron
+f	hj	Lhj;	g	water
+f	hj	Lhj;	h	lava
+f	hj	Lhj;	i	leaves
+f	hj	Lhj;	j	plants
+f	hj	Lhj;	k	sponge
+f	hj	Lhj;	l	cloth
+f	hj	Lhj;	m	fire
+f	hj	Lhj;	n	sand
+f	hj	Lhj;	o	circuits
+f	hj	Lhj;	p	glass
+f	hj	Lhj;	q	tnt
+f	hj	Lhj;	s	ice
+f	hj	Lhj;	t	snow
+f	hj	Lhj;	u	builtSnow
+f	hj	Lhj;	v	cactus
+f	hj	Lhj;	w	clay
+f	hj	Lhj;	x	pumpkin
+f	hj	Lhj;	y	portal
+f	hl	I	ab	health
+f	hl	I	ay	age
+m	hl	()V	q	dropFewItems
+m	hl	()V	v	onLivingUpdate
+m	ii	()V	E	positionRider
+m	ij	(Lij;Ljava/io/DataOutput;)V	a	writeNamedTag
+m	ij	(Ljava/io/DataInput;)V	a	read
+m	ij	(Ljava/io/DataOutput;)V	a	write
+m	ij	(Ljava/lang/String;)Lij;	a	setName
+m	ij	(Ljava/io/DataInput;)Lij;	b	readNamedTag
+m	jp	()V	a	initializeBlock
+m	ki	(Ljava/io/DataInputStream;)V	a	read
+m	ki	(Ljava/io/DataOutputStream;)V	a	write
+m	lf	()V	a	next
+m	lf	()Z	c	isDone
+m	ll	()Lsj;	a	getFont
+m	ll	(Lfd;)V	a	onWorldChanged
+m	lm	(J)Ljava/util/Random;	a	getChunkRandom
+m	lm	(II)V	c	lightGaps
+m	lm	(IIII)I	c	getRawBrightness
+m	lm	()Z	h	isChunkEmpty
+m	ls	(Lsn;FF)V	a	lookAt
+m	ls	()V	aa	onEntityDeath
+f	ls	F	ag	cameraPitch
+m	ls	()V	q	dropFewItems
+m	mo	()Z	a	isRemovedOnDispense
+m	mu	()Z	c	isRemoved
+m	mu	()V	k	positionRider
+f	na	Lna;	A	bedrock
+f	na	Lna;	B	waterMoving
+f	na	Lna;	C	waterStill
+f	na	Lna;	D	lavaMoving
+f	na	Lna;	E	lavaStill
+f	na	Lna;	F	sand
+f	na	Lna;	G	gravel
+f	na	Lna;	H	oreGold
+f	na	Lna;	I	oreIron
+f	na	Lna;	J	oreCoal
+f	na	Lna;	K	wood
+f	na	Lar;	L	leaves
+f	na	Lna;	M	sponge
+f	na	Lna;	N	glass
+f	na	Lna;	O	oreLapis
+f	na	Lna;	P	blockLapis
+f	na	Lna;	Q	dispenser
+f	na	Lna;	R	sandStone
+f	na	Lna;	S	musicBlock
+f	na	Lna;	T	bed
+f	na	Lna;	U	railPowered
+f	na	Lna;	V	railDetector
+f	na	Lna;	W	pistonStickyBase
+f	na	Lna;	X	web
+f	na	Lkz;	Y	tallGrass
+f	na	Lfz;	Z	deadBush
+m	na	()Z	a	isOpaqueCube
+m	na	(F)Lna;	a	setLightValue
+m	na	(FFFFFF)V	a	setBlockBounds
+m	na	(I)I	a	getBlockTextureFromSide
+m	na	(II)I	a	getBlockTextureFromSideAndMetadata
+m	na	(IZ)Z	a	canCollideCheck
+m	na	(Lem;)F	a	getExplosionResistance
+m	na	(Ljava/lang/String;)Lna;	a	setBlockName
+m	na	(Ljava/util/Random;)I	a	quantityDropped
+m	na	(Z)Lna;	a	setTickOnLoad
+f	na	Ljava/lang/String;	a	blockName
+f	na	Lna;	aA	crops
+f	na	Lna;	aB	tilledField
+f	na	Lna;	aC	stoneOvenIdle
+f	na	Lna;	aE	signPost
+f	na	Lna;	aF	doorWood
+f	na	Lna;	aG	ladder
+f	na	Lna;	aI	stairCompactCobblestone
+f	na	Lna;	aJ	signWall
+f	na	Lna;	aK	lever
+f	na	Lna;	aL	pressurePlateStone
+f	na	Lna;	aM	doorSteel
+f	na	Lna;	aN	pressurePlatePlanks
+f	na	Lna;	aO	oreRedstone
+f	na	Lna;	aP	oreRedstoneGlowing
+f	na	Lna;	aQ	torchRedstoneIdle
+f	na	Lna;	aR	torchRedstoneActive
+f	na	Lna;	aS	button
+f	na	Lna;	aT	snow
+f	na	Lna;	aU	ice
+f	na	Lna;	aV	blockSnow
+f	na	Lna;	aW	cactus
+f	na	Lna;	aX	blockClay
+f	na	Lna;	aY	reed
+f	na	Lna;	aZ	jukebox
+m	na	(I)I	a_	damageDropped
+f	na	Lna;	aa	pistonBase
+f	na	Lg;	ab	pistonExtension
+f	na	Lna;	ac	cloth
+f	na	Lmz;	ad	pistonMoving
+f	na	Lnw;	ae	plantYellow
+f	na	Lnw;	af	plantRed
+f	na	Lnw;	ag	mushroomBrown
+f	na	Lnw;	ah	mushroomRed
+f	na	Lna;	ai	blockGold
+f	na	Lna;	aj	blockSteel
+f	na	Lna;	ak	stairDouble
+f	na	Lna;	al	stairSingle
+f	na	Lna;	am	brick
+f	na	Lna;	an	tnt
+f	na	Lna;	ao	bookShelf
+f	na	Lna;	ap	cobblestoneMossy
+f	na	Lna;	aq	obsidian
+f	na	Lna;	ar	torchWood
+f	na	Lpt;	as	fire
+f	na	Lna;	at	mobSpawner
+f	na	Lna;	au	stairCompactPlanks
+f	na	Lna;	av	chest
+f	na	Lna;	aw	redstoneWire
+f	na	Lna;	ax	oreDiamond
+f	na	Lna;	ay	blockDiamond
+f	na	Lna;	az	workbench
+m	na	(F)Lna;	b	setResistance
+f	na	Lhj;	bA	blockMaterial
+f	na	F	bB	slipperiness
+f	na	Lna;	ba	fence
+f	na	Lna;	bb	pumpkin
+f	na	Lna;	bd	slowSand
+f	na	Lna;	be	glowStone
+f	na	Lna;	bg	pumpkinLantern
+f	na	Lna;	bh	cake
+f	na	Lna;	bi	redstoneRepeaterIdle
+f	na	Lna;	bj	redstoneRepeaterActive
+f	na	Lna;	bk	lockedChest
+f	na	I	bm	blockIndexInTexture
+f	na	I	bn	blockID
+f	na	F	bo	blockHardness
+f	na	F	bp	blockResistance
+f	na	Z	br	enableStats
+f	na	D	bs	minX
+f	na	D	bt	minY
+f	na	D	bu	minZ
+f	na	D	bv	maxX
+f	na	D	bw	maxY
+f	na	D	bx	maxZ
+f	na	Lbu;	by	stepSound
+m	na	()I	c	tickRate
+m	na	(F)Lna;	c	setHardness
+m	na	()Z	d	canProvidePower
+f	na	Lbu;	d	soundPowderFootstep
+f	na	Lbu;	e	soundWoodFootstep
+m	na	(I)Lna;	f	setLightOpacity
+f	na	Lbu;	f	soundGravelFootstep
+m	na	()Lna;	g	setRequiresSelfNotify
+f	na	Lbu;	g	soundGrassFootstep
+m	na	()V	h	initializeBlock
+f	na	Lbu;	h	soundStoneFootstep
+m	na	()Lna;	i	setBlockUnbreakable
+f	na	Lbu;	i	soundMetalFootstep
+m	na	()F	j	getBlockHardness
+f	na	Lbu;	j	soundGlassFootstep
+f	na	Lbu;	k	soundClothFootstep
+m	na	()Z	k_	isCollidable
+f	na	Lbu;	l	soundSandFootstep
+f	na	[Lna;	m	blocksList
+m	na	()Lna;	n	disableStats
+f	na	[Z	n	tickOnLoad
+f	na	[Z	o	opaqueCubeLookup
+f	na	[Z	p	isBlockContainer
+f	na	[I	q	lightOpacity
+f	na	[I	s	lightValue
+f	na	Lna;	u	stone
+f	na	Loj;	v	grass
+f	na	Lna;	w	dirt
+f	na	Lna;	x	cobblestone
+f	na	Lna;	y	planks
+f	na	Lna;	z	sapling
+f	nh	I	b	blockX
+f	nh	I	c	blockY
+f	nh	I	d	blockZ
+f	nh	I	e	sideHit
+f	nh	Lba;	f	hitVec
+f	nh	Llq;	g	entityHit
+m	nl	(Ljava/lang/String;Ljava/lang/String;)V	a	renameWorld
+m	nl	()Ljava/util/List;	b	getSaveFileList
+m	nl	(Ljava/lang/String;)V	c	deleteSave
+m	ny	()Z	f	isAchievement
+m	ob	(F)V	a	render
+m	ob	(ILgs;)V	a	handleCloseInventory
+m	pf	()V	c	serverShutdown
+f	ps	Z	i	isHidden
+m	qj	()I	a	getSizeDeltaBytes
+m	qj	(II[BI)V	a	write
+m	qj	(I[BI)V	a	write
+m	qj	(Ljava/lang/String;IIILjava/lang/String;)V	a	debug
+m	qj	()V	b	close
+m	qj	(II)I	e	getChunkLocation
+m	qv	(I)V	b	setDirection
+m	qv	(I)F	c	offsetFromCenter
+m	qv	()Z	k	isRemoved
+m	qw	()V	k	positionRider
+m	qx	(Z)V	a	addEffects
+m	qy	(J)Lqy;	a	setDelay
+m	qy	(Lqy;)I	a	compareTo
+m	ra	()V	b	resetEquippedProgress
+m	rj	()V	a	flushCache
+m	rj	(Ljava/io/File;II)Lqj;	a	loadRegionFileFromCoords
+m	sn	(DDDFFI)V	a	lerpTo
+m	sn	(DZ)V	a	checkFallDamage
+m	sn	(FFF)V	a	moveRelative
+m	sn	(IIF)Lhl;	a	dropItem
+m	sn	([D)Lsp;	a	newDoubleList
+m	sn	([F)Lsp;	a	newFloatList
+m	sn	()V	b	entityInit
+m	sn	(IZ)V	b	setSharedFlag
+m	sn	(Lnu;)Z	c	save
+m	sn	(I)Z	d	getSharedFlag
+m	sn	()V	w_	onUpdate
+m	tn	(Lfd;III)V	a	dropContents
+m	wh	()Z	v	isRemoved
+# manual class overrides (appended): exact BTA types for obf classes
+#	ei	net/minecraft/core/world/save/LevelData
+f	fh	I	j	heldItemRight
+f	fh	Z	k	aimedBow
+m	nn	(FF)V	<init>	<init>
+m	nn	(FFFFFF)V	a	render
+m	nn	(FFFFFF)V	b	setRotationAngles
+m	fh	(F)V	<init>	<init>
+m	fh	(FF)V	<init>	<init>
+m	fh	(FFFFFF)V	a	render
+m	bu	()F	a	getEfficiencyOnProperMaterial
+m	dl	()V	A	positionRider
+m	dl	()V	B	positionRider
+m	dl	()V	C	positionRider
+m	dl	()V	ai	positionRider
+m	dl	()V	o	positionRider
+m	dl	()I	r	getNumArmorSlots
+m	dl	()V	x	positionRider
+m	dl	()V	z	positionRider
+m	du	()Ljava/lang/String;	a	getClipboardString
+f	em	I	D	timeUntilPortal
+f	em	Z	E	inPortal
+m	em	()V	F	positionRider
+f	em	F	F	timeInPortal
+m	em	(Ljava/lang/String;)V	a	setNickname
+f	em	I	a	sleepTimer
+m	em	(III)V	b	setPlayerSleeping
+f	em	Lfx;	i	inventory
+m	em	()Z	j_	isRemoved
+f	em	I	m	score
+f	em	Z	p	isSwinging
+f	em	Ljava/lang/String;	r	username
+m	em	()V	s	positionRider
+f	em	I	s	dimension
+m	em	()V	y	positionRider
+f	em	Z	z	sleeping
+m	fc	()V	b	initializeBlock
+m	fc	()V	d	initializeBlock
+m	fc	()V	f	initializeBlock
+m	fc	()V	g	initializeBlock
+m	fc	()V	h	initializeBlock
+m	fc	()V	i	initializeBlock
+m	fc	()V	j	initializeBlock
+m	fc	()V	k	initializeBlock
+m	fc	()V	l	initializeBlock
+m	fc	()V	m	initializeBlock
+m	fc	()V	n	initializeBlock
+m	fd	(IIIII)Z	a	setBlockAndMetadata
+m	fd	(IIII)Z	c	setBlock
+m	fd	(III)V	k	removeBlockTileEntity
+f	gd	Lgd;	a	TILE
+f	gd	Lgd;	b	ENTITY
+m	gd	(Ljava/lang/String;)Lgd;	valueOf	valueOf
+m	gd	()[Lgd;	values	values
+m	gi	()Z	B	isRemoved
+m	gi	()Z	C	isRemoved
+m	gi	()Z	D	isRemoved
+m	gi	()Z	v	isRemoved
+m	gs	()V	E	positionRider
+m	gs	()Z	F	isRemoved
+m	gs	()V	a	positionRider
+m	gs	()Z	c	isRemoved
+m	gs	()Z	d	isRemoved
+m	gs	()V	v	positionRider
+m	hl	()Z	D	isRemoved
+m	hl	()Z	L	isRemoved
+m	hl	()V	O	positionRider
+m	hl	()V	Q	positionRider
+m	hl	()V	S	positionRider
+m	hl	()V	U	positionRider
+m	hl	()Z	V	isRemoved
+m	hl	()V	X	positionRider
+m	hl	(I)V	b	burn
+m	hl	()Z	b_	isRemoved
+m	hl	(I)V	c	burn
+m	hl	()V	c_	positionRider
+m	hl	()Z	d	isRemoved
+m	hl	()Ljava/lang/String;	g	getEntityTexture
+m	hl	()Ljava/lang/String;	h	getEntityTexture
+m	hl	()Z	h_	isRemoved
+m	hl	()Ljava/lang/String;	i	getEntityTexture
+m	hl	()Z	p	isRemoved
+m	hp	()Ljava/lang/String;	c	getClipboardString
+m	ii	()Z	F	isRemoved
+m	ii	()Z	e_	isRemoved
+m	jh	()I	e	getFoliageColorBirch
+m	kx	(II)Llm;	f	provideChunk
+m	lq	()Ljava/lang/String;	ag	getClipboardString
+f	lq	F	bj	width
+f	lq	F	bk	height
+m	ls	()V	X	positionRider
+m	ls	()Z	d	isRemoved
+m	ls	()V	f_	positionRider
+m	ls	()Z	p	isRemoved
+m	mp	([DDDDIIIDDD)[D	a	generateNoiseOctaves
+m	na	(ILjava/util/Random;)I	a	idDropped
+f	na	Lna;	aD	stoneOvenActive
+f	na	Lz;	bf	portal
+f	na	Lna;	bl	trapdoor
+m	na	()Ljava/lang/String;	k	getKey
+m	na	()Ljava/lang/String;	l	getBlockName
+f	na	[Z	r	canBlockGrass
+m	nb	(Lki;)V	a	addToSendQueue
+m	nl	()V	a	flushCache
+m	ob	(Lgs;Lsn;)V	a	attack
+m	ob	(Lgs;Lsn;)V	b	attack
+m	om	()V	b	initializeBlock
+m	om	()V	e	initializeBlock
+f	pv	I	d	armorType
+f	pv	Laa;	e	inventory
+m	sn	()Z	L	isRemoved
+m	sn	()V	S	positionRider
+m	sn	()V	ab	positionRider
+m	sn	()V	ae	positionRider
+m	sn	()Z	af	isRemoved
+m	sn	()Z	ah	isRemoved
+m	sn	()V	ai	positionRider
+m	sn	()Ljava/lang/String;	aj	getEntityTexture
+m	sn	()Z	ak	isRemoved
+m	sn	()Z	al	isRemoved
+m	sn	()V	h	positionRider
+m	sn	()Z	k_	isRemoved
+m	sn	()V	l_	positionRider
+m	sn	()Z	n	isRemoved
+m	sn	()V	t_	positionRider
+m	sn	()V	u_	positionRider
+m	tg	()V	a	draw
+m	tg	()V	b	draw
+m	tk	()V	am	positionRider
+m	tk	()V	an	positionRider
+m	uk	()Z	b	isInvalid
+m	uk	()Z	k	isInvalid
+m	vr	(I)Ljava/lang/String;	a	getFormattedValue
+m	vr	()Z	d	isAchievement
+m	vr	()Ljava/text/NumberFormat;	i	getNumberFormat
+m	vr	()Ljava/text/DecimalFormat;	j	getDecimalFormat
+m	xi	(Lny;)Z	b	hasAchievementUnlocked
+
+f	sn	D	aJ	xo
+f	sn	D	aK	yo
+f	sn	D	aL	zo
+f	sn	D	aM	x
+f	sn	D	aN	y
+f	sn	D	aO	z
+f	sn	D	aP	xd
+f	sn	D	aQ	yd
+f	sn	D	aR	zd
+f	sn	F	aS	xRot
+f	sn	F	aT	yRot
+f	sn	F	aU	xRotO
+f	sn	F	aV	yRotO
+f	xw	I	b	b
+f	xw	F	c	c
+f	xw	F	d	d
+f	xw	I	e	e
+f	xw	I	f	f
+f	xw	F	g	g
+f	xw	F	h	h
+f	xw	F	i	i
+f	xw	F	j	j
+f	xw	F	k	k
+f	xw	D	l	l
+f	xw	D	m	m
+f	xw	D	n	n
+m	xw	(Lnw;FFFFFF)V	a	renderParticle
+m	xw	(F)F	a	particleBrightness
+m	xw	()I	c_	getFXLayer
+m	xw	(F)Lxw;	c	multiplyVelocity
+m	xw	(F)Lxw;	d	multipleParticleScaleBy
+m	xw	()V	w_	onUpdate

@@ -1,0 +1,10 @@
+[meta]
+id = "divinghelm"
+
+[[items]]
+legacyName = "diving_helm_3998"
+description = "Allows you to breathe underwater while carried."
+
+[[items]]
+legacyName = "yellow_submarine_3999"
+description = "A small submarine that can travel underwater."

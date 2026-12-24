@@ -1,0 +1,12 @@
+[meta]
+id = "seasons"
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Season Watch"
+description = "Shows the current season and its progress."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Thermometer"
+description = "Shows the temperature of the surrounding biome."

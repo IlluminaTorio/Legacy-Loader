@@ -1,0 +1,899 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "pamfood"
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Beans Plant"
+description = "Beans growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Bellpepper Plant"
+description = "Bellpepper growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Carrot Plant"
+description = "Carrot growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Cocoa Plant"
+description = "Cocoa growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Corn Plant"
+description = "Corn growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Cucumber Plant"
+description = "Cucumber growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Grape Plant"
+description = "Grape growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Lettuce Plant"
+description = "Lettuce growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Onion Plant"
+description = "Onion growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Peanut Plant"
+description = "Peanut growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Peppercorn Plant"
+description = "Peppercorn growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Potato Plant"
+description = "Potato growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Pumpkin Plant"
+description = "Pumpkin growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Rice Plant"
+description = "Rice growing in the soil."
+
+[[blocks]]
+# Source: native pamfood, 587:mod_Pamfood.java:154
+legacyName = "*"
+matchName = "Rock Salt"
+description = "Salt embedded in stone."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Strawberry Plant"
+description = "Strawberry growing in the soil."
+
+[[blocks]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Tomato Plant"
+description = "Tomato growing in the soil."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:219
+legacyName = "*"
+matchName = "Apple Pie"
+description = "A freshly baked pie filled with apple."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:220
+legacyName = "*"
+matchName = "Apple Sauce"
+description = "A smooth sweet sauce made from apples."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:295
+legacyName = "*"
+matchName = "Baked Beans"
+description = "Beans cooked in a rich sauce."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:207
+legacyName = "*"
+matchName = "Baked Potato"
+description = "A hot fluffy potato fresh from the oven."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:293
+legacyName = "*"
+matchName = "Bean Burrito"
+description = "A tortilla stuffed with beans."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Beans"
+description = "Freshly harvested beans. Good for cooking."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:291
+legacyName = "*"
+matchName = "Beans and Rice"
+description = "A hearty bowl of beans and rice."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Beans Seed"
+description = "Plant to grow beans crops."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Bellpepper"
+description = "Freshly harvested bellpepper. Good for cooking."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Bellpepper Seed"
+description = "Plant to grow bellpepper crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:223
+legacyName = "*"
+matchName = "BLT Sandwich"
+description = "A sandwich filled with blt."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:253
+legacyName = "*"
+matchName = "Bottle"
+description = "A glass bottle for holding ingredients."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:276
+legacyName = "*"
+matchName = "Breakfast Sandwich"
+description = "A sandwich filled with breakfast."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:204
+legacyName = "*"
+matchName = "Butter"
+description = "A creamy spread made from milk."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:230
+legacyName = "*"
+matchName = "Buttered Popcorn"
+description = "Popcorn coated in creamy butter."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:208
+legacyName = "*"
+matchName = "Buttered Potato"
+description = "A warm potato topped with butter."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Carrot"
+description = "Freshly harvested carrot. Good for cooking."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:299
+legacyName = "*"
+matchName = "Carrot Pilaf"
+description = "A tasty rice dish made with carrots."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Carrot Seed"
+description = "Plant to grow carrot crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:267
+legacyName = "*"
+matchName = "Carrot Soup"
+description = "A warm bowl of soup made with carrot."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:228
+legacyName = "*"
+matchName = "Cereal"
+description = "A crunchy bowl of breakfast cereal."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:205
+legacyName = "*"
+matchName = "Cheese"
+description = "Milk turned into a tasty solid block."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:262
+legacyName = "*"
+matchName = "Cheese Soup"
+description = "A warm bowl of soup made with cheese."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:294
+legacyName = "*"
+matchName = "Chili"
+description = "A spicy bowl of beans and other tasty ingredients."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:240
+legacyName = "*"
+matchName = "Chocolate Bar"
+description = "A sweet bar of chocolate."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:248
+legacyName = "*"
+matchName = "Chocolate Covered Fruit"
+description = "Fruit dipped in chocolate."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:245
+legacyName = "*"
+matchName = "Chocolate Ice Cream"
+description = "A frosty chocolate treat."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:283
+legacyName = "*"
+matchName = "Chocolate Peanuts"
+description = "Peanuts coated in sweet chocolate."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Cocoa Seed"
+description = "Plant to grow cocoa crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:277
+legacyName = "*"
+matchName = "Coleslaw"
+description = "A creamy salad made with shredded vegetables."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Corn"
+description = "Freshly harvested corn. Good for cooking."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:300
+legacyName = "*"
+matchName = "Corn and Rice Medley"
+description = "A warm mixture of corn and rice."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:235
+legacyName = "*"
+matchName = "Corn Bread Muffins"
+description = "Little muffins baked with cornmeal."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:251
+legacyName = "*"
+matchName = "Corn Muffin Mix"
+description = "A mixture ready to bake into corn muffins."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:231
+legacyName = "*"
+matchName = "Corn on the Cob"
+description = "A tasty ear of corn."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Corn Seed"
+description = "Plant to grow corn crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:250
+legacyName = "*"
+matchName = "Cornmeal Dough"
+description = "Dough prepared with ground corn."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Cucumber"
+description = "Freshly harvested cucumber. Good for cooking."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Cucumber Seed"
+description = "Plant to grow cucumber crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:266
+legacyName = "*"
+matchName = "Cucumber Soup"
+description = "A warm bowl of soup made with cucumber."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:206
+legacyName = "*"
+matchName = "Dough"
+description = "A lump of dough ready for baking."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:241
+legacyName = "*"
+matchName = "Dried Apple Slices"
+description = "Thin slices of dried apple."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:242
+legacyName = "*"
+matchName = "Dried Strawberries"
+description = "Sweet strawberries dried into little snacks."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:289
+legacyName = "*"
+matchName = "Fiesta Rice"
+description = "A colourful dish of seasoned rice."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:278
+legacyName = "*"
+matchName = "Fish Lettuce Wrap"
+description = "Fish wrapped in a crisp lettuce leaf."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:227
+legacyName = "*"
+matchName = "Fish Sandwich"
+description = "A sandwich filled with fish."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:225
+legacyName = "*"
+matchName = "Fish Sticks"
+description = "Little fried strips of fish."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:279
+legacyName = "*"
+matchName = "Fish Taco"
+description = "Fish folded into a tortilla."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:249
+legacyName = "*"
+matchName = "Flour"
+description = "Wheat ground into a fine powder."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:210
+legacyName = "*"
+matchName = "Fried Eggs"
+description = "Eggs cooked until delicious."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:218
+legacyName = "*"
+matchName = "Fried Onion Rings"
+description = "Crispy rings of fried onion."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:272
+legacyName = "*"
+matchName = "Fried Pickles"
+description = "Pickles fried until golden."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:211
+legacyName = "*"
+matchName = "Fried Potatoes"
+description = "Golden potatoes fried until crisp."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Grape"
+description = "Freshly harvested grape. Good for cooking."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:257
+legacyName = "*"
+matchName = "Grape Jelly"
+description = "A sweet spread made from grapes."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Grape Seed"
+description = "Plant to grow grape crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:222
+legacyName = "*"
+matchName = "Grilled Cheese"
+description = "Toasted bread sandwiching melted cheese."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:261
+legacyName = "*"
+matchName = "Ham Bone Soup"
+description = "A warm bowl of soup made with ham bone."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:244
+legacyName = "*"
+matchName = "Ice Cream"
+description = "A cool creamy treat."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Lettuce"
+description = "Freshly harvested lettuce. Good for cooking."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Lettuce Seed"
+description = "Plant to grow lettuce crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:209
+legacyName = "*"
+matchName = "Loaded Potato"
+description = "A baked potato piled high with toppings."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:224
+legacyName = "*"
+matchName = "Mac n Cheese"
+description = "Pasta covered in melted cheese. Comfort food!"
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:226
+legacyName = "*"
+matchName = "Mashed Potatoes"
+description = "A serving of soft mashed potatoes."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:254
+legacyName = "*"
+matchName = "Mayo"
+description = "A creamy sauce made with egg."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:301
+legacyName = "*"
+matchName = "Mushroom Risotto"
+description = "A creamy rice dish made with mushrooms."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:237
+legacyName = "*"
+matchName = "Nachos"
+description = "Crispy tortilla chips with tasty toppings."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:260
+legacyName = "*"
+matchName = "Noodle Soup"
+description = "A warm bowl of soup made with noodle."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:271
+legacyName = "*"
+matchName = "Oatmeal"
+description = "A warm bowl of breakfast porridge."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:286
+legacyName = "*"
+matchName = "Omelet"
+description = "A folded dish made from cooked eggs."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Onion"
+description = "Freshly harvested onion. Good for cooking."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Onion Seed"
+description = "Plant to grow onion crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:264
+legacyName = "*"
+matchName = "Onion Soup"
+description = "A warm bowl of soup made with onion."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:217
+legacyName = "*"
+matchName = "Pasta"
+description = "Uncooked noodles ready for a meal."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:281
+legacyName = "*"
+matchName = "Pasta Salad"
+description = "A fresh salad made with pasta."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:233
+legacyName = "*"
+matchName = "PBnJ Sandwich"
+description = "A sandwich filled with pbnj."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Peanut"
+description = "Freshly harvested peanut. Good for cooking."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:239
+legacyName = "*"
+matchName = "Peanut Brittle"
+description = "Crunchy sweet candy packed with peanuts."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:256
+legacyName = "*"
+matchName = "Peanut Butter"
+description = "A creamy spread made from peanuts."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Peanut Seed"
+description = "Plant to grow peanut crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:265
+legacyName = "*"
+matchName = "Peanut Soup"
+description = "A warm bowl of soup made with peanut."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Peppercorn"
+description = "Freshly harvested peppercorn. Good for cooking."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Peppercorn Seed"
+description = "Plant to grow peppercorn crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:247
+legacyName = "*"
+matchName = "Pickles"
+description = "Cucumbers preserved in vinegar."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:215
+legacyName = "*"
+matchName = "Pizza"
+description = "A flat savoury meal topped with sauce and cheese."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:229
+legacyName = "*"
+matchName = "Popcorn"
+description = "Little puffs of popped corn."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:288
+legacyName = "*"
+matchName = "Pork Fried Rice"
+description = "Rice fried with bits of pork."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:280
+legacyName = "*"
+matchName = "Pork Lettuce Wrap"
+description = "Cooked pork wrapped in lettuce."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Potato"
+description = "Freshly harvested potato. Good for cooking."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:282
+legacyName = "*"
+matchName = "Potato Salad"
+description = "A fresh salad made with potato."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Potato Seed"
+description = "Plant to grow potato crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:270
+legacyName = "*"
+matchName = "Potato Soup"
+description = "A warm bowl of soup made with potato."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:284
+legacyName = "*"
+matchName = "Pumpkin Bread"
+description = "A loaf of bread baked with pumpkin."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:214
+legacyName = "*"
+matchName = "Pumpkin Pie"
+description = "A freshly baked pie filled with pumpkin."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Pumpkin Seed"
+description = "Plant to grow pumpkin crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:268
+legacyName = "*"
+matchName = "Pumpkin Soup"
+description = "A warm bowl of soup made with pumpkin."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:234
+legacyName = "*"
+matchName = "Raisins"
+description = "Sweet grapes dried in the sun."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:302
+legacyName = "*"
+matchName = "Refried Beans"
+description = "Beans cooked into a tasty mash."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Rice"
+description = "Freshly harvested rice. Good for cooking."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:292
+legacyName = "*"
+matchName = "Rice Cake"
+description = "A little cake made from rice."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Rice Seed"
+description = "Plant to grow rice crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:297
+legacyName = "*"
+matchName = "Rice Soup"
+description = "A warm bowl of soup made with rice."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:212
+legacyName = "*"
+matchName = "Salad"
+description = "Crunchy vegetables tossed together."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:155
+legacyName = "*"
+matchName = "Salt"
+description = "A mineral used to season and preserve food."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:213
+legacyName = "*"
+matchName = "Salted Fish"
+description = "Cooked fish seasoned with salt."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:232
+legacyName = "*"
+matchName = "Salted Peanuts"
+description = "Peanuts sprinkled with salt."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:285
+legacyName = "*"
+matchName = "Scrambled Eggs"
+description = "A fluffy plate of scrambled eggs."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:273
+legacyName = "*"
+matchName = "Shepard Pie"
+description = "A freshly baked pie filled with shepard."
+
+[[items]]
+# Source: display spelling alias
+legacyName = "*"
+matchName = "Shepherd Pie"
+description = "A freshly baked pie filled with shepard."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:275
+legacyName = "*"
+matchName = "Side Salad"
+description = "A fresh salad made with side."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:216
+legacyName = "*"
+matchName = "Spagetti"
+description = "Long noodles in a tasty sauce."
+
+[[items]]
+# Source: display spelling alias
+legacyName = "*"
+matchName = "Spaghetti"
+description = "Long noodles in a tasty sauce."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:259
+legacyName = "*"
+matchName = "Stock"
+description = "A tasty liquid base for soups."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Strawberry"
+description = "Freshly harvested strawberry. Good for cooking."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:274
+legacyName = "*"
+matchName = "Strawberry Ice"
+description = "A frozen strawberry treat."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:246
+legacyName = "*"
+matchName = "Strawberry Ice Cream"
+description = "A frosty strawberry treat."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:258
+legacyName = "*"
+matchName = "Strawberry Jam"
+description = "A fruity spread made from strawberries."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:238
+legacyName = "*"
+matchName = "Strawberry Pie"
+description = "A freshly baked pie filled with strawberry."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Strawberry Seed"
+description = "Plant to grow strawberry crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:290
+legacyName = "*"
+matchName = "Stuffed Pepper"
+description = "A bell pepper filled with a tasty meal."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:296
+legacyName = "*"
+matchName = "Supreme Pizza"
+description = "A pizza with lots of delicious toppings."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:287
+legacyName = "*"
+matchName = "Sushi"
+description = "A bite-sized meal made with rice and fish."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:236
+legacyName = "*"
+matchName = "Taco"
+description = "A folded tortilla filled with a tasty meal."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:221
+legacyName = "*"
+matchName = "Toast"
+description = "A slice of bread toasted until golden."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Tomato"
+description = "Freshly harvested tomato. Good for cooking."
+
+[[items]]
+# Source: native pamfood
+legacyName = "*"
+matchName = "Tomato Seed"
+description = "Plant to grow tomato crops."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:252
+legacyName = "*"
+matchName = "Tortilla"
+description = "A flat piece of cooked dough ready for fillings."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:243
+legacyName = "*"
+matchName = "Trailmix"
+description = "A handful of dried fruit and nuts for the road."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:263
+legacyName = "*"
+matchName = "Vegetable Soup"
+description = "A warm bowl of soup made with vegetable."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:298
+legacyName = "*"
+matchName = "Veggie Stirfry"
+description = "A colourful mix of vegetables cooked together."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:255
+legacyName = "*"
+matchName = "Vinegar"
+description = "A sour liquid used for cooking and pickling."
+
+[[items]]
+# Source: native pamfood, 587:mod_Pamfood.java:269
+legacyName = "*"
+matchName = "Wheat Soup"
+description = "A warm bowl of soup made with wheat."
+

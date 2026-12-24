@@ -1,0 +1,8 @@
+# Original Dragon Fruit 1.0, food heals 2 hearts and is found in cactus.
+[meta]
+id = "dragonfruit"
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "Dragon Fruit"
+description = "A sweet fruit that can be found in cacti."

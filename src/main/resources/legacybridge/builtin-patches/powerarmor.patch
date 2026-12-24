@@ -1,0 +1,51 @@
+# Original MoareAI Power Armor 1.0.1: two exact visual armour sets; retain normal durability.
+[meta]
+id = "powerarmor"
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Power Armor Helmet"
+description = "A reinforced helmet made from recon armour, iron and redstone."
+armor = { combat = 8.25, blast = 8.25, fire = 11.25, fall = 8.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Power Armor Torso"
+description = "A reinforced chestplate made from recon armour, iron and redstone."
+armor = { combat = 22.00, blast = 22.00, fire = 30.00, fall = 22.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Power Armor Greaves"
+description = "A pair of reinforced leggings made from recon armour, iron and redstone."
+armor = { combat = 16.50, blast = 16.50, fire = 22.50, fall = 16.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Power Armor Boots"
+description = "A pair of reinforced boots made from recon armour, iron and redstone."
+armor = { combat = 8.25, blast = 8.25, fire = 11.25, fall = 8.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Recon Armor Helmet"
+description = "A light helmet made from wool and iron."
+armor = { combat = 6.75, blast = 5.25, fire = 5.25, fall = 5.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Recon Armor Torso"
+description = "A light chestplate made from wool and iron."
+armor = { combat = 18.00, blast = 14.00, fire = 14.00, fall = 14.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Recon Armor Greaves"
+description = "A pair of light leggings made from wool and iron."
+armor = { combat = 13.50, blast = 10.50, fire = 10.50, fall = 10.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Recon Armor Boots"
+description = "A pair of light boots made from wool and iron."
+armor = { combat = 6.75, blast = 5.25, fire = 5.25, fall = 5.25 }

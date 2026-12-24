@@ -1,0 +1,23 @@
+# Original House Plants: original configurable base block IDs, match class and native names.
+[meta]
+id = "houseplants"
+
+[[blocks]]
+legacyName = "BlockHousePlant"
+matchName = "House Plant Red"
+description = "A beautiful red flower that can be placed on any surface."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "House Plant Red"
+description = "A beautiful red flower that can be placed on any surface."
+
+[[blocks]]
+legacyName = "BlockHousePlant"
+matchName = "House Plant Yellow"
+description = "A beautiful yellow flower that can be placed on any surface."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "House Plant Yellow"
+description = "A beautiful yellow flower that can be placed on any surface."

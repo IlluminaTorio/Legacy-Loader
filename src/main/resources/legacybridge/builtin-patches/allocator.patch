@@ -1,0 +1,43 @@
+# Original Pfaeff: all five registered blocks including the two Fan states; four distinct names.
+[meta]
+id = "allocator"
+
+[[blocks]]
+legacyName = "*"
+matchName = "Allocator"
+description = "Moves items between containers when powered. Can be set to filter items."
+
+[[items]]
+legacyName = "*"
+matchName = "Allocator"
+description = "Moves items between containers when powered. Can be set to filter items."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chest Trap"
+description = "A chest that emits a brief redstone signal when opened."
+
+[[items]]
+legacyName = "*"
+matchName = "Chest Trap"
+description = "A chest that emits a brief redstone signal when opened."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Fan"
+description = "Blows dropped items away when powered."
+
+[[items]]
+legacyName = "*"
+matchName = "Fan"
+description = "Blows dropped items away when powered."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Jump Pad"
+description = "Launches entities upwards when they touch it."
+
+[[items]]
+legacyName = "*"
+matchName = "Jump Pad"
+description = "Launches entities upwards when they touch it."

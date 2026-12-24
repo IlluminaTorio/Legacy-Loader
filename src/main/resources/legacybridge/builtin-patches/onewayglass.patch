@@ -1,0 +1,33 @@
+# Original One Way Glass: three source blocks, glass on placed side.
+[meta]
+id = "onewayglass"
+
+[[blocks]]
+legacyName = "BlockOneWayGlass_wood"
+matchName = "one way glass (wood)"
+description = "A wood-textured glass block with one transparent face."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "one way glass (wood)"
+description = "A wood-textured glass block with one transparent face."
+
+[[blocks]]
+legacyName = "BlockOneWayGlass_stone"
+matchName = "one way glass (stone)"
+description = "A stone-textured glass block with one transparent face."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "one way glass (stone)"
+description = "A stone-textured glass block with one transparent face."
+
+[[blocks]]
+legacyName = "BlockOneWayGlass_cobblestone"
+matchName = "one way glass (cobblestone)"
+description = "A cobblestone-textured glass block with one transparent face."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "one way glass (cobblestone)"
+description = "A cobblestone-textured glass block with one transparent face."

@@ -1,0 +1,13 @@
+# Original Climbable Vines, naturally generated from the source wooden canopy.
+[meta]
+id = "lians"
+
+[[blocks]]
+legacyName = "BlockLianTop"
+matchName = "Vine"
+description = "A hanging plant that can be climbed like a ladder."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Vine"
+description = "A hanging plant that can be climbed like a ladder."

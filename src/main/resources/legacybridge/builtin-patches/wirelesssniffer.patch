@@ -1,0 +1,6 @@
+[meta]
+id = "wirelesssniffer"
+
+[[items]]
+legacyName = "sniffer_6244"
+description = "Displays active wireless redstone frequencies."

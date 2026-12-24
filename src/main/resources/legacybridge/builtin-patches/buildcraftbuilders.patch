@@ -1,0 +1,35 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "buildcraftbuilders"
+
+[[blocks]]
+# Source: 899:BuildCraftBuilders.java:89
+legacyName = "*"
+matchName = "Builder"
+description = "Builds structures from a template."
+
+[[blocks]]
+# Source: 899:BuildCraftBuilders.java:85
+legacyName = "*"
+matchName = "Filler"
+description = "Fills or clears a marked area."
+
+[[blocks]]
+# Source: 899:BuildCraftBuilders.java:81
+legacyName = "*"
+matchName = "Land Mark"
+description = "Marks out an area for machines."
+
+[[blocks]]
+# Source: 899:BuildCraftBuilders.java:93
+legacyName = "*"
+matchName = "Template Drawing Table"
+description = "Records a marked area onto a template."
+
+[[items]]
+# Source: 899:BuildCraftBuilders.java:77
+legacyName = "*"
+matchName = "Blank Template"
+description = "A blank template for recording structures."
+

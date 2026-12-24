@@ -1,0 +1,18 @@
+# Exact original standalone Zeem Grey Bricks.
+[meta]
+id = "greybrick"
+
+[[blocks]]
+legacyName = "BlockGreyBricks"
+matchName = "Grey Bricks"
+description = "A block of stacked grey bricks."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Grey Bricks"
+description = "A block of stacked grey bricks."
+
+[[items]]
+legacyName = "ItemGreyBrick"
+matchName = "Grey Brick"
+description = "A grey brick made by smelting stone."

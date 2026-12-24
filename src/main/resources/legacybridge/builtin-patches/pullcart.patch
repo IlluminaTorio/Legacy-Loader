@@ -1,0 +1,19 @@
+# Exact PullCart 2011-08-31. All registered items.
+[meta]
+id = "pullcart"
+
+[[items]]
+legacyName = "pullcart_4401"
+description = "A wooden cart. Use leather gloves to pull it around."
+
+[[items]]
+legacyName = "board_4402"
+description = "A wooden board. Used to craft a pullcart."
+
+[[items]]
+legacyName = "wheel_4403"
+description = "A wooden wheel. Used to craft a pullcart."
+
+[[items]]
+legacyName = "leather_gloves_4404"
+description = "Use on a pullcart to make it follow you or stop."

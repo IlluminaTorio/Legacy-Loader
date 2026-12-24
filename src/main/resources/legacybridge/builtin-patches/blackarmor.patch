@@ -1,0 +1,219 @@
+# Original Dyed Armor v1.5: all 36 exact iron armor colour variants.
+[meta]
+id = "blackarmor"
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Black Chestplate"
+description = "A strong iron chestplate, dyed black."
+armor = { combat = 18.00, blast = 18.00, fire = 18.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Black Leggings"
+description = "A pair of strong iron leggings, dyed black."
+armor = { combat = 13.50, blast = 13.50, fire = 13.50, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Black Helmet"
+description = "A strong iron helmet, dyed black."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Black Boots"
+description = "A pair of strong iron boots, dyed black."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Blue Chestplate"
+description = "A strong iron chestplate, dyed blue."
+armor = { combat = 18.00, blast = 18.00, fire = 18.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Blue Leggings"
+description = "A pair of strong iron leggings, dyed blue."
+armor = { combat = 13.50, blast = 13.50, fire = 13.50, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Blue Helmet"
+description = "A strong iron helmet, dyed blue."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Blue Boots"
+description = "A pair of strong iron boots, dyed blue."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Green Chestplate"
+description = "A strong iron chestplate, dyed green."
+armor = { combat = 18.00, blast = 18.00, fire = 18.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Green Leggings"
+description = "A pair of strong iron leggings, dyed green."
+armor = { combat = 13.50, blast = 13.50, fire = 13.50, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Green Helmet"
+description = "A strong iron helmet, dyed green."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Green Boots"
+description = "A pair of strong iron boots, dyed green."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Light Blue Chestplate"
+description = "A strong iron chestplate, dyed light blue."
+armor = { combat = 18.00, blast = 18.00, fire = 18.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Light Blue Leggings"
+description = "A pair of strong iron leggings, dyed light blue."
+armor = { combat = 13.50, blast = 13.50, fire = 13.50, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Light Blue Helmet"
+description = "A strong iron helmet, dyed light blue."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Light Blue Boots"
+description = "A pair of strong iron boots, dyed light blue."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Lime Green Chestplate"
+description = "A strong iron chestplate, dyed lime green."
+armor = { combat = 18.00, blast = 18.00, fire = 18.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Lime Green Leggings"
+description = "A pair of strong iron leggings, dyed lime green."
+armor = { combat = 13.50, blast = 13.50, fire = 13.50, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Lime Green Helmet"
+description = "A strong iron helmet, dyed lime green."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Lime Green Boots"
+description = "A pair of strong iron boots, dyed lime green."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Orange Chestplate"
+description = "A strong iron chestplate, dyed orange."
+armor = { combat = 18.00, blast = 18.00, fire = 18.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Orange Leggings"
+description = "A pair of strong iron leggings, dyed orange."
+armor = { combat = 13.50, blast = 13.50, fire = 13.50, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Orange Helmet"
+description = "A strong iron helmet, dyed orange."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Orange Boots"
+description = "A pair of strong iron boots, dyed orange."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pink Chestplate"
+description = "A strong iron chestplate, dyed pink."
+armor = { combat = 18.00, blast = 18.00, fire = 18.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pink Leggings"
+description = "A pair of strong iron leggings, dyed pink."
+armor = { combat = 13.50, blast = 13.50, fire = 13.50, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pink Helmet"
+description = "A strong iron helmet, dyed pink."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pink Boots"
+description = "A pair of strong iron boots, dyed pink."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Purple Chestplate"
+description = "A strong iron chestplate, dyed purple."
+armor = { combat = 18.00, blast = 18.00, fire = 18.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Purple Leggings"
+description = "A pair of strong iron leggings, dyed purple."
+armor = { combat = 13.50, blast = 13.50, fire = 13.50, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Purple Helmet"
+description = "A strong iron helmet, dyed purple."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Purple Boots"
+description = "A pair of strong iron boots, dyed purple."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Red Chestplate"
+description = "A strong iron chestplate, dyed red."
+armor = { combat = 18.00, blast = 18.00, fire = 18.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Red Leggings"
+description = "A pair of strong iron leggings, dyed red."
+armor = { combat = 13.50, blast = 13.50, fire = 13.50, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Red Helmet"
+description = "A strong iron helmet, dyed red."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Red Boots"
+description = "A pair of strong iron boots, dyed red."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }

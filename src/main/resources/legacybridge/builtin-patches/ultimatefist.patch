@@ -1,0 +1,7 @@
+[meta]
+id = "ultimatefist"
+
+[[items]]
+legacyName = "UltimateFist"
+matchName = "UltimateFist"
+description = "A mighty fist that breaks blocks very quickly."

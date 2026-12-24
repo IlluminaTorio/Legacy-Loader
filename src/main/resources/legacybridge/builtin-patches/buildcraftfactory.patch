@@ -1,0 +1,47 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "buildcraftfactory"
+
+[[blocks]]
+# Source: 903:BuildCraftFactory.java:79
+legacyName = "*"
+matchName = "Automatic Crafting Table"
+description = "Crafts items from a set recipe."
+
+[[blocks]]
+# Source: 903:BuildCraftFactory.java:82
+legacyName = "*"
+matchName = "Frame"
+description = "A lightweight framework for a quarry."
+
+[[blocks]]
+# Source: 903:BuildCraftFactory.java:75
+legacyName = "*"
+matchName = "Mining Pipe"
+description = "A length of pipe used by the mining well."
+
+[[blocks]]
+# Source: 903:BuildCraftFactory.java:69
+legacyName = "*"
+matchName = "Mining Well"
+description = "Drills straight down into the ground."
+
+[[blocks]]
+# Source: 903:BuildCraftFactory.java:95
+legacyName = "*"
+matchName = "Pump"
+description = "Pulls liquids out of the ground and into pipes."
+
+[[blocks]]
+# Source: 903:BuildCraftFactory.java:88
+legacyName = "*"
+matchName = "Quarry"
+description = "Digs up an area, layer by layer."
+
+[[blocks]]
+# Source: 903:BuildCraftFactory.java:91
+legacyName = "*"
+matchName = "Tank"
+description = "A glass tank for storing liquids."
+

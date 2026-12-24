@@ -1,0 +1,48 @@
+# EpicCraftOre b1.7.3. Exact display names distinguish the generic archive id "ore".
+[meta]
+id = "ore"
+
+[[blocks]]
+legacyName = "HenryOre"
+matchName = "Epic Ore"
+description = "An ore that can be smelted into diamonds."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Epic Ore"
+description = "An ore that can be smelted into diamonds."
+
+[[items]]
+legacyName = "ItemHenry"
+matchName = "Epic Dust"
+description = "A dust used to make epic ingots."
+
+[[items]]
+legacyName = "ItemHenry1"
+matchName = "Epic Ingot"
+description = "A metal bar used to make epic tools."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemPickaxe"
+matchName = "Epic Pickaxe"
+description = "Pick some stone with this powerful epic tool."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSpade"
+matchName = "Epic Shovel"
+description = "Dig up the dirt with this powerful epic tool."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemAxe"
+matchName = "Epic Axe"
+description = "Chop some trees with this powerful epic tool."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemHoe"
+matchName = "Epic Hoe"
+description = "Till the land with this durable epic tool."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSword"
+matchName = "Epic Sword"
+description = "Slay pesky monsters with this powerful epic blade."

@@ -1,0 +1,1788 @@
+# BetterBlocks 3.7 original source BlockNames, BetterItemSubType and native 504 registry.
+# Short BTA-style material/form/function descriptions. Exact selectors separate shared classes and source metadata.
+[meta]
+id = "betterblocks"
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 0
+description = "A slab of white wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 1
+description = "A slab of orange wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 2
+description = "A slab of magenta wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 3
+description = "A slab of light blue wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 4
+description = "A slab of yellow wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 5
+description = "A slab of light green wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 6
+description = "A slab of pink wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 7
+description = "A slab of gray wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 8
+description = "A slab of light gray wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 9
+description = "A slab of cyan wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 10
+description = "A slab of purple wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 11
+description = "A slab of blue wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 12
+description = "A slab of brown wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 13
+description = "A slab of dark green wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 14
+description = "A slab of red wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+matchMeta = 15
+description = "A slab of black wool."
+
+[[blocks]]
+legacyName = "slab_single_wool_114"
+description = "A slab of colored wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 0
+description = "Two slabs of white wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 1
+description = "Two slabs of orange wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 2
+description = "Two slabs of magenta wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 3
+description = "Two slabs of light blue wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 4
+description = "Two slabs of yellow wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 5
+description = "Two slabs of light green wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 6
+description = "Two slabs of pink wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 7
+description = "Two slabs of gray wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 8
+description = "Two slabs of light gray wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 9
+description = "Two slabs of cyan wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 10
+description = "Two slabs of purple wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 11
+description = "Two slabs of blue wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 12
+description = "Two slabs of brown wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 13
+description = "Two slabs of dark green wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 14
+description = "Two slabs of red wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+matchMeta = 15
+description = "Two slabs of black wool."
+
+[[blocks]]
+legacyName = "slab_double_wool_113"
+description = "Two stacked slabs."
+
+[[blocks]]
+legacyName = "stairs_more1_115"
+matchMeta = 0
+description = "Steps made of obsidian."
+
+[[blocks]]
+legacyName = "stairs_more1_115"
+matchMeta = 1
+description = "Steps made of snow."
+
+[[blocks]]
+legacyName = "stairs_more1_115"
+matchMeta = 2
+description = "Steps made of gold."
+
+[[blocks]]
+legacyName = "stairs_more1_115"
+matchMeta = 3
+description = "Steps made of lapis lazuli."
+
+[[blocks]]
+legacyName = "stairs_more1_115"
+description = "Steps made for climbing."
+
+[[blocks]]
+legacyName = "stairs_more2_116"
+matchMeta = 0
+description = "Steps made of mossy cobblestone."
+
+[[blocks]]
+legacyName = "stairs_more2_116"
+matchMeta = 1
+description = "Steps made of netherrack."
+
+[[blocks]]
+legacyName = "stairs_more2_116"
+matchMeta = 2
+description = "Steps made of pine wood."
+
+[[blocks]]
+legacyName = "stairs_more2_116"
+matchMeta = 3
+description = "Steps made of birch wood."
+
+[[blocks]]
+legacyName = "stairs_more2_116"
+description = "Steps made for climbing."
+
+[[blocks]]
+legacyName = "stairs_cloth1_117"
+matchMeta = 0
+description = "Steps made of white wool."
+
+[[blocks]]
+legacyName = "stairs_cloth1_117"
+matchMeta = 1
+description = "Steps made of orange wool."
+
+[[blocks]]
+legacyName = "stairs_cloth1_117"
+matchMeta = 2
+description = "Steps made of magenta wool."
+
+[[blocks]]
+legacyName = "stairs_cloth1_117"
+matchMeta = 3
+description = "Steps made of light blue wool."
+
+[[blocks]]
+legacyName = "stairs_cloth1_117"
+description = "Steps made for climbing."
+
+[[blocks]]
+legacyName = "stairs_cloth2_118"
+matchMeta = 0
+description = "Steps made of yellow wool."
+
+[[blocks]]
+legacyName = "stairs_cloth2_118"
+matchMeta = 1
+description = "Steps made of light green wool."
+
+[[blocks]]
+legacyName = "stairs_cloth2_118"
+matchMeta = 2
+description = "Steps made of pink wool."
+
+[[blocks]]
+legacyName = "stairs_cloth2_118"
+matchMeta = 3
+description = "Steps made of gray wool."
+
+[[blocks]]
+legacyName = "stairs_cloth2_118"
+description = "Steps made for climbing."
+
+[[blocks]]
+legacyName = "stairs_cloth3_119"
+matchMeta = 0
+description = "Steps made of light gray wool."
+
+[[blocks]]
+legacyName = "stairs_cloth3_119"
+matchMeta = 1
+description = "Steps made of cyan wool."
+
+[[blocks]]
+legacyName = "stairs_cloth3_119"
+matchMeta = 2
+description = "Steps made of purple wool."
+
+[[blocks]]
+legacyName = "stairs_cloth3_119"
+matchMeta = 3
+description = "Steps made of blue wool."
+
+[[blocks]]
+legacyName = "stairs_cloth3_119"
+description = "Steps made for climbing."
+
+[[blocks]]
+legacyName = "stairs_cloth4_120"
+matchMeta = 0
+description = "Steps made of brown wool."
+
+[[blocks]]
+legacyName = "stairs_cloth4_120"
+matchMeta = 1
+description = "Steps made of dark green wool."
+
+[[blocks]]
+legacyName = "stairs_cloth4_120"
+matchMeta = 2
+description = "Steps made of red wool."
+
+[[blocks]]
+legacyName = "stairs_cloth4_120"
+matchMeta = 3
+description = "Steps made of black wool."
+
+[[blocks]]
+legacyName = "stairs_cloth4_120"
+description = "Steps made for climbing."
+
+[[blocks]]
+legacyName = "door_hidden_wood_121"
+matchMeta = 0
+description = "A gate made of wood."
+
+[[blocks]]
+legacyName = "door_hidden_wood_121"
+matchMeta = 1
+description = "Like a door, but flat and made of wood."
+
+[[blocks]]
+legacyName = "door_hidden_wood_121"
+matchMeta = 2
+description = "A door disguised as wood."
+
+[[blocks]]
+legacyName = "door_hidden_wood_121"
+description = "A concealed door, trapdoor or gate."
+
+[[blocks]]
+legacyName = "door_hidden_iron_122"
+matchMeta = 0
+description = "A gate made of iron."
+
+[[blocks]]
+legacyName = "door_hidden_iron_122"
+matchMeta = 1
+description = "Like a door, but flat and made of iron."
+
+[[blocks]]
+legacyName = "door_hidden_iron_122"
+matchMeta = 2
+description = "A door disguised as iron."
+
+[[blocks]]
+legacyName = "door_hidden_iron_122"
+description = "A concealed door, trapdoor or gate."
+
+[[blocks]]
+legacyName = "door_hidden_stone_123"
+matchMeta = 0
+description = "A gate made of stone."
+
+[[blocks]]
+legacyName = "door_hidden_stone_123"
+matchMeta = 1
+description = "Like a door, but flat and made of stone."
+
+[[blocks]]
+legacyName = "door_hidden_stone_123"
+matchMeta = 2
+description = "A door disguised as stone."
+
+[[blocks]]
+legacyName = "door_hidden_stone_123"
+description = "A concealed door, trapdoor or gate."
+
+[[blocks]]
+legacyName = "door_hidden_cobble_124"
+matchMeta = 0
+description = "A gate made of cobblestone."
+
+[[blocks]]
+legacyName = "door_hidden_cobble_124"
+matchMeta = 1
+description = "Like a door, but flat and made of cobblestone."
+
+[[blocks]]
+legacyName = "door_hidden_cobble_124"
+matchMeta = 2
+description = "A door disguised as cobblestone."
+
+[[blocks]]
+legacyName = "door_hidden_cobble_124"
+description = "A concealed door, trapdoor or gate."
+
+[[blocks]]
+legacyName = "door_hidden_brick_125"
+matchMeta = 0
+description = "A gate made of clay bricks."
+
+[[blocks]]
+legacyName = "door_hidden_brick_125"
+matchMeta = 1
+description = "Like a door, but flat and made of clay bricks."
+
+[[blocks]]
+legacyName = "door_hidden_brick_125"
+matchMeta = 2
+description = "A door disguised as clay bricks."
+
+[[blocks]]
+legacyName = "door_hidden_brick_125"
+description = "A concealed door, trapdoor or gate."
+
+[[blocks]]
+legacyName = "door_hidden_sandstone_126"
+matchMeta = 0
+description = "A gate made of sandstone."
+
+[[blocks]]
+legacyName = "door_hidden_sandstone_126"
+matchMeta = 1
+description = "Like a door, but flat and made of sandstone."
+
+[[blocks]]
+legacyName = "door_hidden_sandstone_126"
+matchMeta = 2
+description = "A door disguised as sandstone."
+
+[[blocks]]
+legacyName = "door_hidden_sandstone_126"
+description = "A concealed door, trapdoor or gate."
+
+[[blocks]]
+legacyName = "door_hidden_moss_cobble_127"
+matchMeta = 0
+description = "A gate made of mossy cobblestone."
+
+[[blocks]]
+legacyName = "door_hidden_moss_cobble_127"
+matchMeta = 1
+description = "Like a door, but flat and made of mossy cobblestone."
+
+[[blocks]]
+legacyName = "door_hidden_moss_cobble_127"
+matchMeta = 2
+description = "A door disguised as mossy cobblestone."
+
+[[blocks]]
+legacyName = "door_hidden_moss_cobble_127"
+description = "A concealed door, trapdoor or gate."
+
+[[blocks]]
+legacyName = "bridge_block_128"
+matchMeta = 0
+description = "Extends a bridge from stored blocks."
+
+[[blocks]]
+legacyName = "bridge_block_128"
+description = "Extends a bridge from stored blocks."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 0
+description = "A fence made of wooden planks."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 1
+description = "A fence made of sandstone."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 2
+description = "A fence made of stone."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 3
+description = "A fence made of cobblestone."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 4
+description = "A fence made of spruce wood."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 5
+description = "A fence made of pine wood."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 6
+description = "A fence made of birch wood."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 7
+description = "A fence made of iron."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 8
+description = "A fence made of gold."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 9
+description = "A fence made of diamond."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 10
+description = "A fence made of lapis lazuli."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 11
+description = "A fence made of clay bricks."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 12
+description = "A fence made of mossy cobblestone."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 13
+description = "A fence made of obsidian."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+matchMeta = 14
+description = "A fence made of netherrack."
+
+[[blocks]]
+legacyName = "minecraft_85_85"
+description = "A fence to keep things out."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 0
+description = "A slab of stone."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 1
+description = "A slab of sandstone."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 2
+description = "A slab of wooden planks."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 3
+description = "A slab of cobblestone."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 4
+description = "A slab of spruce wood."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 5
+description = "A slab of pine wood."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 6
+description = "A slab of birch wood."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 7
+description = "A slab of iron."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 8
+description = "A slab of gold."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 9
+description = "A slab of diamond."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 10
+description = "A slab of lapis lazuli."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 11
+description = "A slab of clay bricks."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 12
+description = "A slab of mossy cobblestone."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 13
+description = "A slab of obsidian."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 14
+description = "A slab of netherrack."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+matchMeta = 15
+description = "A slab of snow."
+
+[[blocks]]
+legacyName = "minecraft_44_44"
+description = "A flat slab."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 0
+description = "Two slabs of stone."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 1
+description = "Two slabs of sandstone."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 2
+description = "Two slabs of wooden planks."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 3
+description = "Two slabs of cobblestone."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 4
+description = "Two slabs of spruce wood."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 5
+description = "Two slabs of pine wood."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 6
+description = "Two slabs of birch wood."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 7
+description = "Two slabs of iron."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 8
+description = "Two slabs of gold."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 9
+description = "Two slabs of diamond."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 10
+description = "Two slabs of lapis lazuli."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 11
+description = "Two slabs of clay bricks."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 12
+description = "Two slabs of mossy cobblestone."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 13
+description = "Two slabs of obsidian."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 14
+description = "Two slabs of netherrack."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+matchMeta = 15
+description = "Two slabs of snow."
+
+[[blocks]]
+legacyName = "minecraft_43_43"
+description = "Two stacked slabs."
+
+[[blocks]]
+legacyName = "minecraft_53_53"
+matchMeta = 0
+description = "Steps made of wooden planks."
+
+[[blocks]]
+legacyName = "minecraft_53_53"
+matchMeta = 1
+description = "Steps made of spruce wood."
+
+[[blocks]]
+legacyName = "minecraft_53_53"
+matchMeta = 2
+description = "Steps made of iron."
+
+[[blocks]]
+legacyName = "minecraft_53_53"
+matchMeta = 3
+description = "Steps made of diamond."
+
+[[blocks]]
+legacyName = "minecraft_53_53"
+description = "Steps made for climbing."
+
+[[blocks]]
+legacyName = "minecraft_67_67"
+matchMeta = 0
+description = "Steps made of cobblestone."
+
+[[blocks]]
+legacyName = "minecraft_67_67"
+matchMeta = 1
+description = "Steps made of stone."
+
+[[blocks]]
+legacyName = "minecraft_67_67"
+matchMeta = 2
+description = "Steps made of sandstone."
+
+[[blocks]]
+legacyName = "minecraft_67_67"
+matchMeta = 3
+description = "Steps made of clay bricks."
+
+[[blocks]]
+legacyName = "minecraft_67_67"
+description = "Steps made for climbing."
+
+[[blocks]]
+legacyName = "torch_50"
+matchMeta = 0
+description = "Helps light the way."
+
+[[blocks]]
+legacyName = "torch_50"
+description = "Helps light the way."
+
+[[blocks]]
+legacyName = "not_gate_76"
+matchMeta = 0
+description = "Emits a redstone signal when not powered."
+
+[[blocks]]
+legacyName = "not_gate_76"
+description = "Carries a redstone signal when not powered."
+
+[[blocks]]
+legacyName = "not_gate_75"
+matchMeta = 0
+description = "A redstone torch that is not emitting a signal."
+
+[[blocks]]
+legacyName = "not_gate_75"
+description = "Carries a redstone signal when not powered."
+
+[[blocks]]
+legacyName = "minecraft_64_64"
+matchMeta = 0
+description = "A wooden door with a swinging hinge."
+
+[[blocks]]
+legacyName = "minecraft_64_64"
+description = "A wooden door with a swinging hinge."
+
+[[blocks]]
+legacyName = "minecraft_71_71"
+matchMeta = 0
+description = "An iron door that opens when powered."
+
+[[blocks]]
+legacyName = "minecraft_71_71"
+description = "An iron door that opens when powered."
+
+[[blocks]]
+legacyName = "better_block_hatch_96"
+matchMeta = 0
+description = "Like a door, but flat and made of wood."
+
+[[blocks]]
+legacyName = "better_block_hatch_96"
+matchMeta = 1
+description = "Like a door, but flat and made of iron."
+
+[[blocks]]
+legacyName = "better_block_hatch_96"
+description = "Like a door, but flat."
+
+[[blocks]]
+legacyName = "minecraft_17_17"
+matchMeta = 0
+description = "A log from a spruce tree."
+
+[[blocks]]
+legacyName = "minecraft_17_17"
+matchMeta = 1
+description = "A log from a pine tree."
+
+[[blocks]]
+legacyName = "minecraft_17_17"
+matchMeta = 2
+description = "A log from a birch tree."
+
+[[blocks]]
+legacyName = "minecraft_17_17"
+matchMeta = 4
+description = "A log from a spruce tree."
+
+[[blocks]]
+legacyName = "minecraft_17_17"
+matchMeta = 5
+description = "A log from a pine tree."
+
+[[blocks]]
+legacyName = "minecraft_17_17"
+matchMeta = 6
+description = "A log from a birch tree."
+
+[[blocks]]
+legacyName = "minecraft_17_17"
+matchMeta = 8
+description = "A log from a spruce tree."
+
+[[blocks]]
+legacyName = "minecraft_17_17"
+matchMeta = 9
+description = "A log from a pine tree."
+
+[[blocks]]
+legacyName = "minecraft_17_17"
+matchMeta = 10
+description = "A log from a birch tree."
+
+[[blocks]]
+legacyName = "minecraft_17_17"
+matchMeta = 12
+description = "A log from a spruce tree."
+
+[[blocks]]
+legacyName = "minecraft_17_17"
+matchMeta = 13
+description = "A log from a pine tree."
+
+[[blocks]]
+legacyName = "minecraft_17_17"
+matchMeta = 14
+description = "A log from a birch tree."
+
+[[blocks]]
+legacyName = "minecraft_17_17"
+description = "A log that can be placed in different directions."
+
+[[blocks]]
+legacyName = "minecraft_47_47"
+matchMeta = 0
+description = "A shelf of books made from wooden planks."
+
+[[blocks]]
+legacyName = "minecraft_47_47"
+matchMeta = 1
+description = "A shelf of books made from spruce wood."
+
+[[blocks]]
+legacyName = "minecraft_47_47"
+matchMeta = 2
+description = "A shelf of books made from pine wood."
+
+[[blocks]]
+legacyName = "minecraft_47_47"
+matchMeta = 3
+description = "A shelf of books made from birch wood."
+
+[[blocks]]
+legacyName = "minecraft_47_47"
+description = "A shelf for storing books."
+
+[[blocks]]
+legacyName = "minecraft_65_65"
+matchMeta = 0
+description = "A ladder made of wooden planks."
+
+[[blocks]]
+legacyName = "minecraft_65_65"
+matchMeta = 1
+description = "A ladder made of iron."
+
+[[blocks]]
+legacyName = "minecraft_65_65"
+matchMeta = 2
+description = "A ladder made of stone."
+
+[[blocks]]
+legacyName = "minecraft_65_65"
+matchMeta = 3
+description = "A ladder made of gold."
+
+[[blocks]]
+legacyName = "minecraft_65_65"
+description = "For climbing up and down."
+
+[[blocks]]
+legacyName = "fire_51"
+matchMeta = 0
+description = "An open flame. Hot!"
+
+[[blocks]]
+legacyName = "fire_51"
+description = "An open flame. Hot!"
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 0
+description = "A slab of white wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 1
+description = "A slab of orange wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 2
+description = "A slab of magenta wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 3
+description = "A slab of light blue wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 4
+description = "A slab of yellow wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 5
+description = "A slab of light green wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 6
+description = "A slab of pink wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 7
+description = "A slab of gray wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 8
+description = "A slab of light gray wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 9
+description = "A slab of cyan wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 10
+description = "A slab of purple wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 11
+description = "A slab of blue wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 12
+description = "A slab of brown wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 13
+description = "A slab of dark green wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 14
+description = "A slab of red wool."
+
+[[items]]
+legacyName = "better_item_sub_type_114"
+matchMeta = 15
+description = "A slab of black wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 0
+description = "Two slabs of white wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 1
+description = "Two slabs of orange wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 2
+description = "Two slabs of magenta wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 3
+description = "Two slabs of light blue wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 4
+description = "Two slabs of yellow wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 5
+description = "Two slabs of light green wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 6
+description = "Two slabs of pink wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 7
+description = "Two slabs of gray wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 8
+description = "Two slabs of light gray wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 9
+description = "Two slabs of cyan wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 10
+description = "Two slabs of purple wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 11
+description = "Two slabs of blue wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 12
+description = "Two slabs of brown wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 13
+description = "Two slabs of dark green wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 14
+description = "Two slabs of red wool."
+
+[[items]]
+legacyName = "block_113"
+matchMeta = 15
+description = "Two slabs of black wool."
+
+[[items]]
+legacyName = "better_item_sub_type_115"
+matchMeta = 0
+description = "Steps made of obsidian."
+
+[[items]]
+legacyName = "better_item_sub_type_115"
+matchMeta = 1
+description = "Steps made of snow."
+
+[[items]]
+legacyName = "better_item_sub_type_115"
+matchMeta = 2
+description = "Steps made of gold."
+
+[[items]]
+legacyName = "better_item_sub_type_115"
+matchMeta = 3
+description = "Steps made of lapis lazuli."
+
+[[items]]
+legacyName = "better_item_sub_type_116"
+matchMeta = 0
+description = "Steps made of mossy cobblestone."
+
+[[items]]
+legacyName = "better_item_sub_type_116"
+matchMeta = 1
+description = "Steps made of netherrack."
+
+[[items]]
+legacyName = "better_item_sub_type_116"
+matchMeta = 2
+description = "Steps made of pine wood."
+
+[[items]]
+legacyName = "better_item_sub_type_116"
+matchMeta = 3
+description = "Steps made of birch wood."
+
+[[items]]
+legacyName = "better_item_sub_type_117"
+matchMeta = 0
+description = "Steps made of white wool."
+
+[[items]]
+legacyName = "better_item_sub_type_117"
+matchMeta = 1
+description = "Steps made of orange wool."
+
+[[items]]
+legacyName = "better_item_sub_type_117"
+matchMeta = 2
+description = "Steps made of magenta wool."
+
+[[items]]
+legacyName = "better_item_sub_type_117"
+matchMeta = 3
+description = "Steps made of light blue wool."
+
+[[items]]
+legacyName = "better_item_sub_type_118"
+matchMeta = 0
+description = "Steps made of yellow wool."
+
+[[items]]
+legacyName = "better_item_sub_type_118"
+matchMeta = 1
+description = "Steps made of light green wool."
+
+[[items]]
+legacyName = "better_item_sub_type_118"
+matchMeta = 2
+description = "Steps made of pink wool."
+
+[[items]]
+legacyName = "better_item_sub_type_118"
+matchMeta = 3
+description = "Steps made of gray wool."
+
+[[items]]
+legacyName = "better_item_sub_type_119"
+matchMeta = 0
+description = "Steps made of light gray wool."
+
+[[items]]
+legacyName = "better_item_sub_type_119"
+matchMeta = 1
+description = "Steps made of cyan wool."
+
+[[items]]
+legacyName = "better_item_sub_type_119"
+matchMeta = 2
+description = "Steps made of purple wool."
+
+[[items]]
+legacyName = "better_item_sub_type_119"
+matchMeta = 3
+description = "Steps made of blue wool."
+
+[[items]]
+legacyName = "better_item_sub_type_120"
+matchMeta = 0
+description = "Steps made of brown wool."
+
+[[items]]
+legacyName = "better_item_sub_type_120"
+matchMeta = 1
+description = "Steps made of dark green wool."
+
+[[items]]
+legacyName = "better_item_sub_type_120"
+matchMeta = 2
+description = "Steps made of red wool."
+
+[[items]]
+legacyName = "better_item_sub_type_120"
+matchMeta = 3
+description = "Steps made of black wool."
+
+[[items]]
+legacyName = "better_item_sub_type_121"
+matchMeta = 0
+description = "A gate made of wood."
+
+[[items]]
+legacyName = "better_item_sub_type_121"
+matchMeta = 1
+description = "Like a door, but flat and made of wood."
+
+[[items]]
+legacyName = "better_item_sub_type_121"
+matchMeta = 2
+description = "A door disguised as wood."
+
+[[items]]
+legacyName = "better_item_sub_type_122"
+matchMeta = 0
+description = "A gate made of iron."
+
+[[items]]
+legacyName = "better_item_sub_type_122"
+matchMeta = 1
+description = "Like a door, but flat and made of iron."
+
+[[items]]
+legacyName = "better_item_sub_type_122"
+matchMeta = 2
+description = "A door disguised as iron."
+
+[[items]]
+legacyName = "better_item_sub_type_123"
+matchMeta = 0
+description = "A gate made of stone."
+
+[[items]]
+legacyName = "better_item_sub_type_123"
+matchMeta = 1
+description = "Like a door, but flat and made of stone."
+
+[[items]]
+legacyName = "better_item_sub_type_123"
+matchMeta = 2
+description = "A door disguised as stone."
+
+[[items]]
+legacyName = "better_item_sub_type_124"
+matchMeta = 0
+description = "A gate made of cobblestone."
+
+[[items]]
+legacyName = "better_item_sub_type_124"
+matchMeta = 1
+description = "Like a door, but flat and made of cobblestone."
+
+[[items]]
+legacyName = "better_item_sub_type_124"
+matchMeta = 2
+description = "A door disguised as cobblestone."
+
+[[items]]
+legacyName = "better_item_sub_type_125"
+matchMeta = 0
+description = "A gate made of clay bricks."
+
+[[items]]
+legacyName = "better_item_sub_type_125"
+matchMeta = 1
+description = "Like a door, but flat and made of clay bricks."
+
+[[items]]
+legacyName = "better_item_sub_type_125"
+matchMeta = 2
+description = "A door disguised as clay bricks."
+
+[[items]]
+legacyName = "better_item_sub_type_126"
+matchMeta = 0
+description = "A gate made of sandstone."
+
+[[items]]
+legacyName = "better_item_sub_type_126"
+matchMeta = 1
+description = "Like a door, but flat and made of sandstone."
+
+[[items]]
+legacyName = "better_item_sub_type_126"
+matchMeta = 2
+description = "A door disguised as sandstone."
+
+[[items]]
+legacyName = "better_item_sub_type_127"
+matchMeta = 0
+description = "A gate made of mossy cobblestone."
+
+[[items]]
+legacyName = "better_item_sub_type_127"
+matchMeta = 1
+description = "Like a door, but flat and made of mossy cobblestone."
+
+[[items]]
+legacyName = "better_item_sub_type_127"
+matchMeta = 2
+description = "A door disguised as mossy cobblestone."
+
+[[items]]
+legacyName = "block_128"
+matchMeta = 0
+description = "Extends a bridge from stored blocks."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 0
+description = "A fence made of wooden planks."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 1
+description = "A fence made of sandstone."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 2
+description = "A fence made of stone."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 3
+description = "A fence made of cobblestone."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 4
+description = "A fence made of spruce wood."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 5
+description = "A fence made of pine wood."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 6
+description = "A fence made of birch wood."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 7
+description = "A fence made of iron."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 8
+description = "A fence made of gold."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 9
+description = "A fence made of diamond."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 10
+description = "A fence made of lapis lazuli."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 11
+description = "A fence made of clay bricks."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 12
+description = "A fence made of mossy cobblestone."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 13
+description = "A fence made of obsidian."
+
+[[items]]
+legacyName = "better_item_sub_type_85"
+matchMeta = 14
+description = "A fence made of netherrack."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 0
+description = "A slab of stone."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 1
+description = "A slab of sandstone."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 2
+description = "A slab of wooden planks."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 3
+description = "A slab of cobblestone."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 4
+description = "A slab of spruce wood."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 5
+description = "A slab of pine wood."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 6
+description = "A slab of birch wood."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 7
+description = "A slab of iron."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 8
+description = "A slab of gold."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 9
+description = "A slab of diamond."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 10
+description = "A slab of lapis lazuli."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 11
+description = "A slab of clay bricks."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 12
+description = "A slab of mossy cobblestone."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 13
+description = "A slab of obsidian."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 14
+description = "A slab of netherrack."
+
+[[items]]
+legacyName = "better_item_sub_type_44"
+matchMeta = 15
+description = "A slab of snow."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 0
+description = "Two slabs of stone."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 1
+description = "Two slabs of sandstone."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 2
+description = "Two slabs of wooden planks."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 3
+description = "Two slabs of cobblestone."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 4
+description = "Two slabs of spruce wood."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 5
+description = "Two slabs of pine wood."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 6
+description = "Two slabs of birch wood."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 7
+description = "Two slabs of iron."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 8
+description = "Two slabs of gold."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 9
+description = "Two slabs of diamond."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 10
+description = "Two slabs of lapis lazuli."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 11
+description = "Two slabs of clay bricks."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 12
+description = "Two slabs of mossy cobblestone."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 13
+description = "Two slabs of obsidian."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 14
+description = "Two slabs of netherrack."
+
+[[items]]
+legacyName = "block_43"
+matchMeta = 15
+description = "Two slabs of snow."
+
+[[items]]
+legacyName = "better_item_sub_type_53"
+matchMeta = 0
+description = "Steps made of wooden planks."
+
+[[items]]
+legacyName = "better_item_sub_type_53"
+matchMeta = 1
+description = "Steps made of spruce wood."
+
+[[items]]
+legacyName = "better_item_sub_type_53"
+matchMeta = 2
+description = "Steps made of iron."
+
+[[items]]
+legacyName = "better_item_sub_type_53"
+matchMeta = 3
+description = "Steps made of diamond."
+
+[[items]]
+legacyName = "better_item_sub_type_67"
+matchMeta = 0
+description = "Steps made of cobblestone."
+
+[[items]]
+legacyName = "better_item_sub_type_67"
+matchMeta = 1
+description = "Steps made of stone."
+
+[[items]]
+legacyName = "better_item_sub_type_67"
+matchMeta = 2
+description = "Steps made of sandstone."
+
+[[items]]
+legacyName = "better_item_sub_type_67"
+matchMeta = 3
+description = "Steps made of clay bricks."
+
+[[items]]
+legacyName = "torch_50"
+matchMeta = 0
+description = "Helps light the way."
+
+[[items]]
+legacyName = "redstone_torch_76"
+matchMeta = 0
+description = "Emits a redstone signal when not powered."
+
+[[items]]
+legacyName = "redstone_torch_75"
+matchMeta = 0
+description = "A redstone torch that is not emitting a signal."
+
+[[items]]
+legacyName = "block_64"
+matchMeta = 0
+description = "A wooden door with a swinging hinge."
+
+[[items]]
+legacyName = "block_71"
+matchMeta = 0
+description = "An iron door that opens when powered."
+
+[[items]]
+legacyName = "better_item_sub_type_17"
+matchMeta = 0
+description = "A log from a spruce tree."
+
+[[items]]
+legacyName = "better_item_sub_type_17"
+matchMeta = 1
+description = "A log from a pine tree."
+
+[[items]]
+legacyName = "better_item_sub_type_17"
+matchMeta = 2
+description = "A log from a birch tree."
+
+[[items]]
+legacyName = "better_item_sub_type_17"
+matchMeta = 4
+description = "A log from a spruce tree."
+
+[[items]]
+legacyName = "better_item_sub_type_17"
+matchMeta = 5
+description = "A log from a pine tree."
+
+[[items]]
+legacyName = "better_item_sub_type_17"
+matchMeta = 6
+description = "A log from a birch tree."
+
+[[items]]
+legacyName = "better_item_sub_type_17"
+matchMeta = 8
+description = "A log from a spruce tree."
+
+[[items]]
+legacyName = "better_item_sub_type_17"
+matchMeta = 9
+description = "A log from a pine tree."
+
+[[items]]
+legacyName = "better_item_sub_type_17"
+matchMeta = 10
+description = "A log from a birch tree."
+
+[[items]]
+legacyName = "better_item_sub_type_17"
+matchMeta = 12
+description = "A log from a spruce tree."
+
+[[items]]
+legacyName = "better_item_sub_type_17"
+matchMeta = 13
+description = "A log from a pine tree."
+
+[[items]]
+legacyName = "better_item_sub_type_17"
+matchMeta = 14
+description = "A log from a birch tree."
+
+[[items]]
+legacyName = "better_item_sub_type_47"
+matchMeta = 0
+description = "A shelf of books made from wooden planks."
+
+[[items]]
+legacyName = "better_item_sub_type_47"
+matchMeta = 1
+description = "A shelf of books made from spruce wood."
+
+[[items]]
+legacyName = "better_item_sub_type_47"
+matchMeta = 2
+description = "A shelf of books made from pine wood."
+
+[[items]]
+legacyName = "better_item_sub_type_47"
+matchMeta = 3
+description = "A shelf of books made from birch wood."
+
+[[items]]
+legacyName = "better_item_sub_type_65"
+matchMeta = 0
+description = "A ladder made of wooden planks."
+
+[[items]]
+legacyName = "better_item_sub_type_65"
+matchMeta = 1
+description = "A ladder made of iron."
+
+[[items]]
+legacyName = "better_item_sub_type_65"
+matchMeta = 2
+description = "A ladder made of stone."
+
+[[items]]
+legacyName = "better_item_sub_type_65"
+matchMeta = 3
+description = "A ladder made of gold."
+
+[[items]]
+legacyName = "block_51"
+matchMeta = 0
+description = "An open flame. Hot!"
+
+[[items]]
+legacyName = "BetterItemSubType"
+matchName = "Wooden Hatch"
+matchMeta = 0
+description = "Like a door, but flat and made of wood."
+
+[[items]]
+legacyName = "BetterItemSubType"
+matchName = "Iron Hatch"
+matchMeta = 1
+description = "Like a door, but flat and made of iron."
+
+[[items]]
+legacyName = "door_wood_68"
+description = "A wooden door with a swinging hinge."
+
+[[items]]
+legacyName = "door_iron_74"
+description = "An iron door that opens when powered."
+
+[[items]]
+legacyName = "257_-32255"
+description = "Pick some stone with this iron tool."
+
+[[items]]
+legacyName = "258_-32254"
+description = "Chop some trees with this iron tool."
+
+[[items]]
+legacyName = "270_-32242"
+description = "Pick some stone with this wooden tool."
+
+[[items]]
+legacyName = "271_-32241"
+description = "Chop some trees with this wooden tool."
+
+[[items]]
+legacyName = "274_-32238"
+description = "Pick some stone with this stone tool."
+
+[[items]]
+legacyName = "275_-32237"
+description = "Chop some trees with this stone tool."
+
+[[items]]
+legacyName = "278_-32234"
+description = "Pick some stone with this diamond tool."
+
+[[items]]
+legacyName = "279_-32233"
+description = "Chop some trees with this diamond tool."
+
+[[items]]
+legacyName = "285_-32227"
+description = "Pick some stone with this golden tool."
+
+[[items]]
+legacyName = "286_-32226"
+description = "Chop some trees with this golden tool."

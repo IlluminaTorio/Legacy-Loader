@@ -1,0 +1,47 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "buildcrafttransport"
+
+[[blocks]]
+# Source: native buildcrafttransport, 905:BuildCraftTransport.java:108
+legacyName = "*"
+matchName = "Cobblestone Pipe"
+description = "Carries items. Does not connect to stone pipes."
+
+[[blocks]]
+# Source: native buildcrafttransport, 905:BuildCraftTransport.java:100
+legacyName = "*"
+matchName = "Diamond Pipe"
+description = "Sorts items through different colored exits."
+
+[[blocks]]
+# Source: native buildcrafttransport, 905:BuildCraftTransport.java:96
+legacyName = "*"
+matchName = "Golden Pipe"
+description = "Speeds up items passing through it."
+
+[[blocks]]
+# Source: native buildcrafttransport, 905:BuildCraftTransport.java:92
+legacyName = "*"
+matchName = "Iron Pipe"
+description = "Guides items towards a chosen exit."
+
+[[blocks]]
+# Source: native buildcrafttransport, 905:BuildCraftTransport.java:104
+legacyName = "*"
+matchName = "Obsidian Pipe"
+description = "Picks up items off the ground."
+
+[[blocks]]
+# Source: native buildcrafttransport, 905:BuildCraftTransport.java:88
+legacyName = "*"
+matchName = "Stone Pipe"
+description = "Carries items through a network of pipes."
+
+[[blocks]]
+# Source: native buildcrafttransport, 905:BuildCraftTransport.java:84
+legacyName = "*"
+matchName = "Wooden Pipe"
+description = "Pulls items out of an inventory when powered."
+

@@ -1,0 +1,11 @@
+# Original blockStorage 1.1 B1.7.3
+[meta]
+id = "blockstorage"
+
+[[items]]
+legacyName = "block_storage_424"
+description = "Stores eight matching blocks in one item. Can be compressed again or unpacked."
+
+[[items]]
+legacyName = "blockstorer_636"
+description = "Used to compress blocks for storage."

@@ -1,0 +1,1911 @@
+{
+  "bridges": [
+    {
+      "cls": "net/minecraft/core/world/World",
+      "name": "getBlockId",
+      "desc": "(III)I",
+      "kind": "get_id",
+      "owner": "net/minecraft/core/world/World",
+      "tname": null,
+      "tdesc": null
+    },
+    {
+      "cls": "net/minecraft/core/world/World",
+      "name": "getBlockTileEntity",
+      "desc": "(III)Lnet/minecraft/src/TileEntity;",
+      "kind": "get_te_shim",
+      "owner": "net/minecraft/core/world/World",
+      "tname": "getTileEntity",
+      "tdesc": null
+    },
+    {
+      "cls": "net/minecraft/core/world/World",
+      "name": "isBlockNormalCube",
+      "desc": "(III)Z",
+      "kind": "normal_cube",
+      "owner": "net/minecraft/core/world/World",
+      "tname": null,
+      "tdesc": null
+    },
+    {
+      "cls": "net/minecraft/core/world/World",
+      "name": "setBlockAndMetadata",
+      "desc": "(IIIII)Z",
+      "kind": "set_block_meta",
+      "owner": "net/minecraft/core/world/World",
+      "tname": null,
+      "tdesc": null
+    },
+    {
+      "cls": "net/minecraft/core/world/World",
+      "name": "setBlock",
+      "desc": "(IIII)Z",
+      "kind": "set_block",
+      "owner": "net/minecraft/core/world/World",
+      "tname": null,
+      "tdesc": null
+    },
+    {
+      "cls": "net/minecraft/core/world/World",
+      "name": "isAirBlock",
+      "desc": "(III)Z",
+      "kind": "method",
+      "owner": "net/minecraft/core/world/World",
+      "tname": "isAirBlock",
+      "tdesc": null
+    },
+    {
+      "cls": "net/minecraft/core/world/World",
+      "name": "markBlockNeedsUpdate",
+      "desc": "(III)V",
+      "kind": "method",
+      "owner": "net/minecraft/core/world/World",
+      "tname": "markBlockNeedsUpdate",
+      "tdesc": null
+    },
+    {
+      "cls": "net/minecraft/core/world/World",
+      "name": "notifyBlockChange",
+      "desc": "(IIII)V",
+      "kind": "notify_change",
+      "owner": "net/minecraft/core/world/World",
+      "tname": null,
+      "tdesc": null
+    },
+    {
+      "cls": "net/minecraft/core/world/World",
+      "name": "setBlockTileEntity",
+      "desc": "(IIILnet/minecraft/core/block/entity/TileEntity;)V",
+      "kind": "set_te",
+      "owner": "net/minecraft/core/world/World",
+      "tname": null,
+      "tdesc": null
+    }
+  ],
+  "field_rewrites": {
+    "e": "getLegacyX",
+    "f": "getLegacyY",
+    "g": "getLegacyZ"
+  },
+  "method_redirects": [
+    {
+      "owner": "ii",
+      "name": "a",
+      "desc": "(Ldh;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "setLegacyPath",
+      "static": true
+    },
+    {
+      "owner": "nu",
+      "name": "a",
+      "desc": "(Ljava/lang/String;Ljava/lang/String;)V",
+      "new_owner": "com/legacybridge/LegacyCompat",
+      "new_name": "nbtPutString",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "e",
+      "desc": "(IIII)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "setBetaBlockMetadata",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "c",
+      "desc": "(IIIII)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "scheduleBlockUpdate",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "p",
+      "desc": "(III)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "removeTileEntity",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Lsn;DDDFZ)Lqx;",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "createExplosion",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Ljava/lang/String;DDDDDD)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "spawnParticle",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Ljava/lang/String;III)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "playRecord",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "b",
+      "desc": "(Ljava/util/List;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "unloadEntities",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "m",
+      "desc": "()V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "noopVoid",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "d",
+      "desc": "()V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "noopVoid",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Lgs;IIIII)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "noopVoid",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Lsn;B)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "noopVoid",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "s",
+      "desc": "(III)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "isBlockIndirectlyGettingPowered",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "w",
+      "desc": "()Lcl;",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getChunkProvider",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Lbt;Lbt;)Lvf;",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "rayTraceBlocks",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Lbt;Lbt;Z)Lvf;",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "rayTraceBlocks2",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Lbt;Lbt;ZZ)Lvf;",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "rayTraceBlocks3",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Lsn;F)Lbt;",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getSkyColor",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Leb;IIIIII)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "noopVoid",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Lgs;III)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "canPlayerEdit",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "x",
+      "desc": "()Lei;",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getWorldInfo",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "c",
+      "desc": "(IIII)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "noopVoid",
+      "static": true
+    },
+    {
+      "owner": "sn",
+      "name": "a",
+      "desc": "(Lsn;I)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "attackEntityFrom",
+      "static": true
+    },
+    {
+      "owner": "sn",
+      "name": "a",
+      "desc": "(DDD)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "setVelocity",
+      "static": true
+    },
+    {
+      "owner": "sn",
+      "name": "ac",
+      "desc": "()Lbt;",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "getLookVec",
+      "static": true
+    },
+    {
+      "owner": "sn",
+      "name": "k_",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "handleWaterMovement",
+      "static": true
+    },
+    {
+      "owner": "sn",
+      "name": "i",
+      "desc": "(Lsn;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "mountEntity",
+      "static": true
+    },
+    {
+      "owner": "sn",
+      "name": "a",
+      "desc": "(B)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "handleHealthUpdate",
+      "static": true
+    },
+    {
+      "owner": "sn",
+      "name": "a",
+      "desc": "(DDDFF)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "setArrowHeading",
+      "static": true
+    },
+    {
+      "owner": "ls",
+      "name": "a",
+      "desc": "(Lsn;F)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "attackEntity",
+      "static": true
+    },
+    {
+      "owner": "ls",
+      "name": "c",
+      "desc": "(Lsn;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "setTarget",
+      "static": true
+    },
+    {
+      "owner": "ls",
+      "name": "a",
+      "desc": "(Lsn;FF)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "faceEntity",
+      "static": true
+    },
+    {
+      "owner": "ls",
+      "name": "f",
+      "desc": "(F)Lbt;",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "getLook",
+      "static": true
+    },
+    {
+      "owner": "ls",
+      "name": "r_",
+      "desc": "()Liz;",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "getHeldItem",
+      "static": true
+    },
+    {
+      "owner": "ls",
+      "name": "c",
+      "desc": "(Liz;)I",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "getItemIcon",
+      "static": true
+    },
+    {
+      "owner": "xp",
+      "name": "a",
+      "desc": "(III)I",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getBlockIdViaIBlockAccess",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(III)I",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getBlockId",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "b",
+      "desc": "(III)Low;",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getBlockTileEntity",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "c",
+      "desc": "(IIII)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "setBlock",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(IIIII)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "setBlockAndMetadata",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "h",
+      "desc": "(III)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "isBlockNormalCube",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "r",
+      "desc": "(III)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "isBlockGettingPowered",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(IIILow;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "setBlockTileEntity",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(DDDLjava/lang/String;FF)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "playSoundEffect",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Lsn;Ljava/lang/String;FF)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "playSoundAtEntity",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "o",
+      "desc": "()Ljava/util/List;",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getLoadedEntityList",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Ljava/lang/Class;Leq;)Ljava/util/List;",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getEntitiesWithinAABB",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Lsn;Leq;)Ljava/util/List;",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getCubes",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "b",
+      "desc": "(Lsn;Leq;)Ljava/util/List;",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getEntitiesWithinAABBExcludingEntity",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "()Lxv;",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getWorldChunkManager",
+      "static": true
+    },
+    {
+      "owner": "ls",
+      "name": "b",
+      "desc": "(I)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "damageEntity",
+      "static": true
+    },
+    {
+      "owner": "gs",
+      "name": "a",
+      "desc": "(Luu;)F",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getCurrentPlayerStrVsBlock",
+      "static": true
+    },
+    {
+      "owner": "dc",
+      "name": "a",
+      "desc": "(Luu;)F",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getCurrentPlayerStrVsBlock",
+      "static": true
+    },
+    {
+      "owner": "gs",
+      "name": "G",
+      "desc": "()Liz;",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getCurrentEquippedItemView",
+      "static": true
+    },
+    {
+      "owner": "dc",
+      "name": "G",
+      "desc": "()Liz;",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getCurrentEquippedItemView",
+      "static": true
+    },
+    {
+      "owner": "gs",
+      "name": "a",
+      "desc": "(Liz;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "dropPlayerItemLegacy",
+      "static": true
+    },
+    {
+      "owner": "dc",
+      "name": "a",
+      "desc": "(Liz;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "dropPlayerItemLegacy",
+      "static": true
+    },
+    {
+      "owner": "Minecraft",
+      "name": "displayGuiScreen",
+      "desc": "(Lnet/minecraft/src/GuiScreen;)V",
+      "new_owner": "com/legacybridge/LegacyGuiBridge",
+      "new_name": "displayGuiScreen",
+      "static": true
+    },
+    {
+      "owner": "Minecraft",
+      "name": "b",
+      "desc": "()Ljava/io/File;",
+      "new_owner": "com/legacybridge/LegacyCompat",
+      "new_name": "b",
+      "static": true
+    },
+    {
+      "owner": "Minecraft",
+      "name": "getMinecraftDir",
+      "desc": "()Ljava/io/File;",
+      "new_owner": "com/legacybridge/LegacyCompat",
+      "new_name": "b",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "b",
+      "desc": "()Ljava/io/File;",
+      "new_owner": "com/legacybridge/LegacyCompat",
+      "new_name": "b",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "getMinecraftDir",
+      "desc": "()Ljava/io/File;",
+      "new_owner": "com/legacybridge/LegacyCompat",
+      "new_name": "b",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "e",
+      "desc": "(III)I",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getBlockMetadata",
+      "static": true
+    },
+    {
+      "owner": "Minecraft",
+      "name": "a",
+      "desc": "(Lda;)V",
+      "new_owner": "com/legacybridge/LegacyGuiBridge",
+      "new_name": "displayGuiScreen",
+      "static": true
+    },
+    {
+      "owner": "Minecraft",
+      "name": "w",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/LegacyCompat",
+      "new_name": "isClientMultiplayer",
+      "static": true
+    },
+    {
+      "owner": "gs",
+      "name": "a",
+      "desc": "(Lda;)V",
+      "new_owner": "com/legacybridge/LegacyGuiBridge",
+      "new_name": "displayGuiScreenForPlayer",
+      "static": true
+    },
+    {
+      "owner": "sj",
+      "name": "a",
+      "desc": "(Ljava/lang/String;III)V",
+      "new_owner": "com/legacybridge/LegacyGuiBridge",
+      "new_name": "fontDrawString",
+      "static": "true"
+    },
+    {
+      "owner": "sj",
+      "name": "b",
+      "desc": "(Ljava/lang/String;III)V",
+      "new_owner": "com/legacybridge/LegacyGuiBridge",
+      "new_name": "fontDrawStringShadow",
+      "static": "true"
+    },
+    {
+      "owner": "sj",
+      "name": "a",
+      "desc": "(Ljava/lang/String;IIIZ)V",
+      "new_owner": "com/legacybridge/LegacyGuiBridge",
+      "new_name": "fontDrawStringFlag",
+      "static": "true"
+    },
+    {
+      "owner": "sj",
+      "name": "a",
+      "desc": "(Ljava/lang/String;IIII)V",
+      "new_owner": "com/legacybridge/LegacyGuiBridge",
+      "new_name": "fontDrawString4",
+      "static": "true"
+    },
+    {
+      "owner": "sj",
+      "name": "a",
+      "desc": "(Ljava/lang/String;)I",
+      "new_owner": "com/legacybridge/LegacyGuiBridge",
+      "new_name": "fontGetStringWidth",
+      "static": "true"
+    },
+    {
+      "owner": "sj",
+      "name": "a",
+      "desc": "(Ljava/lang/String;I)I",
+      "new_owner": "com/legacybridge/LegacyGuiBridge",
+      "new_name": "fontSplitWidth",
+      "static": "true"
+    },
+    {
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "a",
+      "desc": "(Lda;)V",
+      "new_owner": "com/legacybridge/LegacyGuiBridge",
+      "new_name": "displayGuiScreen",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/Entity",
+      "name": "Z",
+      "desc": "()Lnet/minecraft/server/Vec3D;",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "getLookVec",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/Entity",
+      "name": "mount",
+      "desc": "(Lnet/minecraft/server/Entity;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "mountEntity",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityLiving",
+      "name": "damageEntity",
+      "desc": "(Lnet/minecraft/server/Entity;I)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "attackEntityFrom",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityMonster",
+      "name": "damageEntity",
+      "desc": "(Lnet/minecraft/server/Entity;I)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "attackEntityFrom",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityHuman",
+      "name": "a",
+      "desc": "(Lnet/minecraft/server/ItemStack;Z)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "dropPlayerItemWithRandomChoice",
+      "static": true
+    },
+    {
+      "owner": "gs",
+      "name": "a",
+      "desc": "(Llw;)V",
+      "new_owner": "com/legacybridge/LegacyGuiBridge",
+      "new_name": "displayGUIChest",
+      "static": true
+    },
+    {
+      "owner": "dl",
+      "name": "r",
+      "desc": "()I",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "getFleeceColor",
+      "static": true
+    },
+    {
+      "owner": "gz",
+      "name": "g_",
+      "desc": "()Lsn;",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "findPlayerToAttack",
+      "static": true
+    },
+    {
+      "owner": "ii",
+      "name": "G",
+      "desc": "()Lsn;",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "getTarget",
+      "static": true
+    },
+    {
+      "owner": "ls",
+      "name": "j",
+      "desc": "()I",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "getDropItemId",
+      "static": true
+    },
+    {
+      "owner": "ls",
+      "name": "x",
+      "desc": "()I",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "getVerticalFaceSpeed",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(II)I",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getFirstUncoveredBlock",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "a",
+      "desc": "(II)I",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getFirstUncoveredBlock",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "a",
+      "desc": "(Ljava/lang/String;DDDDDD)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "spawnParticle",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "a",
+      "desc": "(Lnet/minecraft/server/EnumSkyBlock;III)I",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getSavedLightValue",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "n",
+      "desc": "(III)F",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getLightBrightness",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "getMaterial",
+      "desc": "(III)Lnet/minecraft/server/Material;",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getBlockMaterial",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "rayTrace",
+      "desc": "(Lnet/minecraft/server/Vec3D;Lnet/minecraft/server/Vec3D;Z)Lnet/minecraft/server/MovingObjectPosition;",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "rayTraceBlocks",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "rayTrace",
+      "desc": "(Lnet/minecraft/server/Vec3D;Lnet/minecraft/server/Vec3D;ZZ)Lnet/minecraft/server/MovingObjectPosition;",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "rayTraceBlocks2",
+      "static": true
+    },
+    {
+      "owner": "ny",
+      "name": "b",
+      "desc": "()Lny;",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "setSpecial",
+      "static": true
+    },
+    {
+      "owner": "yd",
+      "name": "h",
+      "desc": "()Lvr;",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "initIndependentStat",
+      "static": true
+    },
+    {
+      "owner": "mm",
+      "name": "a",
+      "desc": "(ILsn;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "addEntityToWorld",
+      "static": true
+    },
+    {
+      "owner": "ob",
+      "name": "a",
+      "desc": "(IIII)V",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "clickBlock",
+      "static": true
+    },
+    {
+      "owner": "ob",
+      "name": "a",
+      "desc": "(IIIZLgs;)Liz;",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "handleMouseClick",
+      "static": true
+    },
+    {
+      "owner": "ra",
+      "name": "a",
+      "desc": "(Lls;Liz;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "renderItem",
+      "static": true
+    },
+    {
+      "owner": "sr",
+      "name": "a",
+      "desc": "(DDD)V",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "cameraSetPosition",
+      "static": true
+    },
+    {
+      "owner": "ge",
+      "name": "a",
+      "desc": "(I)I",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "generateDisplayLists",
+      "static": true
+    },
+    {
+      "owner": "ll",
+      "name": "a",
+      "desc": "(Low;)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "hasSpecialRenderer",
+      "static": true
+    },
+    {
+      "owner": "ll",
+      "name": "a",
+      "desc": "(Low;DDDF)V",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "renderTileEntityAt",
+      "static": true
+    },
+    {
+      "owner": "jc",
+      "name": "b",
+      "desc": "(Lsn;)Ljava/lang/String;",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "getEntityString",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/Container",
+      "name": "a",
+      "desc": "(Lnet/minecraft/server/ICrafting;)V",
+      "new_owner": "com/legacybridge/LegacyGuiBridge",
+      "new_name": "onCraftGuiOpened",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/DimensionBase",
+      "name": "usePortal",
+      "desc": "(ILnet/minecraft/server/EntityPlayer;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "usePortal",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/DimensionBase$EnumHelper",
+      "name": "addEnum",
+      "desc": "(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Enum;",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "addEnum",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/ModLoader",
+      "name": "getMinecraftServerInstance",
+      "desc": "()Lnet/minecraft/server/MinecraftServer;",
+      "new_owner": "com/legacybridge/bridge/LegacyServerCompat",
+      "new_name": "shimMinecraftServer2",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/Entity",
+      "name": "a",
+      "desc": "(Lnet/minecraft/server/EntityWeatherStorm;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "onStruckByLightning",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/Entity",
+      "name": "getBukkitEntity",
+      "desc": "()Lorg/bukkit/entity/Entity;",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "getBukkitEntity",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityCreeper",
+      "name": "getBukkitEntity",
+      "desc": "()Lorg/bukkit/entity/Entity;",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "getBukkitEntity",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityHuman",
+      "name": "getBukkitEntity",
+      "desc": "()Lorg/bukkit/entity/Entity;",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "getBukkitEntity",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityItem",
+      "name": "getBukkitEntity",
+      "desc": "()Lorg/bukkit/entity/Entity;",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "getBukkitEntity",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityLiving",
+      "name": "getBukkitEntity",
+      "desc": "()Lorg/bukkit/entity/Entity;",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "getBukkitEntity",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityPlayer",
+      "name": "getBukkitEntity",
+      "desc": "()Lorg/bukkit/entity/Entity;",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "getBukkitEntity",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityPlayer",
+      "name": "damageEntity",
+      "desc": "(Lnet/minecraft/server/Entity;I)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "attackEntityFrom",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityPlayer",
+      "name": "getRandom",
+      "desc": "()Ljava/util/Random;",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "entityRandom",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityHuman",
+      "name": "e",
+      "desc": "(DDD)D",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "distanceToSq",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityCreeper",
+      "name": "setPositionRotation",
+      "desc": "(DDDFF)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "setPositionRotation",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityLiving",
+      "name": "t",
+      "desc": "()F",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "t",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityCreature",
+      "name": "d",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "creatureD",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityCreature",
+      "name": "v",
+      "desc": "()V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "creatureV",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityCreature",
+      "name": "damageEntity",
+      "desc": "(Lnet/minecraft/server/Entity;I)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "attackEntityFrom",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityFlying",
+      "name": "damageEntity",
+      "desc": "(Lnet/minecraft/server/Entity;I)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "attackEntityFrom",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityAnimal",
+      "name": "a",
+      "desc": "(Lnet/minecraft/server/NBTTagCompound;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "readEntityNbt",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityAnimal",
+      "name": "b",
+      "desc": "(Lnet/minecraft/server/NBTTagCompound;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "writeEntityNbt",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityCreature",
+      "name": "a",
+      "desc": "(Lnet/minecraft/server/NBTTagCompound;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "readEntityNbt",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityCreature",
+      "name": "b",
+      "desc": "(Lnet/minecraft/server/NBTTagCompound;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "writeEntityNbt",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityFlying",
+      "name": "a",
+      "desc": "(Lnet/minecraft/server/NBTTagCompound;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "readEntityNbt",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityFlying",
+      "name": "b",
+      "desc": "(Lnet/minecraft/server/NBTTagCompound;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "writeEntityNbt",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/Entity",
+      "name": "d",
+      "desc": "(Lnet/minecraft/server/NBTTagCompound;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "writeEntityNbt",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/Entity",
+      "name": "e",
+      "desc": "(Lnet/minecraft/server/NBTTagCompound;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "readEntityNbt",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/Achievement",
+      "name": "c",
+      "desc": "()Lnet/minecraft/server/Achievement;",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "achievementC",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/TileEntityChest",
+      "name": "setItem",
+      "desc": "(ILnet/minecraft/server/ItemStack;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "tileEntityChestSetItem",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/TileEntityChest",
+      "name": "getSize",
+      "desc": "()I",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "tileEntityChestGetSize",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/BlockLeavesBase",
+      "name": "a",
+      "desc": "(Lnet/minecraft/server/World;Lnet/minecraft/server/EntityHuman;IIII)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "harvestBlockLeaves",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/BlockFire",
+      "name": "canPlace",
+      "desc": "(Lnet/minecraft/server/World;III)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "blockCanPlace",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/BlockFlower",
+      "name": "canPlace",
+      "desc": "(Lnet/minecraft/server/World;III)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "blockCanPlace",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "a",
+      "desc": "(Lnet/minecraft/server/Vec3D;Lnet/minecraft/server/Vec3D;)Lnet/minecraft/server/MovingObjectPosition;",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "rayTraceServer",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "b",
+      "desc": "(Lnet/minecraft/server/AxisAlignedBB;)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "isBoxColliding",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "c",
+      "desc": "(IIIII)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "setLightValue",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "e",
+      "desc": "(III)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "isEmpty",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "k",
+      "desc": "(III)I",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getLightValue",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "u",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "isRaining",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "getServer",
+      "desc": "()Lorg/bukkit/craftbukkit/CraftServer;",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "craftServerNull",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "getWorld",
+      "desc": "()Lorg/bukkit/craftbukkit/CraftWorld;",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "craftWorldNull",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/WorldServer",
+      "name": "getServer",
+      "desc": "()Lorg/bukkit/craftbukkit/CraftServer;",
+      "new_owner": "com/legacybridge/bridge/LegacyServerCompat",
+      "new_name": "craftServerNull",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/WorldServer",
+      "name": "getWorld",
+      "desc": "()Lorg/bukkit/craftbukkit/CraftWorld;",
+      "new_owner": "com/legacybridge/bridge/LegacyServerCompat",
+      "new_name": "craftWorldNull",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/ModLoader",
+      "name": "OpenGUI",
+      "desc": "(Lnet/minecraft/server/EntityHuman;ILnet/minecraft/server/IInventory;Lnet/minecraft/server/Container;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "openContainerGuiServer",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/ModLoader",
+      "name": "setPrivateValue",
+      "desc": "(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "setPrivateValueSrv",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/EntityTypes",
+      "name": "b",
+      "desc": "(Lnet/minecraft/server/Entity;)Ljava/lang/String;",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "getEntityString",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/Entity",
+      "name": "damageEntity",
+      "desc": "(Lnet/minecraft/server/Entity;I)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "attackEntityFrom",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/MinecraftServer",
+      "name": "getTracker",
+      "desc": "(I)Lnet/minecraft/server/EntityTracker;",
+      "new_owner": "com/legacybridge/bridge/LegacyServerCompat",
+      "new_name": "getTracker",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/NetServerHandler",
+      "name": "teleport",
+      "desc": "(Lorg/bukkit/Location;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyServerCompat",
+      "new_name": "teleport",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/ServerConfigurationManager",
+      "name": "i",
+      "desc": "(Ljava/lang/String;)Lnet/minecraft/server/EntityPlayer;",
+      "new_owner": "com/legacybridge/bridge/LegacyServerCompat",
+      "new_name": "getPlayerByName",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "getTypeId",
+      "desc": "(III)I",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getTypeId",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "getData",
+      "desc": "(III)I",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getData",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "setData",
+      "desc": "(IIII)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "setData",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "setRawData",
+      "desc": "(IIII)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "setRawDataZ",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "setTypeId",
+      "desc": "(IIII)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "setTypeId",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "setRawTypeId",
+      "desc": "(IIII)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "setRawTypeIdZ",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "addEntity",
+      "desc": "(Lnet/minecraft/server/Entity;)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "addEntity",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "applyPhysics",
+      "desc": "(IIII)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "applyPhysics",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "areChunksLoaded",
+      "desc": "(IIII)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "areChunksLoaded",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "containsEntity",
+      "desc": "(Lnet/minecraft/server/AxisAlignedBB;)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "containsEntity",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "getEntities",
+      "desc": "(Lnet/minecraft/server/Entity;Lnet/minecraft/server/AxisAlignedBB;)Ljava/util/List;",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getEntities",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "getHighestBlockYAt",
+      "desc": "(II)I",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getHighestBlockYAt",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "getLightLevel",
+      "desc": "(III)I",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getLightLevel",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "isBlockPowered",
+      "desc": "(III)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "isBlockPowered",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "isChunkLoaded",
+      "desc": "(III)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "isChunkLoaded",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "isEmpty",
+      "desc": "(III)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "isEmpty",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "setTileEntity",
+      "desc": "(IIILnet/minecraft/server/TileEntity;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "setTileEntity",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "strikeLightning",
+      "desc": "(Lnet/minecraft/server/Entity;)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "strikeLightning",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "getSeed",
+      "desc": "()J",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getSeed",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/server/World",
+      "name": "getTime",
+      "desc": "()J",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getTime",
+      "static": true
+    },
+    {
+      "owner": "bk",
+      "name": "a",
+      "desc": "(Z)V",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "setGraphicsLevel",
+      "static": true
+    },
+    {
+      "owner": "rw",
+      "name": "a_",
+      "desc": "()Low;",
+      "new_owner": "com/legacybridge/bridge/LegacyCompat",
+      "new_name": "blockContainerGetTE",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "a",
+      "desc": "(DDDDDD)Leq;",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "getBoundingBox",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "b",
+      "desc": "(DDDDDD)Leq;",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "getBoundingBoxFromPool",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "a",
+      "desc": "()V",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "clearBoundingBoxes",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "b",
+      "desc": "()V",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "clearBoundingBoxPool",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "c",
+      "desc": "(DDDDDD)Leq;",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "setBounds",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "a",
+      "desc": "(DDD)Leq;",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "addCoord",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "b",
+      "desc": "(DDD)Leq;",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "expand",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "c",
+      "desc": "(DDD)Leq;",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "getOffsetBoundingBox",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "d",
+      "desc": "(DDD)Leq;",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "offset",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "e",
+      "desc": "(DDD)Leq;",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "contract",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "a",
+      "desc": "(Leq;D)D",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "calculateXOffset",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "b",
+      "desc": "(Leq;D)D",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "calculateYOffset",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "c",
+      "desc": "(Leq;D)D",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "calculateZOffset",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "a",
+      "desc": "(Leq;)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "intersectsWith",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "b",
+      "desc": "(Leq;)V",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "setBB",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "c",
+      "desc": "()D",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "getAverageEdgeLength",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "d",
+      "desc": "()Leq;",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "copy",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "a",
+      "desc": "(Lbt;Lbt;)Lvf;",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "calculateIntercept",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "a",
+      "desc": "(Lbt;)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "isVecInside",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "b",
+      "desc": "(Lbt;)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "isVecInYZ",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "c",
+      "desc": "(Lbt;)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "isVecInXZ",
+      "static": true
+    },
+    {
+      "owner": "eq",
+      "name": "d",
+      "desc": "(Lbt;)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "isVecInXY",
+      "static": true
+    },
+    {
+      "owner": "sn",
+      "name": "f",
+      "desc": "()Leq;",
+      "new_owner": "com/legacybridge/bridge/LegacyAABBBridge",
+      "new_name": "entityBoundingBox",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "a",
+      "desc": "(Ljava/lang/String;)Ljava/io/File;",
+      "new_owner": "com/legacybridge/LegacyCompat",
+      "new_name": "a",
+      "static": true
+    },
+    {
+      "owner": "Minecraft",
+      "name": "a",
+      "desc": "(Ljava/lang/String;)Ljava/io/File;",
+      "new_owner": "com/legacybridge/LegacyCompat",
+      "new_name": "a",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "f",
+      "desc": "(III)Lln;",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getBlockMaterial",
+      "static": true
+    },
+    {
+      "owner": "xa",
+      "name": "f",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "canRespawnHere",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Lbt;Leq;)F",
+      "new_owner": "com/legacybridge/bridge/LegacyWorldBridge",
+      "new_name": "getBlockDensity",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "b",
+      "desc": "(IIIII)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "setBlockAndMetadataWithNotify",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "f",
+      "desc": "(IIII)Z",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "setBlockWithNotify",
+      "static": true
+    },
+    {
+      "owner": "sn",
+      "name": "a",
+      "desc": "(Liz;F)Lhl;",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "dropLegacyStack",
+      "static": true,
+      "receiver": "sn"
+    },
+    {
+      "owner": "Minecraft",
+      "name": "t",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "legacyGuiVisible",
+      "static": true
+    },
+    {
+      "owner": "Minecraft",
+      "name": "u",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "legacyFancyGraphics",
+      "static": true
+    },
+    {
+      "owner": "Minecraft",
+      "name": "v",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "legacyAmbientOcclusion",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "t",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "legacyGuiVisible",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "u",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "legacyFancyGraphics",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "v",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "legacyAmbientOcclusion",
+      "static": true
+    },
+    {
+      "owner": "sn",
+      "name": "b",
+      "desc": "(FF)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "legacySetSize",
+      "static": true,
+      "receiver": "sn"
+    },
+    {
+      "owner": "Minecraft",
+      "name": "w2",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "legacyDebugVisible",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "w",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "legacyDebugVisible",
+      "static": true
+    },
+    {
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "w2",
+      "desc": "()Z",
+      "new_owner": "com/legacybridge/bridge/LegacyClientBridge",
+      "new_name": "legacyDebugVisible",
+      "static": true
+    },
+    {
+      "owner": "ls",
+      "name": "q_",
+      "desc": "()Ljava/lang/String;",
+      "new_owner": "com/legacybridge/bridge/LegacyEntityBridge",
+      "new_name": "getEntityTexture",
+      "static": true,
+      "receiver": "ls"
+    },
+    {
+      "owner": "fd",
+      "name": "d",
+      "desc": "(IIII)V",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "setBetaBlockMetadataNotify",
+      "static": true
+    },
+    {
+      "owner": "xp",
+      "name": "e",
+      "desc": "(III)I",
+      "new_owner": "com/legacybridge/bridge/LegacyEngineBridge",
+      "new_name": "getBlockMetadataViaIBlockAccess",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Ljava/lang/Class;Ljava/lang/String;)Lhm;",
+      "new_owner": "com/legacybridge/bridge/LegacySavedDataBridge",
+      "new_name": "loadItemData",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "a",
+      "desc": "(Ljava/lang/String;Lhm;)V",
+      "new_owner": "com/legacybridge/bridge/LegacySavedDataBridge",
+      "new_name": "setItemData",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "b",
+      "desc": "(Ljava/lang/String;)I",
+      "new_owner": "com/legacybridge/bridge/LegacySavedDataBridge",
+      "new_name": "getUniqueDataId",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "f",
+      "desc": "(F)F",
+      "new_owner": "com/legacybridge/bridge/LegacyWeatherBridge",
+      "new_name": "getWeightedThunderStrength",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "g",
+      "desc": "(F)F",
+      "new_owner": "com/legacybridge/bridge/LegacyWeatherBridge",
+      "new_name": "getRainStrength",
+      "static": true
+    },
+    {
+      "owner": "fd",
+      "name": "h",
+      "desc": "(F)V",
+      "new_owner": "com/legacybridge/bridge/LegacyWeatherBridge",
+      "new_name": "setRainStrength",
+      "static": true
+    }
+  ]
+}

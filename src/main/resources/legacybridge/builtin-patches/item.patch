@@ -1,0 +1,239 @@
+# Original Obsidian tools V2. Source seven ingots and eight tool tiers.
+[meta]
+id = "item"
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSword"
+matchName = "Obsword"
+description = "A sword crafted from obsidian."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemPickaxe"
+matchName = "Obpick"
+description = "A pickaxe crafted from obsidian."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemAxe"
+matchName = "Obaxe"
+description = "An axe crafted from obsidian."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSpade"
+matchName = "Obspade"
+description = "A shovel crafted from obsidian."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemHoe"
+matchName = "Obhoe"
+description = "A hoe crafted from obsidian."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSword"
+matchName = "Obingotsword"
+description = "A sword crafted from obsidian ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemPickaxe"
+matchName = "Obingotpick"
+description = "A pickaxe crafted from obsidian ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemAxe"
+matchName = "Obingotaxe"
+description = "An axe crafted from obsidian ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSpade"
+matchName = "Obingotspade"
+description = "A shovel crafted from obsidian ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemHoe"
+matchName = "Obingothoe"
+description = "A hoe crafted from obsidian ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSword"
+matchName = "obsidian wood sword"
+description = "A sword crafted from obsidian wood ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemPickaxe"
+matchName = "Obsidian wood pick"
+description = "A pickaxe crafted from obsidian wood ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemAxe"
+matchName = "Obsidian wood axe"
+description = "An axe crafted from obsidian wood ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSpade"
+matchName = "Obsidian wood spade"
+description = "A shovel crafted from obsidian wood ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemHoe"
+matchName = "Obsidian wood hoe"
+description = "A hoe crafted from obsidian wood ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSword"
+matchName = "obsidian stone sword"
+description = "A sword crafted from obsidian stone ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemPickaxe"
+matchName = "Obsidian stone pick"
+description = "A pickaxe crafted from obsidian stone ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemAxe"
+matchName = "Obsidian stone axe"
+description = "An axe crafted from obsidian stone ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSpade"
+matchName = "Obsidian stone spade"
+description = "A shovel crafted from obsidian stone ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemHoe"
+matchName = "Obsidian stone hoe"
+description = "A hoe crafted from obsidian stone ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSword"
+matchName = "obsidian iron sword"
+description = "A sword crafted from obsidian iron ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemPickaxe"
+matchName = "Obsidian iron pick"
+description = "A pickaxe crafted from obsidian iron ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemAxe"
+matchName = "Obsidian iron axe"
+description = "An axe crafted from obsidian iron ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSpade"
+matchName = "Obsidian iron spade"
+description = "A shovel crafted from obsidian iron ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemHoe"
+matchName = "Obsidian iron hoe"
+description = "A hoe crafted from obsidian iron ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSword"
+matchName = "obsidian gold sword"
+description = "A sword crafted from obsidian gold ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemPickaxe"
+matchName = "Obsidian gold pick"
+description = "A pickaxe crafted from obsidian gold ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemAxe"
+matchName = "Obsidian gold axe"
+description = "An axe crafted from obsidian gold ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSpade"
+matchName = "Obsidian gold spade"
+description = "A shovel crafted from obsidian gold ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemHoe"
+matchName = "Obsidian gold hoe"
+description = "A hoe crafted from obsidian gold ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSword"
+matchName = "Obsidian diamond sword"
+description = "A sword crafted from obsidian diamond ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemPickaxe"
+matchName = "Obsidian diamond pick"
+description = "A pickaxe crafted from obsidian diamond ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemAxe"
+matchName = "Obsidian diamond axe"
+description = "An axe crafted from obsidian diamond ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSpade"
+matchName = "Obsidian diamond spade"
+description = "A shovel crafted from obsidian diamond ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemHoe"
+matchName = "Obsidian diamond hoe"
+description = "A hoe crafted from obsidian diamond ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSword"
+matchName = "pure Obsidian sword"
+description = "A sword crafted from pure obsidian ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemPickaxe"
+matchName = "pure Obsidian pick"
+description = "A pickaxe crafted from pure obsidian ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemAxe"
+matchName = "pure Obsidian axe"
+description = "An axe crafted from pure obsidian ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSpade"
+matchName = "pure Obsidian spade"
+description = "A shovel crafted from pure obsidian ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemHoe"
+matchName = "pure Obsidian hoe"
+description = "A hoe crafted from pure obsidian ingots."
+
+[[items]]
+legacyName = "Itemobingot"
+matchName = "Obsidian ingot"
+description = "An ingot smelted from obsidian. Used to craft tools."
+
+[[items]]
+legacyName = "Itemobingot2"
+matchName = "Obsidian wood ingot"
+description = "An obsidian ingot reinforced with wood. Used to craft tools."
+
+[[items]]
+legacyName = "Itemobingot3"
+matchName = "Obsidian stone ingot"
+description = "An obsidian ingot reinforced with stone. Used to craft tools."
+
+[[items]]
+legacyName = "Itemobingot4"
+matchName = "Obsidian iron ingot"
+description = "An obsidian ingot reinforced with iron. Used to craft tools."
+
+[[items]]
+legacyName = "Itemobingot5"
+matchName = "Obsidian gold ingot"
+description = "An obsidian ingot reinforced with gold. Used to craft tools."
+
+[[items]]
+legacyName = "Itemobingot6"
+matchName = "Obsidian diamond ingot"
+description = "An obsidian ingot reinforced with diamond. Used to craft tools."
+
+[[items]]
+legacyName = "Itemobingot7"
+matchName = "pure Obsidian ingot"
+description = "An ingot of pure obsidian. Used to craft tools."
+

@@ -1,0 +1,23 @@
+# Original Sponges v2.5: two custom indefinite fluid-absorbing sponges.
+[meta]
+id = "sponges"
+
+[[blocks]]
+legacyName = "BlockLavaSponge"
+matchName = "Lava Sponge"
+description = "A sponge that absorbs nearby lava."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Lava Sponge"
+description = "A sponge that absorbs nearby lava."
+
+[[blocks]]
+legacyName = "BlockSuperSponge"
+matchName = "Super Sponge"
+description = "A sponge that absorbs water and lava from a wide area."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Super Sponge"
+description = "A sponge that absorbs water and lava from a wide area."

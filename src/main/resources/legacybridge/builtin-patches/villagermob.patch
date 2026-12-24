@@ -1,0 +1,10 @@
+[meta]
+id = "villagermob"
+
+[[items]]
+legacyName = "ItemVillagerEgg"
+description = "Use it to spawn a villager."
+
+[[items]]
+legacyName = "spawn_villager_344"
+description = "Use it to spawn a villager."

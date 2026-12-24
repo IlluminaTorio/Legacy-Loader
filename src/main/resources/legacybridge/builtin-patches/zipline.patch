@@ -1,0 +1,42 @@
+[meta]
+id = "zipline"
+
+[[blocks]]
+legacyName = "rope_101"
+description = "A rope that can be used to climb or ride with a handlebar."
+
+[[items]]
+legacyName = "rope_101"
+description = "A rope that can be used to climb or ride with a handlebar."
+
+[[blocks]]
+legacyName = "ropebridge_102"
+description = "A flexible bridge made of rope and planks."
+
+[[items]]
+legacyName = "ropebridge_102"
+description = "A flexible bridge made of rope and planks."
+
+[[blocks]]
+legacyName = "clothsheet_103"
+description = "A sheet of cloth that hangs between blocks."
+
+[[items]]
+legacyName = "clothsheet_103"
+description = "A sheet of cloth that hangs between blocks."
+
+[[blocks]]
+legacyName = "leather_104"
+description = "A sheet of leather that hangs between blocks."
+
+[[items]]
+legacyName = "leather_104"
+description = "A sheet of leather that hangs between blocks."
+
+[[items]]
+legacyName = "ItemArrowRope"
+description = "An arrow carrying a length of rope. Fires a line towards the target."
+
+[[items]]
+legacyName = "ItemHandlebar"
+description = "Use on a horizontal or sloping rope to ride along it."

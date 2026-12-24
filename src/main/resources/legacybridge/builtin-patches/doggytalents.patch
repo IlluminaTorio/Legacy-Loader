@@ -1,0 +1,40 @@
+# Original Doggy Talents 0.5.0 (b1.7.3), all seven registered items.
+# Source: original mod_DoggyTalents, command items and bundled README.
+# Native BTA style: concise function/use, consistent commands.
+[meta]
+id = "doggytalents"
+
+[[items]]
+legacyName = "*"
+matchName = "Doggy Carrier"
+description = "Pick up and carry a creature."
+
+[[items]]
+legacyName = "*"
+matchName = "Attack!"
+description = "Orders trained wolves to attack nearby monsters."
+
+[[items]]
+legacyName = "*"
+matchName = "Sic!"
+description = "Orders trained wolves to hunt nearby animals."
+
+[[items]]
+legacyName = "*"
+matchName = "Stay!"
+description = "Tells nearby wolves to sit."
+
+[[items]]
+legacyName = "*"
+matchName = "Okay!"
+description = "Tells nearby wolves to stand."
+
+[[items]]
+legacyName = "*"
+matchName = "Checkup Time!"
+description = "Tells injured wolves to sit and healthy wolves to stand."
+
+[[items]]
+legacyName = "*"
+matchName = "Training Treat"
+description = "A tasty reward used to teach your wolf new skills."

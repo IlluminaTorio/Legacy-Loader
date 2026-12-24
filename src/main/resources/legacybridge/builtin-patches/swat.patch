@@ -1,0 +1,27 @@
+# Original fictional SWAT armor: four obsidian armour pieces, original durability.
+[meta]
+id = "swat"
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Face Shield"
+description = "An obsidian helmet with a glass face shield."
+armor = { combat = 7.50, blast = 12.00, fire = 10.50, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Kevlar Vest"
+description = "A protective vest crafted from obsidian."
+armor = { combat = 20.00, blast = 32.00, fire = 28.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Kevlar Pants"
+description = "A pair of protective leggings crafted from obsidian."
+armor = { combat = 15.00, blast = 24.00, fire = 21.00, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "S.W.A.T. Boots"
+description = "A pair of heavy boots crafted from obsidian."
+armor = { combat = 7.50, blast = 12.00, fire = 10.50, fall = 6.75 }

@@ -1,0 +1,14 @@
+[meta]
+id = "coloredlights"
+
+[[blocks]]
+legacyName = "colored_lights_111"
+description = "A colored lamp that lights up when powered by redstone."
+
+[[blocks]]
+legacyName = "colored_lights_lit_112"
+description = "A colored lamp that lights up when powered by redstone."
+
+[[items]]
+legacyName = "mod_ColoredLights_ItemBlockLite"
+description = "A colored lamp that lights up when powered by redstone."

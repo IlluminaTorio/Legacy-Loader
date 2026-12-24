@@ -1,0 +1,3414 @@
+# Exact Kaevator SuperSlopes v2.2: all 31 original source material name families, including 16 optional wool colours.
+# Original 45 default blocks and 48 optional configured wool blocks. Shape names from original AddLocalization.
+[meta]
+id = "kaevator_corners"
+
+[[blocks]]
+legacyName = "*"
+matchName = "black ceiling angle"
+description = "An angled ceiling made from black wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "black ceiling stairs"
+description = "Upside-down stairs made from black wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "black corner"
+description = "A vertical sloped corner made from black wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "black interior corner"
+description = "An inside corner made from black wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "black interior upcorner"
+description = "An inverted inside corner made from black wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "black oblic slopes"
+description = "A diagonal slope made from black wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "black oblic upslope"
+description = "An inverted diagonal slope made from black wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "black slanted corner"
+description = "A slanted corner made from black wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "black sloped angle"
+description = "A sloped outside angle made from black wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "black sloped ceiling"
+description = "A sloped ceiling made from black wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "black sloped floor"
+description = "A sloped floor made from black wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blue ceiling angle"
+description = "An angled ceiling made from blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blue ceiling stairs"
+description = "Upside-down stairs made from blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blue corner"
+description = "A vertical sloped corner made from blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blue interior corner"
+description = "An inside corner made from blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blue interior upcorner"
+description = "An inverted inside corner made from blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blue oblic slopes"
+description = "A diagonal slope made from blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blue oblic upslope"
+description = "An inverted diagonal slope made from blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blue slanted corner"
+description = "A slanted corner made from blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blue sloped angle"
+description = "A sloped outside angle made from blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blue sloped ceiling"
+description = "A sloped ceiling made from blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "blue sloped floor"
+description = "A sloped floor made from blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks ceiling angle"
+description = "An angled ceiling made from brick."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks ceiling stairs"
+description = "Upside-down stairs made from brick."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks corner"
+description = "A vertical sloped corner made from brick."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks interior corner"
+description = "An inside corner made from brick."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks interior upcorner"
+description = "An inverted inside corner made from brick."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks oblic slopes"
+description = "A diagonal slope made from brick."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks oblic upslope"
+description = "An inverted diagonal slope made from brick."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks slanted corner"
+description = "A slanted corner made from brick."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks sloped angle"
+description = "A sloped outside angle made from brick."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks sloped ceiling"
+description = "A sloped ceiling made from brick."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks sloped floor"
+description = "A sloped floor made from brick."
+
+[[blocks]]
+legacyName = "*"
+matchName = "brown ceiling angle"
+description = "An angled ceiling made from brown wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "brown ceiling stairs"
+description = "Upside-down stairs made from brown wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "brown corner"
+description = "A vertical sloped corner made from brown wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "brown interior corner"
+description = "An inside corner made from brown wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "brown interior upcorner"
+description = "An inverted inside corner made from brown wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "brown oblic slopes"
+description = "A diagonal slope made from brown wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "brown oblic upslope"
+description = "An inverted diagonal slope made from brown wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "brown slanted corner"
+description = "A slanted corner made from brown wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "brown sloped angle"
+description = "A sloped outside angle made from brown wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "brown sloped ceiling"
+description = "A sloped ceiling made from brown wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "brown sloped floor"
+description = "A sloped floor made from brown wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone ceiling angle"
+description = "An angled ceiling made from cobblestone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone ceiling stairs"
+description = "Upside-down stairs made from cobblestone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone corner"
+description = "A vertical sloped corner made from cobblestone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone interior corner"
+description = "An inside corner made from cobblestone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone interior upcorner"
+description = "An inverted inside corner made from cobblestone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone oblic slopes"
+description = "A diagonal slope made from cobblestone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone oblic upslope"
+description = "An inverted diagonal slope made from cobblestone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone slanted corner"
+description = "A slanted corner made from cobblestone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone sloped angle"
+description = "A sloped outside angle made from cobblestone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone sloped ceiling"
+description = "A sloped ceiling made from cobblestone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone sloped floor"
+description = "A sloped floor made from cobblestone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cyan ceiling angle"
+description = "An angled ceiling made from cyan wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cyan ceiling stairs"
+description = "Upside-down stairs made from cyan wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cyan corner"
+description = "A vertical sloped corner made from cyan wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cyan interior corner"
+description = "An inside corner made from cyan wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cyan interior upcorner"
+description = "An inverted inside corner made from cyan wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cyan oblic slopes"
+description = "A diagonal slope made from cyan wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cyan oblic upslope"
+description = "An inverted diagonal slope made from cyan wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cyan slanted corner"
+description = "A slanted corner made from cyan wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cyan sloped angle"
+description = "A sloped outside angle made from cyan wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cyan sloped ceiling"
+description = "A sloped ceiling made from cyan wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cyan sloped floor"
+description = "A sloped floor made from cyan wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond ceiling angle"
+description = "An angled ceiling made from diamond."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond ceiling stairs"
+description = "Upside-down stairs made from diamond."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond corner"
+description = "A vertical sloped corner made from diamond."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond interior corner"
+description = "An inside corner made from diamond."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond interior upcorner"
+description = "An inverted inside corner made from diamond."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond oblic slopes"
+description = "A diagonal slope made from diamond."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond oblic upslope"
+description = "An inverted diagonal slope made from diamond."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond slanted corner"
+description = "A slanted corner made from diamond."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond sloped angle"
+description = "A sloped outside angle made from diamond."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond sloped ceiling"
+description = "A sloped ceiling made from diamond."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond sloped floor"
+description = "A sloped floor made from diamond."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt ceiling angle"
+description = "An angled ceiling made from dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt ceiling stairs"
+description = "Upside-down stairs made from dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt corner"
+description = "A vertical sloped corner made from dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt interior corner"
+description = "An inside corner made from dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt interior upcorner"
+description = "An inverted inside corner made from dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt oblic slopes"
+description = "A diagonal slope made from dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt oblic upslope"
+description = "An inverted diagonal slope made from dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt slanted corner"
+description = "A slanted corner made from dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt sloped angle"
+description = "A sloped outside angle made from dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt sloped ceiling"
+description = "A sloped ceiling made from dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt sloped floor"
+description = "A sloped floor made from dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass ceiling angle"
+description = "An angled ceiling made from glass."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass ceiling stairs"
+description = "Upside-down stairs made from glass."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass corner"
+description = "A vertical sloped corner made from glass."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass interior corner"
+description = "An inside corner made from glass."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass interior upcorner"
+description = "An inverted inside corner made from glass."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass oblic slopes"
+description = "A diagonal slope made from glass."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass oblic upslope"
+description = "An inverted diagonal slope made from glass."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass slanted corner"
+description = "A slanted corner made from glass."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass sloped angle"
+description = "A sloped outside angle made from glass."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass sloped ceiling"
+description = "A sloped ceiling made from glass."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass sloped floor"
+description = "A sloped floor made from glass."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden ceiling angle"
+description = "An angled ceiling made from gold."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden ceiling stairs"
+description = "Upside-down stairs made from gold."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden corner"
+description = "A vertical sloped corner made from gold."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden interior corner"
+description = "An inside corner made from gold."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden interior upcorner"
+description = "An inverted inside corner made from gold."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden oblic slopes"
+description = "A diagonal slope made from gold."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden oblic upslope"
+description = "An inverted diagonal slope made from gold."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden slanted corner"
+description = "A slanted corner made from gold."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden sloped angle"
+description = "A sloped outside angle made from gold."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden sloped ceiling"
+description = "A sloped ceiling made from gold."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden sloped floor"
+description = "A sloped floor made from gold."
+
+[[blocks]]
+legacyName = "*"
+matchName = "grass ceiling angle"
+description = "An angled ceiling made from grass-covered dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "grass ceiling stairs"
+description = "Upside-down stairs made from grass-covered dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "grass corner"
+description = "A vertical sloped corner made from grass-covered dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "grass interior corner"
+description = "An inside corner made from grass-covered dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "grass interior upcorner"
+description = "An inverted inside corner made from grass-covered dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "grass oblic slopes"
+description = "A diagonal slope made from grass-covered dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "grass oblic upslope"
+description = "An inverted diagonal slope made from grass-covered dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "grass slanted corner"
+description = "A slanted corner made from grass-covered dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "grass sloped angle"
+description = "A sloped outside angle made from grass-covered dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "grass sloped ceiling"
+description = "A sloped ceiling made from grass-covered dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "grass sloped floor"
+description = "A sloped floor made from grass-covered dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel ceiling angle"
+description = "An angled ceiling made from gravel."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel ceiling stairs"
+description = "Upside-down stairs made from gravel."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel corner"
+description = "A vertical sloped corner made from gravel."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel interior corner"
+description = "An inside corner made from gravel."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel interior upcorner"
+description = "An inverted inside corner made from gravel."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel oblic slopes"
+description = "A diagonal slope made from gravel."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel oblic upslope"
+description = "An inverted diagonal slope made from gravel."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel slanted corner"
+description = "A slanted corner made from gravel."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel sloped angle"
+description = "A sloped outside angle made from gravel."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel sloped ceiling"
+description = "A sloped ceiling made from gravel."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel sloped floor"
+description = "A sloped floor made from gravel."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gray ceiling angle"
+description = "An angled ceiling made from gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gray ceiling stairs"
+description = "Upside-down stairs made from gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gray corner"
+description = "A vertical sloped corner made from gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gray interior corner"
+description = "An inside corner made from gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gray interior upcorner"
+description = "An inverted inside corner made from gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gray oblic slopes"
+description = "A diagonal slope made from gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gray oblic upslope"
+description = "An inverted diagonal slope made from gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gray slanted corner"
+description = "A slanted corner made from gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gray sloped angle"
+description = "A sloped outside angle made from gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gray sloped ceiling"
+description = "A sloped ceiling made from gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gray sloped floor"
+description = "A sloped floor made from gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "green ceiling angle"
+description = "An angled ceiling made from green wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "green ceiling stairs"
+description = "Upside-down stairs made from green wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "green corner"
+description = "A vertical sloped corner made from green wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "green interior corner"
+description = "An inside corner made from green wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "green interior upcorner"
+description = "An inverted inside corner made from green wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "green oblic slopes"
+description = "A diagonal slope made from green wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "green oblic upslope"
+description = "An inverted diagonal slope made from green wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "green slanted corner"
+description = "A slanted corner made from green wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "green sloped angle"
+description = "A sloped outside angle made from green wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "green sloped ceiling"
+description = "A sloped ceiling made from green wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "green sloped floor"
+description = "A sloped floor made from green wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lightBlue ceiling angle"
+description = "An angled ceiling made from light blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lightBlue ceiling stairs"
+description = "Upside-down stairs made from light blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lightBlue corner"
+description = "A vertical sloped corner made from light blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lightBlue interior corner"
+description = "An inside corner made from light blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lightBlue interior upcorner"
+description = "An inverted inside corner made from light blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lightBlue oblic slopes"
+description = "A diagonal slope made from light blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lightBlue oblic upslope"
+description = "An inverted diagonal slope made from light blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lightBlue slanted corner"
+description = "A slanted corner made from light blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lightBlue sloped angle"
+description = "A sloped outside angle made from light blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lightBlue sloped ceiling"
+description = "A sloped ceiling made from light blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lightBlue sloped floor"
+description = "A sloped floor made from light blue wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lime ceiling angle"
+description = "An angled ceiling made from lime wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lime ceiling stairs"
+description = "Upside-down stairs made from lime wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lime corner"
+description = "A vertical sloped corner made from lime wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lime interior corner"
+description = "An inside corner made from lime wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lime interior upcorner"
+description = "An inverted inside corner made from lime wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lime oblic slopes"
+description = "A diagonal slope made from lime wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lime oblic upslope"
+description = "An inverted diagonal slope made from lime wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lime slanted corner"
+description = "A slanted corner made from lime wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lime sloped angle"
+description = "A sloped outside angle made from lime wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lime sloped ceiling"
+description = "A sloped ceiling made from lime wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "lime sloped floor"
+description = "A sloped floor made from lime wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "magenta ceiling angle"
+description = "An angled ceiling made from magenta wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "magenta ceiling stairs"
+description = "Upside-down stairs made from magenta wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "magenta corner"
+description = "A vertical sloped corner made from magenta wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "magenta interior corner"
+description = "An inside corner made from magenta wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "magenta interior upcorner"
+description = "An inverted inside corner made from magenta wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "magenta oblic slopes"
+description = "A diagonal slope made from magenta wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "magenta oblic upslope"
+description = "An inverted diagonal slope made from magenta wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "magenta slanted corner"
+description = "A slanted corner made from magenta wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "magenta sloped angle"
+description = "A sloped outside angle made from magenta wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "magenta sloped ceiling"
+description = "A sloped ceiling made from magenta wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "magenta sloped floor"
+description = "A sloped floor made from magenta wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian ceiling angle"
+description = "An angled ceiling made from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian ceiling stairs"
+description = "Upside-down stairs made from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian corner"
+description = "A vertical sloped corner made from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian interior corner"
+description = "An inside corner made from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian interior upcorner"
+description = "An inverted inside corner made from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian oblic slopes"
+description = "A diagonal slope made from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian oblic upslope"
+description = "An inverted diagonal slope made from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian slanted corner"
+description = "A slanted corner made from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian sloped angle"
+description = "A sloped outside angle made from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian sloped ceiling"
+description = "A sloped ceiling made from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian sloped floor"
+description = "A sloped floor made from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "orange ceiling angle"
+description = "An angled ceiling made from orange wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "orange ceiling stairs"
+description = "Upside-down stairs made from orange wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "orange corner"
+description = "A vertical sloped corner made from orange wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "orange interior corner"
+description = "An inside corner made from orange wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "orange interior upcorner"
+description = "An inverted inside corner made from orange wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "orange oblic slopes"
+description = "A diagonal slope made from orange wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "orange oblic upslope"
+description = "An inverted diagonal slope made from orange wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "orange slanted corner"
+description = "A slanted corner made from orange wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "orange sloped angle"
+description = "A sloped outside angle made from orange wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "orange sloped ceiling"
+description = "A sloped ceiling made from orange wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "orange sloped floor"
+description = "A sloped floor made from orange wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "pink ceiling angle"
+description = "An angled ceiling made from pink wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "pink ceiling stairs"
+description = "Upside-down stairs made from pink wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "pink corner"
+description = "A vertical sloped corner made from pink wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "pink interior corner"
+description = "An inside corner made from pink wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "pink interior upcorner"
+description = "An inverted inside corner made from pink wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "pink oblic slopes"
+description = "A diagonal slope made from pink wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "pink oblic upslope"
+description = "An inverted diagonal slope made from pink wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "pink slanted corner"
+description = "A slanted corner made from pink wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "pink sloped angle"
+description = "A sloped outside angle made from pink wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "pink sloped ceiling"
+description = "A sloped ceiling made from pink wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "pink sloped floor"
+description = "A sloped floor made from pink wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "purple ceiling angle"
+description = "An angled ceiling made from purple wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "purple ceiling stairs"
+description = "Upside-down stairs made from purple wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "purple corner"
+description = "A vertical sloped corner made from purple wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "purple interior corner"
+description = "An inside corner made from purple wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "purple interior upcorner"
+description = "An inverted inside corner made from purple wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "purple oblic slopes"
+description = "A diagonal slope made from purple wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "purple oblic upslope"
+description = "An inverted diagonal slope made from purple wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "purple slanted corner"
+description = "A slanted corner made from purple wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "purple sloped angle"
+description = "A sloped outside angle made from purple wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "purple sloped ceiling"
+description = "A sloped ceiling made from purple wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "purple sloped floor"
+description = "A sloped floor made from purple wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "red ceiling angle"
+description = "An angled ceiling made from red wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "red ceiling stairs"
+description = "Upside-down stairs made from red wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "red corner"
+description = "A vertical sloped corner made from red wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "red interior corner"
+description = "An inside corner made from red wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "red interior upcorner"
+description = "An inverted inside corner made from red wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "red oblic slopes"
+description = "A diagonal slope made from red wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "red oblic upslope"
+description = "An inverted diagonal slope made from red wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "red slanted corner"
+description = "A slanted corner made from red wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "red sloped angle"
+description = "A sloped outside angle made from red wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "red sloped ceiling"
+description = "A sloped ceiling made from red wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "red sloped floor"
+description = "A sloped floor made from red wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand ceiling angle"
+description = "An angled ceiling made from sand."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand ceiling stairs"
+description = "Upside-down stairs made from sand."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand corner"
+description = "A vertical sloped corner made from sand."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand interior corner"
+description = "An inside corner made from sand."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand interior upcorner"
+description = "An inverted inside corner made from sand."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand oblic slopes"
+description = "A diagonal slope made from sand."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand oblic upslope"
+description = "An inverted diagonal slope made from sand."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand slanted corner"
+description = "A slanted corner made from sand."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand sloped angle"
+description = "A sloped outside angle made from sand."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand sloped ceiling"
+description = "A sloped ceiling made from sand."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand sloped floor"
+description = "A sloped floor made from sand."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone ceiling angle"
+description = "An angled ceiling made from sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone ceiling stairs"
+description = "Upside-down stairs made from sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone corner"
+description = "A vertical sloped corner made from sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone interior corner"
+description = "An inside corner made from sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone interior upcorner"
+description = "An inverted inside corner made from sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone oblic slopes"
+description = "A diagonal slope made from sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone oblic upslope"
+description = "An inverted diagonal slope made from sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone slanted corner"
+description = "A slanted corner made from sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone sloped angle"
+description = "A sloped outside angle made from sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone sloped ceiling"
+description = "A sloped ceiling made from sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone sloped floor"
+description = "A sloped floor made from sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "silver ceiling angle"
+description = "An angled ceiling made from light gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "silver ceiling stairs"
+description = "Upside-down stairs made from light gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "silver corner"
+description = "A vertical sloped corner made from light gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "silver interior corner"
+description = "An inside corner made from light gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "silver interior upcorner"
+description = "An inverted inside corner made from light gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "silver oblic slopes"
+description = "A diagonal slope made from light gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "silver oblic upslope"
+description = "An inverted diagonal slope made from light gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "silver slanted corner"
+description = "A slanted corner made from light gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "silver sloped angle"
+description = "A sloped outside angle made from light gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "silver sloped ceiling"
+description = "A sloped ceiling made from light gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "silver sloped floor"
+description = "A sloped floor made from light gray wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow ceiling angle"
+description = "An angled ceiling made from snow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow ceiling stairs"
+description = "Upside-down stairs made from snow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow corner"
+description = "A vertical sloped corner made from snow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow interior corner"
+description = "An inside corner made from snow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow interior upcorner"
+description = "An inverted inside corner made from snow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow oblic slopes"
+description = "A diagonal slope made from snow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow oblic upslope"
+description = "An inverted diagonal slope made from snow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow slanted corner"
+description = "A slanted corner made from snow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow sloped angle"
+description = "A sloped outside angle made from snow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow sloped ceiling"
+description = "A sloped ceiling made from snow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow sloped floor"
+description = "A sloped floor made from snow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel ceiling angle"
+description = "An angled ceiling made from metal."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel ceiling stairs"
+description = "Upside-down stairs made from metal."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel corner"
+description = "A vertical sloped corner made from metal."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel interior corner"
+description = "An inside corner made from metal."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel interior upcorner"
+description = "An inverted inside corner made from metal."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel oblic slopes"
+description = "A diagonal slope made from metal."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel oblic upslope"
+description = "An inverted diagonal slope made from metal."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel slanted corner"
+description = "A slanted corner made from metal."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel sloped angle"
+description = "A sloped outside angle made from metal."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel sloped ceiling"
+description = "A sloped ceiling made from metal."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel sloped floor"
+description = "A sloped floor made from metal."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone ceiling angle"
+description = "An angled ceiling made from stone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone ceiling stairs"
+description = "Upside-down stairs made from stone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone corner"
+description = "A vertical sloped corner made from stone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone interior corner"
+description = "An inside corner made from stone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone interior upcorner"
+description = "An inverted inside corner made from stone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone oblic slopes"
+description = "A diagonal slope made from stone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone oblic upslope"
+description = "An inverted diagonal slope made from stone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone slanted corner"
+description = "A slanted corner made from stone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone sloped angle"
+description = "A sloped outside angle made from stone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone sloped ceiling"
+description = "A sloped ceiling made from stone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone sloped floor"
+description = "A sloped floor made from stone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "white ceiling angle"
+description = "An angled ceiling made from white wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "white ceiling stairs"
+description = "Upside-down stairs made from white wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "white corner"
+description = "A vertical sloped corner made from white wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "white interior corner"
+description = "An inside corner made from white wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "white interior upcorner"
+description = "An inverted inside corner made from white wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "white oblic slopes"
+description = "A diagonal slope made from white wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "white oblic upslope"
+description = "An inverted diagonal slope made from white wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "white slanted corner"
+description = "A slanted corner made from white wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "white sloped angle"
+description = "A sloped outside angle made from white wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "white sloped ceiling"
+description = "A sloped ceiling made from white wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "white sloped floor"
+description = "A sloped floor made from white wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden ceiling angle"
+description = "An angled ceiling made from wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden ceiling stairs"
+description = "Upside-down stairs made from wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden corner"
+description = "A vertical sloped corner made from wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden interior corner"
+description = "An inside corner made from wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden interior upcorner"
+description = "An inverted inside corner made from wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden oblic slopes"
+description = "A diagonal slope made from wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden oblic upslope"
+description = "An inverted diagonal slope made from wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden slanted corner"
+description = "A slanted corner made from wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden sloped angle"
+description = "A sloped outside angle made from wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden sloped ceiling"
+description = "A sloped ceiling made from wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden sloped floor"
+description = "A sloped floor made from wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "yellow ceiling angle"
+description = "An angled ceiling made from yellow wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "yellow ceiling stairs"
+description = "Upside-down stairs made from yellow wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "yellow corner"
+description = "A vertical sloped corner made from yellow wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "yellow interior corner"
+description = "An inside corner made from yellow wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "yellow interior upcorner"
+description = "An inverted inside corner made from yellow wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "yellow oblic slopes"
+description = "A diagonal slope made from yellow wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "yellow oblic upslope"
+description = "An inverted diagonal slope made from yellow wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "yellow slanted corner"
+description = "A slanted corner made from yellow wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "yellow sloped angle"
+description = "A sloped outside angle made from yellow wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "yellow sloped ceiling"
+description = "A sloped ceiling made from yellow wool."
+
+[[blocks]]
+legacyName = "*"
+matchName = "yellow sloped floor"
+description = "A sloped floor made from yellow wool."
+
+[[items]]
+legacyName = "*"
+matchName = "black ceiling angle"
+description = "An angled ceiling made from black wool."
+
+[[items]]
+legacyName = "*"
+matchName = "black ceiling stairs"
+description = "Upside-down stairs made from black wool."
+
+[[items]]
+legacyName = "*"
+matchName = "black corner"
+description = "A vertical sloped corner made from black wool."
+
+[[items]]
+legacyName = "*"
+matchName = "black interior corner"
+description = "An inside corner made from black wool."
+
+[[items]]
+legacyName = "*"
+matchName = "black interior upcorner"
+description = "An inverted inside corner made from black wool."
+
+[[items]]
+legacyName = "*"
+matchName = "black oblic slopes"
+description = "A diagonal slope made from black wool."
+
+[[items]]
+legacyName = "*"
+matchName = "black oblic upslope"
+description = "An inverted diagonal slope made from black wool."
+
+[[items]]
+legacyName = "*"
+matchName = "black slanted corner"
+description = "A slanted corner made from black wool."
+
+[[items]]
+legacyName = "*"
+matchName = "black sloped angle"
+description = "A sloped outside angle made from black wool."
+
+[[items]]
+legacyName = "*"
+matchName = "black sloped ceiling"
+description = "A sloped ceiling made from black wool."
+
+[[items]]
+legacyName = "*"
+matchName = "black sloped floor"
+description = "A sloped floor made from black wool."
+
+[[items]]
+legacyName = "*"
+matchName = "blue ceiling angle"
+description = "An angled ceiling made from blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "blue ceiling stairs"
+description = "Upside-down stairs made from blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "blue corner"
+description = "A vertical sloped corner made from blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "blue interior corner"
+description = "An inside corner made from blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "blue interior upcorner"
+description = "An inverted inside corner made from blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "blue oblic slopes"
+description = "A diagonal slope made from blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "blue oblic upslope"
+description = "An inverted diagonal slope made from blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "blue slanted corner"
+description = "A slanted corner made from blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "blue sloped angle"
+description = "A sloped outside angle made from blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "blue sloped ceiling"
+description = "A sloped ceiling made from blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "blue sloped floor"
+description = "A sloped floor made from blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks ceiling angle"
+description = "An angled ceiling made from brick."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks ceiling stairs"
+description = "Upside-down stairs made from brick."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks corner"
+description = "A vertical sloped corner made from brick."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks interior corner"
+description = "An inside corner made from brick."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks interior upcorner"
+description = "An inverted inside corner made from brick."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks oblic slopes"
+description = "A diagonal slope made from brick."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks oblic upslope"
+description = "An inverted diagonal slope made from brick."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks slanted corner"
+description = "A slanted corner made from brick."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks sloped angle"
+description = "A sloped outside angle made from brick."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks sloped ceiling"
+description = "A sloped ceiling made from brick."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks sloped floor"
+description = "A sloped floor made from brick."
+
+[[items]]
+legacyName = "*"
+matchName = "brown ceiling angle"
+description = "An angled ceiling made from brown wool."
+
+[[items]]
+legacyName = "*"
+matchName = "brown ceiling stairs"
+description = "Upside-down stairs made from brown wool."
+
+[[items]]
+legacyName = "*"
+matchName = "brown corner"
+description = "A vertical sloped corner made from brown wool."
+
+[[items]]
+legacyName = "*"
+matchName = "brown interior corner"
+description = "An inside corner made from brown wool."
+
+[[items]]
+legacyName = "*"
+matchName = "brown interior upcorner"
+description = "An inverted inside corner made from brown wool."
+
+[[items]]
+legacyName = "*"
+matchName = "brown oblic slopes"
+description = "A diagonal slope made from brown wool."
+
+[[items]]
+legacyName = "*"
+matchName = "brown oblic upslope"
+description = "An inverted diagonal slope made from brown wool."
+
+[[items]]
+legacyName = "*"
+matchName = "brown slanted corner"
+description = "A slanted corner made from brown wool."
+
+[[items]]
+legacyName = "*"
+matchName = "brown sloped angle"
+description = "A sloped outside angle made from brown wool."
+
+[[items]]
+legacyName = "*"
+matchName = "brown sloped ceiling"
+description = "A sloped ceiling made from brown wool."
+
+[[items]]
+legacyName = "*"
+matchName = "brown sloped floor"
+description = "A sloped floor made from brown wool."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone ceiling angle"
+description = "An angled ceiling made from cobblestone."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone ceiling stairs"
+description = "Upside-down stairs made from cobblestone."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone corner"
+description = "A vertical sloped corner made from cobblestone."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone interior corner"
+description = "An inside corner made from cobblestone."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone interior upcorner"
+description = "An inverted inside corner made from cobblestone."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone oblic slopes"
+description = "A diagonal slope made from cobblestone."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone oblic upslope"
+description = "An inverted diagonal slope made from cobblestone."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone slanted corner"
+description = "A slanted corner made from cobblestone."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone sloped angle"
+description = "A sloped outside angle made from cobblestone."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone sloped ceiling"
+description = "A sloped ceiling made from cobblestone."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone sloped floor"
+description = "A sloped floor made from cobblestone."
+
+[[items]]
+legacyName = "*"
+matchName = "cyan ceiling angle"
+description = "An angled ceiling made from cyan wool."
+
+[[items]]
+legacyName = "*"
+matchName = "cyan ceiling stairs"
+description = "Upside-down stairs made from cyan wool."
+
+[[items]]
+legacyName = "*"
+matchName = "cyan corner"
+description = "A vertical sloped corner made from cyan wool."
+
+[[items]]
+legacyName = "*"
+matchName = "cyan interior corner"
+description = "An inside corner made from cyan wool."
+
+[[items]]
+legacyName = "*"
+matchName = "cyan interior upcorner"
+description = "An inverted inside corner made from cyan wool."
+
+[[items]]
+legacyName = "*"
+matchName = "cyan oblic slopes"
+description = "A diagonal slope made from cyan wool."
+
+[[items]]
+legacyName = "*"
+matchName = "cyan oblic upslope"
+description = "An inverted diagonal slope made from cyan wool."
+
+[[items]]
+legacyName = "*"
+matchName = "cyan slanted corner"
+description = "A slanted corner made from cyan wool."
+
+[[items]]
+legacyName = "*"
+matchName = "cyan sloped angle"
+description = "A sloped outside angle made from cyan wool."
+
+[[items]]
+legacyName = "*"
+matchName = "cyan sloped ceiling"
+description = "A sloped ceiling made from cyan wool."
+
+[[items]]
+legacyName = "*"
+matchName = "cyan sloped floor"
+description = "A sloped floor made from cyan wool."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond ceiling angle"
+description = "An angled ceiling made from diamond."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond ceiling stairs"
+description = "Upside-down stairs made from diamond."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond corner"
+description = "A vertical sloped corner made from diamond."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond interior corner"
+description = "An inside corner made from diamond."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond interior upcorner"
+description = "An inverted inside corner made from diamond."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond oblic slopes"
+description = "A diagonal slope made from diamond."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond oblic upslope"
+description = "An inverted diagonal slope made from diamond."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond slanted corner"
+description = "A slanted corner made from diamond."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond sloped angle"
+description = "A sloped outside angle made from diamond."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond sloped ceiling"
+description = "A sloped ceiling made from diamond."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond sloped floor"
+description = "A sloped floor made from diamond."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt ceiling angle"
+description = "An angled ceiling made from dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt ceiling stairs"
+description = "Upside-down stairs made from dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt corner"
+description = "A vertical sloped corner made from dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt interior corner"
+description = "An inside corner made from dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt interior upcorner"
+description = "An inverted inside corner made from dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt oblic slopes"
+description = "A diagonal slope made from dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt oblic upslope"
+description = "An inverted diagonal slope made from dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt slanted corner"
+description = "A slanted corner made from dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt sloped angle"
+description = "A sloped outside angle made from dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt sloped ceiling"
+description = "A sloped ceiling made from dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt sloped floor"
+description = "A sloped floor made from dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "glass ceiling angle"
+description = "An angled ceiling made from glass."
+
+[[items]]
+legacyName = "*"
+matchName = "glass ceiling stairs"
+description = "Upside-down stairs made from glass."
+
+[[items]]
+legacyName = "*"
+matchName = "glass corner"
+description = "A vertical sloped corner made from glass."
+
+[[items]]
+legacyName = "*"
+matchName = "glass interior corner"
+description = "An inside corner made from glass."
+
+[[items]]
+legacyName = "*"
+matchName = "glass interior upcorner"
+description = "An inverted inside corner made from glass."
+
+[[items]]
+legacyName = "*"
+matchName = "glass oblic slopes"
+description = "A diagonal slope made from glass."
+
+[[items]]
+legacyName = "*"
+matchName = "glass oblic upslope"
+description = "An inverted diagonal slope made from glass."
+
+[[items]]
+legacyName = "*"
+matchName = "glass slanted corner"
+description = "A slanted corner made from glass."
+
+[[items]]
+legacyName = "*"
+matchName = "glass sloped angle"
+description = "A sloped outside angle made from glass."
+
+[[items]]
+legacyName = "*"
+matchName = "glass sloped ceiling"
+description = "A sloped ceiling made from glass."
+
+[[items]]
+legacyName = "*"
+matchName = "glass sloped floor"
+description = "A sloped floor made from glass."
+
+[[items]]
+legacyName = "*"
+matchName = "golden ceiling angle"
+description = "An angled ceiling made from gold."
+
+[[items]]
+legacyName = "*"
+matchName = "golden ceiling stairs"
+description = "Upside-down stairs made from gold."
+
+[[items]]
+legacyName = "*"
+matchName = "golden corner"
+description = "A vertical sloped corner made from gold."
+
+[[items]]
+legacyName = "*"
+matchName = "golden interior corner"
+description = "An inside corner made from gold."
+
+[[items]]
+legacyName = "*"
+matchName = "golden interior upcorner"
+description = "An inverted inside corner made from gold."
+
+[[items]]
+legacyName = "*"
+matchName = "golden oblic slopes"
+description = "A diagonal slope made from gold."
+
+[[items]]
+legacyName = "*"
+matchName = "golden oblic upslope"
+description = "An inverted diagonal slope made from gold."
+
+[[items]]
+legacyName = "*"
+matchName = "golden slanted corner"
+description = "A slanted corner made from gold."
+
+[[items]]
+legacyName = "*"
+matchName = "golden sloped angle"
+description = "A sloped outside angle made from gold."
+
+[[items]]
+legacyName = "*"
+matchName = "golden sloped ceiling"
+description = "A sloped ceiling made from gold."
+
+[[items]]
+legacyName = "*"
+matchName = "golden sloped floor"
+description = "A sloped floor made from gold."
+
+[[items]]
+legacyName = "*"
+matchName = "grass ceiling angle"
+description = "An angled ceiling made from grass-covered dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "grass ceiling stairs"
+description = "Upside-down stairs made from grass-covered dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "grass corner"
+description = "A vertical sloped corner made from grass-covered dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "grass interior corner"
+description = "An inside corner made from grass-covered dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "grass interior upcorner"
+description = "An inverted inside corner made from grass-covered dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "grass oblic slopes"
+description = "A diagonal slope made from grass-covered dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "grass oblic upslope"
+description = "An inverted diagonal slope made from grass-covered dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "grass slanted corner"
+description = "A slanted corner made from grass-covered dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "grass sloped angle"
+description = "A sloped outside angle made from grass-covered dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "grass sloped ceiling"
+description = "A sloped ceiling made from grass-covered dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "grass sloped floor"
+description = "A sloped floor made from grass-covered dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel ceiling angle"
+description = "An angled ceiling made from gravel."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel ceiling stairs"
+description = "Upside-down stairs made from gravel."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel corner"
+description = "A vertical sloped corner made from gravel."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel interior corner"
+description = "An inside corner made from gravel."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel interior upcorner"
+description = "An inverted inside corner made from gravel."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel oblic slopes"
+description = "A diagonal slope made from gravel."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel oblic upslope"
+description = "An inverted diagonal slope made from gravel."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel slanted corner"
+description = "A slanted corner made from gravel."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel sloped angle"
+description = "A sloped outside angle made from gravel."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel sloped ceiling"
+description = "A sloped ceiling made from gravel."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel sloped floor"
+description = "A sloped floor made from gravel."
+
+[[items]]
+legacyName = "*"
+matchName = "gray ceiling angle"
+description = "An angled ceiling made from gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "gray ceiling stairs"
+description = "Upside-down stairs made from gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "gray corner"
+description = "A vertical sloped corner made from gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "gray interior corner"
+description = "An inside corner made from gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "gray interior upcorner"
+description = "An inverted inside corner made from gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "gray oblic slopes"
+description = "A diagonal slope made from gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "gray oblic upslope"
+description = "An inverted diagonal slope made from gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "gray slanted corner"
+description = "A slanted corner made from gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "gray sloped angle"
+description = "A sloped outside angle made from gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "gray sloped ceiling"
+description = "A sloped ceiling made from gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "gray sloped floor"
+description = "A sloped floor made from gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "green ceiling angle"
+description = "An angled ceiling made from green wool."
+
+[[items]]
+legacyName = "*"
+matchName = "green ceiling stairs"
+description = "Upside-down stairs made from green wool."
+
+[[items]]
+legacyName = "*"
+matchName = "green corner"
+description = "A vertical sloped corner made from green wool."
+
+[[items]]
+legacyName = "*"
+matchName = "green interior corner"
+description = "An inside corner made from green wool."
+
+[[items]]
+legacyName = "*"
+matchName = "green interior upcorner"
+description = "An inverted inside corner made from green wool."
+
+[[items]]
+legacyName = "*"
+matchName = "green oblic slopes"
+description = "A diagonal slope made from green wool."
+
+[[items]]
+legacyName = "*"
+matchName = "green oblic upslope"
+description = "An inverted diagonal slope made from green wool."
+
+[[items]]
+legacyName = "*"
+matchName = "green slanted corner"
+description = "A slanted corner made from green wool."
+
+[[items]]
+legacyName = "*"
+matchName = "green sloped angle"
+description = "A sloped outside angle made from green wool."
+
+[[items]]
+legacyName = "*"
+matchName = "green sloped ceiling"
+description = "A sloped ceiling made from green wool."
+
+[[items]]
+legacyName = "*"
+matchName = "green sloped floor"
+description = "A sloped floor made from green wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lightBlue ceiling angle"
+description = "An angled ceiling made from light blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lightBlue ceiling stairs"
+description = "Upside-down stairs made from light blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lightBlue corner"
+description = "A vertical sloped corner made from light blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lightBlue interior corner"
+description = "An inside corner made from light blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lightBlue interior upcorner"
+description = "An inverted inside corner made from light blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lightBlue oblic slopes"
+description = "A diagonal slope made from light blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lightBlue oblic upslope"
+description = "An inverted diagonal slope made from light blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lightBlue slanted corner"
+description = "A slanted corner made from light blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lightBlue sloped angle"
+description = "A sloped outside angle made from light blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lightBlue sloped ceiling"
+description = "A sloped ceiling made from light blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lightBlue sloped floor"
+description = "A sloped floor made from light blue wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lime ceiling angle"
+description = "An angled ceiling made from lime wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lime ceiling stairs"
+description = "Upside-down stairs made from lime wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lime corner"
+description = "A vertical sloped corner made from lime wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lime interior corner"
+description = "An inside corner made from lime wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lime interior upcorner"
+description = "An inverted inside corner made from lime wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lime oblic slopes"
+description = "A diagonal slope made from lime wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lime oblic upslope"
+description = "An inverted diagonal slope made from lime wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lime slanted corner"
+description = "A slanted corner made from lime wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lime sloped angle"
+description = "A sloped outside angle made from lime wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lime sloped ceiling"
+description = "A sloped ceiling made from lime wool."
+
+[[items]]
+legacyName = "*"
+matchName = "lime sloped floor"
+description = "A sloped floor made from lime wool."
+
+[[items]]
+legacyName = "*"
+matchName = "magenta ceiling angle"
+description = "An angled ceiling made from magenta wool."
+
+[[items]]
+legacyName = "*"
+matchName = "magenta ceiling stairs"
+description = "Upside-down stairs made from magenta wool."
+
+[[items]]
+legacyName = "*"
+matchName = "magenta corner"
+description = "A vertical sloped corner made from magenta wool."
+
+[[items]]
+legacyName = "*"
+matchName = "magenta interior corner"
+description = "An inside corner made from magenta wool."
+
+[[items]]
+legacyName = "*"
+matchName = "magenta interior upcorner"
+description = "An inverted inside corner made from magenta wool."
+
+[[items]]
+legacyName = "*"
+matchName = "magenta oblic slopes"
+description = "A diagonal slope made from magenta wool."
+
+[[items]]
+legacyName = "*"
+matchName = "magenta oblic upslope"
+description = "An inverted diagonal slope made from magenta wool."
+
+[[items]]
+legacyName = "*"
+matchName = "magenta slanted corner"
+description = "A slanted corner made from magenta wool."
+
+[[items]]
+legacyName = "*"
+matchName = "magenta sloped angle"
+description = "A sloped outside angle made from magenta wool."
+
+[[items]]
+legacyName = "*"
+matchName = "magenta sloped ceiling"
+description = "A sloped ceiling made from magenta wool."
+
+[[items]]
+legacyName = "*"
+matchName = "magenta sloped floor"
+description = "A sloped floor made from magenta wool."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian ceiling angle"
+description = "An angled ceiling made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian ceiling stairs"
+description = "Upside-down stairs made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian corner"
+description = "A vertical sloped corner made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian interior corner"
+description = "An inside corner made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian interior upcorner"
+description = "An inverted inside corner made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian oblic slopes"
+description = "A diagonal slope made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian oblic upslope"
+description = "An inverted diagonal slope made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian slanted corner"
+description = "A slanted corner made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian sloped angle"
+description = "A sloped outside angle made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian sloped ceiling"
+description = "A sloped ceiling made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian sloped floor"
+description = "A sloped floor made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "orange ceiling angle"
+description = "An angled ceiling made from orange wool."
+
+[[items]]
+legacyName = "*"
+matchName = "orange ceiling stairs"
+description = "Upside-down stairs made from orange wool."
+
+[[items]]
+legacyName = "*"
+matchName = "orange corner"
+description = "A vertical sloped corner made from orange wool."
+
+[[items]]
+legacyName = "*"
+matchName = "orange interior corner"
+description = "An inside corner made from orange wool."
+
+[[items]]
+legacyName = "*"
+matchName = "orange interior upcorner"
+description = "An inverted inside corner made from orange wool."
+
+[[items]]
+legacyName = "*"
+matchName = "orange oblic slopes"
+description = "A diagonal slope made from orange wool."
+
+[[items]]
+legacyName = "*"
+matchName = "orange oblic upslope"
+description = "An inverted diagonal slope made from orange wool."
+
+[[items]]
+legacyName = "*"
+matchName = "orange slanted corner"
+description = "A slanted corner made from orange wool."
+
+[[items]]
+legacyName = "*"
+matchName = "orange sloped angle"
+description = "A sloped outside angle made from orange wool."
+
+[[items]]
+legacyName = "*"
+matchName = "orange sloped ceiling"
+description = "A sloped ceiling made from orange wool."
+
+[[items]]
+legacyName = "*"
+matchName = "orange sloped floor"
+description = "A sloped floor made from orange wool."
+
+[[items]]
+legacyName = "*"
+matchName = "pink ceiling angle"
+description = "An angled ceiling made from pink wool."
+
+[[items]]
+legacyName = "*"
+matchName = "pink ceiling stairs"
+description = "Upside-down stairs made from pink wool."
+
+[[items]]
+legacyName = "*"
+matchName = "pink corner"
+description = "A vertical sloped corner made from pink wool."
+
+[[items]]
+legacyName = "*"
+matchName = "pink interior corner"
+description = "An inside corner made from pink wool."
+
+[[items]]
+legacyName = "*"
+matchName = "pink interior upcorner"
+description = "An inverted inside corner made from pink wool."
+
+[[items]]
+legacyName = "*"
+matchName = "pink oblic slopes"
+description = "A diagonal slope made from pink wool."
+
+[[items]]
+legacyName = "*"
+matchName = "pink oblic upslope"
+description = "An inverted diagonal slope made from pink wool."
+
+[[items]]
+legacyName = "*"
+matchName = "pink slanted corner"
+description = "A slanted corner made from pink wool."
+
+[[items]]
+legacyName = "*"
+matchName = "pink sloped angle"
+description = "A sloped outside angle made from pink wool."
+
+[[items]]
+legacyName = "*"
+matchName = "pink sloped ceiling"
+description = "A sloped ceiling made from pink wool."
+
+[[items]]
+legacyName = "*"
+matchName = "pink sloped floor"
+description = "A sloped floor made from pink wool."
+
+[[items]]
+legacyName = "*"
+matchName = "purple ceiling angle"
+description = "An angled ceiling made from purple wool."
+
+[[items]]
+legacyName = "*"
+matchName = "purple ceiling stairs"
+description = "Upside-down stairs made from purple wool."
+
+[[items]]
+legacyName = "*"
+matchName = "purple corner"
+description = "A vertical sloped corner made from purple wool."
+
+[[items]]
+legacyName = "*"
+matchName = "purple interior corner"
+description = "An inside corner made from purple wool."
+
+[[items]]
+legacyName = "*"
+matchName = "purple interior upcorner"
+description = "An inverted inside corner made from purple wool."
+
+[[items]]
+legacyName = "*"
+matchName = "purple oblic slopes"
+description = "A diagonal slope made from purple wool."
+
+[[items]]
+legacyName = "*"
+matchName = "purple oblic upslope"
+description = "An inverted diagonal slope made from purple wool."
+
+[[items]]
+legacyName = "*"
+matchName = "purple slanted corner"
+description = "A slanted corner made from purple wool."
+
+[[items]]
+legacyName = "*"
+matchName = "purple sloped angle"
+description = "A sloped outside angle made from purple wool."
+
+[[items]]
+legacyName = "*"
+matchName = "purple sloped ceiling"
+description = "A sloped ceiling made from purple wool."
+
+[[items]]
+legacyName = "*"
+matchName = "purple sloped floor"
+description = "A sloped floor made from purple wool."
+
+[[items]]
+legacyName = "*"
+matchName = "red ceiling angle"
+description = "An angled ceiling made from red wool."
+
+[[items]]
+legacyName = "*"
+matchName = "red ceiling stairs"
+description = "Upside-down stairs made from red wool."
+
+[[items]]
+legacyName = "*"
+matchName = "red corner"
+description = "A vertical sloped corner made from red wool."
+
+[[items]]
+legacyName = "*"
+matchName = "red interior corner"
+description = "An inside corner made from red wool."
+
+[[items]]
+legacyName = "*"
+matchName = "red interior upcorner"
+description = "An inverted inside corner made from red wool."
+
+[[items]]
+legacyName = "*"
+matchName = "red oblic slopes"
+description = "A diagonal slope made from red wool."
+
+[[items]]
+legacyName = "*"
+matchName = "red oblic upslope"
+description = "An inverted diagonal slope made from red wool."
+
+[[items]]
+legacyName = "*"
+matchName = "red slanted corner"
+description = "A slanted corner made from red wool."
+
+[[items]]
+legacyName = "*"
+matchName = "red sloped angle"
+description = "A sloped outside angle made from red wool."
+
+[[items]]
+legacyName = "*"
+matchName = "red sloped ceiling"
+description = "A sloped ceiling made from red wool."
+
+[[items]]
+legacyName = "*"
+matchName = "red sloped floor"
+description = "A sloped floor made from red wool."
+
+[[items]]
+legacyName = "*"
+matchName = "sand ceiling angle"
+description = "An angled ceiling made from sand."
+
+[[items]]
+legacyName = "*"
+matchName = "sand ceiling stairs"
+description = "Upside-down stairs made from sand."
+
+[[items]]
+legacyName = "*"
+matchName = "sand corner"
+description = "A vertical sloped corner made from sand."
+
+[[items]]
+legacyName = "*"
+matchName = "sand interior corner"
+description = "An inside corner made from sand."
+
+[[items]]
+legacyName = "*"
+matchName = "sand interior upcorner"
+description = "An inverted inside corner made from sand."
+
+[[items]]
+legacyName = "*"
+matchName = "sand oblic slopes"
+description = "A diagonal slope made from sand."
+
+[[items]]
+legacyName = "*"
+matchName = "sand oblic upslope"
+description = "An inverted diagonal slope made from sand."
+
+[[items]]
+legacyName = "*"
+matchName = "sand slanted corner"
+description = "A slanted corner made from sand."
+
+[[items]]
+legacyName = "*"
+matchName = "sand sloped angle"
+description = "A sloped outside angle made from sand."
+
+[[items]]
+legacyName = "*"
+matchName = "sand sloped ceiling"
+description = "A sloped ceiling made from sand."
+
+[[items]]
+legacyName = "*"
+matchName = "sand sloped floor"
+description = "A sloped floor made from sand."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone ceiling angle"
+description = "An angled ceiling made from sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone ceiling stairs"
+description = "Upside-down stairs made from sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone corner"
+description = "A vertical sloped corner made from sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone interior corner"
+description = "An inside corner made from sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone interior upcorner"
+description = "An inverted inside corner made from sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone oblic slopes"
+description = "A diagonal slope made from sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone oblic upslope"
+description = "An inverted diagonal slope made from sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone slanted corner"
+description = "A slanted corner made from sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone sloped angle"
+description = "A sloped outside angle made from sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone sloped ceiling"
+description = "A sloped ceiling made from sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone sloped floor"
+description = "A sloped floor made from sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "silver ceiling angle"
+description = "An angled ceiling made from light gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "silver ceiling stairs"
+description = "Upside-down stairs made from light gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "silver corner"
+description = "A vertical sloped corner made from light gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "silver interior corner"
+description = "An inside corner made from light gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "silver interior upcorner"
+description = "An inverted inside corner made from light gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "silver oblic slopes"
+description = "A diagonal slope made from light gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "silver oblic upslope"
+description = "An inverted diagonal slope made from light gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "silver slanted corner"
+description = "A slanted corner made from light gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "silver sloped angle"
+description = "A sloped outside angle made from light gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "silver sloped ceiling"
+description = "A sloped ceiling made from light gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "silver sloped floor"
+description = "A sloped floor made from light gray wool."
+
+[[items]]
+legacyName = "*"
+matchName = "snow ceiling angle"
+description = "An angled ceiling made from snow."
+
+[[items]]
+legacyName = "*"
+matchName = "snow ceiling stairs"
+description = "Upside-down stairs made from snow."
+
+[[items]]
+legacyName = "*"
+matchName = "snow corner"
+description = "A vertical sloped corner made from snow."
+
+[[items]]
+legacyName = "*"
+matchName = "snow interior corner"
+description = "An inside corner made from snow."
+
+[[items]]
+legacyName = "*"
+matchName = "snow interior upcorner"
+description = "An inverted inside corner made from snow."
+
+[[items]]
+legacyName = "*"
+matchName = "snow oblic slopes"
+description = "A diagonal slope made from snow."
+
+[[items]]
+legacyName = "*"
+matchName = "snow oblic upslope"
+description = "An inverted diagonal slope made from snow."
+
+[[items]]
+legacyName = "*"
+matchName = "snow slanted corner"
+description = "A slanted corner made from snow."
+
+[[items]]
+legacyName = "*"
+matchName = "snow sloped angle"
+description = "A sloped outside angle made from snow."
+
+[[items]]
+legacyName = "*"
+matchName = "snow sloped ceiling"
+description = "A sloped ceiling made from snow."
+
+[[items]]
+legacyName = "*"
+matchName = "snow sloped floor"
+description = "A sloped floor made from snow."
+
+[[items]]
+legacyName = "*"
+matchName = "steel ceiling angle"
+description = "An angled ceiling made from metal."
+
+[[items]]
+legacyName = "*"
+matchName = "steel ceiling stairs"
+description = "Upside-down stairs made from metal."
+
+[[items]]
+legacyName = "*"
+matchName = "steel corner"
+description = "A vertical sloped corner made from metal."
+
+[[items]]
+legacyName = "*"
+matchName = "steel interior corner"
+description = "An inside corner made from metal."
+
+[[items]]
+legacyName = "*"
+matchName = "steel interior upcorner"
+description = "An inverted inside corner made from metal."
+
+[[items]]
+legacyName = "*"
+matchName = "steel oblic slopes"
+description = "A diagonal slope made from metal."
+
+[[items]]
+legacyName = "*"
+matchName = "steel oblic upslope"
+description = "An inverted diagonal slope made from metal."
+
+[[items]]
+legacyName = "*"
+matchName = "steel slanted corner"
+description = "A slanted corner made from metal."
+
+[[items]]
+legacyName = "*"
+matchName = "steel sloped angle"
+description = "A sloped outside angle made from metal."
+
+[[items]]
+legacyName = "*"
+matchName = "steel sloped ceiling"
+description = "A sloped ceiling made from metal."
+
+[[items]]
+legacyName = "*"
+matchName = "steel sloped floor"
+description = "A sloped floor made from metal."
+
+[[items]]
+legacyName = "*"
+matchName = "stone ceiling angle"
+description = "An angled ceiling made from stone."
+
+[[items]]
+legacyName = "*"
+matchName = "stone ceiling stairs"
+description = "Upside-down stairs made from stone."
+
+[[items]]
+legacyName = "*"
+matchName = "stone corner"
+description = "A vertical sloped corner made from stone."
+
+[[items]]
+legacyName = "*"
+matchName = "stone interior corner"
+description = "An inside corner made from stone."
+
+[[items]]
+legacyName = "*"
+matchName = "stone interior upcorner"
+description = "An inverted inside corner made from stone."
+
+[[items]]
+legacyName = "*"
+matchName = "stone oblic slopes"
+description = "A diagonal slope made from stone."
+
+[[items]]
+legacyName = "*"
+matchName = "stone oblic upslope"
+description = "An inverted diagonal slope made from stone."
+
+[[items]]
+legacyName = "*"
+matchName = "stone slanted corner"
+description = "A slanted corner made from stone."
+
+[[items]]
+legacyName = "*"
+matchName = "stone sloped angle"
+description = "A sloped outside angle made from stone."
+
+[[items]]
+legacyName = "*"
+matchName = "stone sloped ceiling"
+description = "A sloped ceiling made from stone."
+
+[[items]]
+legacyName = "*"
+matchName = "stone sloped floor"
+description = "A sloped floor made from stone."
+
+[[items]]
+legacyName = "*"
+matchName = "white ceiling angle"
+description = "An angled ceiling made from white wool."
+
+[[items]]
+legacyName = "*"
+matchName = "white ceiling stairs"
+description = "Upside-down stairs made from white wool."
+
+[[items]]
+legacyName = "*"
+matchName = "white corner"
+description = "A vertical sloped corner made from white wool."
+
+[[items]]
+legacyName = "*"
+matchName = "white interior corner"
+description = "An inside corner made from white wool."
+
+[[items]]
+legacyName = "*"
+matchName = "white interior upcorner"
+description = "An inverted inside corner made from white wool."
+
+[[items]]
+legacyName = "*"
+matchName = "white oblic slopes"
+description = "A diagonal slope made from white wool."
+
+[[items]]
+legacyName = "*"
+matchName = "white oblic upslope"
+description = "An inverted diagonal slope made from white wool."
+
+[[items]]
+legacyName = "*"
+matchName = "white slanted corner"
+description = "A slanted corner made from white wool."
+
+[[items]]
+legacyName = "*"
+matchName = "white sloped angle"
+description = "A sloped outside angle made from white wool."
+
+[[items]]
+legacyName = "*"
+matchName = "white sloped ceiling"
+description = "A sloped ceiling made from white wool."
+
+[[items]]
+legacyName = "*"
+matchName = "white sloped floor"
+description = "A sloped floor made from white wool."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden ceiling angle"
+description = "An angled ceiling made from wood."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden ceiling stairs"
+description = "Upside-down stairs made from wood."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden corner"
+description = "A vertical sloped corner made from wood."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden interior corner"
+description = "An inside corner made from wood."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden interior upcorner"
+description = "An inverted inside corner made from wood."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden oblic slopes"
+description = "A diagonal slope made from wood."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden oblic upslope"
+description = "An inverted diagonal slope made from wood."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden slanted corner"
+description = "A slanted corner made from wood."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden sloped angle"
+description = "A sloped outside angle made from wood."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden sloped ceiling"
+description = "A sloped ceiling made from wood."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden sloped floor"
+description = "A sloped floor made from wood."
+
+[[items]]
+legacyName = "*"
+matchName = "yellow ceiling angle"
+description = "An angled ceiling made from yellow wool."
+
+[[items]]
+legacyName = "*"
+matchName = "yellow ceiling stairs"
+description = "Upside-down stairs made from yellow wool."
+
+[[items]]
+legacyName = "*"
+matchName = "yellow corner"
+description = "A vertical sloped corner made from yellow wool."
+
+[[items]]
+legacyName = "*"
+matchName = "yellow interior corner"
+description = "An inside corner made from yellow wool."
+
+[[items]]
+legacyName = "*"
+matchName = "yellow interior upcorner"
+description = "An inverted inside corner made from yellow wool."
+
+[[items]]
+legacyName = "*"
+matchName = "yellow oblic slopes"
+description = "A diagonal slope made from yellow wool."
+
+[[items]]
+legacyName = "*"
+matchName = "yellow oblic upslope"
+description = "An inverted diagonal slope made from yellow wool."
+
+[[items]]
+legacyName = "*"
+matchName = "yellow slanted corner"
+description = "A slanted corner made from yellow wool."
+
+[[items]]
+legacyName = "*"
+matchName = "yellow sloped angle"
+description = "A sloped outside angle made from yellow wool."
+
+[[items]]
+legacyName = "*"
+matchName = "yellow sloped ceiling"
+description = "A sloped ceiling made from yellow wool."
+
+[[items]]
+legacyName = "*"
+matchName = "yellow sloped floor"
+description = "A sloped floor made from yellow wool."

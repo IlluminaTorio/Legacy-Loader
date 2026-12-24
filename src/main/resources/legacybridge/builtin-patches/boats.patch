@@ -1,0 +1,30 @@
+[meta]
+id = "boats"
+
+[[items]]
+legacyName = "speedboat_1337"
+description = "A fast boat for travelling on water."
+
+[[items]]
+legacyName = "helicoper_1338"
+description = "A flying vehicle controlled with Space and C."
+
+[[items]]
+legacyName = "motor_1339"
+description = "Used to craft vehicles."
+
+[[items]]
+legacyName = "front_1340"
+description = "The front of a boat."
+
+[[items]]
+legacyName = "smart_1341"
+description = "A small car for travelling on land."
+
+[[items]]
+legacyName = "reifen_1342"
+description = "Used to craft the car."
+
+[[items]]
+legacyName = "rotor_1343"
+description = "Used to craft the helicopter."

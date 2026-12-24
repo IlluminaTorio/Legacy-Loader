@@ -1,0 +1,209 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "beer"
+
+[[blocks]]
+# Source: native beer, 67:mod_Beer.java:142
+legacyName = "*"
+matchName = "Barrel"
+description = "Ferments drinks inside a wooden barrel."
+
+[[blocks]]
+# Source: native beer, 67:mod_Beer.java:133
+legacyName = "*"
+matchName = "Beer tap"
+description = "Pours beer into a waiting mug."
+
+[[blocks]]
+# Source: native beer
+legacyName = "*"
+matchName = "champRiz"
+description = "A paddy for growing rice."
+
+[[blocks]]
+# Source: native beer
+legacyName = "*"
+matchName = "cropMalt"
+description = "Malt growing in tilled soil."
+
+[[blocks]]
+# Source: native beer
+legacyName = "*"
+matchName = "cropRice"
+description = "Rice growing in a paddy."
+
+[[blocks]]
+# Source: native beer
+legacyName = "*"
+matchName = "fvigne"
+description = "A fruiting grapevine."
+
+[[blocks]]
+# Source: native beer
+legacyName = "*"
+matchName = "pompeOff"
+description = "An idle beer tap."
+
+[[blocks]]
+# Source: native beer
+legacyName = "*"
+matchName = "tonneauOn"
+description = "A barrel bubbling away as its contents ferment."
+
+[[blocks]]
+# Source: native beer
+legacyName = "*"
+matchName = "vignebois"
+description = "A wooden support for a grapevine."
+
+[[blocks]]
+# Source: native beer, 67:mod_Beer.java:136
+legacyName = "*"
+matchName = "Vine grows"
+description = "A young vine waiting to grow grapes."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:131
+legacyName = "*"
+matchName = "Beer"
+description = "A frothy mug of malt beer."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:132
+legacyName = "*"
+matchName = "Beer barrel"
+description = "A barrel filled with beer."
+
+[[items]]
+# Source: display spelling alias
+legacyName = "*"
+matchName = "Beer Tap"
+description = "An idle beer tap."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:130
+legacyName = "*"
+matchName = "Bucket of beer"
+description = "A bucket full of freshly brewed beer."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:146
+legacyName = "*"
+matchName = "Champagne"
+description = "A glass of sparkling wine."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:134
+legacyName = "*"
+matchName = "Empty barrel"
+description = "A wooden barrel waiting to be filled."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:139
+legacyName = "*"
+matchName = "Fertilizer"
+description = "A nourishing meal for the crops."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:137
+legacyName = "*"
+matchName = "Grape juice"
+description = "Pressed grapes in liquid form."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:135
+legacyName = "*"
+matchName = "Grapes"
+description = "A bunch of juicy grapes from a vine."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:129
+legacyName = "*"
+matchName = "Malt"
+description = "A golden grain used in brewing beer."
+
+[[items]]
+# Source: display spelling alias
+legacyName = "*"
+matchName = "Malt Seeds"
+description = "Plant to grow malt for brewing."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:140
+legacyName = "*"
+matchName = "Mug"
+description = "A little mug for holding a drink."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:143
+legacyName = "*"
+matchName = "Red wine"
+description = "Fermented grape juice. Rich and fruity."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:149
+legacyName = "*"
+matchName = "Rice"
+description = "A grain collected from a rice paddy."
+
+[[items]]
+# Source: display spelling alias
+legacyName = "*"
+matchName = "Rice Paddy"
+description = "A paddy for growing rice."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:150
+legacyName = "*"
+matchName = "Rice porridge"
+description = "A bowl of rice porridge."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:151
+legacyName = "*"
+matchName = "Sake"
+description = "A fermented rice drink."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:138
+legacyName = "*"
+matchName = "Scraper"
+description = "Scrapes grass to find seeds."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:128
+legacyName = "*"
+matchName = "Seed of malt"
+description = "Plant to grow malt for brewing."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:141
+legacyName = "*"
+matchName = "Shears"
+description = "A handy tool for tending the vines."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:148
+legacyName = "*"
+matchName = "Spade"
+description = "Prepares ground for planting rice."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:147
+legacyName = "*"
+matchName = "Sparkling water"
+description = "Water with a little extra fizz."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:145
+legacyName = "*"
+matchName = "Sparkling wine"
+description = "A bubbly grape drink."
+
+[[items]]
+# Source: native beer, 67:mod_Beer.java:144
+legacyName = "*"
+matchName = "White wine"
+description = "A pale wine made from grapes."
+

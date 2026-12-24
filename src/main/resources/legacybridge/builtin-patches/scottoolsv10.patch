@@ -1,0 +1,6 @@
+# Original ScotTools v10.1 library, no registered items or blocks of its own.
+[meta]
+id = "scottoolsv10"
+name = "ScotTools"
+version = "10.1"
+description = "A compatibility library for custom tools and material-based mining."

@@ -1,0 +1,6 @@
+[meta]
+id = "powerconfigurator"
+
+[[items]]
+legacyName = "powdir_6243"
+description = "Configures the direction of a wireless redstone signal."

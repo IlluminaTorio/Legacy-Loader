@@ -1,0 +1,33 @@
+# Original Liquid Tanks V1.1: each tank refills an empty bucket without draining.
+[meta]
+id = "liquidtank"
+
+[[blocks]]
+legacyName = "*"
+matchName = "Water Tank"
+description = "An unlimited source of water. Use an empty bucket to collect it."
+
+[[items]]
+legacyName = "*"
+matchName = "Water Tank"
+description = "An unlimited source of water. Use an empty bucket to collect it."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Lava Tank"
+description = "An unlimited source of lava. Use an empty bucket to collect it."
+
+[[items]]
+legacyName = "*"
+matchName = "Lava Tank"
+description = "An unlimited source of lava. Use an empty bucket to collect it."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Milk Tank"
+description = "An unlimited source of milk. Use an empty bucket to collect it."
+
+[[items]]
+legacyName = "*"
+matchName = "Milk Tank"
+description = "An unlimited source of milk. Use an empty bucket to collect it."

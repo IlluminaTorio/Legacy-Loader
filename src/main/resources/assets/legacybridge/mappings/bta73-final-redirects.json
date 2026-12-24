@@ -1,0 +1,622 @@
+{
+ "com/b100/utils/AbstractParser": {
+  "parse\t(Ljava/lang/Object;)Ljava/lang/Object;": {
+   "desc": "(Ljava/lang/Object;)Ljava/lang/Object;",
+   "map": [
+    0
+   ],
+   "to": "parse2"
+  }
+ },
+ "com/google/gson/TypeAdapter": {
+  "fromJson\t(Ljava/io/Reader;)Ljava/lang/Object;": {
+   "desc": "(Lcom/google/gson/stream/JsonReader;)Ljava/lang/Object;",
+   "to": "read"
+  },
+  "fromJsonTree\t(Lcom/google/gson/JsonElement;)Ljava/lang/Object;": {
+   "desc": "(Lcom/google/gson/stream/JsonReader;)Ljava/lang/Object;",
+   "to": "read"
+  },
+  "toJson\t(Ljava/io/Writer;Ljava/lang/Object;)V": {
+   "desc": "(Lcom/google/gson/stream/JsonWriter;Ljava/lang/Object;)V",
+   "to": "write"
+  }
+ },
+ "kotlin/UByteArray": {
+  "contains\t(Ljava/lang/Object;)Z": {
+   "desc": "(B)Z",
+   "to": "contains-7apg3OU"
+  }
+ },
+ "kotlin/UIntArray": {
+  "contains\t(Ljava/lang/Object;)Z": {
+   "desc": "(I)Z",
+   "to": "contains-WZ4Q5Ns"
+  }
+ },
+ "kotlin/ULongArray": {
+  "contains\t(Ljava/lang/Object;)Z": {
+   "desc": "(J)Z",
+   "to": "contains-VKZWuLQ"
+  }
+ },
+ "kotlin/UShortArray": {
+  "contains\t(Ljava/lang/Object;)Z": {
+   "desc": "(S)Z",
+   "to": "contains-xj2QHRw"
+  }
+ },
+ "kotlin/collections/AbstractCollection": {
+  "size\t()I": {
+   "desc": "()I",
+   "map": [],
+   "to": "getSize"
+  }
+ },
+ "kotlin/collections/AbstractMap": {
+  "entrySet\t()Ljava/util/Set;": {
+   "desc": "()Ljava/util/Set;",
+   "map": [],
+   "to": "getEntries"
+  },
+  "keySet\t()Ljava/util/Set;": {
+   "desc": "()Ljava/util/Set;",
+   "map": [],
+   "to": "getKeys"
+  },
+  "size\t()I": {
+   "desc": "()I",
+   "map": [],
+   "to": "getSize"
+  },
+  "values\t()Ljava/util/Collection;": {
+   "desc": "()Ljava/util/Collection;",
+   "map": [],
+   "to": "getValues"
+  }
+ },
+ "kotlin/collections/AbstractMutableCollection": {
+  "size\t()I": {
+   "desc": "()I",
+   "map": [],
+   "to": "getSize"
+  }
+ },
+ "kotlin/collections/AbstractMutableList": {
+  "remove\t(I)Ljava/lang/Object;": {
+   "desc": "(I)Ljava/lang/Object;",
+   "map": [
+    0
+   ],
+   "to": "removeAt"
+  },
+  "size\t()I": {
+   "desc": "()I",
+   "map": [],
+   "to": "getSize"
+  }
+ },
+ "kotlin/collections/AbstractMutableMap": {
+  "entrySet\t()Ljava/util/Set;": {
+   "desc": "()Ljava/util/Set;",
+   "map": [],
+   "to": "getEntries"
+  },
+  "keySet\t()Ljava/util/Set;": {
+   "desc": "()Ljava/util/Set;",
+   "map": [],
+   "to": "getKeys"
+  },
+  "size\t()I": {
+   "desc": "()I",
+   "map": [],
+   "to": "getSize"
+  },
+  "values\t()Ljava/util/Collection;": {
+   "desc": "()Ljava/util/Collection;",
+   "map": [],
+   "to": "getValues"
+  }
+ },
+ "kotlin/collections/AbstractMutableSet": {
+  "size\t()I": {
+   "desc": "()I",
+   "map": [],
+   "to": "getSize"
+  }
+ },
+ "kotlin/collections/ArrayAsCollection": {
+  "size\t()I": {
+   "desc": "()I",
+   "map": [],
+   "to": "getSize"
+  }
+ },
+ "kotlin/collections/ArrayDeque": {
+  "testToArray$kotlin_stdlib\t()[Ljava/lang/Object;": {
+   "desc": "()[Ljava/lang/Object;",
+   "map": [],
+   "to": "toArray"
+  },
+  "testToArray$kotlin_stdlib\t([Ljava/lang/Object;)[Ljava/lang/Object;": {
+   "desc": "([Ljava/lang/Object;)[Ljava/lang/Object;",
+   "map": [
+    0
+   ],
+   "to": "toArray"
+  }
+ },
+ "kotlin/collections/EmptyList": {
+  "size\t()I": {
+   "desc": "()I",
+   "map": [],
+   "to": "getSize"
+  }
+ },
+ "kotlin/collections/EmptyMap": {
+  "entrySet\t()Ljava/util/Set;": {
+   "desc": "()Ljava/util/Set;",
+   "map": [],
+   "to": "getEntries"
+  },
+  "keySet\t()Ljava/util/Set;": {
+   "desc": "()Ljava/util/Set;",
+   "map": [],
+   "to": "getKeys"
+  },
+  "size\t()I": {
+   "desc": "()I",
+   "map": [],
+   "to": "getSize"
+  },
+  "values\t()Ljava/util/Collection;": {
+   "desc": "()Ljava/util/Collection;",
+   "map": [],
+   "to": "getValues"
+  }
+ },
+ "kotlin/collections/EmptySet": {
+  "size\t()I": {
+   "desc": "()I",
+   "map": [],
+   "to": "getSize"
+  }
+ },
+ "kotlin/collections/MapWithDefaultImpl": {
+  "entrySet\t()Ljava/util/Set;": {
+   "desc": "()Ljava/util/Set;",
+   "map": [],
+   "to": "getEntries"
+  },
+  "keySet\t()Ljava/util/Set;": {
+   "desc": "()Ljava/util/Set;",
+   "map": [],
+   "to": "getKeys"
+  },
+  "size\t()I": {
+   "desc": "()I",
+   "map": [],
+   "to": "getSize"
+  },
+  "values\t()Ljava/util/Collection;": {
+   "desc": "()Ljava/util/Collection;",
+   "map": [],
+   "to": "getValues"
+  }
+ },
+ "kotlin/collections/MutableMapWithDefaultImpl": {
+  "entrySet\t()Ljava/util/Set;": {
+   "desc": "()Ljava/util/Set;",
+   "map": [],
+   "to": "getEntries"
+  },
+  "keySet\t()Ljava/util/Set;": {
+   "desc": "()Ljava/util/Set;",
+   "map": [],
+   "to": "getKeys"
+  },
+  "size\t()I": {
+   "desc": "()I",
+   "map": [],
+   "to": "getSize"
+  },
+  "values\t()Ljava/util/Collection;": {
+   "desc": "()Ljava/util/Collection;",
+   "map": [],
+   "to": "getValues"
+  }
+ },
+ "kotlin/collections/builders/AbstractMapBuilderEntrySet": {
+  "contains\t(Ljava/util/Map$Entry;)Z": {
+   "desc": "(Ljava/util/Map$Entry;)Z",
+   "map": [
+    0
+   ],
+   "to": "containsEntry"
+  }
+ },
+ "kotlin/collections/builders/MapBuilder": {
+  "entrySet\t()Ljava/util/Set;": {
+   "desc": "()Ljava/util/Set;",
+   "map": [],
+   "to": "getEntries"
+  },
+  "keySet\t()Ljava/util/Set;": {
+   "desc": "()Ljava/util/Set;",
+   "map": [],
+   "to": "getKeys"
+  },
+  "size\t()I": {
+   "desc": "()I",
+   "map": [],
+   "to": "getSize"
+  },
+  "values\t()Ljava/util/Collection;": {
+   "desc": "()Ljava/util/Collection;",
+   "map": [],
+   "to": "getValues"
+  }
+ },
+ "kotlin/collections/unsigned/UArraysKt___UArraysJvmKt$asList$1": {
+  "contains\t(Ljava/lang/Object;)Z": {
+   "desc": "(I)Z",
+   "to": "contains-WZ4Q5Ns"
+  },
+  "indexOf\t(Ljava/lang/Object;)I": {
+   "desc": "(I)I",
+   "to": "indexOf-WZ4Q5Ns"
+  },
+  "lastIndexOf\t(Ljava/lang/Object;)I": {
+   "desc": "(I)I",
+   "to": "lastIndexOf-WZ4Q5Ns"
+  }
+ },
+ "kotlin/collections/unsigned/UArraysKt___UArraysJvmKt$asList$2": {
+  "contains\t(Ljava/lang/Object;)Z": {
+   "desc": "(J)Z",
+   "to": "contains-VKZWuLQ"
+  },
+  "indexOf\t(Ljava/lang/Object;)I": {
+   "desc": "(J)I",
+   "to": "indexOf-VKZWuLQ"
+  },
+  "lastIndexOf\t(Ljava/lang/Object;)I": {
+   "desc": "(J)I",
+   "to": "lastIndexOf-VKZWuLQ"
+  }
+ },
+ "kotlin/collections/unsigned/UArraysKt___UArraysJvmKt$asList$3": {
+  "contains\t(Ljava/lang/Object;)Z": {
+   "desc": "(B)Z",
+   "to": "contains-7apg3OU"
+  },
+  "indexOf\t(Ljava/lang/Object;)I": {
+   "desc": "(B)I",
+   "to": "indexOf-7apg3OU"
+  },
+  "lastIndexOf\t(Ljava/lang/Object;)I": {
+   "desc": "(B)I",
+   "to": "lastIndexOf-7apg3OU"
+  }
+ },
+ "kotlin/collections/unsigned/UArraysKt___UArraysJvmKt$asList$4": {
+  "contains\t(Ljava/lang/Object;)Z": {
+   "desc": "(S)Z",
+   "to": "contains-xj2QHRw"
+  },
+  "indexOf\t(Ljava/lang/Object;)I": {
+   "desc": "(S)I",
+   "to": "indexOf-xj2QHRw"
+  },
+  "lastIndexOf\t(Ljava/lang/Object;)I": {
+   "desc": "(S)I",
+   "to": "lastIndexOf-xj2QHRw"
+  }
+ },
+ "kotlin/coroutines/jvm/internal/BaseContinuationImpl": {
+  "resumeWith\t(Ljava/lang/Object;)V": {
+   "desc": "()V",
+   "to": "releaseIntercepted"
+  }
+ },
+ "net/minecraft/client/gui/hud/component/HudComponent": {
+  "fromSettingsString\t(Ljava/lang/String;)V": {
+   "desc": "(Ljava/lang/String;)V",
+   "map": [
+    0
+   ],
+   "to": "fromSettingsParametersString"
+  },
+  "renderPreviewScaled\t(Lnet/minecraft/client/gui/Gui;Lnet/minecraft/client/gui/hud/component/layout/Layout;II)V": {
+   "desc": "(Lnet/minecraft/client/gui/Gui;Lnet/minecraft/client/gui/hud/component/layout/Layout;II)V",
+   "map": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "to": "renderPreview"
+  },
+  "renderScaled\t(Lnet/minecraft/client/gui/hud/HudIngame;IIF)V": {
+   "desc": "(Lnet/minecraft/client/gui/hud/HudIngame;IIF)V",
+   "map": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "to": "render"
+  },
+  "toSettingsString\t()Ljava/lang/String;": {
+   "desc": "()Ljava/lang/String;",
+   "map": [],
+   "to": "toSettingsParametersString"
+  }
+ },
+ "net/minecraft/client/render/block/model/generic/BlockModelGeneric": {
+  "renderNoCulling\t(Lnet/minecraft/client/render/tessellator/TessellatorGeneral;Lnet/minecraft/core/world/WorldSource;Lnet/minecraft/core/world/pos/TilePosc;)Z": {
+   "desc": "(Lnet/minecraft/client/render/tessellator/TessellatorGeneral;Lnet/minecraft/core/world/WorldSource;Lnet/minecraft/core/world/pos/TilePosc;ZLnet/minecraft/client/render/texture/stitcher/IconCoordinate;)Z",
+   "to": "renderAttached"
+  },
+  "renderWithOverrideTexture\t(Lnet/minecraft/client/render/tessellator/TessellatorGeneral;Lnet/minecraft/core/world/WorldSource;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/client/render/texture/stitcher/IconCoordinate;)Z": {
+   "desc": "(Lnet/minecraft/client/render/tessellator/TessellatorGeneral;Lnet/minecraft/core/world/WorldSource;Lnet/minecraft/core/world/pos/TilePosc;ZLnet/minecraft/client/render/texture/stitcher/IconCoordinate;)Z",
+   "to": "renderAttached"
+  }
+ },
+ "net/minecraft/client/render/shader/framebuffer/FrameBuffer": {
+  "bind\t()V": {
+   "desc": "()V",
+   "map": [],
+   "to": "bindInner"
+  },
+  "blit\t()V": {
+   "desc": "()V",
+   "map": [],
+   "to": "blitInner"
+  }
+ },
+ "net/minecraft/core/block/entity/TileEntity": {
+  "readFromNBT\t(Lcom/mojang/nbt/tags/CompoundTag;)V": {
+   "desc": "(Lcom/mojang/nbt/tags/CompoundTag;)V",
+   "map": [
+    0
+   ],
+   "to": "readAdditionalData"
+  },
+  "writeToNBT\t(Lcom/mojang/nbt/tags/CompoundTag;)V": {
+   "desc": "(Lcom/mojang/nbt/tags/CompoundTag;)V",
+   "map": [
+    0
+   ],
+   "to": "writeAdditionalData"
+  }
+ },
+ "net/minecraft/core/item/Item": {
+  "onUseByActivator\t(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/block/entity/TileEntityActivator;Lnet/minecraft/core/world/World;Ljava/util/Random;IIIDDDLnet/minecraft/core/util/helper/Direction;)V": {
+   "desc": "(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/world/World;Lnet/minecraft/core/block/entity/TileEntityActivator;Ljava/util/Random;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Direction;DDD)V",
+   "map": [0, 2, 1, 3, 4, 4, 4, 6, 7, 8, 5],
+   "to": "onUseByActivator"
+  },
+  "beforeDestroyBlock\t(Lnet/minecraft/core/world/World;Lnet/minecraft/core/item/ItemStack;IIIILnet/minecraft/core/util/helper/Side;Lnet/minecraft/core/entity/player/Player;)Z": {
+   "desc": "(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/world/World;Lnet/minecraft/core/entity/player/Player;Lnet/minecraft/core/block/Block;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;)Z",
+   "to": "beforeBlockDestroyed"
+  },
+  "onUseItem\t(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/world/World;Lnet/minecraft/core/entity/player/Player;)Lnet/minecraft/core/item/ItemStack;": {
+   "desc": "(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/world/World;Lnet/minecraft/core/entity/player/Player;)Lnet/minecraft/core/item/ItemStack;",
+   "map": [
+    0,
+    1,
+    2
+   ],
+   "to": "onUse"
+  },
+  "onUseItemOnBlock\t(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/entity/player/Player;Lnet/minecraft/core/world/World;IIILnet/minecraft/core/util/helper/Side;DD)Z": {
+   "desc": "(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/world/World;Lnet/minecraft/core/entity/player/Player;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;DD)Z",
+   "map": [
+    0,
+    2,
+    1,
+    3,
+    3,
+    3,
+    4,
+    5,
+    6
+   ],
+   "to": "onUseOnBlock"
+  },
+  "useItemOnEntity\t(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/entity/Mob;Lnet/minecraft/core/entity/player/Player;)Z": {
+   "desc": "(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/entity/player/Player;Lnet/minecraft/core/entity/Mob;)Z",
+   "map": [
+    0,
+    2,
+    1
+   ],
+   "to": "useOnEntity"
+  }
+ },
+ "net/minecraft/core/world/World": {
+  "canBlockBePlacedAt\t(IIIIZLnet/minecraft/core/util/helper/Side;)Z": {
+   "desc": "(ILnet/minecraft/core/world/pos/TilePosc;ZLnet/minecraft/core/util/helper/Side;)Z",
+   "map": [
+    1,
+    1,
+    1,
+    0,
+    2,
+    3
+   ],
+   "to": "canBlockIdBePlacedAt"
+  },
+  "canBlockBeRainedOn\t(III)Z": {
+   "desc": "(Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "map": [
+    0,
+    0,
+    0
+   ],
+   "to": "isBlockBeingRainedOn"
+  },
+  "canBlockSeeTheSky\t(III)Z": {
+   "desc": "(Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "map": [
+    0,
+    0,
+    0
+   ],
+   "to": "canBlockSeeSky"
+  },
+  "canExistingBlockSeeTheSky\t(III)Z": {
+   "desc": "(Lnet/minecraft/core/world/pos/TilePosc;)Z",
+   "map": [
+    0,
+    0,
+    0
+   ],
+   "to": "canLoadedBlockSeeSky"
+  },
+  "getChunkFromBlockCoords\t(II)Lnet/minecraft/core/world/chunk/Chunk;": {
+   "desc": "(Lnet/minecraft/core/world/pos/TilePosc;)Lnet/minecraft/core/world/chunk/Chunk;",
+   "to": "getChunk"
+  },
+  "getChunkFromChunkCoords\t(II)Lnet/minecraft/core/world/chunk/Chunk;": {
+   "desc": "(Lnet/minecraft/core/world/pos/ChunkPosc;)Lnet/minecraft/core/world/chunk/Chunk;",
+   "to": "getChunk"
+  },
+  "getDirectSignal\t(IIILnet/minecraft/core/util/helper/Side;)Z": {
+   "desc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;)Z",
+   "map": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "to": "hasDirectSignal"
+  },
+  "getEntityPathToXYZ\t(Lnet/minecraft/core/entity/Entity;IIIF)Lnet/minecraft/core/world/pathfinder/Path;": {
+   "desc": "(Lnet/minecraft/core/entity/Entity;Lnet/minecraft/core/world/pos/TilePos;F)Lnet/minecraft/core/world/pathfinder/Path;",
+   "map": [
+    0,
+    1,
+    1,
+    1,
+    2
+   ],
+   "to": "getEntityPathToTilePos"
+  },
+  "getSignal\t(IIILnet/minecraft/core/util/helper/Side;)Z": {
+   "desc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;)Z",
+   "map": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "to": "hasSignal"
+  },
+  "setBlockAndMetadataRaw\t(IIIII)Z": {
+   "desc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/block/Block;I)Z",
+   "to": "setBlockTypeDataRaw"
+  },
+  "setBlockAndMetadataWithNotify\t(IIIII)Z": {
+   "desc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/block/Block;I)Z",
+   "to": "setBlockTypeDataNotify"
+  },
+  "setBlockRaw\t(IIII)Z": {
+   "desc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/block/Block;)Z",
+   "to": "setBlockTypeRaw"
+  },
+  "setBlockWithNotify\t(IIII)Z": {
+   "desc": "(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/block/Block;)Z",
+   "to": "setBlockTypeNotify"
+  }
+ },
+ "net/minecraft/core/world/chunk/Chunk": {
+  "canBlockSeeTheSky\t(III)Z": {
+   "desc": "(Lnet/minecraft/core/world/pos/ChunkTilePosc;)Z",
+   "to": "canBlockSeeSky"
+  },
+  "getBlockID\t(III)I": {
+   "desc": "(Lnet/minecraft/core/world/pos/ChunkTilePosc;)I",
+   "to": "getBlockId"
+  },
+  "getBlockMetadata\t(III)I": {
+   "desc": "(Lnet/minecraft/core/world/pos/ChunkTilePosc;)I",
+   "to": "getBlockData"
+  },
+  "getBrightness\t(Lnet/minecraft/core/enums/LightLayer;III)I": {
+   "desc": "(Lnet/minecraft/core/enums/LightLayer;Lnet/minecraft/core/world/pos/ChunkTilePosc;)I",
+   "to": "getLightLevel"
+  },
+  "getRawBrightness\t(IIII)I": {
+   "desc": "(Lnet/minecraft/core/world/pos/ChunkTilePosc;I)I",
+   "to": "getRawSkyLightLevel"
+  },
+  "setBlockID\t(IIII)Z": {
+   "desc": "(Lnet/minecraft/core/world/pos/ChunkTilePosc;I)Z",
+   "to": "setBlockId"
+  },
+  "setBlockIDWithMetadata\t(IIIII)Z": {
+   "desc": "(Lnet/minecraft/core/world/pos/ChunkTilePosc;II)Z",
+   "to": "setBlockIdData"
+  },
+  "setBlockIDWithMetadataRaw\t(IIIII)Z": {
+   "desc": "(Lnet/minecraft/core/world/pos/ChunkTilePosc;II)Z",
+   "to": "setBlockIdDataRaw"
+  },
+  "setBrightness\t(Lnet/minecraft/core/enums/LightLayer;IIII)V": {
+   "desc": "(Lnet/minecraft/core/enums/LightLayer;Lnet/minecraft/core/world/pos/ChunkTilePosc;I)V",
+   "to": "setLightLevel"
+  }
+ },
+ "net/minecraft/core/world/generate/LargeFeature": {
+  "generate\t(Lnet/minecraft/core/world/World;IILnet/minecraft/core/world/generate/chunk/ChunkGeneratorResult;)V": {
+   "desc": "(Lnet/minecraft/core/world/World;Ljava/util/Random;IIIILnet/minecraft/core/world/generate/chunk/ChunkGeneratorResult;)V",
+   "to": "doGeneration"
+  }
+ },
+ "net/minecraft/core/world/generate/chunk/ChunkFeatureDecorator": {
+  "decorate\t(Lnet/minecraft/core/world/chunk/Chunk;)V": {
+   "desc": "()V",
+   "to": "bakeDecorations"
+  }
+ },
+ "net/minecraft/core/world/type/WorldType": {
+  "getYRange\t(Lnet/minecraft/core/world/World;)I": {
+   "desc": "(Lnet/minecraft/core/world/WorldSource;)I",
+   "to": "getMaxY"
+  }
+ },
+ "org/apache/logging/log4j/core/appender/db/AbstractDatabaseManager": {
+  "flush\t()V": {
+   "desc": "()V",
+   "map": [],
+   "to": "connectAndStart"
+  },
+  "shutdown\t()Z": {
+   "desc": "()Z",
+   "map": [],
+   "to": "shutdownInternal"
+  },
+  "startup\t()V": {
+   "desc": "()V",
+   "map": [],
+   "to": "startupInternal"
+  },
+  "write\t(Lorg/apache/logging/log4j/core/LogEvent;Ljava/io/Serializable;)V": {
+   "desc": "(Lorg/apache/logging/log4j/core/LogEvent;)V",
+   "to": "buffer"
+  }
+ },
+ "org/lwjgl/util/vector/Vector": {
+  "length\t()F": {
+   "desc": "()F",
+   "map": [],
+   "to": "lengthSquared"
+  },
+  "normalise\t()Lorg/lwjgl/util/vector/Vector;": {
+   "desc": "(F)Lorg/lwjgl/util/vector/Vector;",
+   "to": "scale"
+  }
+ }
+}

@@ -1,0 +1,63 @@
+# Original BRH Food & Drink. All 12 original item names and functions.
+[meta]
+id = "food"
+
+[[items]]
+legacyName = "burger_4001"
+matchName = "Burger"
+description = "Cooked pork between two slices of bread."
+
+[[items]]
+legacyName = "sandwich_4002"
+matchName = "Sandwich"
+description = "Pork between two slices of bread."
+
+[[items]]
+legacyName = "chocolate_4003"
+matchName = "Chocolate"
+description = "A sweet treat made from cocoa beans."
+
+[[items]]
+legacyName = "cereal_4004"
+matchName = "Cereal"
+description = "A bowl of wheat and milk."
+
+[[items]]
+legacyName = "glass_4005"
+matchName = "Glass"
+description = "A glass for holding water or milk."
+
+[[items]]
+legacyName = "water_glass_4006"
+matchName = "Glass Of Water"
+description = "A refreshing drink. Returns the glass when consumed."
+
+[[items]]
+legacyName = "milk_glass_4007"
+matchName = "Glass Of Milk"
+description = "A glass filled with milk. Returns the glass when consumed."
+
+[[items]]
+legacyName = "chicken_4008"
+matchName = "Chicken"
+description = "Raw chicken. Can be cooked for more healing."
+
+[[items]]
+legacyName = "roast_chicken_4009"
+matchName = "Roast Chicken"
+description = "Cooked chicken. Heals more than raw chicken."
+
+[[items]]
+legacyName = "mug_4010"
+matchName = "Mug"
+description = "A clay mug used to make hot chocolate."
+
+[[items]]
+legacyName = "boiling_water_4011"
+matchName = "Boiling Water"
+description = "Heated water used to make hot chocolate."
+
+[[items]]
+legacyName = "hot_chocolate_4012"
+matchName = "Hot Chocolate"
+description = "A hot drink made from cocoa. Returns the mug when consumed."

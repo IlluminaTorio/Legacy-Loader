@@ -1,0 +1,6 @@
+[meta]
+id = "wirelesstriangulator"
+
+[[items]]
+legacyName = "triang_6246"
+description = "Points towards the nearest active wireless transmitter on a selected frequency."

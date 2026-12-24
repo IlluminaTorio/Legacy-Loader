@@ -1,0 +1,521 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "fcbetterthanwolves"
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:665
+legacyName = "*"
+matchName = "Anchor"
+description = "Holds one end of a rope in place."
+
+[[blocks]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Anvil"
+description = "A sturdy work surface for more advanced crafting."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:668
+legacyName = "*"
+matchName = "Axle"
+description = "Transfers mechanical power along its length."
+
+[[blocks]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Bellows"
+description = "Blows air into a fire to make it hotter."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:657
+legacyName = "*"
+matchName = "Block Dispenser"
+description = "Places and picks up blocks in front of it."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:658
+legacyName = "*"
+matchName = "Cauldron"
+description = "A pot for cooking and processing materials over fire."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:653
+legacyName = "*"
+matchName = "Cement"
+description = "Wet cement that sets into a solid mass."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:656
+legacyName = "*"
+matchName = "Corner"
+description = "A small decorative wood corner."
+
+[[blocks]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Crucible"
+description = "Processes materials at very high temperatures."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:659
+legacyName = "*"
+matchName = "Detector Block"
+description = "Emits a signal when it detects a block or entity."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:660
+legacyName = "*"
+matchName = "Detector Logic"
+description = "Part of a detector circuit."
+
+[[blocks]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "detectorRail"
+description = "Emits a redstone signal when a minecart crosses it."
+
+[[blocks]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "fcCompanionCube"
+description = "A very loyal cube. Keep it company!"
+
+[[blocks]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "fclightbulb"
+description = "A glowing lamp powered by redstone."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:669
+legacyName = "*"
+matchName = "Gear Box"
+description = "Transfers mechanical power between axles."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:663
+legacyName = "*"
+matchName = "Hand Crank"
+description = "Turn by hand to supply a little mechanical power."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:662
+legacyName = "*"
+matchName = "Hemp Crop"
+description = "Hemp growing in the soil."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:649
+legacyName = "*"
+matchName = "Hibachi"
+description = "Produces fire when powered."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:650
+legacyName = "*"
+matchName = "Hopper"
+description = "Collects dropped items and can sift them with filters."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:648
+legacyName = "*"
+matchName = "Light Block"
+description = "A lamp powered by redstone."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:664
+legacyName = "*"
+matchName = "Mill Stone"
+description = "Grinds materials using mechanical power."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:655
+legacyName = "*"
+matchName = "Moulding"
+description = "A shaped decorative piece of wood."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:661
+legacyName = "*"
+matchName = "NOT A BLOCK"
+description = "A lens for a detector. Not a block!"
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:667
+legacyName = "*"
+matchName = "Panel"
+description = "A thin wooden panel."
+
+[[blocks]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Planter"
+description = "A pottery pot for growing plants."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:652
+legacyName = "*"
+matchName = "Platform"
+description = "A block that can be raised and lowered with a pulley."
+
+[[blocks]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "pressurePlate"
+description = "Emits a redstone signal when stepped on."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:654
+legacyName = "*"
+matchName = "Pulley"
+description = "Raises and lowers a platform using rope."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:666
+legacyName = "*"
+matchName = "Rope"
+description = "Strong enough to climb or hang things on."
+
+[[blocks]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:651
+legacyName = "*"
+matchName = "Saw"
+description = "A mechanically driven saw for cutting blocks."
+
+[[blocks]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Stoked Fire"
+description = "An intensely hot fire fed by bellows."
+
+[[blocks]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Turntable"
+description = "Rotates objects placed on top."
+
+[[blocks]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Unfired Pottery"
+description = "Shaped clay that needs to be fired."
+
+[[blocks]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Vase"
+description = "A decorative ceramic vessel."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Armor Plate"
+description = "A plate of strong metal used to make armour."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Battle Axe"
+description = "A heavy blade for dealing with monsters."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:692
+legacyName = "*"
+matchName = "Belt"
+description = "A strong leather belt."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Breastplate"
+description = "A strong chestplate made of steel plates."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Broadhead"
+description = "A broad metal point for making arrows."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Broadhead Arrow"
+description = "An arrow with a broad metal point."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:670
+legacyName = "*"
+matchName = "Cement Bucket"
+description = "A bucket full of wet cement."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Coal Dust"
+description = "A hunk of coal ground into powder."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Composite Bow"
+description = "A reinforced bow made of several materials."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Concentrated Hellfire"
+description = "Hellfire dust concentrated into an intensely hot material."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:672
+legacyName = "*"
+matchName = "Cooked Wolfchop"
+description = "A cooked chop from a wolf. Poor thing."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:680
+legacyName = "*"
+matchName = "Donut"
+description = "A little fried doughnut. Delicious!"
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:683
+legacyName = "*"
+matchName = "Dung"
+description = "A rather unpleasant material used in tanning."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:687
+legacyName = "*"
+matchName = "Fabric"
+description = "Woven hemp fibres."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "fcCompanionCube"
+description = "A very loyal cube. Keep it company!"
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "fcOmniSlab"
+description = "A slab that can be placed in several orientations."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "fcPlanter"
+description = "A pot for growing plants."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "fcUnfiredPottery"
+description = "Clay shaped into pottery. Fire it first."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "fcVase"
+description = "A decorative pottery vase."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:677
+legacyName = "*"
+matchName = "Flour"
+description = "Ground wheat used for making dough."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:693
+legacyName = "*"
+matchName = "Foul Food"
+description = "A meal for those who aren't too picky."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:676
+legacyName = "*"
+matchName = "Gear"
+description = "A wooden cog used in mechanical devices."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Glue"
+description = "Sticky stuff used to hold parts together."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:688
+legacyName = "*"
+matchName = "Grate"
+description = "A grate used to sift materials."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Ground Netherrack"
+description = "Netherrack ground into a fine powder."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Haft"
+description = "A sturdy handle for a heavy tool."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Hellfire Dust"
+description = "A fiery dust made by processing Netherrack."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:675
+legacyName = "*"
+matchName = "Hemp"
+description = "Freshly harvested hemp. Process it for fibres."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:678
+legacyName = "*"
+matchName = "Hemp Fibers"
+description = "Fibres obtained by milling hemp."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:674
+legacyName = "*"
+matchName = "Hemp Seeds"
+description = "Plant to grow hemp."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Long Sword"
+description = "A long and sturdy blade."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:673
+legacyName = "*"
+matchName = "Nethercoal"
+description = "A hot-burning fuel made with Nether materials."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Plate Boots"
+description = "A pair of sturdy boots made of steel plates."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Plate Helm"
+description = "A sturdy helm made of steel plates."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Plate Leggings"
+description = "A pair of strong leggings made of steel plates."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:671
+legacyName = "*"
+matchName = "Raw Wolfchop"
+description = "Uncooked meat from a wolf."
+
+[[items]]
+# Source: native archive-53 profiles FCItemRefinedAxe alias
+legacyName = "*"
+matchName = "Refined Axe"
+description = "A heavy blade for dealing with monsters."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Refined Hoe"
+description = "Till the land with this durable tool."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Refined Pickaxe"
+description = "A strong refined-steel tool for mining."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Refined Shovel"
+description = "Dig up the dirt with a durable refined-steel tool."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Rollers"
+description = "A set of rollers used in mechanical devices."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:666
+legacyName = "*"
+matchName = "Rope"
+description = "Strong enough to climb or hang things on."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:685
+legacyName = "*"
+matchName = "Sail"
+description = "A cloth sail for catching the wind."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:679
+legacyName = "*"
+matchName = "Scoured Leather"
+description = "Leather cleaned and ready for tanning."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Steel"
+description = "A durable metal produced using intense heat."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:691
+legacyName = "*"
+matchName = "Strap"
+description = "A strap cut from tanned leather."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Tallow"
+description = "Rendered fat used in crafting."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:690
+legacyName = "*"
+matchName = "Tanned Leather"
+description = "Leather treated and ready to be made into equipment."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:684
+legacyName = "*"
+matchName = "Water Wheel"
+description = "Turns in flowing water to produce mechanical power."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:689
+legacyName = "*"
+matchName = "Wicker"
+description = "Wooden strips woven together."
+
+[[items]]
+# Source: native fcbetterthanwolves, 81:mod_FCBetterThanWolves.java:686
+legacyName = "*"
+matchName = "Wind Mill"
+description = "Turns in the wind to produce mechanical power."
+
+[[items]]
+# Source: native fcbetterthanwolves
+legacyName = "*"
+matchName = "Wood Blade"
+description = "A wooden blade for a mechanical machine."
+

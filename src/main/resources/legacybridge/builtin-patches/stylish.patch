@@ -1,0 +1,22 @@
+[meta]
+id = "stylish"
+
+[[items]]
+legacyName = "ItemStyler"
+description = "Use on a styleable block to apply the selected pattern."
+
+[[blocks]]
+legacyName = "stonebrick_4"
+description = "Cobblestone that can be decorated with a styler."
+
+[[blocks]]
+legacyName = "wood_5"
+description = "Wooden planks that can be decorated with a styler."
+
+[[blocks]]
+legacyName = "glass_20"
+description = "Glass that can be decorated with a styler."
+
+[[blocks]]
+legacyName = "BlockCustomStep"
+description = "A stone slab that can be decorated with a styler."

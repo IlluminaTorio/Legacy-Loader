@@ -1,0 +1,5 @@
+# Original Insta-Furnace base edit; no independent content items or blocks.
+[meta]
+id = "insta-furnace_b173"
+name = "Insta-Furnace"
+description = "Stone furnaces smelt items in two ticks."

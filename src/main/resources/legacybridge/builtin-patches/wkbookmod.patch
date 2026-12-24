@@ -1,0 +1,35 @@
+# Exact original Wurstknifte Bookmod: six registered items and both blocks.
+[meta]
+id = "wkbookmod"
+
+[[items]]
+legacyName = "wk_book_red_520"
+description = "A writable red book. Use to write or read its pages."
+
+[[items]]
+legacyName = "wk_book_purple_521"
+description = "A writable purple book. Use to write or read its pages."
+
+[[items]]
+legacyName = "wk_book_green_522"
+description = "A writable green book. Use to write or read its pages."
+
+[[items]]
+legacyName = "wk_book_black_523"
+description = "A writable black book. Use to write or read its pages."
+
+[[blocks]]
+legacyName = "wk_copy_table_110"
+description = "A writing table. Copies a written book onto another book."
+
+[[items]]
+legacyName = "wk_copy_table_110"
+description = "A writing table. Copies a written book onto another book."
+
+[[blocks]]
+legacyName = "wk_bookshelf_109"
+description = "A bookshelf that can store writable books."
+
+[[items]]
+legacyName = "wk_bookshelf_109"
+description = "A bookshelf that can store writable books."

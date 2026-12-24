@@ -1,0 +1,18 @@
+# Original Kaevator CCTV v2.2, camera and monitor.
+[meta]
+id = "cctv"
+
+[[blocks]]
+legacyName = "*"
+matchName = "CCTV Camera"
+description = "A camera for use with CCTV monitors."
+
+[[items]]
+legacyName = "*"
+matchName = "CCTV Camera"
+description = "A camera for use with CCTV monitors."
+
+[[items]]
+legacyName = "*"
+matchName = "CCTV Monitor"
+description = "A wall-mounted screen for selecting CCTV cameras."

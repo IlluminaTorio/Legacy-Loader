@@ -1,0 +1,63 @@
+# LightBlocks v1.2: original six cubes, with full-level light emission.
+[meta]
+id = "lightdiamond"
+
+[[blocks]]
+legacyName = "*"
+matchName = "LightDirt"
+description = "A decorative light source with a dirt texture."
+
+[[items]]
+legacyName = "*"
+matchName = "LightDirt"
+description = "A decorative light source with a dirt texture."
+
+[[blocks]]
+legacyName = "*"
+matchName = "LightStone"
+description = "A decorative light source with a stone texture."
+
+[[items]]
+legacyName = "*"
+matchName = "LightStone"
+description = "A decorative light source with a stone texture."
+
+[[blocks]]
+legacyName = "*"
+matchName = "LightSand"
+description = "A decorative light source with a sand texture."
+
+[[items]]
+legacyName = "*"
+matchName = "LightSand"
+description = "A decorative light source with a sand texture."
+
+[[blocks]]
+legacyName = "*"
+matchName = "LightDiamond"
+description = "A decorative light source with a diamond texture."
+
+[[items]]
+legacyName = "*"
+matchName = "LightDiamond"
+description = "A decorative light source with a diamond texture."
+
+[[blocks]]
+legacyName = "*"
+matchName = "LightIron"
+description = "A decorative light source with a iron texture."
+
+[[items]]
+legacyName = "*"
+matchName = "LightIron"
+description = "A decorative light source with a iron texture."
+
+[[blocks]]
+legacyName = "*"
+matchName = "LightGold"
+description = "A decorative light source with a gold texture."
+
+[[items]]
+legacyName = "*"
+matchName = "LightGold"
+description = "A decorative light source with a gold texture."

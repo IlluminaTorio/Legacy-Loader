@@ -1,0 +1,577 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "redpowerlogic"
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "AND Gate"
+matchMeta = 6
+description = "Emits a redstone signal only when all inputs are powered."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Buffer Gate"
+matchMeta = 12
+description = "Repeats a redstone signal."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Counter"
+matchMeta = 14
+description = "Counts incoming pulses."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Multiplexer"
+matchMeta = 13
+description = "Selects one of two signals according to a third."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "NAND Gate"
+matchMeta = 5
+description = "Emits a redstone signal unless all inputs are powered."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "NOR Gate"
+matchMeta = 3
+description = "Emits a redstone signal when none of its inputs are powered."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "NOT Gate"
+matchMeta = 11
+description = "Inverts a redstone signal."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "OR Gate"
+matchMeta = 4
+description = "Emits a redstone signal when any input is powered."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Pulse Former"
+matchMeta = 9
+description = "Turns a redstone signal into a short pulse."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Repeater"
+matchMeta = 15
+description = "Repeats a redstone signal after a delay."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "RS Latch"
+matchMeta = 2
+description = "Remembers its last set or reset signal."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Sequencer"
+matchMeta = 1
+description = "Sends signals to its outputs in turn."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Timer"
+matchMeta = 0
+description = "Emits redstone pulses at regular intervals."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Toggle Latch"
+matchMeta = 10
+description = "Changes state when given a pulse."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "XNOR Gate"
+matchMeta = 7
+description = "Emits a redstone signal when both inputs agree."
+
+[[blocks]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "XOR Gate"
+matchMeta = 8
+description = "Emits a redstone signal when only one input is powered."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "AND Gate"
+matchMeta = 6
+description = "Emits a redstone signal only when all inputs are powered."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Buffer Gate"
+matchMeta = 12
+description = "Repeats a redstone signal."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Counter"
+matchMeta = 14
+description = "Counts incoming pulses."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Multiplexer"
+matchMeta = 13
+description = "Selects one of two signals according to a third."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "NAND Gate"
+matchMeta = 5
+description = "Emits a redstone signal unless all inputs are powered."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "NOR Gate"
+matchMeta = 3
+description = "Emits a redstone signal when none of its inputs are powered."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "NOT Gate"
+matchMeta = 11
+description = "Inverts a redstone signal."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "OR Gate"
+matchMeta = 4
+description = "Emits a redstone signal when any input is powered."
+
+[[items]]
+# Source: ItemIntredParts source switch
+legacyName = "*"
+matchName = "Plate Assembly"
+matchMeta = 6
+description = "A plate fitted with redstone circuit components."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Pulse Former"
+matchMeta = 9
+description = "Turns a redstone signal into a short pulse."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Repeater"
+matchMeta = 15
+description = "Repeats a redstone signal after a delay."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "RS Latch"
+matchMeta = 2
+description = "Remembers its last set or reset signal."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Sequencer"
+matchMeta = 1
+description = "Sends signals to its outputs in turn."
+
+[[items]]
+# Source: ItemIntredParts source switch
+legacyName = "*"
+matchName = "Stone Anode"
+matchMeta = 2
+description = "A stone component for making redstone circuits."
+
+[[items]]
+# Source: ItemIntredParts source switch
+legacyName = "*"
+matchName = "Stone Cathode"
+matchMeta = 3
+description = "A stone component for making redstone circuits."
+
+[[items]]
+# Source: ItemIntredParts source switch
+legacyName = "*"
+matchName = "Stone Pointer"
+matchMeta = 4
+description = "A tiny rotating pointer for timed circuits."
+
+[[items]]
+# Source: ItemIntredParts source switch
+legacyName = "*"
+matchName = "Stone Redwire"
+matchMeta = 5
+description = "A conducting strip used in logic circuits."
+
+[[items]]
+# Source: ItemIntredParts source switch
+legacyName = "*"
+matchName = "Stone Wafer"
+matchMeta = 0
+description = "A thin piece of stone used to make logic circuits."
+
+[[items]]
+# Source: ItemIntredParts source switch
+legacyName = "*"
+matchName = "Stone Wire"
+matchMeta = 1
+description = "A wafer with a conducting path across it."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Timer"
+matchMeta = 0
+description = "Emits redstone pulses at regular intervals."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "Toggle Latch"
+matchMeta = 10
+description = "Changes state when given a pulse."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "XNOR Gate"
+matchMeta = 7
+description = "Emits a redstone signal when both inputs agree."
+
+[[items]]
+# Source: ItemIntegrated.a(ItemStack) source
+legacyName = "*"
+matchName = "XOR Gate"
+matchMeta = 8
+description = "Emits a redstone signal when only one input is powered."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:112
+legacyName = "*"
+matchName = "AND Gate"
+description = "Emits a redstone signal only when all inputs are powered."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:121
+legacyName = "*"
+matchName = "Buffer Gate"
+description = "Repeats a redstone signal."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:123
+legacyName = "*"
+matchName = "Counter"
+description = "Counts incoming pulses."
+
+[[blocks]]
+# Source: native redpowerlogic
+legacyName = "*"
+matchName = "Logic"
+description = "A small redstone logic circuit."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:122
+legacyName = "*"
+matchName = "Multiplexer"
+description = "Selects one of two signals according to a third."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:111
+legacyName = "*"
+matchName = "NAND Gate"
+description = "Emits a redstone signal unless all inputs are powered."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:109
+legacyName = "*"
+matchName = "NOR Gate"
+description = "Emits a redstone signal when none of its inputs are powered."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:120
+legacyName = "*"
+matchName = "NOT Gate"
+description = "Inverts a redstone signal."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:110
+legacyName = "*"
+matchName = "OR Gate"
+description = "Emits a redstone signal when any input is powered."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:116
+legacyName = "*"
+matchName = "Pulse Former"
+description = "Turns a redstone signal into a short pulse."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:124
+legacyName = "*"
+matchName = "Repeater"
+description = "Repeats a redstone signal after a delay."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:117
+legacyName = "*"
+matchName = "RS Latch"
+description = "Remembers its last set or reset signal."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:119
+legacyName = "*"
+matchName = "Sequencer"
+description = "Sends signals to its outputs in turn."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:118
+legacyName = "*"
+matchName = "Timer"
+description = "Emits redstone pulses at regular intervals."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:115
+legacyName = "*"
+matchName = "Toggle Latch"
+description = "Changes state when given a pulse."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:113
+legacyName = "*"
+matchName = "XNOR Gate"
+description = "Emits a redstone signal when both inputs agree."
+
+[[blocks]]
+# Source: 663:RedPowerLogic.java:114
+legacyName = "*"
+matchName = "XOR Gate"
+description = "Emits a redstone signal when only one input is powered."
+
+[[items]]
+# Source: native redpowerlogic
+legacyName = "*"
+matchName = "IntredParts"
+description = "Parts for making redstone logic circuits."
+
+[[items]]
+# Source: 663:RedPowerLogic.java:92
+legacyName = "*"
+matchName = "Plate Assembly"
+description = "A plate fitted with redstone circuit components."
+
+[[items]]
+# Source: native redpowerlogic, 663:RedPowerLogic.java:100
+legacyName = "*"
+matchName = "screwdriver"
+description = "Used to rotate and configure redstone devices."
+
+[[items]]
+# Source: 663:RedPowerLogic.java:88
+legacyName = "*"
+matchName = "Stone Anode"
+description = "A stone component for making redstone circuits."
+
+[[items]]
+# Source: 663:RedPowerLogic.java:89
+legacyName = "*"
+matchName = "Stone Cathode"
+description = "A stone component for making redstone circuits."
+
+[[items]]
+# Source: 663:RedPowerLogic.java:90
+legacyName = "*"
+matchName = "Stone Pointer"
+description = "A tiny rotating pointer for timed circuits."
+
+[[items]]
+# Source: 663:RedPowerLogic.java:91
+legacyName = "*"
+matchName = "Stone Redwire"
+description = "A conducting strip used in logic circuits."
+
+[[items]]
+# Source: 663:RedPowerLogic.java:86
+legacyName = "*"
+matchName = "Stone Wafer"
+description = "A thin piece of stone used to make logic circuits."
+
+[[items]]
+# Source: 663:RedPowerLogic.java:87
+legacyName = "*"
+matchName = "Stone Wire"
+description = "A wafer with a conducting path across it."
+
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 6
+description = "Emits a redstone signal only when all inputs are powered."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 12
+description = "Repeats a redstone signal."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 14
+description = "Counts incoming pulses."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 13
+description = "Selects one of two signals according to a third."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 5
+description = "Emits a redstone signal unless all inputs are powered."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 3
+description = "Emits a redstone signal when none of its inputs are powered."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 11
+description = "Inverts a redstone signal."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 4
+description = "Emits a redstone signal when any input is powered."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntredParts"
+matchMeta = 6
+description = "A plate fitted with redstone circuit components."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 9
+description = "Turns a redstone signal into a short pulse."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 15
+description = "Repeats a redstone signal after a delay."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 2
+description = "Remembers its last set or reset signal."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 1
+description = "Sends signals to its outputs in turn."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntredParts"
+matchMeta = 2
+description = "A stone component for making redstone circuits."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntredParts"
+matchMeta = 3
+description = "A stone component for making redstone circuits."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntredParts"
+matchMeta = 4
+description = "A tiny rotating pointer for timed circuits."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntredParts"
+matchMeta = 5
+description = "A conducting strip used in logic circuits."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntredParts"
+matchMeta = 0
+description = "A thin piece of stone used to make logic circuits."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntredParts"
+matchMeta = 1
+description = "A wafer with a conducting path across it."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 0
+description = "Emits redstone pulses at regular intervals."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 10
+description = "Changes state when given a pulse."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 7
+description = "Emits a redstone signal when both inputs agree."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemIntegrated"
+matchMeta = 8
+description = "Emits a redstone signal when only one input is powered."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.ItemScrewdriver"
+description = "Used to rotate and configure redstone devices."

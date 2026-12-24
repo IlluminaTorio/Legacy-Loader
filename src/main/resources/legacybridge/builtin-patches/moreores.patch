@@ -1,0 +1,1711 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# BTA-style descriptions and balanced built-in armor defaults; custom patch text and armor overrides take precedence.
+[meta]
+id = "moreores"
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Amethyst"
+matchMeta = 2
+description = "Stone containing amethyst."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Amethyst Block"
+matchMeta = 3
+description = "A solid block of amethyst."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Amethyst/Onyx Block"
+matchMeta = 13
+description = "A solid block of amethyst/onyx."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Aquamarine"
+matchMeta = 10
+description = "Stone containing aquamarine."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Aquamarine Block"
+matchMeta = 9
+description = "A solid block of aquamarine."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Bronze Block"
+matchMeta = 2
+description = "A solid block of bronze."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Cinnabar"
+matchMeta = 15
+description = "Stone containing cinnabar."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Citrine"
+matchMeta = 7
+description = "Stone containing citrine."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Citrine Block"
+matchMeta = 8
+description = "A solid block of citrine."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Citrine/Bronze Block"
+matchMeta = 15
+description = "A solid block of citrine/bronze."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Copper"
+matchMeta = 4
+description = "Copper embedded in rock."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Emerald"
+matchMeta = 6
+description = "Stone containing emerald."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Emerald Block"
+matchMeta = 11
+description = "A solid block of emerald."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Emerald/Sapphire Block"
+matchMeta = 12
+description = "A solid block of emerald/sapphire."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Graphite"
+matchMeta = 13
+description = "Stone containing graphite."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Jade"
+matchMeta = 12
+description = "Stone containing jade."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Nano-Diamond"
+matchMeta = 0
+description = "Stone containing nano-diamond."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Nano-diamond Block"
+matchMeta = 10
+description = "A solid block of nano-diamond."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Nether Gold"
+matchMeta = 0
+description = "Gold embedded in Netherrack."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Nether-emerald"
+matchMeta = 9
+description = "An emerald embedded in Netherrack."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Netherite"
+matchMeta = 1
+description = "An ore from the depths of the Nether."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Onyx"
+matchMeta = 11
+description = "Stone containing onyx."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Onyx Block"
+matchMeta = 7
+description = "A solid block of onyx."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Ruby"
+matchMeta = 5
+description = "Stone containing ruby."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Ruby Block"
+matchMeta = 6
+description = "A solid block of ruby."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Sapphire"
+matchMeta = 14
+description = "Stone containing sapphire."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Sapphire Block"
+matchMeta = 4
+description = "A solid block of sapphire."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Scarlet-emerald"
+matchMeta = 8
+description = "A scarlet gemstone embedded in rock."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Scarlet-emerald Block"
+matchMeta = 5
+description = "A solid block of scarlet-emerald."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Scarlet-emerald/Ruby Block"
+matchMeta = 14
+description = "A solid block of scarlet-emerald/ruby."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Tin"
+matchMeta = 3
+description = "Tin embedded in rock."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "*"
+matchName = "Uranium"
+matchMeta = 1
+description = "Uranium embedded in rock."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Amethyst"
+matchMeta = 2
+description = "Stone containing amethyst."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Amethyst Block"
+matchMeta = 3
+description = "A solid block of amethyst."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Amethyst/Onyx Block"
+matchMeta = 13
+description = "A solid block of amethyst/onyx."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Aquamarine"
+matchMeta = 10
+description = "Stone containing aquamarine."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Aquamarine Block"
+matchMeta = 9
+description = "A solid block of aquamarine."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Bronze Block"
+matchMeta = 2
+description = "A solid block of bronze."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Cinnabar"
+matchMeta = 15
+description = "Stone containing cinnabar."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Citrine"
+matchMeta = 7
+description = "Stone containing citrine."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Citrine Block"
+matchMeta = 8
+description = "A solid block of citrine."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Citrine/Bronze Block"
+matchMeta = 15
+description = "A solid block of citrine/bronze."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Copper"
+matchMeta = 4
+description = "Copper embedded in rock."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Emerald"
+matchMeta = 6
+description = "Stone containing emerald."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Emerald Block"
+matchMeta = 11
+description = "A solid block of emerald."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Emerald/Sapphire Block"
+matchMeta = 12
+description = "A solid block of emerald/sapphire."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Graphite"
+matchMeta = 13
+description = "Stone containing graphite."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Jade"
+matchMeta = 12
+description = "Stone containing jade."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Nano-Diamond"
+matchMeta = 0
+description = "Stone containing nano-diamond."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Nano-diamond Block"
+matchMeta = 10
+description = "A solid block of nano-diamond."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Nether Gold"
+matchMeta = 0
+description = "Gold embedded in Netherrack."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Nether-emerald"
+matchMeta = 9
+description = "An emerald embedded in Netherrack."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Netherite"
+matchMeta = 1
+description = "An ore from the depths of the Nether."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Onyx"
+matchMeta = 11
+description = "Stone containing onyx."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Onyx Block"
+matchMeta = 7
+description = "A solid block of onyx."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Ruby"
+matchMeta = 5
+description = "Stone containing ruby."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Ruby Block"
+matchMeta = 6
+description = "A solid block of ruby."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Sapphire"
+matchMeta = 14
+description = "Stone containing sapphire."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Sapphire Block"
+matchMeta = 4
+description = "A solid block of sapphire."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Scarlet-emerald"
+matchMeta = 8
+description = "A scarlet gemstone embedded in rock."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Scarlet-emerald Block"
+matchMeta = 5
+description = "A solid block of scarlet-emerald."
+
+[[items]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "*"
+matchName = "Scarlet-emerald/Ruby Block"
+matchMeta = 14
+description = "A solid block of scarlet-emerald/ruby."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Tin"
+matchMeta = 3
+description = "Tin embedded in rock."
+
+[[items]]
+# Source: mod_MoreOres bank1 AddName metadata and RegisterBlock
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Uranium"
+matchMeta = 1
+description = "Uranium embedded in rock."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1186
+legacyName = "*"
+matchName = "Amethyst Block"
+description = "A solid block of amethyst."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1196
+legacyName = "*"
+matchName = "Amethyst/Onyx Block"
+description = "A solid block of amethyst/onyx."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1192
+legacyName = "*"
+matchName = "Aquamarine Block"
+description = "A solid block of aquamarine."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1185
+legacyName = "*"
+matchName = "Bronze Block"
+description = "A solid block of bronze."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1191
+legacyName = "*"
+matchName = "Citrine Block"
+description = "A solid block of citrine."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1198
+legacyName = "*"
+matchName = "Citrine/Bronze Block"
+description = "A solid block of citrine/bronze."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1171
+legacyName = "*"
+matchName = "Copper"
+description = "Copper embedded in rock."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1194
+legacyName = "*"
+matchName = "Emerald Block"
+description = "A solid block of emerald."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1195
+legacyName = "*"
+matchName = "Emerald/Sapphire Block"
+description = "A solid block of emerald/sapphire."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1096
+legacyName = "*"
+matchName = "Lava Stone"
+description = "A rock infused with the heat of lava."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1193
+legacyName = "*"
+matchName = "Nano-diamond Block"
+description = "A solid block of nano-diamond."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1183
+legacyName = "*"
+matchName = "Nether Gold"
+description = "Gold embedded in Netherrack."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1176
+legacyName = "*"
+matchName = "Nether-emerald"
+description = "An emerald embedded in Netherrack."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1184
+legacyName = "*"
+matchName = "Netherite"
+description = "An ore from the depths of the Nether."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1190
+legacyName = "*"
+matchName = "Onyx Block"
+description = "A solid block of onyx."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1189
+legacyName = "*"
+matchName = "Ruby Block"
+description = "A solid block of ruby."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1187
+legacyName = "*"
+matchName = "Sapphire Block"
+description = "A solid block of sapphire."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1175
+legacyName = "*"
+matchName = "Scarlet-emerald"
+description = "A scarlet gemstone embedded in rock."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1188
+legacyName = "*"
+matchName = "Scarlet-emerald Block"
+description = "A solid block of scarlet-emerald."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1197
+legacyName = "*"
+matchName = "Scarlet-emerald/Ruby Block"
+description = "A solid block of scarlet-emerald/ruby."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1095
+legacyName = "*"
+matchName = "Silver"
+description = "Silver flecks embedded in stone."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1170
+legacyName = "*"
+matchName = "Tin"
+description = "Tin embedded in rock."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1097
+legacyName = "*"
+matchName = "Titanium"
+description = "A metallic ore used to produce titanium."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1099
+legacyName = "*"
+matchName = "Unstable Uranium"
+description = "A radioactive material in its raw form."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1168
+legacyName = "*"
+matchName = "Uranium"
+description = "Uranium embedded in rock."
+
+[[blocks]]
+# Source: 971:mod_MoreOres.java:1098
+legacyName = "*"
+matchName = "Volatile Matter"
+description = "A strange and unstable substance embedded in stone."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1109, 971:mod_MoreOres.java:1169
+legacyName = "*"
+matchName = "Amethyst"
+description = "A purple gemstone used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1131
+legacyName = "*"
+matchName = "Amethyst Crown"
+description = "A amethyst crown."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1101, 971:mod_MoreOres.java:1177
+legacyName = "*"
+matchName = "Aquamarine"
+description = "A pale blue gemstone used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1136
+legacyName = "*"
+matchName = "Aquamarine Crown"
+description = "A aquamarine crown."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1116
+legacyName = "*"
+matchName = "Bronze Axe"
+description = "Chop down trees with this bronze tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1124
+legacyName = "*"
+matchName = "Bronze Bar"
+description = "A bar of bronze used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1085
+legacyName = "*"
+matchName = "Bronze Boots"
+description = "A pair of bronze boots."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1083
+legacyName = "*"
+matchName = "Bronze Chestplate"
+description = "A bronze chestplate."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1082
+legacyName = "*"
+matchName = "Bronze Helm"
+description = "A bronze helmet."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1160
+legacyName = "*"
+matchName = "Bronze Lava-Pickaxe"
+description = "Mine stone with this bronze tool. Useful around lava."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1107
+legacyName = "*"
+matchName = "Bronze Pickaxe"
+description = "Pick at stone with this bronze tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1084
+legacyName = "*"
+matchName = "Bronze Platelegs"
+description = "A pair of bronze leggings."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1100
+legacyName = "*"
+matchName = "Bronze Shovel"
+description = "Dig up dirt with this bronze tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1102
+legacyName = "*"
+matchName = "Bronze Sword"
+description = "Slay pesky monsters with this bronze tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1151, 971:mod_MoreOres.java:1182
+legacyName = "*"
+matchName = "Cinnabar"
+description = "A reddish mineral used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1118, 971:mod_MoreOres.java:1174
+legacyName = "*"
+matchName = "Citrine"
+description = "A golden gemstone used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1114
+legacyName = "*"
+matchName = "Citrine Crown"
+description = "A citrine crown."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1126
+legacyName = "*"
+matchName = "Copper Axe"
+description = "Chop down trees with this copper tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1081
+legacyName = "*"
+matchName = "Copper Boots"
+description = "A pair of copper boots."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1079
+legacyName = "*"
+matchName = "Copper Chestplate"
+description = "A copper chestplate."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1078
+legacyName = "*"
+matchName = "Copper Helm"
+description = "A copper helmet."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1158
+legacyName = "*"
+matchName = "Copper Lava-Pickaxe"
+description = "Mine stone with this copper tool. Useful around lava."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1141
+legacyName = "*"
+matchName = "Copper Nugget"
+description = "A little piece of copper used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1108
+legacyName = "*"
+matchName = "Copper Pickaxe"
+description = "Pick at stone with this copper tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1080
+legacyName = "*"
+matchName = "Copper Platelegs"
+description = "A pair of copper leggings."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1130
+legacyName = "*"
+matchName = "Copper Shovel"
+description = "Dig up dirt with this copper tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1105
+legacyName = "*"
+matchName = "Copper Sword"
+description = "Slay pesky monsters with this copper tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1103
+legacyName = "*"
+matchName = "Crown Base"
+description = "A setting for making gemstone crowns."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1134
+legacyName = "*"
+matchName = "Diamond Crown"
+description = "A diamond crown."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1157
+legacyName = "*"
+matchName = "Diamond Lava-Pickaxe"
+description = "Mine stone with this diamond tool. Useful around lava."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1072, 971:mod_MoreOres.java:1106
+legacyName = "*"
+matchName = "Emerald"
+description = "A green gemstone used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1165
+legacyName = "*"
+matchName = "Emerald Axe"
+description = "Chop down trees with this emerald tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1140
+legacyName = "*"
+matchName = "Emerald Crown"
+description = "A emerald crown."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1163
+legacyName = "*"
+matchName = "Emerald Pickaxe"
+description = "Pick at stone with this emerald tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1164
+legacyName = "*"
+matchName = "Emerald Shovel"
+description = "Dig up dirt with this emerald tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1162
+legacyName = "*"
+matchName = "Emerald Sword"
+description = "Slay pesky monsters with this emerald tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1156
+legacyName = "*"
+matchName = "Golden Lava-Pickaxe"
+description = "Mine stone with this golden tool. Useful around lava."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1121, 971:mod_MoreOres.java:1180
+legacyName = "*"
+matchName = "Graphite"
+description = "A dark carbon material used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1155
+legacyName = "*"
+matchName = "Iron Lava-Pickaxe"
+description = "Mine stone with this iron tool. Useful around lava."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1073
+legacyName = "*"
+matchName = "Iron Pole"
+description = "A thin pole made from iron."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1152, 971:mod_MoreOres.java:1179
+legacyName = "*"
+matchName = "Jade"
+description = "A smooth green gemstone."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1123, 971:mod_MoreOres.java:1167
+legacyName = "*"
+matchName = "Nano-diamond"
+description = "A crafted diamond material used in high-tier equipment."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1104
+legacyName = "*"
+matchName = "Nano-diamond Axe"
+description = "Chop down trees with this nano-diamond tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1089
+legacyName = "*"
+matchName = "Nano-diamond Boots"
+description = "A pair of nano-diamond boots."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1087
+legacyName = "*"
+matchName = "Nano-diamond Chestplate"
+description = "A nano-diamond chestplate."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1135
+legacyName = "*"
+matchName = "Nano-diamond Crown"
+description = "A nano-diamond crown."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1086
+legacyName = "*"
+matchName = "Nano-diamond Helm"
+description = "A nano-diamond helmet."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1161
+legacyName = "*"
+matchName = "Nano-Diamond Lava-Pickaxe"
+description = "Mine stone with this nano-diamond tool. Useful around lava."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1110
+legacyName = "*"
+matchName = "Nano-diamond Pickaxe"
+description = "Pick at stone with this nano-diamond tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1088
+legacyName = "*"
+matchName = "Nano-diamond Platelegs"
+description = "A pair of nano-diamond leggings."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1129
+legacyName = "*"
+matchName = "Nano-diamond Shovel"
+description = "Dig up dirt with this nano-diamond tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1111
+legacyName = "*"
+matchName = "Nano-diamond Sword"
+description = "Slay pesky monsters with this nano-diamond tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1139
+legacyName = "*"
+matchName = "Nether Emerald"
+description = "A mysterious green gem from the Nether."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1117
+legacyName = "*"
+matchName = "Nether-emerald Crown"
+description = "A nether-emerald crown."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1122
+legacyName = "*"
+matchName = "Nether-gold Bar"
+description = "A bar of nether-gold used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1127
+legacyName = "*"
+matchName = "Netherite Bar"
+description = "A bar of netherite used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1094, 971:mod_MoreOres.java:1178
+legacyName = "*"
+matchName = "Onyx"
+description = "A dark gemstone used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1144
+legacyName = "*"
+matchName = "Onyx Crown"
+description = "A onyx crown."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1132
+legacyName = "*"
+matchName = "Refined Uranium"
+description = "Uranium after processing."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1143, 971:mod_MoreOres.java:1172
+legacyName = "*"
+matchName = "Ruby"
+description = "A brilliant red gemstone."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1112
+legacyName = "*"
+matchName = "Ruby Crown"
+description = "A ruby crown."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1148
+legacyName = "*"
+matchName = "Ruby-bronze Sword"
+description = "Slay pesky monsters with this ruby-bronze tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1146
+legacyName = "*"
+matchName = "Ruby-copper Sword"
+description = "Slay pesky monsters with this ruby-copper tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1166
+legacyName = "*"
+matchName = "Ruby-emerald Sword"
+description = "Slay pesky monsters with this ruby-emerald tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1145
+legacyName = "*"
+matchName = "Ruby-nano Sword"
+description = "Slay pesky monsters with this ruby-nano tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1147
+legacyName = "*"
+matchName = "Ruby-tin Sword"
+description = "Slay pesky monsters with this ruby-tin tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1150, 971:mod_MoreOres.java:1181
+legacyName = "*"
+matchName = "Sapphire"
+description = "A shiny blue gemstone."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1142
+legacyName = "*"
+matchName = "Scarlet Emerald"
+description = "A red-hued emerald."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1128
+legacyName = "*"
+matchName = "Scarlet-emerald Crown"
+description = "A scarlet-emerald crown."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1115
+legacyName = "*"
+matchName = "Silver Bar"
+description = "A bar of silver used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1154
+legacyName = "*"
+matchName = "Stone Lava-Pickaxe"
+description = "Mine stone with this stone tool. Useful around lava."
+
+[[items]]
+# Source: display spelling alias
+legacyName = "*"
+matchName = "Tin Axe"
+description = "Pick at stone with this tin tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1077
+legacyName = "*"
+matchName = "Tin Boots"
+description = "A pair of tin boots."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1075
+legacyName = "*"
+matchName = "Tin Chestplate"
+description = "A tin chestplate."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1074
+legacyName = "*"
+matchName = "Tin Helm"
+description = "A tin helmet."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1159
+legacyName = "*"
+matchName = "Tin Lava-Pickaxe"
+description = "Mine stone with this tin tool. Useful around lava."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1138
+legacyName = "*"
+matchName = "Tin Nugget"
+description = "A little piece of tin used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1113, 971:mod_MoreOres.java:1137
+legacyName = "*"
+matchName = "Tin Pickaxe"
+description = "Pick at stone with this tin tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1076
+legacyName = "*"
+matchName = "Tin Platelegs"
+description = "A pair of tin leggings."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1125
+legacyName = "*"
+matchName = "Tin Shovel"
+description = "Dig up dirt with this tin tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1119
+legacyName = "*"
+matchName = "Tin Sword"
+description = "Slay pesky monsters with this tin tool."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1149
+legacyName = "*"
+matchName = "Titanium Bar"
+description = "A bar of titanium used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1093
+legacyName = "*"
+matchName = "Titanium Boots"
+description = "A pair of titanium boots."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1091
+legacyName = "*"
+matchName = "Titanium Chestplate"
+description = "A titanium chestplate."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1090
+legacyName = "*"
+matchName = "Titanium Helm"
+description = "A titanium helmet."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1092
+legacyName = "*"
+matchName = "Titanium Platelegs"
+description = "A pair of titanium leggings."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1120
+legacyName = "*"
+matchName = "Unfinished Bronze"
+description = "A mixture of metals ready to be processed into bronze."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1133
+legacyName = "*"
+matchName = "Uranium Nugget"
+description = "A little piece of uranium used for crafting."
+
+[[items]]
+# Source: 971:mod_MoreOres.java:1153
+legacyName = "*"
+matchName = "Wooden Lava-Pickaxe"
+description = "Mine stone with this wooden tool. Useful around lava."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 0
+description = "Gold embedded in Netherrack."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 1
+description = "An ore from the depths of the Nether."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 2
+description = "A solid block of bronze."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 3
+description = "A solid block of amethyst."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 4
+description = "A solid block of sapphire."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 5
+description = "A solid block of scarlet-emerald."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 6
+description = "A solid block of ruby."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 7
+description = "A solid block of onyx."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 8
+description = "A solid block of citrine."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 9
+description = "A solid block of aquamarine."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 10
+description = "A solid block of nano-diamond."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 11
+description = "A solid block of emerald."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 12
+description = "A solid block of emerald/sapphire."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 13
+description = "A solid block of amethyst/onyx."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 14
+description = "A solid block of scarlet-emerald/ruby."
+
+[[blocks]]
+# Source: mod_MoreOres bank2 AddName metadata and BlockNewOres2
+legacyName = "BlockNewOres2"
+matchMeta = 15
+description = "A solid block of citrine/bronze."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 0
+description = "Stone containing nano-diamond."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 1
+description = "Uranium embedded in rock."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 2
+description = "Stone containing amethyst."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 3
+description = "Tin embedded in rock."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 4
+description = "Copper embedded in rock."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 5
+description = "Stone containing ruby."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 6
+description = "Stone containing emerald."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 7
+description = "Stone containing citrine."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 8
+description = "A scarlet gemstone embedded in rock."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 9
+description = "An emerald embedded in Netherrack."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 10
+description = "Stone containing aquamarine."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 11
+description = "Stone containing onyx."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 12
+description = "Stone containing jade."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 13
+description = "Stone containing graphite."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 14
+description = "Stone containing sapphire."
+
+[[blocks]]
+# Source: mod_MoreOres bank1 AddName metadata and BlockNewOres
+legacyName = "BlockNewOres"
+matchMeta = 15
+description = "Stone containing cinnabar."
+
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 0
+description = "Stone containing nano-diamond."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 1
+description = "Uranium embedded in rock."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 2
+description = "Stone containing amethyst."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 3
+description = "Tin embedded in rock."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 4
+description = "Copper embedded in rock."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 5
+description = "Stone containing ruby."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 6
+description = "Stone containing emerald."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 7
+description = "Stone containing citrine."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 8
+description = "A scarlet gemstone embedded in rock."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 9
+description = "An emerald embedded in Netherrack."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 10
+description = "Stone containing aquamarine."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 11
+description = "Stone containing onyx."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 12
+description = "Stone containing jade."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 13
+description = "Stone containing graphite."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 14
+description = "Stone containing sapphire."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibno.class, metadata mirrors BlockNewOres
+legacyName = "ibno"
+matchMeta = 15
+description = "Stone containing cinnabar."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 0
+description = "Gold embedded in Netherrack."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 1
+description = "An ore from the depths of the Nether."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 2
+description = "A solid block of bronze."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 3
+description = "A solid block of amethyst."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 4
+description = "A solid block of sapphire."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 5
+description = "A solid block of scarlet-emerald."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 6
+description = "A solid block of ruby."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 7
+description = "A solid block of onyx."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 8
+description = "A solid block of citrine."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 9
+description = "A solid block of aquamarine."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 10
+description = "A solid block of nano-diamond."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 11
+description = "A solid block of emerald."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 12
+description = "A solid block of emerald/sapphire."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 13
+description = "A solid block of amethyst/onyx."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 14
+description = "A solid block of scarlet-emerald/ruby."
+
+[[items]]
+# Source: original More Ores v0.6.6 ibnr.class, metadata mirrors BlockNewOres2
+legacyName = "ibnr"
+matchMeta = 15
+description = "A solid block of citrine/bronze."
+
+## BUILTIN ARMOR FINAL PIECE PROFILES
+# Values are direct percentages for each BTA damage type, not material multipliers.
+# Exact original identifier preserves wear, charge, durability and special callbacks.
+
+[[items]]
+# ; original durability 66; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Tin Helm"
+armor = { combat = 3.75, blast = 4.5, fire = 4.5, fall = 8.25 }
+
+[[items]]
+# ; original durability 96; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Tin Chestplate"
+armor = { combat = 10.0, blast = 12.0, fire = 12.0, fall = 22.0 }
+
+[[items]]
+# ; original durability 90; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Tin Platelegs"
+armor = { combat = 7.5, blast = 9.0, fire = 9.0, fall = 16.5 }
+
+[[items]]
+# ; original durability 78; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Tin Boots"
+armor = { combat = 3.75, blast = 4.5, fire = 4.5, fall = 8.25 }
+
+[[items]]
+# ; original durability 66; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Copper Helm"
+armor = { combat = 5.25, blast = 3.75, fire = 2.25, fall = 8.25 }
+
+[[items]]
+# ; original durability 96; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Copper Chestplate"
+armor = { combat = 14.0, blast = 10.0, fire = 6.0, fall = 22.0 }
+
+[[items]]
+# ; original durability 90; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Copper Platelegs"
+armor = { combat = 10.5, blast = 7.5, fire = 4.5, fall = 16.5 }
+
+[[items]]
+# ; original durability 78; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Copper Boots"
+armor = { combat = 5.25, blast = 3.75, fire = 2.25, fall = 8.25 }
+
+[[items]]
+# ; original durability 132; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Bronze Helm"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+# ; original durability 192; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Bronze Chestplate"
+armor = { combat = 18.0, blast = 18.0, fire = 18.0, fall = 18.0 }
+
+[[items]]
+# ; original durability 180; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Bronze Platelegs"
+armor = { combat = 13.5, blast = 13.5, fire = 13.5, fall = 13.5 }
+
+[[items]]
+# ; original durability 156; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Bronze Boots"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+# Titanium Helm; original durability 264; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "tita Helm"
+armor = { combat = 9.0, blast = 11.25, fire = 6.75, fall = 9.0 }
+
+[[items]]
+# Titanium Chestplate; original durability 384; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "tita Chestplate"
+armor = { combat = 24.0, blast = 30.0, fire = 18.0, fall = 24.0 }
+
+[[items]]
+# Titanium Platelegs; original durability 360; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "tita Platelegs"
+armor = { combat = 18.0, blast = 22.5, fire = 13.5, fall = 18.0 }
+
+[[items]]
+# Titanium Boots; original durability 312; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "tita Boots"
+armor = { combat = 9.0, blast = 11.25, fire = 6.75, fall = 9.0 }
+
+[[items]]
+# ; original durability 528; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Nano-diamond Helm"
+armor = { combat = 11.25, blast = 9.75, fire = 15.75, fall = 6.75 }
+
+[[items]]
+# ; original durability 768; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Nano-diamond Chestplate"
+armor = { combat = 30.0, blast = 26.0, fire = 42.0, fall = 18.0 }
+
+[[items]]
+# ; original durability 720; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Nano-diamond Platelegs"
+armor = { combat = 22.5, blast = 19.5, fire = 31.5, fall = 13.5 }
+
+[[items]]
+# ; original durability 624; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Nano-diamond Boots"
+armor = { combat = 11.25, blast = 9.75, fire = 15.75, fall = 6.75 }
+
+[[items]]
+# ; original durability 264; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Onyx Crown"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+# ; original durability 264; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ruby Crown"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+# ; original durability 264; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Citrine Crown"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+# ; original durability 264; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Diamond Crown"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+# ; original durability 264; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Nano-Diamond Crown"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+# ; original durability 264; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Aquamarine Crown"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+# ; original durability 264; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Emerald Crown"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+# Nether-emerald Crown; original durability 264; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Netheremerald Crown"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+# Scarlet-Emerald Crown; original durability 264; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Scarlet-Emerald Crown"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+# ; original durability 264; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Amethyst Crown"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }

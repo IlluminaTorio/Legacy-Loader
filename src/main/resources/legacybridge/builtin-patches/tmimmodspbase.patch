@@ -1,0 +1,5 @@
+# Original TmimMod SP Base library, no independent items or blocks.
+[meta]
+id = "tmimmodspbase"
+name = "TmimMod SP Base"
+description = "Shared base library for Tmim mods. Provides configuration and original textures used by dependent mods."

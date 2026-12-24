@@ -1,0 +1,10 @@
+[meta]
+id = "stainedglass"
+
+[[blocks]]
+legacyName = "BlockStainedGlass"
+description = "Colored glass used for decoration."
+
+[[items]]
+legacyName = "ItemStainedGlass"
+description = "Colored glass used for decoration."

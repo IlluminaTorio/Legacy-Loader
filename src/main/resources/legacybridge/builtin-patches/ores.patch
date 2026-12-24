@@ -1,0 +1,514 @@
+# Source-audited original Ores 1.0 descriptions.
+[meta]
+id = "ores"
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Tin Ingot"
+description = "Smelted from tin ore and used for crafting."
+
+[[items]]
+legacyName = "ItemOresPickaxe"
+matchName = "Tin Pickaxe"
+description = "A pickaxe crafted from tin."
+
+[[items]]
+legacyName = "ItemOresSpade"
+matchName = "Tin Shovel"
+description = "A shovel crafted from tin."
+
+[[items]]
+legacyName = "ItemOresAxe"
+matchName = "Tin Axe"
+description = "A axe crafted from tin."
+
+[[items]]
+legacyName = "ItemOresHoe"
+matchName = "Tin Hoe"
+description = "A hoe crafted from tin."
+
+[[items]]
+legacyName = "ItemOresSword"
+matchName = "Tin Sword"
+description = "A sword crafted from tin."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Copper Ingot"
+description = "Smelted from copper ore and used for crafting."
+
+[[items]]
+legacyName = "ItemOresPickaxe"
+matchName = "Copper Pickaxe"
+description = "A pickaxe crafted from copper."
+
+[[items]]
+legacyName = "ItemOresSpade"
+matchName = "Copper Shovel"
+description = "A shovel crafted from copper."
+
+[[items]]
+legacyName = "ItemOresAxe"
+matchName = "Copper Axe"
+description = "A axe crafted from copper."
+
+[[items]]
+legacyName = "ItemOresHoe"
+matchName = "Copper Hoe"
+description = "A hoe crafted from copper."
+
+[[items]]
+legacyName = "ItemOresSword"
+matchName = "Copper Sword"
+description = "A sword crafted from copper."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Bronze Ingot"
+description = "An alloy of copper, tin, and silicon."
+
+[[items]]
+legacyName = "ItemOresPickaxe"
+matchName = "Bronze Pickaxe"
+description = "A pickaxe crafted from bronze."
+
+[[items]]
+legacyName = "ItemOresSpade"
+matchName = "Bronze Shovel"
+description = "A shovel crafted from bronze."
+
+[[items]]
+legacyName = "ItemOresAxe"
+matchName = "Bronze Axe"
+description = "A axe crafted from bronze."
+
+[[items]]
+legacyName = "ItemOresHoe"
+matchName = "Bronze Hoe"
+description = "A hoe crafted from bronze."
+
+[[items]]
+legacyName = "ItemOresSword"
+matchName = "Bronze Sword"
+description = "A sword crafted from bronze."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Aquamarin"
+description = "A gemstone used to craft a super gem."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Ruby"
+description = "A gemstone used to craft a super gem."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Sapphire"
+description = "A gemstone used to craft a super gem."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Peridot"
+description = "A gemstone used to craft a super gem."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Silicon"
+description = "A mineral used in the production of bronze."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "SuperGem"
+description = "A gemstone crafted from four different gems."
+
+[[items]]
+legacyName = "ItemOresPickaxe"
+matchName = "Super Pickaxe"
+description = "A pickaxe crafted from super gems."
+
+[[items]]
+legacyName = "ItemOresSpade"
+matchName = "Super Shovel"
+description = "A shovel crafted from super gems."
+
+[[items]]
+legacyName = "ItemOresAxe"
+matchName = "Super Axe"
+description = "A axe crafted from super gems."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemReed"
+matchName = "Cocaine Reed"
+description = "Can be planted to grow the corresponding reeds."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "Cocaine"
+description = "Reduces health when consumed."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "Xanax"
+description = "Reduces health when consumed."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "Xanax Bar"
+description = "Reduces health when consumed."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "WhiteGold Ingot"
+description = "Smelted from whitegold ore and used for crafting."
+
+[[items]]
+legacyName = "ItemOresPickaxe"
+matchName = "WhiteGold Pickaxe"
+description = "A pickaxe crafted from whitegold."
+
+[[items]]
+legacyName = "ItemOresSpade"
+matchName = "WhiteGold Shovel"
+description = "A shovel crafted from whitegold."
+
+[[items]]
+legacyName = "ItemOresAxe"
+matchName = "WhiteGold Axe"
+description = "A axe crafted from whitegold."
+
+[[items]]
+legacyName = "ItemOresHoe"
+matchName = "WhiteGold Hoe"
+description = "A hoe crafted from whitegold."
+
+[[items]]
+legacyName = "ItemOresSword"
+matchName = "WhiteGold Sword"
+description = "A sword crafted from whitegold."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "WhiteGold Helmet"
+description = "A helmet crafted from whitegold."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "WhiteGold Helmet"
+armor = { combat = 12, blast = 12, fire = 12, fall = 12 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "WhiteGold Chestplate"
+description = "A chestplate crafted from whitegold."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "WhiteGold Chestplate"
+armor = { combat = 32, blast = 32, fire = 32, fall = 32 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "WhiteGold Leggings"
+description = "Leggings crafted from whitegold."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "WhiteGold Leggings"
+armor = { combat = 24, blast = 24, fire = 24, fall = 24 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "WhiteGold Boots"
+description = "Boots crafted from whitegold."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "WhiteGold Boots"
+armor = { combat = 12, blast = 12, fire = 12, fall = 12 }
+
+[[items]]
+legacyName = "ItemOresPickaxe"
+matchName = "Flint Pickaxe"
+description = "A pickaxe crafted from flint."
+
+[[items]]
+legacyName = "ItemOresSword"
+matchName = "swordWood"
+description = "A wooden sword."
+
+[[items]]
+legacyName = "ItemOresSpade"
+matchName = "shovelWood"
+description = "A wooden shovel."
+
+[[items]]
+legacyName = "ItemOresPickaxe"
+matchName = "pickaxeWood"
+description = "A wooden pickaxe."
+
+[[items]]
+legacyName = "ItemOresAxe"
+matchName = "hatchetWood"
+description = "A wooden axe."
+
+[[items]]
+legacyName = "ItemOresHoe"
+matchName = "hoeWood"
+description = "A wooden hoe."
+
+[[items]]
+legacyName = "ItemOresSword"
+matchName = "swordStone"
+description = "A sword crafted from stone."
+
+[[items]]
+legacyName = "ItemOresSpade"
+matchName = "shovelStone"
+description = "A shovel crafted from stone."
+
+[[items]]
+legacyName = "ItemOresPickaxe"
+matchName = "pickaxeStone"
+description = "A pickaxe crafted from stone."
+
+[[items]]
+legacyName = "ItemOresAxe"
+matchName = "hatchetStone"
+description = "A axe crafted from stone."
+
+[[items]]
+legacyName = "ItemOresHoe"
+matchName = "hoeStone"
+description = "A hoe crafted from stone."
+
+[[items]]
+legacyName = "ItemOresSpade"
+matchName = "shovelIron"
+description = "A shovel crafted from iron."
+
+[[items]]
+legacyName = "ItemOresPickaxe"
+matchName = "pickaxeIron"
+description = "A pickaxe crafted from iron."
+
+[[items]]
+legacyName = "ItemOresAxe"
+matchName = "hatchetIron"
+description = "A axe crafted from iron."
+
+[[items]]
+legacyName = "ItemOresSword"
+matchName = "swordIron"
+description = "A sword crafted from iron."
+
+[[items]]
+legacyName = "ItemOresHoe"
+matchName = "hoeIron"
+description = "A hoe crafted from iron."
+
+[[items]]
+legacyName = "ItemOresSword"
+matchName = "swordGold"
+description = "A sword crafted from gold."
+
+[[items]]
+legacyName = "ItemOresSpade"
+matchName = "shovelGold"
+description = "A shovel crafted from gold."
+
+[[items]]
+legacyName = "ItemOresPickaxe"
+matchName = "pickaxeGold"
+description = "A pickaxe crafted from gold."
+
+[[items]]
+legacyName = "ItemOresAxe"
+matchName = "hatchetGold"
+description = "A axe crafted from gold."
+
+[[items]]
+legacyName = "ItemOresHoe"
+matchName = "hoeGold"
+description = "A hoe crafted from gold."
+
+[[items]]
+legacyName = "ItemOresSword"
+matchName = "swordDiamond"
+description = "A sword crafted from diamond."
+
+[[items]]
+legacyName = "ItemOresSpade"
+matchName = "shovelDiamond"
+description = "A shovel crafted from diamond."
+
+[[items]]
+legacyName = "ItemOresPickaxe"
+matchName = "pickaxeDiamond"
+description = "A pickaxe crafted from diamond."
+
+[[items]]
+legacyName = "ItemOresAxe"
+matchName = "hatchetDiamond"
+description = "A axe crafted from diamond."
+
+[[items]]
+legacyName = "ItemOresHoe"
+matchName = "hoeDiamond"
+description = "A hoe crafted from diamond."
+
+[[blocks]]
+legacyName = "tin_ore_101"
+matchName = "Tin Ore"
+description = "An ore containing tin."
+
+[[blocks]]
+legacyName = "tin_block_102"
+matchName = "Tin Block"
+description = "A decorative block made from tin."
+
+[[blocks]]
+legacyName = "tin_ore_104"
+matchName = "Copper Ore"
+description = "An ore containing copper."
+
+[[blocks]]
+legacyName = "copper_block_105"
+matchName = "Copper Block"
+description = "A decorative block made from copper."
+
+[[blocks]]
+legacyName = "bronze_block_106"
+matchName = "Bronze Block"
+description = "A decorative block made from bronze."
+
+[[blocks]]
+legacyName = "aquamarin_ore_109"
+matchName = "Aquamarin Ore"
+description = "An ore containing aquamarin."
+
+[[blocks]]
+legacyName = "aquamarin_block_110"
+matchName = "Aquamarin Block"
+description = "A decorative block made from aquamarin."
+
+[[blocks]]
+legacyName = "ruby_ore_111"
+matchName = "Ruby Ore"
+description = "An ore containing ruby."
+
+[[blocks]]
+legacyName = "ruby_block_112"
+matchName = "Ruby Block"
+description = "A decorative block made from ruby."
+
+[[blocks]]
+legacyName = "sapphire_ore_113"
+matchName = "Sapphire Ore"
+description = "An ore containing sapphire."
+
+[[blocks]]
+legacyName = "sapphire_block_114"
+matchName = "Sapphire Block"
+description = "A decorative block made from sapphire."
+
+[[blocks]]
+legacyName = "peridot_ore_115"
+matchName = "PeridotOre"
+description = "An ore containing peridot."
+
+[[blocks]]
+legacyName = "peridot_block_116"
+matchName = "Peridot Block"
+description = "A decorative block made from peridot."
+
+[[blocks]]
+legacyName = "silicon_ore_117"
+matchName = "Silicon Ore"
+description = "An ore containing silicon."
+
+[[blocks]]
+legacyName = "silicon_block_118"
+matchName = "Silicon Block"
+description = "A decorative block made from silicon."
+
+[[blocks]]
+legacyName = "nether_silicon_ore_123"
+matchName = "Silicon Ore"
+description = "Found in the Nether. Can be mined for its resources."
+
+[[blocks]]
+legacyName = "super_gem_block_121"
+matchName = "SuperGem Block"
+description = "A decorative block made from supergem."
+
+[[blocks]]
+legacyName = "cocaine_reeds_122"
+matchName = "Cocaine Reeds"
+description = "A reed crop that grows taller over time."
+
+[[blocks]]
+legacyName = "nether_coal_ore_124"
+matchName = "Coal Ore"
+description = "Found in the Nether. Can be mined for its resources."
+
+[[blocks]]
+legacyName = "nether_iron_ore_125"
+matchName = "Iron Ore"
+description = "Found in the Nether. Can be mined for its resources."
+
+[[blocks]]
+legacyName = "nether_gold_ore_126"
+matchName = "Gold Ore"
+description = "Found in the Nether. Can be mined for its resources."
+
+[[blocks]]
+legacyName = "nether_diamond_ore_127"
+matchName = "Diamond Ore"
+description = "Found in the Nether. Can be mined for its resources."
+
+[[blocks]]
+legacyName = "nether_lapis_ore_128"
+matchName = "Lapis Lazuli"
+description = "Found in the Nether. Can be mined for its resources."
+
+[[blocks]]
+legacyName = "nether_redstone_129"
+matchName = "Redstone Ore"
+description = "Found in the Nether. Glows when disturbed."
+
+[[blocks]]
+legacyName = "nether_redstone_130"
+matchName = "Redstone Ore"
+description = "Found in the Nether. Glows when disturbed."
+
+[[blocks]]
+legacyName = "white_gold_ore_131"
+matchName = "WhiteGold Ore"
+description = "An ore containing whitegold."
+
+[[blocks]]
+legacyName = "white_gold_block_132"
+matchName = "WhiteGold Block"
+description = "A decorative block made from whitegold."
+
+[[blocks]]
+legacyName = "bronze_furnace_107"
+matchName = "Bronze Furnace"
+description = "A bronze furnace used for smelting."
+
+[[blocks]]
+legacyName = "bronze_furnace_on_108"
+matchName = "Bronze Furnace On"
+description = "An active bronze furnace used for smelting."
+
+[[blocks]]
+legacyName = "wooden_furnace_119"
+matchName = "Wooden Furnace"
+description = "A wooden furnace used for smelting."
+
+[[blocks]]
+legacyName = "wooden_furnace_on_120"
+matchName = "Wooden Furnace On"
+description = "An active wooden furnace used for smelting."
+

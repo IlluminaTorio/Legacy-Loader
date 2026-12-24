@@ -1,0 +1,13 @@
+# Original Glass & Ice Shards, two independent source items.
+[meta]
+id = "shards"
+
+[[items]]
+legacyName = "*"
+matchName = "Glass Shard"
+description = "A piece of broken glass. Four can be crafted into glass."
+
+[[items]]
+legacyName = "*"
+matchName = "Ice Shard"
+description = "A piece of broken ice. Nine can be crafted into ice."

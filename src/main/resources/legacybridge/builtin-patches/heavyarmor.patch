@@ -1,0 +1,4 @@
+# Original Heavy Armor modifies swimming with original vanilla armor.
+# No source items, blocks, recipes or new armor profiles.
+[meta]
+id = "heavyarmor"

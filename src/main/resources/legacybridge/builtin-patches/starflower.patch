@@ -1,0 +1,13 @@
+# Original Star Flowers uses the source vanilla Flower class, exact registered name.
+[meta]
+id = "starflower"
+
+[[blocks]]
+legacyName = "net.minecraft.src.BlockFlower"
+matchName = "Star Flower"
+description = "A star-shaped flower that emits light."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Star Flower"
+description = "A star-shaped flower that emits light."

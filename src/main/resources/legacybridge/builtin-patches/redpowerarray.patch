@@ -1,0 +1,68 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "redpowerarray"
+
+[[blocks]]
+# Source: 657:RedPowerArray.java:42
+legacyName = "*"
+matchName = "Invert Cell"
+description = "Lets signals cross and inverts the upper signal."
+
+[[blocks]]
+# Source: native redpowerarray
+legacyName = "*"
+matchName = "Logic"
+description = "A small cell that carries redstone signals."
+
+[[blocks]]
+# Source: 657:RedPowerArray.java:43
+legacyName = "*"
+matchName = "Non-Invert Cell"
+description = "Lets signals cross and repeats the upper signal."
+
+[[blocks]]
+# Source: 657:RedPowerArray.java:44
+legacyName = "*"
+matchName = "Null Cell"
+description = "Lets two redstone signals cross without interfering."
+
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.array.ItemArray"
+matchMeta = 0
+description = "Lets two redstone signals cross without interfering."
+
+[[blocks]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.BlockLogic"
+matchName = "Null Cell"
+matchMeta = 0
+description = "Lets two redstone signals cross without interfering."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.array.ItemArray"
+matchMeta = 1
+description = "Lets signals cross and inverts the upper signal."
+
+[[blocks]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.BlockLogic"
+matchName = "Invert Cell"
+matchMeta = 1
+description = "Lets signals cross and inverts the upper signal."
+
+[[items]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.array.ItemArray"
+matchMeta = 2
+description = "Lets signals cross and repeats the upper signal."
+
+[[blocks]]
+# Source: original source class and native registered metadata
+legacyName = "eloraam.intred.BlockLogic"
+matchName = "Non-Invert Cell"
+matchMeta = 2
+description = "Lets signals cross and repeats the upper signal."

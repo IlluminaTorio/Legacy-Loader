@@ -1,0 +1,2309 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "fancypack"
+
+[[blocks]]
+# Source: mod_FancyPack explicit names
+legacyName = "*"
+matchName = "Bone Lantern"
+matchMeta = 1
+description = "A lantern decorated with bones."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Chair"
+matchMeta = 11
+description = "A chair made from brick."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Chimney"
+matchMeta = 11
+description = "A chimney made from brick that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Counter"
+matchMeta = 11
+description = "A counter made from brick."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Fence"
+matchMeta = 11
+description = "A fence made from brick."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Shelf"
+matchMeta = 11
+description = "A shelf made from brick for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Stool"
+matchMeta = 11
+description = "A little stool made from brick."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Table"
+matchMeta = 11
+description = "A table made from brick."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Wall"
+matchMeta = 11
+description = "A decorated wall section made from brick."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Chair"
+matchMeta = 8
+description = "A chair made from cobblestone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Chimney"
+matchMeta = 8
+description = "A chimney made from cobblestone that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Counter"
+matchMeta = 8
+description = "A counter made from cobblestone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Fence"
+matchMeta = 8
+description = "A fence made from cobblestone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Shelf"
+matchMeta = 8
+description = "A shelf made from cobblestone for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Stool"
+matchMeta = 8
+description = "A little stool made from cobblestone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Table"
+matchMeta = 8
+description = "A table made from cobblestone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Wall"
+matchMeta = 8
+description = "A decorated wall section made from cobblestone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Chair"
+matchMeta = 10
+description = "A chair made from diamond."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Chimney"
+matchMeta = 10
+description = "A chimney made from diamond that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Counter"
+matchMeta = 10
+description = "A counter made from diamond."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Fence"
+matchMeta = 10
+description = "A fence made from diamond."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Shelf"
+matchMeta = 10
+description = "A shelf made from diamond for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Stool"
+matchMeta = 10
+description = "A little stool made from diamond."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Table"
+matchMeta = 10
+description = "A table made from diamond."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Wall"
+matchMeta = 10
+description = "A decorated wall section made from diamond."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 0"
+matchMeta = 0
+description = "A white flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 1"
+matchMeta = 1
+description = "An orange flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 10"
+matchMeta = 10
+description = "A purple flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 11"
+matchMeta = 11
+description = "A blue flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 12"
+matchMeta = 12
+description = "A brown flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 13"
+matchMeta = 13
+description = "A green flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 14"
+matchMeta = 14
+description = "A red flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 15"
+matchMeta = 15
+description = "A black flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 2"
+matchMeta = 2
+description = "A magenta flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 3"
+matchMeta = 3
+description = "A light blue flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 4"
+matchMeta = 4
+description = "A yellow flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 5"
+matchMeta = 5
+description = "A lime flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 6"
+matchMeta = 6
+description = "A pink flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 7"
+matchMeta = 7
+description = "A gray flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 8"
+matchMeta = 8
+description = "A light gray flag to mark your territory."
+
+[[blocks]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 9"
+matchMeta = 9
+description = "A cyan flag to mark your territory."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Chair"
+matchMeta = 13
+description = "A chair made from glass."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Chimney"
+matchMeta = 13
+description = "A chimney made from glass that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Counter"
+matchMeta = 13
+description = "A counter made from glass."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Fence"
+matchMeta = 13
+description = "A fence made from glass."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Shelf"
+matchMeta = 13
+description = "A shelf made from glass for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Stool"
+matchMeta = 13
+description = "A little stool made from glass."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Table"
+matchMeta = 13
+description = "A table made from glass."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Wall"
+matchMeta = 13
+description = "A decorated wall section made from glass."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Chair"
+matchMeta = 3
+description = "A chair made from gold."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Chimney"
+matchMeta = 3
+description = "A chimney made from gold that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Counter"
+matchMeta = 3
+description = "A counter made from gold."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Fence"
+matchMeta = 3
+description = "A fence made from gold."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Shelf"
+matchMeta = 3
+description = "A shelf made from gold for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Stool"
+matchMeta = 3
+description = "A little stool made from gold."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Table"
+matchMeta = 3
+description = "A table made from gold."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Wall"
+matchMeta = 3
+description = "A decorated wall section made from gold."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Chair"
+matchMeta = 2
+description = "A chair made from iron."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Chimney"
+matchMeta = 2
+description = "A chimney made from iron that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Counter"
+matchMeta = 2
+description = "A counter made from iron."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Fence"
+matchMeta = 2
+description = "A fence made from iron."
+
+[[blocks]]
+# Source: mod_FancyPack explicit names
+legacyName = "*"
+matchName = "Iron Lantern"
+matchMeta = 2
+description = "A little lantern enclosed in iron."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Shelf"
+matchMeta = 2
+description = "A shelf made from iron for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Stool"
+matchMeta = 2
+description = "A little stool made from iron."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Table"
+matchMeta = 2
+description = "A table made from iron."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Wall"
+matchMeta = 2
+description = "A decorated wall section made from iron."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Chair"
+matchMeta = 7
+description = "A chair made from lapis lazuli."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Chimney"
+matchMeta = 7
+description = "A chimney made from lapis lazuli that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Counter"
+matchMeta = 7
+description = "A counter made from lapis lazuli."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Fence"
+matchMeta = 7
+description = "A fence made from lapis lazuli."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Shelf"
+matchMeta = 7
+description = "A shelf made from lapis lazuli for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Stool"
+matchMeta = 7
+description = "A little stool made from lapis lazuli."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Table"
+matchMeta = 7
+description = "A table made from lapis lazuli."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Wall"
+matchMeta = 7
+description = "A decorated wall section made from lapis lazuli."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Chair"
+matchMeta = 9
+description = "A chair made from mossy stone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Chimney"
+matchMeta = 9
+description = "A chimney made from mossy stone that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Counter"
+matchMeta = 9
+description = "A counter made from mossy stone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Fence"
+matchMeta = 9
+description = "A fence made from mossy stone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Shelf"
+matchMeta = 9
+description = "A shelf made from mossy stone for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Stool"
+matchMeta = 9
+description = "A little stool made from mossy stone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Table"
+matchMeta = 9
+description = "A table made from mossy stone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Wall"
+matchMeta = 9
+description = "A decorated wall section made from mossy stone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Chair"
+matchMeta = 5
+description = "A chair made from netherrack."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Chimney"
+matchMeta = 5
+description = "A chimney made from netherrack that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Counter"
+matchMeta = 5
+description = "A counter made from netherrack."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Fence"
+matchMeta = 5
+description = "A fence made from netherrack."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Shelf"
+matchMeta = 5
+description = "A shelf made from netherrack for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Stool"
+matchMeta = 5
+description = "A little stool made from netherrack."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Table"
+matchMeta = 5
+description = "A table made from netherrack."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Wall"
+matchMeta = 5
+description = "A decorated wall section made from netherrack."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Chair"
+matchMeta = 4
+description = "A chair made from obsidian."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Chimney"
+matchMeta = 4
+description = "A chimney made from obsidian that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Counter"
+matchMeta = 4
+description = "A counter made from obsidian."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Fence"
+matchMeta = 4
+description = "A fence made from obsidian."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Shelf"
+matchMeta = 4
+description = "A shelf made from obsidian for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Stool"
+matchMeta = 4
+description = "A little stool made from obsidian."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Table"
+matchMeta = 4
+description = "A table made from obsidian."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Wall"
+matchMeta = 4
+description = "A decorated wall section made from obsidian."
+
+[[blocks]]
+# Source: mod_FancyPack explicit names
+legacyName = "*"
+matchName = "Paper Lantern"
+matchMeta = 0
+description = "A delicate lantern made from paper."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Chair"
+matchMeta = 6
+description = "A chair made from logs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Chimney"
+matchMeta = 6
+description = "A chimney made from logs that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Counter"
+matchMeta = 6
+description = "A counter made from logs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Fence"
+matchMeta = 6
+description = "A fence made from logs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Shelf"
+matchMeta = 6
+description = "A shelf made from logs for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Stool"
+matchMeta = 6
+description = "A little stool made from logs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Table"
+matchMeta = 6
+description = "A table made from logs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Wall"
+matchMeta = 6
+description = "A decorated wall section made from logs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Chair"
+matchMeta = 14
+description = "A chair made from spruce logs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Chimney"
+matchMeta = 14
+description = "A chimney made from spruce logs that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Counter"
+matchMeta = 14
+description = "A counter made from spruce logs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Fence"
+matchMeta = 14
+description = "A fence made from spruce logs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Shelf"
+matchMeta = 14
+description = "A shelf made from spruce logs for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Stool"
+matchMeta = 14
+description = "A little stool made from spruce logs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Table"
+matchMeta = 14
+description = "A table made from spruce logs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Wall"
+matchMeta = 14
+description = "A decorated wall section made from spruce logs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Chair"
+matchMeta = 12
+description = "A chair made from sandstone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Chimney"
+matchMeta = 12
+description = "A chimney made from sandstone that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Counter"
+matchMeta = 12
+description = "A counter made from sandstone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Fence"
+matchMeta = 12
+description = "A fence made from sandstone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Shelf"
+matchMeta = 12
+description = "A shelf made from sandstone for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Stool"
+matchMeta = 12
+description = "A little stool made from sandstone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Table"
+matchMeta = 12
+description = "A table made from sandstone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Wall"
+matchMeta = 12
+description = "A decorated wall section made from sandstone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Chair"
+matchMeta = 15
+description = "A chair made from stone slabs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Chimney"
+matchMeta = 15
+description = "A chimney made from stone slabs that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Counter"
+matchMeta = 15
+description = "A counter made from stone slabs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Fence"
+matchMeta = 15
+description = "A fence made from stone slabs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Shelf"
+matchMeta = 15
+description = "A shelf made from stone slabs for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Stool"
+matchMeta = 15
+description = "A little stool made from stone slabs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Table"
+matchMeta = 15
+description = "A table made from stone slabs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Wall"
+matchMeta = 15
+description = "A decorated wall section made from stone slabs."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Chair"
+matchMeta = 1
+description = "A chair made from stone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Chimney"
+matchMeta = 1
+description = "A chimney made from stone that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Counter"
+matchMeta = 1
+description = "A counter made from stone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Fence"
+matchMeta = 1
+description = "A fence made from stone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Shelf"
+matchMeta = 1
+description = "A shelf made from stone for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Stool"
+matchMeta = 1
+description = "A little stool made from stone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Table"
+matchMeta = 1
+description = "A table made from stone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Wall"
+matchMeta = 1
+description = "A decorated wall section made from stone."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Chair"
+matchMeta = 0
+description = "A chair made from wood."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Chimney"
+matchMeta = 0
+description = "A chimney made from wood that gives off smoke."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Counter"
+matchMeta = 0
+description = "A counter made from wood."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Fence"
+matchMeta = 0
+description = "A fence made from wood."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Shelf"
+matchMeta = 0
+description = "A shelf made from wood for displaying your favourite items."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Stool"
+matchMeta = 0
+description = "A little stool made from wood."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Table"
+matchMeta = 0
+description = "A table made from wood."
+
+[[blocks]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Wall"
+matchMeta = 0
+description = "A decorated wall section made from wood."
+
+[[items]]
+# Source: mod_FancyPack explicit names
+legacyName = "*"
+matchName = "Bone Lantern"
+matchMeta = 1
+description = "A lantern decorated with bones."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Chair"
+matchMeta = 11
+description = "A chair made from brick."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Chimney"
+matchMeta = 11
+description = "A chimney made from brick that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Counter"
+matchMeta = 11
+description = "A counter made from brick."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Fence"
+matchMeta = 11
+description = "A fence made from brick."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Shelf"
+matchMeta = 11
+description = "A shelf made from brick for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Stool"
+matchMeta = 11
+description = "A little stool made from brick."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Table"
+matchMeta = 11
+description = "A table made from brick."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Brick Wall"
+matchMeta = 11
+description = "A decorated wall section made from brick."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Chair"
+matchMeta = 8
+description = "A chair made from cobblestone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Chimney"
+matchMeta = 8
+description = "A chimney made from cobblestone that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Counter"
+matchMeta = 8
+description = "A counter made from cobblestone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Fence"
+matchMeta = 8
+description = "A fence made from cobblestone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Shelf"
+matchMeta = 8
+description = "A shelf made from cobblestone for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Stool"
+matchMeta = 8
+description = "A little stool made from cobblestone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Table"
+matchMeta = 8
+description = "A table made from cobblestone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Cobblestone Wall"
+matchMeta = 8
+description = "A decorated wall section made from cobblestone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Chair"
+matchMeta = 10
+description = "A chair made from diamond."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Chimney"
+matchMeta = 10
+description = "A chimney made from diamond that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Counter"
+matchMeta = 10
+description = "A counter made from diamond."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Fence"
+matchMeta = 10
+description = "A fence made from diamond."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Shelf"
+matchMeta = 10
+description = "A shelf made from diamond for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Stool"
+matchMeta = 10
+description = "A little stool made from diamond."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Table"
+matchMeta = 10
+description = "A table made from diamond."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Diamond Wall"
+matchMeta = 10
+description = "A decorated wall section made from diamond."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 0"
+matchMeta = 0
+description = "A white flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 1"
+matchMeta = 1
+description = "An orange flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 10"
+matchMeta = 10
+description = "A purple flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 11"
+matchMeta = 11
+description = "A blue flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 12"
+matchMeta = 12
+description = "A brown flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 13"
+matchMeta = 13
+description = "A green flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 14"
+matchMeta = 14
+description = "A red flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 15"
+matchMeta = 15
+description = "A black flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 2"
+matchMeta = 2
+description = "A magenta flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 3"
+matchMeta = 3
+description = "A light blue flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 4"
+matchMeta = 4
+description = "A yellow flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 5"
+matchMeta = 5
+description = "A lime flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 6"
+matchMeta = 6
+description = "A pink flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 7"
+matchMeta = 7
+description = "A gray flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 8"
+matchMeta = 8
+description = "A light gray flag to mark your territory."
+
+[[items]]
+# Source: mod_FancyPack Flag loop
+legacyName = "*"
+matchName = "Flag 9"
+matchMeta = 9
+description = "A cyan flag to mark your territory."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Chair"
+matchMeta = 13
+description = "A chair made from glass."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Chimney"
+matchMeta = 13
+description = "A chimney made from glass that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Counter"
+matchMeta = 13
+description = "A counter made from glass."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Fence"
+matchMeta = 13
+description = "A fence made from glass."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Shelf"
+matchMeta = 13
+description = "A shelf made from glass for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Stool"
+matchMeta = 13
+description = "A little stool made from glass."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Table"
+matchMeta = 13
+description = "A table made from glass."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Glass Wall"
+matchMeta = 13
+description = "A decorated wall section made from glass."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Chair"
+matchMeta = 3
+description = "A chair made from gold."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Chimney"
+matchMeta = 3
+description = "A chimney made from gold that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Counter"
+matchMeta = 3
+description = "A counter made from gold."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Fence"
+matchMeta = 3
+description = "A fence made from gold."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Shelf"
+matchMeta = 3
+description = "A shelf made from gold for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Stool"
+matchMeta = 3
+description = "A little stool made from gold."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Table"
+matchMeta = 3
+description = "A table made from gold."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Golden Wall"
+matchMeta = 3
+description = "A decorated wall section made from gold."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Chair"
+matchMeta = 2
+description = "A chair made from iron."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Chimney"
+matchMeta = 2
+description = "A chimney made from iron that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Counter"
+matchMeta = 2
+description = "A counter made from iron."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Fence"
+matchMeta = 2
+description = "A fence made from iron."
+
+[[items]]
+# Source: mod_FancyPack explicit names
+legacyName = "*"
+matchName = "Iron Lantern"
+matchMeta = 2
+description = "A little lantern enclosed in iron."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Shelf"
+matchMeta = 2
+description = "A shelf made from iron for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Stool"
+matchMeta = 2
+description = "A little stool made from iron."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Table"
+matchMeta = 2
+description = "A table made from iron."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Iron Wall"
+matchMeta = 2
+description = "A decorated wall section made from iron."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Chair"
+matchMeta = 7
+description = "A chair made from lapis lazuli."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Chimney"
+matchMeta = 7
+description = "A chimney made from lapis lazuli that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Counter"
+matchMeta = 7
+description = "A counter made from lapis lazuli."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Fence"
+matchMeta = 7
+description = "A fence made from lapis lazuli."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Shelf"
+matchMeta = 7
+description = "A shelf made from lapis lazuli for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Stool"
+matchMeta = 7
+description = "A little stool made from lapis lazuli."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Table"
+matchMeta = 7
+description = "A table made from lapis lazuli."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Lapis Lazuli Wall"
+matchMeta = 7
+description = "A decorated wall section made from lapis lazuli."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Chair"
+matchMeta = 9
+description = "A chair made from mossy stone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Chimney"
+matchMeta = 9
+description = "A chimney made from mossy stone that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Counter"
+matchMeta = 9
+description = "A counter made from mossy stone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Fence"
+matchMeta = 9
+description = "A fence made from mossy stone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Shelf"
+matchMeta = 9
+description = "A shelf made from mossy stone for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Stool"
+matchMeta = 9
+description = "A little stool made from mossy stone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Table"
+matchMeta = 9
+description = "A table made from mossy stone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Mossy Wall"
+matchMeta = 9
+description = "A decorated wall section made from mossy stone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Chair"
+matchMeta = 5
+description = "A chair made from netherrack."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Chimney"
+matchMeta = 5
+description = "A chimney made from netherrack that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Counter"
+matchMeta = 5
+description = "A counter made from netherrack."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Fence"
+matchMeta = 5
+description = "A fence made from netherrack."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Shelf"
+matchMeta = 5
+description = "A shelf made from netherrack for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Stool"
+matchMeta = 5
+description = "A little stool made from netherrack."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Table"
+matchMeta = 5
+description = "A table made from netherrack."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Netherrack Wall"
+matchMeta = 5
+description = "A decorated wall section made from netherrack."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Chair"
+matchMeta = 4
+description = "A chair made from obsidian."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Chimney"
+matchMeta = 4
+description = "A chimney made from obsidian that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Counter"
+matchMeta = 4
+description = "A counter made from obsidian."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Fence"
+matchMeta = 4
+description = "A fence made from obsidian."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Shelf"
+matchMeta = 4
+description = "A shelf made from obsidian for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Stool"
+matchMeta = 4
+description = "A little stool made from obsidian."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Table"
+matchMeta = 4
+description = "A table made from obsidian."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Obsidian Wall"
+matchMeta = 4
+description = "A decorated wall section made from obsidian."
+
+[[items]]
+# Source: mod_FancyPack explicit names
+legacyName = "*"
+matchName = "Paper Lantern"
+matchMeta = 0
+description = "A delicate lantern made from paper."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Chair"
+matchMeta = 6
+description = "A chair made from logs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Chimney"
+matchMeta = 6
+description = "A chimney made from logs that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Counter"
+matchMeta = 6
+description = "A counter made from logs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Fence"
+matchMeta = 6
+description = "A fence made from logs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Shelf"
+matchMeta = 6
+description = "A shelf made from logs for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Stool"
+matchMeta = 6
+description = "A little stool made from logs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Table"
+matchMeta = 6
+description = "A table made from logs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Log Wall"
+matchMeta = 6
+description = "A decorated wall section made from logs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Chair"
+matchMeta = 14
+description = "A chair made from spruce logs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Chimney"
+matchMeta = 14
+description = "A chimney made from spruce logs that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Counter"
+matchMeta = 14
+description = "A counter made from spruce logs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Fence"
+matchMeta = 14
+description = "A fence made from spruce logs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Shelf"
+matchMeta = 14
+description = "A shelf made from spruce logs for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Stool"
+matchMeta = 14
+description = "A little stool made from spruce logs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Table"
+matchMeta = 14
+description = "A table made from spruce logs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Rustic Spruce Wall"
+matchMeta = 14
+description = "A decorated wall section made from spruce logs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Chair"
+matchMeta = 12
+description = "A chair made from sandstone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Chimney"
+matchMeta = 12
+description = "A chimney made from sandstone that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Counter"
+matchMeta = 12
+description = "A counter made from sandstone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Fence"
+matchMeta = 12
+description = "A fence made from sandstone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Shelf"
+matchMeta = 12
+description = "A shelf made from sandstone for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Stool"
+matchMeta = 12
+description = "A little stool made from sandstone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Table"
+matchMeta = 12
+description = "A table made from sandstone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Sandstone Wall"
+matchMeta = 12
+description = "A decorated wall section made from sandstone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Chair"
+matchMeta = 15
+description = "A chair made from stone slabs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Chimney"
+matchMeta = 15
+description = "A chimney made from stone slabs that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Counter"
+matchMeta = 15
+description = "A counter made from stone slabs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Fence"
+matchMeta = 15
+description = "A fence made from stone slabs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Shelf"
+matchMeta = 15
+description = "A shelf made from stone slabs for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Stool"
+matchMeta = 15
+description = "A little stool made from stone slabs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Table"
+matchMeta = 15
+description = "A table made from stone slabs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Slab Wall"
+matchMeta = 15
+description = "A decorated wall section made from stone slabs."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Chair"
+matchMeta = 1
+description = "A chair made from stone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Chimney"
+matchMeta = 1
+description = "A chimney made from stone that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Counter"
+matchMeta = 1
+description = "A counter made from stone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Fence"
+matchMeta = 1
+description = "A fence made from stone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Shelf"
+matchMeta = 1
+description = "A shelf made from stone for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Stool"
+matchMeta = 1
+description = "A little stool made from stone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Table"
+matchMeta = 1
+description = "A table made from stone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Stone Wall"
+matchMeta = 1
+description = "A decorated wall section made from stone."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Chair"
+matchMeta = 0
+description = "A chair made from wood."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Chimney"
+matchMeta = 0
+description = "A chimney made from wood that gives off smoke."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Counter"
+matchMeta = 0
+description = "A counter made from wood."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Fence"
+matchMeta = 0
+description = "A fence made from wood."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Shelf"
+matchMeta = 0
+description = "A shelf made from wood for displaying your favourite items."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Stool"
+matchMeta = 0
+description = "A little stool made from wood."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Table"
+matchMeta = 0
+description = "A table made from wood."
+
+[[items]]
+# Source: ItemDec.prefixes and mod_FancyPack dynamic register/recipe loop
+legacyName = "*"
+matchName = "Wooden Wall"
+matchMeta = 0
+description = "A decorated wall section made from wood."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockChair"
+description = "A chair to make your house feel like home."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockChair2"
+description = "A chair to make your house feel like home."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockChair3"
+description = "A chair to make your house feel like home."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockChair4"
+description = "A chair to make your house feel like home."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockChimney"
+description = "A decorative chimney for your roof."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockCounter"
+description = "A counter for decorating your home."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockFlag"
+description = "A decorative flag to mark your territory."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockLantern"
+description = "A lantern that lights up the room without smoke."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockShelf"
+description = "A shelf for displaying your favourite items."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockStool"
+description = "A little stool for taking a seat."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockTable"
+description = "A little table to furnish your home."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockWall"
+description = "A decorated wall section."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockWall2"
+description = "A decorated wall section."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockWall3"
+description = "A decorated wall section."
+
+[[blocks]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "BlockWall4"
+description = "A decorated wall section."
+
+[[blocks]]
+# Source: native fancypack, 234:mod_FancyPack.java:805
+legacyName = "*"
+matchName = "Bone Decorations"
+description = "A spooky decoration made of bones."
+
+[[blocks]]
+# Source: native fancypack, 234:mod_FancyPack.java:789
+legacyName = "*"
+matchName = "Clay Decorations"
+description = "Clay shaped into decorative pieces."
+
+[[blocks]]
+# Source: native fancypack, 234:mod_FancyPack.java:837
+legacyName = "*"
+matchName = "Fancy Stone"
+description = "Stone carved into a decorative pattern."
+
+[[blocks]]
+# Source: 234:mod_FancyPack.java:819
+legacyName = "*"
+matchName = "Gold Fence"
+description = "A shiny decorative fence made of gold."
+
+[[blocks]]
+# Source: native fancypack, 234:mod_FancyPack.java:774
+legacyName = "*"
+matchName = "Iron Cage"
+description = "A decorative cage made of iron."
+
+[[blocks]]
+# Source: native fancypack, 234:mod_FancyPack.java:768
+legacyName = "*"
+matchName = "Iron Chain"
+description = "A chain made of iron links."
+
+[[blocks]]
+# Source: 234:mod_FancyPack.java:818
+legacyName = "*"
+matchName = "Iron Fence"
+description = "A decorative fence made of iron."
+
+[[blocks]]
+# Source: native fancypack, 234:mod_FancyPack.java:845
+legacyName = "*"
+matchName = "Planter Pot"
+description = "A pot for displaying a plant."
+
+[[blocks]]
+# Source: native fancypack, 234:mod_FancyPack.java:852
+legacyName = "*"
+matchName = "Road"
+description = "A block for paving roads and paths."
+
+[[blocks]]
+# Source: mod_FancyPack UseNewFences replaces beta fence; native raw name
+legacyName = "BlockFenceExtended"
+matchName = "tile.minecraft.85"
+description = "A fence with a choice of decorative materials."
+
+[[items]]
+# Source: 234:mod_FancyPack.java:761
+legacyName = "*"
+matchName = "Bone Lantern"
+description = "A lantern decorated with bones."
+
+[[items]]
+# Source: 234:mod_FancyPack.java:829
+legacyName = "*"
+matchName = "Fence"
+description = "A fence to keep things on the right side."
+
+[[items]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "Flag 0"
+description = "A decorative flag to mark your territory."
+
+[[items]]
+# Source: 234:mod_FancyPack.java:762
+legacyName = "*"
+matchName = "Iron Lantern"
+description = "A little lantern enclosed in iron."
+
+[[items]]
+# Source: native fancypack, 234:mod_FancyPack.java:759
+legacyName = "*"
+matchName = "Paper Lantern"
+description = "A delicate lantern made from paper."
+
+[[items]]
+# Source: 234:mod_FancyPack.java:708
+legacyName = "*"
+matchName = "Shelf"
+description = "A shelf for displaying your favourite items."
+
+[[items]]
+# Source: native fancypack, 234:mod_FancyPack.java:790
+legacyName = "*"
+matchName = "Uncooked Clay Decorations"
+description = "Unfired clay shaped into a decoration. Bake it first."
+
+[[items]]
+# Source: native fancypack, 234:mod_FancyPack.java:846
+legacyName = "*"
+matchName = "Uncooked Planter Pot"
+description = "An unbaked clay pot for holding plants."
+
+[[items]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "Wooden Chair"
+description = "A chair to make your house feel like home."
+
+[[items]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "Wooden Chimney"
+description = "A decorative chimney for your roof."
+
+[[items]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "Wooden Counter"
+description = "A counter for decorating your home."
+
+[[items]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "Wooden Fence"
+description = "A fence to keep things on the right side."
+
+[[items]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "Wooden Shelf"
+description = "A shelf for displaying your favourite items."
+
+[[items]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "Wooden Stool"
+description = "A little stool for taking a seat."
+
+[[items]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "Wooden Table"
+description = "A little table to furnish your home."
+
+[[items]]
+# Source: native fancypack
+legacyName = "*"
+matchName = "Wooden Wall"
+description = "A decorated wall section."
+

@@ -1,0 +1,11 @@
+# Original Steel Chest, named Steel Box in-game, 54 usable slots.
+[meta]
+id = "steelchest"
+
+[[blocks]]
+legacyName = "steelchest_110"
+description = "A sturdy chest with fifty-four storage slots."
+
+[[items]]
+legacyName = "steelchest_110"
+description = "A sturdy chest with fifty-four storage slots."

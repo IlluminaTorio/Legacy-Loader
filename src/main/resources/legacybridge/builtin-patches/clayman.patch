@@ -1,0 +1,59 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "clayman"
+
+[[items]]
+# Source: native clayman, 137:mod_ClayMan.java:49
+legacyName = "*"
+matchName = "Blue Soldier"
+description = "A little clay warrior fighting for the blue team."
+
+[[items]]
+# Source: native clayman, 137:mod_ClayMan.java:44
+legacyName = "*"
+matchName = "Clay Disruptor"
+description = "Breaks your little clay soldiers back into bits."
+
+[[items]]
+# Source: native clayman, 137:mod_ClayMan.java:45
+legacyName = "*"
+matchName = "Clay Soldier"
+description = "A little clay warrior eager to get into trouble."
+
+[[items]]
+# Source: native clayman, 137:mod_ClayMan.java:50
+legacyName = "*"
+matchName = "Dirt Horse"
+description = "A tiny trusty steed made out of dirt."
+
+[[items]]
+# Source: native clayman, 137:mod_ClayMan.java:48
+legacyName = "*"
+matchName = "Green Soldier"
+description = "A little clay warrior fighting for the green team."
+
+[[items]]
+# Source: native clayman, 137:mod_ClayMan.java:51
+legacyName = "*"
+matchName = "Orange Soldier"
+description = "A little clay warrior fighting for the orange team."
+
+[[items]]
+# Source: native clayman, 137:mod_ClayMan.java:52
+legacyName = "*"
+matchName = "Purple Soldier"
+description = "A little clay warrior fighting for the purple team."
+
+[[items]]
+# Source: native clayman, 137:mod_ClayMan.java:46
+legacyName = "*"
+matchName = "Red Soldier"
+description = "A little clay warrior fighting for the red team."
+
+[[items]]
+# Source: native clayman, 137:mod_ClayMan.java:47
+legacyName = "*"
+matchName = "Yellow Soldier"
+description = "A little clay warrior fighting for the yellow team."
+

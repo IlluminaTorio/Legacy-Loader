@@ -1,0 +1,18 @@
+# Original LightMod v1.0.
+[meta]
+id = "lightmod"
+
+[[blocks]]
+legacyName = "*"
+matchName = "Light"
+description = "A decorative block that constantly emits a strong light."
+
+[[items]]
+legacyName = "*"
+matchName = "Light"
+description = "A decorative block that constantly emits a strong light."
+
+[[items]]
+legacyName = "*"
+matchName = "Frozed Flint"
+description = "Dropped by Lightmen. Can be crafted into torches or smelted into flint."

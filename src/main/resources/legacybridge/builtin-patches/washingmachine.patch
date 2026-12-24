@@ -1,0 +1,23 @@
+# Original Washing Machine V1.0.
+[meta]
+id = "washingmachine"
+
+[[blocks]]
+legacyName = "washingmachine_185"
+description = "Uses soap to repair armor."
+
+[[items]]
+legacyName = "block_185"
+description = "Uses soap to repair armor."
+
+[[items]]
+legacyName = "soapyellow_2222"
+description = "Used as fuel in a Washing machine."
+
+[[items]]
+legacyName = "soapred_2223"
+description = "Used as fuel in a Washing machine."
+
+[[items]]
+legacyName = "barrel_2224"
+description = "Used to craft a Washing machine."

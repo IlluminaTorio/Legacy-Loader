@@ -1,0 +1,279 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# BTA-style descriptions and balanced built-in armor defaults; custom patch text and armor overrides take precedence.
+[meta]
+id = "ee"
+
+[[blocks]]
+# Source: native ee, 224:mod_EE.java:196
+legacyName = "*"
+matchName = "Alchemical Chest"
+description = "A large chest with room for alchemy supplies."
+
+[[blocks]]
+# Source: native ee, 224:mod_EE.java:197
+legacyName = "*"
+matchName = "Alchemical Chest (Glowing)"
+description = "An enchanted chest brimming with alchemical energy."
+
+[[blocks]]
+# Source: native ee, 224:mod_EE.java:202
+legacyName = "*"
+matchName = "Dark Matter Block"
+description = "A solid block of dark matter."
+
+[[blocks]]
+# Source: native ee, 224:mod_EE.java:200
+legacyName = "*"
+matchName = "Dark Matter Furnace"
+description = "A furnace empowered by dark matter."
+
+[[blocks]]
+# Source: native ee, 224:mod_EE.java:203
+legacyName = "*"
+matchName = "Dark Matter Locus"
+description = "A focus for alchemical energy."
+
+[[blocks]]
+# Source: native ee
+legacyName = "*"
+matchName = "farmland"
+description = "Tilled soil prepared by alchemy for growing crops."
+
+[[blocks]]
+# Source: native ee, 224:mod_EE.java:195
+legacyName = "*"
+matchName = "Glowstone Aggregator"
+description = "A machine that gathers the energy of light."
+
+[[blocks]]
+# Source: native ee, 224:mod_EE.java:194
+legacyName = "*"
+matchName = "Interdiction Torch"
+description = "A magical torch that keeps hostile creatures away."
+
+[[blocks]]
+# Source: native ee, 224:mod_EE.java:193
+legacyName = "*"
+matchName = "Nova Catalyst"
+description = "A block that releases a burst of alchemical energy."
+
+[[blocks]]
+# Source: native ee, 224:mod_EE.java:198
+legacyName = "*"
+matchName = "Obsidian Aggregator"
+description = "An apparatus for collecting alchemical materials."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:214
+legacyName = "*"
+matchName = "Alchemical Coal"
+description = "Coal strengthened through alchemy. Burns for a long time."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:228
+legacyName = "*"
+matchName = "Archangel's Smite"
+description = "A ring that hurls magical arrows."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:226
+legacyName = "*"
+matchName = "Black Hole Band"
+description = "A ring that draws loose items towards you."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:238
+legacyName = "*"
+matchName = "Catalytic Lens"
+description = "A lens for clearing away large amounts of stone."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:235
+legacyName = "*"
+matchName = "Covalence Dust"
+description = "An alchemical powder used in transmutation recipes."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:216
+legacyName = "*"
+matchName = "Dark Matter"
+description = "A dense material charged with alchemical energy."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:204
+legacyName = "*"
+matchName = "Dark Matter Armor"
+description = "A dark matter chestplate."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:221
+legacyName = "*"
+matchName = "Dark Matter Axe"
+description = "Chop down trees with this dark matter tool."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:210
+legacyName = "*"
+matchName = "Dark Matter Boots"
+description = "A pair of dark matter boots."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:208
+legacyName = "*"
+matchName = "Dark Matter Greaves"
+description = "A pair of dark matter leggings."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:237
+legacyName = "*"
+matchName = "Dark Matter Hammer"
+description = "Break blocks with this dark matter tool."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:206
+legacyName = "*"
+matchName = "Dark Matter Helmet"
+description = "A dark matter helmet."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:219
+legacyName = "*"
+matchName = "Dark Matter Hoe"
+description = "Till the soil with this dark matter tool."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:217
+legacyName = "*"
+matchName = "Dark Matter Pickaxe"
+description = "Pick at stone with this dark matter tool."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:222
+legacyName = "*"
+matchName = "Dark Matter Shears"
+description = "Trim plants and wool with this dark matter tool."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:218
+legacyName = "*"
+matchName = "Dark Matter Shovel"
+description = "Dig up dirt with this dark matter tool."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:220
+legacyName = "*"
+matchName = "Dark Matter Sword"
+description = "Slay pesky monsters with this dark matter tool."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:223
+legacyName = "*"
+matchName = "Destruction Catalyst"
+description = "An alchemical tool for clearing away blocks."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:224
+legacyName = "*"
+matchName = "Evertide Amulet"
+description = "An amulet imbued with the power of water."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:234
+legacyName = "*"
+matchName = "Gem of Eternal Density"
+description = "Turns a collection of items into denser alchemical materials."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:232
+legacyName = "*"
+matchName = "Harvest Goddess Band"
+description = "An enchanted band that helps plants grow."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:229
+legacyName = "*"
+matchName = "Hyperkinetic Lens"
+description = "A lens that releases stored alchemical energy."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:230
+legacyName = "*"
+matchName = "Iron Band"
+description = "A plain iron band used to make enchanted rings."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:215
+legacyName = "*"
+matchName = "Mobius Fuel"
+description = "A powerful fuel produced through transmutation."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:213
+legacyName = "*"
+matchName = "Philosopher's Stone"
+description = "Turns one substance into another through alchemy."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:227
+legacyName = "*"
+matchName = "Ring of Ignition"
+description = "A ring filled with the energy of fire."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:212
+legacyName = "*"
+matchName = "Soul Stone"
+description = "A stone that uses alchemical fuel to restore health."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:231
+legacyName = "*"
+matchName = "Swiftwolf's Rending Gale"
+description = "A ring that grants the power of the wind."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:236
+legacyName = "*"
+matchName = "Talisman of Repair"
+description = "Slowly mends damaged items."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:225
+legacyName = "*"
+matchName = "Volcanite Amulet"
+description = "An amulet imbued with the power of molten rock."
+
+[[items]]
+# Source: native ee, 224:mod_EE.java:233
+legacyName = "*"
+matchName = "Watch of Flowing Time"
+description = "A mysterious watch that can change the pace of time."
+
+
+## BUILTIN ARMOR FINAL PIECE PROFILES
+# Values are direct percentages for each BTA damage type, not material multipliers.
+# Exact original identifier preserves wear, charge, durability and special callbacks.
+
+[[items]]
+# Dark Matter Helmet; original durability 2112; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "darkMatterHelmet"
+armor = { combat = 19, blast = 19, fire = 19, fall = 10 }
+
+[[items]]
+# Dark Matter Armor; original durability 6144; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "darkMatterArmor"
+armor = { combat = 30.4, blast = 30.4, fire = 30.4, fall = 16 }
+
+[[items]]
+# Dark Matter Greaves; original durability 2880; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "darkMatterGreaves"
+armor = { combat = 26.6, blast = 26.6, fire = 26.6, fall = 14 }
+
+[[items]]
+# Dark Matter Boots; original durability 2496; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "darkMatterBoots"
+armor = { combat = 19, blast = 19, fire = 19, fall = 10 }

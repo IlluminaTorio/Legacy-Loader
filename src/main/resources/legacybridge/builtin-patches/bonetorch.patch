@@ -1,0 +1,11 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "bonetorch"
+
+[[blocks]]
+# Source: native bonetorch, 102:mod_BoneTorch.java:59
+legacyName = "*"
+matchName = "Bone Torch"
+description = "A spooky torch with a handle made of bone."
+

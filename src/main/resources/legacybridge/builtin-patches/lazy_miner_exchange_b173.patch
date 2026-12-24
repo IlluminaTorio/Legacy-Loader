@@ -1,0 +1,6 @@
+# Original exact optional CraftingManager base edit; no new content objects.
+[meta]
+id = "lazy_miner_exchange_b173"
+name = "Lazy Miner Exchange"
+version = "Beta 1.7.3"
+description = "An original recipe modification that allows resource exchanges and increases selected crafting outputs."

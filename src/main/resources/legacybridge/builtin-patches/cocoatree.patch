@@ -1,0 +1,38 @@
+# Exact CocoaTrees 1.0 registered content.
+[meta]
+id = "cocoatree"
+
+[[blocks]]
+legacyName = "BlockCocoaWood"
+matchName = "wood"
+description = "A log from a cocoa tree."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "wood"
+description = "A log from a cocoa tree."
+
+[[blocks]]
+legacyName = "BlockCocoaLeaves"
+matchName = "Cocoa Leaves"
+description = "Leaves from a cocoa tree. Sometimes drop cocoa beans or saplings."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Cocoa Leaves"
+description = "Leaves from a cocoa tree. Sometimes drop cocoa beans or saplings."
+
+[[blocks]]
+legacyName = "BlockCocoaSapling"
+matchName = "Cocoa Sapling"
+description = "A sapling that grows into a cocoa tree."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Cocoa Sapling"
+description = "A sapling that grows into a cocoa tree."
+
+[[items]]
+legacyName = "ItemCocoaSapling"
+matchName = "Cocoa Sapling"
+description = "A sapling that grows into a cocoa tree."

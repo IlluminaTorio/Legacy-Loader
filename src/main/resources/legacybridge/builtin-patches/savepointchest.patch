@@ -1,0 +1,12 @@
+# Authentic save_point_chest_1.0.0_b173, not the mislabeled 1.8.1 release.
+[meta]
+id = "savepointchest"
+
+[[blocks]]
+legacyName = "save_point_chest_120"
+description = "A chest that stores your items when you die, if it was the last save point chest you opened."
+
+[[items]]
+legacyName = "block_120"
+displayName = "Save Point Chest"
+description = "A chest that stores your items when you die, if it was the last save point chest you opened."

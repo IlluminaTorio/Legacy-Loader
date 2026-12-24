@@ -1,0 +1,107 @@
+# Magic Chest 0.9.1 b173: original software names and effects.
+[meta]
+id = "easychest"
+
+[[blocks]]
+legacyName = "easy_chest_255"
+description = "A chest that can sort and filter items and be upgraded with software."
+
+[[items]]
+legacyName = "easy_chest_255"
+description = "A chest that can sort and filter items and be upgraded with software."
+
+[[items]]
+legacyName = "magic_lock_28301"
+description = "A magical lock used to craft a Magic Chest."
+
+[[items]]
+legacyName = "d_v_d_28302"
+description = "A blank disc used to craft software for a Magic Chest."
+
+[[items]]
+legacyName = "furnace_software_28303"
+description = "Allows a Magic Chest to automatically smelt items."
+
+[[items]]
+legacyName = "destroyer_software_28304"
+description = "Allows a Magic Chest to automatically destroy items."
+
+[[items]]
+legacyName = "quantum_software_28305"
+description = "Allows Magic Chests to share a storage channel."
+
+[[items]]
+legacyName = "immunity_software_28306"
+description = "Greatly increases the blast resistance of a Magic Chest."
+
+[[items]]
+legacyName = "miner_software_28307"
+description = "Allows a Magic Chest to automatically mine blocks."
+
+[[items]]
+legacyName = "crafting_software_28308"
+description = "Allows a Magic Chest to automatically craft items."
+
+[[items]]
+legacyName = "repair_software_28309"
+description = "Allows a Magic Chest to repair damaged items."
+
+[[items]]
+legacyName = "vortex_software_28310"
+description = "Draws nearby dropped items towards a Magic Chest."
+
+[[items]]
+legacyName = "cloak_software_28311"
+description = "Disguises a Magic Chest as a block placed in its inventory."
+
+[[items]]
+legacyName = "healer_software_28312"
+description = "Allows a Magic Chest to heal nearby players."
+
+[[items]]
+legacyName = "scan_software_28313"
+description = "Transfers matching items from a nearby player’s inventory into a Magic Chest."
+
+[[items]]
+legacyName = "music_software_28314"
+description = "Allows a Magic Chest to play music discs."
+
+[[items]]
+legacyName = "farming_software_28315"
+description = "Allows a Magic Chest to automatically tend crops."
+
+[[items]]
+legacyName = "drop_x_software_28316"
+description = "Allows a Magic Chest to drop items when powered by redstone."
+
+[[items]]
+legacyName = "black_hole_software_28317"
+description = "Draws nearby items towards a Magic Chest and destroys them."
+
+[[items]]
+legacyName = "quantum_repair_software_28318"
+description = "Allows a Magic Chest to share storage and repair damaged items."
+
+[[items]]
+legacyName = "block_255"
+description = "A chest that can sort and filter items and be upgraded with software."
+
+[[items]]
+legacyName = "repair_software_28309"
+matchMeta = 1
+description = "Allows a Magic Chest to repair damaged items."
+
+[[items]]
+legacyName = "repair_software_28309"
+matchMeta = 3
+description = "Allows a Magic Chest to repair more damage each cycle."
+
+[[items]]
+legacyName = "vortex_software_28310"
+matchMeta = 3
+description = "Draws dropped items towards a Magic Chest from up to three blocks away."
+
+[[items]]
+legacyName = "vortex_software_28310"
+matchMeta = 6
+description = "Draws dropped items towards a Magic Chest from up to six blocks away."

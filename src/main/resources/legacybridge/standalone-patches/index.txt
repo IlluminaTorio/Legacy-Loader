@@ -1,0 +1,2 @@
+# Unchanged standalone patch JARs, loaded with the same format as patches/.
+labyrinths-content.jar

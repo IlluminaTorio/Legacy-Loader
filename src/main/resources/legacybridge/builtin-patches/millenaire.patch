@@ -1,0 +1,385 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# BTA-style descriptions and balanced built-in armor defaults; custom patch text and armor overrides take precedence.
+[meta]
+id = "millenaire"
+
+[[blocks]]
+# Source: mod_Millenaire registration and English strings.txt
+legacyName = "*"
+matchName = "Cross Timber Frame"
+matchMeta = 1
+description = "A wooden frame with crossed timber beams."
+
+[[blocks]]
+# Source: mod_Millenaire registration and English strings.txt
+legacyName = "*"
+matchName = "Gold Ornament"
+matchMeta = 2
+description = "A decorative ornament made of gold."
+
+[[blocks]]
+# Source: mod_Millenaire registration and English strings.txt
+legacyName = "*"
+matchName = "Mud Brick"
+matchMeta = 1
+description = "A brick made from dried mud."
+
+[[items]]
+# Source: mod_Millenaire registration and English strings.txt
+legacyName = "*"
+matchName = "Cross Timber Frame"
+matchMeta = 1
+description = "A wooden frame with crossed timber beams."
+
+[[items]]
+# Source: mod_Millenaire registration and English strings.txt
+legacyName = "*"
+matchName = "Gold Ornament"
+matchMeta = 2
+description = "A decorative ornament made of gold."
+
+[[items]]
+# Source: mod_Millenaire registration and English strings.txt
+legacyName = "*"
+matchName = "Mud Brick"
+matchMeta = 1
+description = "A brick made from dried mud."
+
+[[blocks]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Building"
+description = "A block used by village construction."
+
+[[blocks]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Cooked Brick"
+description = "A dried brick ready for building."
+
+[[blocks]]
+# Source: mod_Millenaire registration and English strings.txt
+legacyName = "*"
+matchName = "Mayan Carving"
+description = "A decorative carving from a Mayan village."
+
+[[blocks]]
+# Source: native millenaire
+legacyName = "MLBlockCrops"
+description = "A crop growing in a village field."
+
+[[blocks]]
+# Source: native millenaire
+legacyName = "MLBlockPanel"
+description = "A panel displaying information about a village."
+
+[[blocks]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Plain Timber Frame"
+description = "A timber framework for building walls."
+
+[[blocks]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Wet Brick"
+description = "A damp brick waiting to dry."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Amulet of Sköll and Hati"
+description = "An amulet named for the wolves that chase the sun and moon."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Amulet of the Dwarves"
+description = "An amulet that helps with finding underground riches."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Amulet of the Raven"
+description = "A mysterious amulet associated with ravens."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Amulet of Yddrasil"
+description = "An enchanted amulet named for the world tree."
+
+[[items]]
+# Source: native millenaire, 423:mod_Millenaire.java:204
+legacyName = "*"
+matchName = "Boudin noir"
+description = "A dark sausage made by Norman villagers."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Brick Mould"
+description = "Shapes wet material into bricks."
+
+[[items]]
+# Source: native millenaire, 423:mod_Millenaire.java:202
+legacyName = "*"
+matchName = "Calva"
+description = "A drink distilled from cider."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Cider"
+description = "A crisp drink made from pressed apples."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Cider Apple"
+description = "A little apple grown for pressing into cider."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Complete Indian Scroll"
+description = "A scroll describing the indian."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Complete Normandy Scroll"
+description = "A scroll describing the normandy."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Decorative"
+description = "A decorative block made by villagers."
+
+[[items]]
+# Source: native millenaire, 423:mod_Millenaire.java:197
+legacyName = "*"
+matchName = "Denier"
+description = "A coin used for trading with villagers."
+
+[[items]]
+# Source: native millenaire, 423:mod_Millenaire.java:199
+legacyName = "*"
+matchName = "Denier Argent"
+description = "A silver coin used for trading with villagers."
+
+[[items]]
+# Source: native millenaire, 423:mod_Millenaire.java:198
+legacyName = "*"
+matchName = "Denier Or"
+description = "A gold coin used for trading with villagers."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Hindu Statue"
+description = "A decorative statue crafted by Indian villagers."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Indian Buildings"
+description = "A scroll describing the indian buildings."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Indian Objects"
+description = "A scroll describing the indian objects."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Indian Villagers"
+description = "A scroll describing the indian villagers."
+
+[[items]]
+# Source: mod_Millenaire Mayan items and English strings.txt
+legacyName = "*"
+matchName = "Maize"
+description = "A crop grown in Mayan villages."
+
+[[items]]
+# Source: mod_Millenaire Mayan items and English strings.txt
+legacyName = "*"
+matchName = "Masa"
+description = "Ground maize prepared for making food."
+
+[[items]]
+# Source: mod_Millenaire registration and English strings.txt
+legacyName = "*"
+matchName = "Mayan Carving"
+description = "A decorative carving from a Mayan village."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Murgh Curry"
+description = "A spicy curry made with chicken."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Norman Axe"
+description = "Chop down trees with this norman tool."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Norman Boots"
+description = "A pair of norman boots."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Norman Broadsword"
+description = "Slay pesky monsters with this norman tool."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Norman Buildings"
+description = "A scroll describing the norman buildings."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Norman Chestplate"
+description = "A norman chestplate."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Norman Helmet"
+description = "A norman helmet."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Norman Hoe"
+description = "Till the soil with this norman tool."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Norman Leggings"
+description = "A pair of norman leggings."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Norman Objects"
+description = "A scroll describing the norman objects."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Norman Pickaxe"
+description = "Pick at stone with this norman tool."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Norman Shovel"
+description = "Dig up dirt with this norman tool."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Norman Tapestry"
+description = "A woven tapestry to decorate your wall."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Norman Villagers"
+description = "A scroll describing the norman villagers."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Rasgulla"
+description = "A sweet treat made by Indian villagers."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Raw Chicken"
+description = "Uncooked meat from a chicken."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Rice"
+description = "A grain grown by Indian villagers."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Summoning Wand"
+description = "A wand used to summon a new village."
+
+[[items]]
+# Source: native millenaire, 423:mod_Millenaire.java:203
+legacyName = "*"
+matchName = "Tripes"
+description = "A hearty dish prepared by Norman villagers."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Turmeric"
+description = "A golden spice used in cooking."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Vegetarian Curry"
+description = "A spicy curry made with vegetables."
+
+[[items]]
+# Source: native millenaire
+legacyName = "*"
+matchName = "Village Scroll"
+description = "A scroll describing the village."
+
+[[items]]
+# Source: mod_Millenaire Mayan items and English strings.txt
+legacyName = "*"
+matchName = "Wah"
+description = "A Mayan food made from maize."
+
+
+## BUILTIN ARMOR FINAL PIECE PROFILES
+# Values are direct percentages for each BTA damage type, not material multipliers.
+# Exact original identifier preserves wear, charge, durability and special callbacks.
+
+[[items]]
+# Norman Helmet; original durability 264; mode normal
+legacyName = "MLGood$ItemNormanArmour"
+matchName = "ml_normanHelmet"
+armor = { combat = 12.75, blast = 7.5, fire = 4.5, fall = 4.5 }
+
+[[items]]
+# Norman Chestplate; original durability 384; mode normal
+legacyName = "MLGood$ItemNormanArmour"
+matchName = "ml_normanPlate"
+armor = { combat = 34.0, blast = 20.0, fire = 12.0, fall = 12.0 }
+
+[[items]]
+# Norman Leggings; original durability 360; mode normal
+legacyName = "MLGood$ItemNormanArmour"
+matchName = "ml_normanLegs"
+armor = { combat = 25.5, blast = 15.0, fire = 9.0, fall = 9.0 }
+
+[[items]]
+# Norman Boots; original durability 312; mode normal
+legacyName = "MLGood$ItemNormanArmour"
+matchName = "ml_normanBoots"
+armor = { combat = 12.75, blast = 7.5, fire = 4.5, fall = 4.5 }

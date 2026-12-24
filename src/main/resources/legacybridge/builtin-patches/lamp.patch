@@ -1,0 +1,23 @@
+# Original Lamp Mod 1.0, both x16 and HD have the same executable content.
+[meta]
+id = "lamp"
+
+[[blocks]]
+legacyName = "*"
+matchName = "Lamp"
+description = "A decorative light source. Can be mounted on floors or walls."
+
+[[items]]
+legacyName = "*"
+matchName = "Lamp"
+description = "A decorative light source. Can be mounted on floors or walls."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Lamp Up"
+description = "A decorative light source that can be placed without support."
+
+[[items]]
+legacyName = "*"
+matchName = "Lamp Up"
+description = "A decorative light source that can be placed without support."

@@ -1,0 +1,35 @@
+# Exact PressurePack v5. All four registered blocks and items.
+[meta]
+id = "pressurepack"
+
+[[blocks]]
+legacyName = "inferno_pad_121"
+description = "A pressure pad that surrounds creatures with fire when stepped on."
+
+[[items]]
+legacyName = "inferno_pad_121"
+description = "A pressure pad that surrounds creatures with fire when stepped on."
+
+[[blocks]]
+legacyName = "the_snow_pit_122"
+description = "A pressure pad that opens a pit when stepped on."
+
+[[items]]
+legacyName = "the_snow_pit_122"
+description = "A pressure pad that opens a pit when stepped on."
+
+[[blocks]]
+legacyName = "the_fire_pit_123"
+description = "A pressure pad that opens a fiery pit when stepped on."
+
+[[items]]
+legacyName = "the_fire_pit_123"
+description = "A pressure pad that opens a fiery pit when stepped on."
+
+[[blocks]]
+legacyName = "land_mine_124"
+description = "A pressure pad that explodes when stepped on."
+
+[[items]]
+legacyName = "land_mine_124"
+description = "A pressure pad that explodes when stepped on."

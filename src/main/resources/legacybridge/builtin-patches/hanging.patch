@@ -1,0 +1,23 @@
+# Original Cave Flower. Both source class names and exact native names checked.
+[meta]
+id = "hanging"
+
+[[blocks]]
+legacyName = "BlockHanging"
+matchName = "Glow-vine"
+description = "A glowing vine that grows on the ceilings of caves."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Glow-vine"
+description = "A glowing vine that grows on the ceilings of caves."
+
+[[blocks]]
+legacyName = "BlockHanging2"
+matchName = "Hanging Flower"
+description = "A glowing flower that hangs from a glow-vine."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Hanging Flower"
+description = "A glowing flower that hangs from a glow-vine."

@@ -1,0 +1,185 @@
+# Emerald Tools v4 original three gemstone sets and ores.
+[meta]
+id = "armour"
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Emerald FullHelm"
+description = "A helmet crafted from emerald shards."
+armor = { combat = 9.00, blast = 9.00, fire = 14.25, fall = 9.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Emerald Chestplate"
+description = "A chestplate crafted from emerald shards."
+armor = { combat = 24.00, blast = 24.00, fire = 38.00, fall = 24.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Emerald Platelegs"
+description = "A pair of leggings crafted from emerald shards."
+armor = { combat = 18.00, blast = 18.00, fire = 28.50, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Emerald Boots"
+description = "A pair of boots crafted from emerald shards."
+armor = { combat = 9.00, blast = 9.00, fire = 14.25, fall = 9.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemPickaxe"
+matchName = "Emerald Pick"
+description = "A pickaxe crafted from emerald shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemAxe"
+matchName = "Emerald Axe"
+description = "An axe crafted from emerald shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSpade"
+matchName = "Emerald Shovel"
+description = "A shovel crafted from emerald shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemHoe"
+matchName = "Emerald Hoe"
+description = "A hoe crafted from emerald shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSword"
+matchName = "Emerald Sword"
+description = "A sword crafted from emerald shards."
+
+[[items]]
+legacyName = "ItemEmerald"
+matchName = "Emerald Shard"
+description = "A shard of emerald. Used to craft tools and armor."
+
+[[blocks]]
+legacyName = "BlockEmerald"
+matchName = "Emerald Ore"
+description = "Emerald embedded in stone. Mine to obtain emerald shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ruby FullHelm"
+description = "A helmet crafted from ruby shards."
+armor = { combat = 9.00, blast = 9.00, fire = 14.25, fall = 9.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ruby Chestplate"
+description = "A chestplate crafted from ruby shards."
+armor = { combat = 24.00, blast = 24.00, fire = 38.00, fall = 24.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ruby Platelegs"
+description = "A pair of leggings crafted from ruby shards."
+armor = { combat = 18.00, blast = 18.00, fire = 28.50, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ruby Boots"
+description = "A pair of boots crafted from ruby shards."
+armor = { combat = 9.00, blast = 9.00, fire = 14.25, fall = 9.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemPickaxe"
+matchName = "Ruby Pick"
+description = "A pickaxe crafted from ruby shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemAxe"
+matchName = "Ruby Axe"
+description = "An axe crafted from ruby shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSpade"
+matchName = "Ruby Shovel"
+description = "A shovel crafted from ruby shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemHoe"
+matchName = "Ruby Hoe"
+description = "A hoe crafted from ruby shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSword"
+matchName = "Ruby Sword"
+description = "A sword crafted from ruby shards."
+
+[[items]]
+legacyName = "ItemRuby"
+matchName = "Ruby Shard"
+description = "A shard of ruby. Used to craft tools and armor."
+
+[[blocks]]
+legacyName = "BlockRuby"
+matchName = "Ruby Ore"
+description = "Ruby embedded in stone. Mine to obtain ruby shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Onyx FullHelm"
+description = "A helmet crafted from onyx shards."
+armor = { combat = 9.00, blast = 9.00, fire = 14.25, fall = 9.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Onyx Chestplate"
+description = "A chestplate crafted from onyx shards."
+armor = { combat = 24.00, blast = 24.00, fire = 38.00, fall = 24.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Onyx Platelegs"
+description = "A pair of leggings crafted from onyx shards."
+armor = { combat = 18.00, blast = 18.00, fire = 28.50, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Onyx Boots"
+description = "A pair of boots crafted from onyx shards."
+armor = { combat = 9.00, blast = 9.00, fire = 14.25, fall = 9.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemPickaxe"
+matchName = "Onyx Pick"
+description = "A pickaxe crafted from onyx shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemAxe"
+matchName = "Onyx Axe"
+description = "An axe crafted from onyx shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSpade"
+matchName = "Onyx Shovel"
+description = "A shovel crafted from onyx shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemHoe"
+matchName = "Onyx Hoe"
+description = "A hoe crafted from onyx shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSword"
+matchName = "Onyx Sword"
+description = "A sword crafted from onyx shards."
+
+[[items]]
+legacyName = "ItemOnyx"
+matchName = "Onyx Shard"
+description = "A shard of onyx. Used to craft tools and armor."
+
+[[blocks]]
+legacyName = "BlockOnyx"
+matchName = "Onyx Ore"
+description = "Onyx embedded in stone. Mine to obtain onyx shards."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Block"
+description = "Emerald embedded in stone. Mine to obtain emerald shards."

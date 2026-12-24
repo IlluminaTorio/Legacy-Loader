@@ -1,0 +1,2031 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# BTA-style descriptions and balanced built-in armor defaults; custom patch text and armor overrides take precedence.
+[meta]
+id = "ic2"
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "2xIns. Gold Cable"
+matchMeta = 4
+description = "Gold wire wrapped in two layers of insulation."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "2xIns. HV Cable"
+matchMeta = 7
+description = "High-voltage wire with two layers of insulation."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "4xIns. HV Cable"
+matchMeta = 8
+description = "High-voltage wire with four layers of insulation."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Advanced Machine Block"
+matchMeta = 12
+description = "A reinforced casing for advanced machines."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "BatBox"
+matchMeta = 0
+description = "A box of batteries for storing a little electrical energy."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "Bat Box"
+matchMeta = 0
+description = "A box of batteries for storing a little electrical energy."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemBlockMetal.a(ItemStack) switch
+legacyName = "*"
+matchName = "Bronze Block"
+matchMeta = 2
+description = "A solid block of bronze."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Canning Machine"
+matchMeta = 6
+description = "Packs food into cans and fills cells."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Compressor"
+matchMeta = 5
+description = "Compresses materials into denser forms."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemBlockMetal.a(ItemStack) switch
+legacyName = "*"
+matchName = "Copper Block"
+matchMeta = 0
+description = "A solid block of copper."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Copper Cable"
+matchMeta = 0
+description = "Insulated copper wire for carrying electrical energy."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Electric Furance"
+matchMeta = 2
+description = "A furnace heated by electricity."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Electric Furnace"
+matchMeta = 2
+description = "A furnace heated by electricity."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Electrolyzer"
+matchMeta = 10
+description = "Stores electrical energy in water cells."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Extractor"
+matchMeta = 4
+description = "Uses electricity to extract useful materials."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Generator"
+matchMeta = 0
+description = "Burns fuel to produce electrical energy."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Geothermal Generator"
+matchMeta = 1
+description = "Generates electricity from lava."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Glass Fibre Cable"
+matchMeta = 9
+description = "Glass fibres for carrying electricity with little loss."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Gold Cable"
+matchMeta = 2
+description = "Gold wire for carrying higher-voltage electrical energy."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "HV Cable"
+matchMeta = 5
+description = "A high-voltage wire for carrying large electrical currents."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "HV-Transformer"
+matchMeta = 5
+description = "Changes electric current to suit high-voltage machines."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Induction Furnace"
+matchMeta = 13
+description = "An electric furnace that gets faster as it heats up."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Insulated Gold Cable"
+matchMeta = 3
+description = "Gold wire wrapped in insulation."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Insulated HV Cable"
+matchMeta = 6
+description = "High-voltage wire with a layer of insulation."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Iron Furance"
+matchMeta = 1
+description = "An iron furnace that uses fuel more efficiently."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Iron Furnace"
+matchMeta = 1
+description = "An iron furnace that uses fuel more efficiently."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "LV-Transformer"
+matchMeta = 3
+description = "Changes electric current to suit low-voltage machines."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Macerator"
+matchMeta = 3
+description = "Grinds ores and other materials into dust."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Machine Block"
+matchMeta = 0
+description = "A metal casing for making machines."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Magnetizer"
+matchMeta = 9
+description = "Uses electrical energy to help you climb iron fences."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Mass Fabricator"
+matchMeta = 14
+description = "Turns immense amounts of electrical energy into UU-Matter."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "MFE"
+matchMeta = 1
+description = "Stores and supplies electrical energy."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "MFSU"
+matchMeta = 2
+description = "Stores a large amount of electrical energy."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Miner"
+matchMeta = 7
+description = "Digs down into the ground to collect resources."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "MV-Transformer"
+matchMeta = 4
+description = "Changes electric current to suit medium-voltage machines."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Nuclear Reactor"
+matchMeta = 5
+description = "A machine that produces energy from nuclear fuel. Keep it cool!"
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemPersonalBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "Personal Safe"
+matchMeta = 0
+description = "A secure chest for keeping your belongings to yourself."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Pump"
+matchMeta = 8
+description = "Collects liquids for the mining machine."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Recycler"
+matchMeta = 11
+description = "Turns unwanted items into scrap."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Solar Panel"
+matchMeta = 3
+description = "Produces electricity from sunlight."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine2.a(ItemStack) switch
+legacyName = "*"
+matchName = "Teleporter"
+matchMeta = 0
+description = "Transports you between linked machines."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Terraformer"
+matchMeta = 15
+description = "Changes the surrounding landscape according to a blueprint."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine2.a(ItemStack) switch
+legacyName = "*"
+matchName = "Tesla Coil"
+matchMeta = 1
+description = "An electrical machine that discharges energy at nearby creatures."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemBlockMetal.a(ItemStack) switch
+legacyName = "*"
+matchName = "Tin Block"
+matchMeta = 1
+description = "A solid block of tin."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemPersonalBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "Trade-O-Mat"
+matchMeta = 1
+description = "Lets other players trade items with you."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Ultra-Low-Current Cable"
+matchMeta = 10
+description = "A tin wire for carrying small electrical currents."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Tin Cable"
+matchMeta = 10
+description = "A tin wire for carrying small electrical currents."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Uninsulated Copper Cable"
+matchMeta = 1
+description = "Bare copper wire. Watch where you put your feet!"
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemBlockMetal.a(ItemStack) switch
+legacyName = "*"
+matchName = "Uranium Block"
+matchMeta = 3
+description = "A solid block of uranium."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Water Mill"
+matchMeta = 2
+description = "Produces electricity from moving water."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Wind Mill"
+matchMeta = 4
+description = "Uses the wind to produce electricity."
+
+[[blocks]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Windmill"
+matchMeta = 4
+description = "Uses the wind to produce electricity."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "2xIns. Gold Cable"
+matchMeta = 4
+description = "Gold wire wrapped in two layers of insulation."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "2xIns. HV Cable"
+matchMeta = 7
+description = "High-voltage wire with two layers of insulation."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "4xIns. HV Cable"
+matchMeta = 8
+description = "High-voltage wire with four layers of insulation."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Advanced Machine Block"
+matchMeta = 12
+description = "A reinforced casing for advanced machines."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "BatBox"
+matchMeta = 0
+description = "A box of batteries for storing a little electrical energy."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "Bat Box"
+matchMeta = 0
+description = "A box of batteries for storing a little electrical energy."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemBlockMetal.a(ItemStack) switch
+legacyName = "*"
+matchName = "Bronze Block"
+matchMeta = 2
+description = "A solid block of bronze."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Canning Machine"
+matchMeta = 6
+description = "Packs food into cans and fills cells."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Compressor"
+matchMeta = 5
+description = "Compresses materials into denser forms."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemBlockMetal.a(ItemStack) switch
+legacyName = "*"
+matchName = "Copper Block"
+matchMeta = 0
+description = "A solid block of copper."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Copper Cable"
+matchMeta = 0
+description = "Insulated copper wire for carrying electrical energy."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Electric Furance"
+matchMeta = 2
+description = "A furnace heated by electricity."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Electric Furnace"
+matchMeta = 2
+description = "A furnace heated by electricity."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Electrolyzer"
+matchMeta = 10
+description = "Stores electrical energy in water cells."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Extractor"
+matchMeta = 4
+description = "Uses electricity to extract useful materials."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Generator"
+matchMeta = 0
+description = "Burns fuel to produce electrical energy."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Geothermal Generator"
+matchMeta = 1
+description = "Generates electricity from lava."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Glass Fibre Cable"
+matchMeta = 9
+description = "Glass fibres for carrying electricity with little loss."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Gold Cable"
+matchMeta = 2
+description = "Gold wire for carrying higher-voltage electrical energy."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "HV Cable"
+matchMeta = 5
+description = "A high-voltage wire for carrying large electrical currents."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "HV-Transformer"
+matchMeta = 5
+description = "Changes electric current to suit high-voltage machines."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Induction Furnace"
+matchMeta = 13
+description = "An electric furnace that gets faster as it heats up."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Insulated Gold Cable"
+matchMeta = 3
+description = "Gold wire wrapped in insulation."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Insulated HV Cable"
+matchMeta = 6
+description = "High-voltage wire with a layer of insulation."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Iron Furance"
+matchMeta = 1
+description = "An iron furnace that uses fuel more efficiently."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Iron Furnace"
+matchMeta = 1
+description = "An iron furnace that uses fuel more efficiently."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "LV-Transformer"
+matchMeta = 3
+description = "Changes electric current to suit low-voltage machines."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Macerator"
+matchMeta = 3
+description = "Grinds ores and other materials into dust."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Machine Block"
+matchMeta = 0
+description = "A metal casing for making machines."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Magnetizer"
+matchMeta = 9
+description = "Uses electrical energy to help you climb iron fences."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Mass Fabricator"
+matchMeta = 14
+description = "Turns immense amounts of electrical energy into UU-Matter."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "MFE"
+matchMeta = 1
+description = "Stores and supplies electrical energy."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "MFSU"
+matchMeta = 2
+description = "Stores a large amount of electrical energy."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Miner"
+matchMeta = 7
+description = "Digs down into the ground to collect resources."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "MV-Transformer"
+matchMeta = 4
+description = "Changes electric current to suit medium-voltage machines."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Nuclear Reactor"
+matchMeta = 5
+description = "A machine that produces energy from nuclear fuel. Keep it cool!"
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemPersonalBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "Personal Safe"
+matchMeta = 0
+description = "A secure chest for keeping your belongings to yourself."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Pump"
+matchMeta = 8
+description = "Collects liquids for the mining machine."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Recycler"
+matchMeta = 11
+description = "Turns unwanted items into scrap."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Solar Panel"
+matchMeta = 3
+description = "Produces electricity from sunlight."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine2.a(ItemStack) switch
+legacyName = "*"
+matchName = "Teleporter"
+matchMeta = 0
+description = "Transports you between linked machines."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "*"
+matchName = "Terraformer"
+matchMeta = 15
+description = "Changes the surrounding landscape according to a blueprint."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine2.a(ItemStack) switch
+legacyName = "*"
+matchName = "Tesla Coil"
+matchMeta = 1
+description = "An electrical machine that discharges energy at nearby creatures."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemBlockMetal.a(ItemStack) switch
+legacyName = "*"
+matchName = "Tin Block"
+matchMeta = 1
+description = "A solid block of tin."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemPersonalBlock.a(ItemStack) switch
+legacyName = "*"
+matchName = "Trade-O-Mat"
+matchMeta = 1
+description = "Lets other players trade items with you."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Ultra-Low-Current Cable"
+matchMeta = 10
+description = "A tin wire for carrying small electrical currents."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Tin Cable"
+matchMeta = 10
+description = "A tin wire for carrying small electrical currents."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "*"
+matchName = "Uninsulated Copper Cable"
+matchMeta = 1
+description = "Bare copper wire. Watch where you put your feet!"
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemBlockMetal.a(ItemStack) switch
+legacyName = "*"
+matchName = "Uranium Block"
+matchMeta = 3
+description = "A solid block of uranium."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Water Mill"
+matchMeta = 2
+description = "Produces electricity from moving water."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Wind Mill"
+matchMeta = 4
+description = "Uses the wind to produce electricity."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "*"
+matchName = "Windmill"
+matchMeta = 4
+description = "Uses the wind to produce electricity."
+
+[[blocks]]
+# Source: native ic2
+legacyName = "*"
+matchName = "blockDoorAlloy"
+description = "Part of a reinforced door."
+
+[[blocks]]
+# Source: native ic2
+legacyName = "*"
+matchName = "blockDynamite"
+description = "A stick of dynamite ready to go off."
+
+[[blocks]]
+# Source: native ic2
+legacyName = "*"
+matchName = "blockDynamiteRemote"
+description = "A stick of dynamite waiting for a remote signal."
+
+[[blocks]]
+# Source: native ic2
+legacyName = "*"
+matchName = "blockHarz"
+description = "A spot of sticky resin."
+
+[[blocks]]
+# Source: native ic2
+legacyName = "*"
+matchName = "Cable"
+description = "Carries electrical energy from one machine to another."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:447
+legacyName = "*"
+matchName = "Copper Ore"
+description = "Copper embedded in stone."
+
+[[blocks]]
+# Source: native ic2
+legacyName = "*"
+matchName = "Electric"
+description = "A block used in an electrical network."
+
+[[blocks]]
+# Source: native ic2
+legacyName = "*"
+matchName = "Generator"
+description = "Burns fuel to produce electrical energy."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:467
+legacyName = "*"
+matchName = "Industrial TNT"
+description = "A compact industrial explosive."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:477
+legacyName = "*"
+matchName = "Iron Fence"
+description = "A tough fence made from iron."
+
+[[blocks]]
+# Source: native ic2
+legacyName = "*"
+matchName = "leaves"
+description = "Leaves from a rubber tree."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:492
+legacyName = "*"
+matchName = "Luminator"
+description = "An electric lamp. Lights up when supplied with power."
+
+[[blocks]]
+# Source: native ic2
+legacyName = "*"
+matchName = "Machine"
+description = "A casing for the machines of industry."
+
+[[blocks]]
+# Source: native ic2
+legacyName = "*"
+matchName = "Machine2"
+description = "A casing for advanced industrial machinery."
+
+[[blocks]]
+# Source: native ic2
+legacyName = "*"
+matchName = "Metal"
+description = "A solid block of industrial metal."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:458
+legacyName = "*"
+matchName = "Mining Pipe"
+description = "A section of pipe lowered by a miner."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:469
+legacyName = "*"
+matchName = "Nuke"
+description = "A very powerful explosive. Stand well back!"
+
+[[blocks]]
+# Source: native ic2
+legacyName = "*"
+matchName = "Personal"
+description = "A machine for keeping your belongings to yourself."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:475
+legacyName = "*"
+matchName = "Reactor Chamber"
+description = "Adds room for fuel and components to a nuclear reactor."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:481
+legacyName = "*"
+matchName = "Reinforced Glass"
+description = "Glass strengthened with advanced alloy."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:479
+legacyName = "*"
+matchName = "Reinforced Stone"
+description = "Stone reinforced with advanced alloy."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:473
+legacyName = "*"
+matchName = "Rubber Sheet"
+description = "A sheet of springy rubber."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:465
+legacyName = "*"
+matchName = "Rubber Tree Sapling"
+description = "Plant to grow a rubber tree."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:462
+legacyName = "*"
+matchName = "Rubber Wood"
+description = "A log from a rubber tree. Tap it for sticky resin."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:448
+legacyName = "*"
+matchName = "Tin Ore"
+description = "Tin embedded in stone."
+
+[[blocks]]
+# Source: native ic2, 336:mod_IC2.java:449
+legacyName = "*"
+matchName = "Uranium Ore"
+description = "A chunk of uranium extracted from the ground."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:528
+legacyName = "*"
+matchName = "(Empty) Fuel Can"
+description = "An empty can for holding fuel."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:538
+legacyName = "*"
+matchName = "(Filled) Tin Can"
+description = "A tin can packed with food."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:570
+legacyName = "*"
+matchName = "Advanced Alloy"
+description = "A pressed alloy used in reinforced machinery."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:569
+legacyName = "*"
+matchName = "Advanced Circuit"
+description = "A complex circuit for advanced electrical machinery."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:589
+legacyName = "*"
+matchName = "BatPack"
+description = "Carry extra power for your electric tools."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:531
+legacyName = "*"
+matchName = "Bio Cell"
+description = "A cell packed with biological fuel material."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:532
+legacyName = "*"
+matchName = "Biofuel Cell"
+description = "A cell of processed plant fuel."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:514
+legacyName = "*"
+matchName = "Bronze"
+description = "A bar of bronze used in industry."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:560
+legacyName = "*"
+matchName = "Bronze Axe"
+description = "Chop down trees with this bronze tool."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:567
+legacyName = "*"
+matchName = "Bronze Boots"
+description = "A pair of bronze boots."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:565
+legacyName = "*"
+matchName = "Bronze Chestplate"
+description = "A bronze chestplate."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:509
+legacyName = "*"
+matchName = "Bronze Dust"
+description = "Bronze ground into a fine powder."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:564
+legacyName = "*"
+matchName = "Bronze Helmet"
+description = "A bronze helmet."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:563
+legacyName = "*"
+matchName = "Bronze Hoe"
+description = "Till the soil with this bronze tool."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:566
+legacyName = "*"
+matchName = "Bronze Legs"
+description = "A pair of bronze leggings."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:559
+legacyName = "*"
+matchName = "Bronze Pickaxe"
+description = "Pick at stone with this bronze tool."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:562
+legacyName = "*"
+matchName = "Bronze Shovel"
+description = "Dig up dirt with this bronze tool."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:561
+legacyName = "*"
+matchName = "Bronze Sword"
+description = "Slay pesky monsters with this bronze tool."
+
+[[items]]
+# Source: native ic2
+legacyName = "*"
+matchName = "Cable"
+description = "Carries electrical energy from one machine to another."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:603
+legacyName = "*"
+matchName = "Carbon Plate"
+description = "A stiff plate of compressed carbon fibres."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:526
+legacyName = "*"
+matchName = "Chainsaw"
+description = "Fells trees with the power of electricity."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:614
+legacyName = "*"
+matchName = "Coal Ball"
+description = "A ball of coal dust ready for compression."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:616
+legacyName = "*"
+matchName = "Coal Chunk"
+description = "A chunk of compressed carbon ready for further processing."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:504
+legacyName = "*"
+matchName = "Coal Dust"
+description = "Coal ground into a fine powder."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:530
+legacyName = "*"
+matchName = "Coalfuel Cell"
+description = "A cell of processed coal fuel."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:590
+legacyName = "*"
+matchName = "Composite Vest"
+description = "A sturdy vest made from advanced alloy."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:615
+legacyName = "*"
+matchName = "Compressed Coal Ball"
+description = "Coal forced into a dense ball."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:536
+legacyName = "*"
+matchName = "Compressed Plants"
+description = "Plant matter squeezed into a solid lump."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:553
+legacyName = "*"
+matchName = "Coolant Cell"
+description = "A component that helps cool a nuclear reactor."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:512
+legacyName = "*"
+matchName = "Copper"
+description = "A bar of copper used in industry."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:507
+legacyName = "*"
+matchName = "Copper Dust"
+description = "Copper ground into a fine powder."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:556
+legacyName = "*"
+matchName = "Depleted Isotope Cell"
+description = "An isotope cell ready to be enriched again."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:525
+legacyName = "*"
+matchName = "Diamond Drill"
+description = "A diamond-tipped electric tool for digging."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:544
+legacyName = "*"
+matchName = "Dynamite"
+description = "A portable explosive."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:546
+legacyName = "*"
+matchName = "Dynamite-O-Mote"
+description = "Controls linked dynamite from a distance."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:550
+legacyName = "*"
+matchName = "Electric Jetpack"
+description = "Fly with the power of electricity!"
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:612
+legacyName = "*"
+matchName = "Electric Wrench"
+description = "An electrically powered tool for working on machines."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:588
+legacyName = "*"
+matchName = "Electrolyzed Water Cell"
+description = "A cell storing electrical energy in water."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:568
+legacyName = "*"
+matchName = "Electronic Circuit"
+description = "A circuit used to connect electrical components."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:522
+legacyName = "*"
+matchName = "Empty Cell"
+description = "An empty metal cell for storing substances."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:520
+legacyName = "*"
+matchName = "Energy Crystal"
+description = "A crystal used to store and transport electrical energy."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:587
+legacyName = "*"
+matchName = "EU-Reader"
+description = "Measures the electrical energy flowing through a network."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:527
+legacyName = "*"
+matchName = "Filled Fuel Can"
+description = "A can containing fuel for a generator."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:618
+legacyName = "*"
+matchName = "Frequency Transmitter"
+description = "Links teleporters together."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:506
+legacyName = "*"
+matchName = "Gold Dust"
+description = "Gold ground into a fine powder."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:534
+legacyName = "*"
+matchName = "H. Coal"
+description = "Hydrated coal dust compressed into a lump."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:529
+legacyName = "*"
+matchName = "H. Coal Cell"
+description = "A cell of hydrated coal."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:533
+legacyName = "*"
+matchName = "Hydrated Coal Dust"
+description = "Coal dust mixed with water."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:573
+legacyName = "*"
+matchName = "Industrial Credit"
+description = "A little token for industrial trade."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:617
+legacyName = "*"
+matchName = "Industrial Diamond"
+description = "A diamond produced through industrial processing."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:600
+legacyName = "*"
+matchName = "Insulation Cutter"
+description = "Cuts or strips insulation on electrical cables."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:555
+legacyName = "*"
+matchName = "Integrated Heat Disperser"
+description = "Spreads heat between components in a nuclear reactor."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:554
+legacyName = "*"
+matchName = "Integrated Reactor Plating"
+description = "Plating that helps a reactor withstand heat."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:605
+legacyName = "*"
+matchName = "Iridium Plate"
+description = "A plate of rare material for the most advanced equipment."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:505
+legacyName = "*"
+matchName = "Iron Dust"
+description = "Iron ground into a fine powder."
+
+[[items]]
+# Source: native ic2
+legacyName = "*"
+matchName = "itemBatRE"
+description = "A discharged rechargeable battery."
+
+[[items]]
+# Source: native ic2
+legacyName = "*"
+matchName = "itemNanoSaber"
+description = "An energy blade that is switched off."
+
+[[items]]
+# Source: native ic2
+legacyName = "*"
+matchName = "itemToolPainter"
+description = "A painter loaded with dye."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:549
+legacyName = "*"
+matchName = "Jetpack"
+description = "Take to the skies in this fuel-powered pack."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:521
+legacyName = "*"
+matchName = "Lapotron Crystal"
+description = "A highly charged crystal for storing lots of energy."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:523
+legacyName = "*"
+matchName = "Lava Cell"
+description = "A cell filled with molten rock."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:524
+legacyName = "*"
+matchName = "Mining Drill"
+description = "Digs up stone and dirt using electrical power."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:551
+legacyName = "*"
+matchName = "Mining Laser"
+description = "A powerful electric tool for mining at a distance."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:515
+legacyName = "*"
+matchName = "Mixed Metal Ingot"
+description = "Different metals layered into one ingot."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:604
+legacyName = "*"
+matchName = "Nano Saber"
+description = "An electrically powered blade."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:592
+legacyName = "*"
+matchName = "NanoSuit Bodyarmor"
+description = "A Nanosuit chestplate."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:594
+legacyName = "*"
+matchName = "NanoSuit Boots"
+description = "A pair of Nanosuit boots."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:591
+legacyName = "*"
+matchName = "NanoSuit Helmet"
+description = "A Nanosuit helmet."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:593
+legacyName = "*"
+matchName = "NanoSuit Leggings"
+description = "A pair of Nanosuit leggings."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:558
+legacyName = "*"
+matchName = "Near-depleted Uranium Cell"
+description = "A cell of uranium with little energy left."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:539
+legacyName = "*"
+matchName = "OD Scanner"
+description = "Scans the surrounding ground for ores."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:540
+legacyName = "*"
+matchName = "OV Scanner"
+description = "A more advanced scanner for valuable ores."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:599
+legacyName = "*"
+matchName = "Painter"
+description = "A tool for colouring blocks."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:535
+legacyName = "*"
+matchName = "Plantball"
+description = "A ball of plant matter ready for compression."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:596
+legacyName = "*"
+matchName = "QuantumSuit Bodyarmor"
+description = "A Quantumsuit chestplate."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:598
+legacyName = "*"
+matchName = "QuantumSuit Boots"
+description = "A pair of Quantumsuit boots."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:595
+legacyName = "*"
+matchName = "QuantumSuit Helmet"
+description = "A Quantumsuit helmet."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:597
+legacyName = "*"
+matchName = "QuantumSuit Leggings"
+description = "A pair of Quantumsuit leggings."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:601
+legacyName = "*"
+matchName = "Raw Carbon Fibre"
+description = "Thin strands of carbon ready to be woven."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:602
+legacyName = "*"
+matchName = "Raw Carbon Mesh"
+description = "Woven carbon fibre. Press it into a plate."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:518
+legacyName = "*"
+matchName = "RE-Battery"
+description = "A rechargeable battery for electrical tools."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:557
+legacyName = "*"
+matchName = "Re-Enriched Uranium Cell"
+description = "A depleted cell brought back to life by a reactor."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:511
+legacyName = "*"
+matchName = "Refined Iron"
+description = "Iron purified for use in industrial recipes."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:516
+legacyName = "*"
+matchName = "Refined Uranium"
+description = "Uranium prepared for use in nuclear fuel."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:574
+legacyName = "*"
+matchName = "Reinforced Door"
+description = "A tough door reinforced with advanced alloy."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:543
+legacyName = "*"
+matchName = "Rubber"
+description = "Springy stuff made by processing sticky resin."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:548
+legacyName = "*"
+matchName = "Rubber Boots"
+description = "Insulated boots that soften a fall."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:571
+legacyName = "*"
+matchName = "Scrap"
+description = "Random bits left over from recycling."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:613
+legacyName = "*"
+matchName = "Scrap Box"
+description = "A box of assorted bits of scrap. What will be inside?"
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:519
+legacyName = "*"
+matchName = "Single-Use Battery"
+description = "Provides a little electricity and then runs out for good."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:510
+legacyName = "*"
+matchName = "Small Pile of Iron Dust"
+description = "A little pile of finely ground iron."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:545
+legacyName = "*"
+matchName = "Sticky Dynamite"
+description = "Dynamite with a sticky coating that clings to surfaces."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:542
+legacyName = "*"
+matchName = "Sticky Resin"
+description = "A sticky substance tapped from rubber trees."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:610
+legacyName = "*"
+matchName = "TFBP - Chilling"
+description = "A blueprint for cooling the land."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:607
+legacyName = "*"
+matchName = "TFBP - Cultivation"
+description = "A blueprint for turning land into growing soil."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:609
+legacyName = "*"
+matchName = "TFBP - Desertification"
+description = "A blueprint for turning land into a desert."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:606
+legacyName = "*"
+matchName = "TFBP - Empty"
+description = "An empty blueprint for a terraformer."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:611
+legacyName = "*"
+matchName = "TFBP - Flatification"
+description = "A blueprint for flattening the landscape."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:608
+legacyName = "*"
+matchName = "TFBP - Irrigation"
+description = "A blueprint for bringing water to the land."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:513
+legacyName = "*"
+matchName = "Tin"
+description = "A bar of tin used in industry."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:537
+legacyName = "*"
+matchName = "Tin Can"
+description = "An empty can for preserving food."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:508
+legacyName = "*"
+matchName = "Tin Dust"
+description = "Tin ground into a fine powder."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:547
+legacyName = "*"
+matchName = "Treetap"
+description = "Tap rubber wood for its sticky resin."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:552
+legacyName = "*"
+matchName = "Uranium Cell"
+description = "A cell of fuel for a nuclear reactor."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:449
+legacyName = "*"
+matchName = "Uranium Ore"
+description = "A chunk of uranium extracted from the ground."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:572
+legacyName = "*"
+matchName = "UU-Matter"
+description = "Mysterious matter produced with immense electrical energy."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:541
+legacyName = "*"
+matchName = "Water Cell"
+description = "A cell filled with water."
+
+[[items]]
+# Source: native ic2, 336:mod_IC2.java:586
+legacyName = "*"
+matchName = "Wrench"
+description = "Used to turn and remove industrial machines."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 0
+description = "A metal casing for making machines."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 1
+description = "An iron furnace that uses fuel more efficiently."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 2
+description = "A furnace heated by electricity."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 3
+description = "Grinds ores and other materials into dust."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 4
+description = "Uses electricity to extract useful materials."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 5
+description = "Compresses materials into denser forms."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 6
+description = "Packs food into cans and fills cells."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 7
+description = "Digs down into the ground to collect resources."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 8
+description = "Collects liquids for the mining machine."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 9
+description = "Uses electrical energy to help you climb iron fences."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 10
+description = "Stores electrical energy in water cells."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 11
+description = "Turns unwanted items into scrap."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 12
+description = "A reinforced casing for advanced machines."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 13
+description = "An electric furnace that gets faster as it heats up."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 14
+description = "Turns immense amounts of electrical energy into UU-Matter."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine.a(ItemStack) switch
+legacyName = "ic2.ItemMachine"
+matchMeta = 15
+description = "Changes the surrounding landscape according to a blueprint."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "ic2.ItemGenerator"
+matchMeta = 0
+description = "Burns fuel to produce electrical energy."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "ic2.ItemGenerator"
+matchMeta = 1
+description = "Generates electricity from lava."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "ic2.ItemGenerator"
+matchMeta = 2
+description = "Produces electricity from moving water."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "ic2.ItemGenerator"
+matchMeta = 3
+description = "Produces electricity from sunlight."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "ic2.ItemGenerator"
+matchMeta = 4
+description = "Uses the wind to produce electricity."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
+legacyName = "ic2.ItemGenerator"
+matchMeta = 5
+description = "A machine that produces energy from nuclear fuel. Keep it cool!"
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "ic2.ItemElectricBlock"
+matchMeta = 0
+description = "A box of batteries for storing a little electrical energy."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "ic2.ItemElectricBlock"
+matchMeta = 1
+description = "Stores and supplies electrical energy."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "ic2.ItemElectricBlock"
+matchMeta = 2
+description = "Stores a large amount of electrical energy."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "ic2.ItemElectricBlock"
+matchMeta = 3
+description = "Changes electric current to suit low-voltage machines."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "ic2.ItemElectricBlock"
+matchMeta = 4
+description = "Changes electric current to suit medium-voltage machines."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemElectricBlock.a(ItemStack) switch
+legacyName = "ic2.ItemElectricBlock"
+matchMeta = 5
+description = "Changes electric current to suit high-voltage machines."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemPersonalBlock.a(ItemStack) switch
+legacyName = "ic2.ItemPersonalBlock"
+matchMeta = 0
+description = "A secure chest for keeping your belongings to yourself."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemPersonalBlock.a(ItemStack) switch
+legacyName = "ic2.ItemPersonalBlock"
+matchMeta = 1
+description = "Lets other players trade items with you."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemBlockMetal.a(ItemStack) switch
+legacyName = "ic2.ItemBlockMetal"
+matchMeta = 0
+description = "A solid block of copper."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemBlockMetal.a(ItemStack) switch
+legacyName = "ic2.ItemBlockMetal"
+matchMeta = 1
+description = "A solid block of tin."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemBlockMetal.a(ItemStack) switch
+legacyName = "ic2.ItemBlockMetal"
+matchMeta = 2
+description = "A solid block of bronze."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemBlockMetal.a(ItemStack) switch
+legacyName = "ic2.ItemBlockMetal"
+matchMeta = 3
+description = "A solid block of uranium."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine2.a(ItemStack) switch
+legacyName = "ic2.ItemMachine2"
+matchMeta = 0
+description = "Transports you between linked machines."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemMachine2.a(ItemStack) switch
+legacyName = "ic2.ItemMachine2"
+matchMeta = 1
+description = "An electrical machine that discharges energy at nearby creatures."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "ic2.ItemCable"
+matchMeta = 0
+description = "Insulated copper wire for carrying electrical energy."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "ic2.ItemCable"
+matchMeta = 1
+description = "Bare copper wire. Watch where you put your feet!"
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "ic2.ItemCable"
+matchMeta = 2
+description = "Gold wire for carrying higher-voltage electrical energy."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "ic2.ItemCable"
+matchMeta = 3
+description = "Gold wire wrapped in insulation."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "ic2.ItemCable"
+matchMeta = 4
+description = "Gold wire wrapped in two layers of insulation."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "ic2.ItemCable"
+matchMeta = 5
+description = "A high-voltage wire for carrying large electrical currents."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "ic2.ItemCable"
+matchMeta = 6
+description = "High-voltage wire with a layer of insulation."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "ic2.ItemCable"
+matchMeta = 7
+description = "High-voltage wire with two layers of insulation."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "ic2.ItemCable"
+matchMeta = 8
+description = "High-voltage wire with four layers of insulation."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "ic2.ItemCable"
+matchMeta = 9
+description = "Glass fibres for carrying electricity with little loss."
+
+[[items]]
+# Source: IC2 mod_IC2.AddLocalization and ItemCable.a(ItemStack)
+legacyName = "ic2.ItemCable"
+matchMeta = 10
+description = "A tin wire for carrying small electrical currents."
+
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Copper Ore"
+matchMeta = 1
+description = "Copper embedded in basalt."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Copper Ore"
+matchMeta = 2
+description = "Copper embedded in limestone."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Copper Ore"
+matchMeta = 3
+description = "Copper embedded in granite."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Copper Ore"
+matchMeta = 4
+description = "Copper embedded in marble."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Copper Ore"
+matchMeta = 5
+description = "Copper embedded in permafrost."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Tin Ore"
+matchMeta = 1
+description = "Tin embedded in basalt."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Tin Ore"
+matchMeta = 2
+description = "Tin embedded in limestone."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Tin Ore"
+matchMeta = 3
+description = "Tin embedded in granite."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Tin Ore"
+matchMeta = 4
+description = "Tin embedded in marble."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Tin Ore"
+matchMeta = 5
+description = "Tin embedded in permafrost."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Uranium Ore"
+matchMeta = 1
+description = "Uranium embedded in basalt."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Uranium Ore"
+matchMeta = 2
+description = "Uranium embedded in limestone."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Uranium Ore"
+matchMeta = 3
+description = "Uranium embedded in granite."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Uranium Ore"
+matchMeta = 4
+description = "Uranium embedded in marble."
+
+[[blocks]]
+# Source: LegacyOreHostCompat: original IC2 ore host tag
+legacyName = "*"
+matchName = "Uranium Ore"
+matchMeta = 5
+description = "Uranium embedded in permafrost."
+
+
+## BUILTIN ARMOR FINAL PIECE PROFILES
+# Values are direct percentages for each BTA damage type, not material multipliers.
+# Exact original identifier preserves wear, charge, durability and special callbacks.
+
+[[items]]
+# Bronze Helmet; original durability 165; mode normal
+legacyName = "ic2.ItemArmorIC2"
+matchName = "itemArmorBronzeHelmet"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+# Bronze Chestplate; original durability 240; mode normal
+legacyName = "ic2.ItemArmorIC2"
+matchName = "itemArmorBronzeChestplate"
+armor = { combat = 18.0, blast = 18.0, fire = 18.0, fall = 18.0 }
+
+[[items]]
+# Bronze Legs; original durability 225; mode normal
+legacyName = "ic2.ItemArmorIC2"
+matchName = "itemArmorBronzeLegs"
+armor = { combat = 13.5, blast = 13.5, fire = 13.5, fall = 13.5 }
+
+[[items]]
+# Bronze Boots; original durability 195; mode normal
+legacyName = "ic2.ItemArmorIC2"
+matchName = "itemArmorBronzeBoots"
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+# Composite Vest; original durability 800; mode normal
+legacyName = "ic2.ItemArmorIC2"
+matchName = "itemArmorAlloyChestplate"
+armor = { combat = 22, blast = 60, fire = 22, fall = 22 }
+
+[[items]]
+# Rubber Boots; original durability 64; mode normal
+legacyName = "ic2.ItemArmorRubBoots"
+matchName = "itemArmorRubBoots"
+armor = { combat = 0.75, blast = 0.75, fire = 0.75, fall = 9 }
+
+[[items]]
+# Jetpack; original durability 18002; mode utility
+legacyName = "ic2.ItemArmorJetpack"
+matchName = "itemArmorJetpack"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# Electric Jetpack; original durability 10002; mode utility
+legacyName = "ic2.ItemArmorJetpackElectric"
+matchName = "itemArmorJetpackElectric"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# BatPack; original durability 30002; mode utility
+legacyName = "ic2.ItemArmorBatpack"
+matchName = "itemArmorBatpack"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# NanoSuit Helmet; original durability 252; mode nano
+legacyName = "ic2.ItemArmorNanoSuit"
+matchName = "itemArmorNanoHelmet"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+# NanoSuit Bodyarmor; original durability 252; mode nano
+legacyName = "ic2.ItemArmorNanoSuit"
+matchName = "itemArmorNanoChestplate"
+armor = { combat = 28.0, blast = 28.0, fire = 28.0, fall = 28.0 }
+
+[[items]]
+# NanoSuit Leggings; original durability 252; mode nano
+legacyName = "ic2.ItemArmorNanoSuit"
+matchName = "itemArmorNanoLegs"
+armor = { combat = 21.0, blast = 21.0, fire = 21.0, fall = 21.0 }
+
+[[items]]
+# NanoSuit Boots; original durability 252; mode nano
+legacyName = "ic2.ItemArmorNanoSuit"
+matchName = "itemArmorNanoBoots"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+# QuantumSuit Helmet; original durability 1002; mode quantum
+legacyName = "ic2.ItemArmorQuantumSuit"
+matchName = "itemArmorQuantumHelmet"
+armor = { combat = 12.75, blast = 12.75, fire = 15.0, fall = 15.0 }
+
+[[items]]
+# QuantumSuit Bodyarmor; original durability 1002; mode quantum
+legacyName = "ic2.ItemArmorQuantumSuit"
+matchName = "itemArmorQuantumChestplate"
+armor = { combat = 34.0, blast = 34.0, fire = 40.0, fall = 40.0 }
+
+[[items]]
+# QuantumSuit Leggings; original durability 1002; mode quantum
+legacyName = "ic2.ItemArmorQuantumSuit"
+matchName = "itemArmorQuantumLegs"
+armor = { combat = 25.5, blast = 25.5, fire = 30.0, fall = 30.0 }
+
+[[items]]
+# QuantumSuit Boots; original durability 1002; mode quantum
+legacyName = "ic2.ItemArmorQuantumSuit"
+matchName = "itemArmorQuantumBoots"
+armor = { combat = 12.75, blast = 12.75, fire = 15.0, fall = 15.0 }

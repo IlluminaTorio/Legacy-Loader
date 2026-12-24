@@ -1,0 +1,139 @@
+# Original Machine Craft v1.1.1. All actual native content.
+[meta]
+id = "machinecraft"
+
+[[blocks]]
+legacyName = "ore_collector_130"
+description = "Collects nearby ores when powered. The block above determines which ores are collected."
+
+[[items]]
+legacyName = "block_130"
+description = "Collects nearby ores when powered. The block above determines which ores are collected."
+
+[[blocks]]
+legacyName = "timer_block_131"
+description = "Advances time when used. When powered, toggles faster time."
+
+[[items]]
+legacyName = "block_131"
+description = "Advances time when used. When powered, toggles faster time."
+
+[[blocks]]
+legacyName = "heater_132"
+description = "Creates fire above it when powered."
+
+[[items]]
+legacyName = "block_132"
+description = "Creates fire above it when powered."
+
+[[blocks]]
+legacyName = "weather_machine_133"
+description = "Changes rainfall when struck with an empty or water bucket. Attracts lightning with an iron block above."
+
+[[items]]
+legacyName = "block_133"
+description = "Changes rainfall when struck with an empty or water bucket. Attracts lightning with an iron block above."
+
+[[blocks]]
+legacyName = "harverster_134"
+description = "Harvests the block above or below when powered from the opposite side."
+
+[[items]]
+legacyName = "block_134"
+description = "Harvests the block above or below when powered from the opposite side."
+
+[[blocks]]
+legacyName = "ground_pull_135"
+description = "Raises nearby columns of terrain when struck while powered."
+
+[[items]]
+legacyName = "block_135"
+description = "Raises nearby columns of terrain when struck while powered."
+
+[[blocks]]
+legacyName = "toggle_light_on_136"
+description = "Lights up while receiving a redstone signal."
+
+[[items]]
+legacyName = "block_136"
+description = "Lights up while receiving a redstone signal."
+
+[[blocks]]
+legacyName = "toggle_light_off_137"
+description = "Lights up when receiving a redstone signal."
+
+[[items]]
+legacyName = "block_137"
+description = "Lights up when receiving a redstone signal."
+
+[[blocks]]
+legacyName = "mob_killer_138"
+description = "Butchers mobs that touch it."
+
+[[items]]
+legacyName = "block_138"
+description = "Butchers mobs that touch it."
+
+[[blocks]]
+legacyName = "force_move1_139"
+description = "Moves entities along a rightward path of Move Pads."
+
+[[items]]
+legacyName = "block_139"
+description = "Moves entities along a rightward path of Move Pads."
+
+[[blocks]]
+legacyName = "force_move2_140"
+description = "Moves entities along a leftward path of Move Pads."
+
+[[items]]
+legacyName = "block_140"
+description = "Moves entities along a leftward path of Move Pads."
+
+[[blocks]]
+legacyName = "jump_block_141"
+description = "Launches entities upwards when they touch it."
+
+[[items]]
+legacyName = "block_141"
+description = "Launches entities upwards when they touch it."
+
+[[blocks]]
+legacyName = "lightning_fence_142"
+description = "Strikes mobs and dropped items with lightning on contact."
+
+[[items]]
+legacyName = "block_142"
+description = "Strikes mobs and dropped items with lightning on contact."
+
+[[blocks]]
+legacyName = "fire_fence_143"
+description = "Sets entities on fire on contact."
+
+[[items]]
+legacyName = "block_143"
+description = "Sets entities on fire on contact."
+
+[[blocks]]
+legacyName = "receiver_144"
+description = "Emits a redstone signal when enabled by a Remote Control."
+
+[[items]]
+legacyName = "block_144"
+description = "Emits a redstone signal when enabled by a Remote Control."
+
+[[items]]
+legacyName = "core_27453"
+description = "Used to craft machines."
+
+[[items]]
+legacyName = "clone_item_27454"
+description = "Clones mobs when struck with it."
+
+[[items]]
+legacyName = "wool_color_27456"
+description = "Cycles the color of wool blocks and unsheared sheep."
+
+[[items]]
+legacyName = "remote_27457"
+description = "Toggles the redstone output of Remote Receivers."

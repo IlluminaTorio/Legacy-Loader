@@ -1,0 +1,82 @@
+[meta]
+id = "wecraft"
+
+[[blocks]]
+legacyName = "conveyor_belt_169"
+description = "Moves items and creatures in the direction it is placed."
+
+[[items]]
+legacyName = "conveyor_belt_169"
+description = "Moves items and creatures in the direction it is placed."
+
+[[blocks]]
+legacyName = "arrow_sensor_161"
+description = "Collects arrows that strike it and sends a redstone pulse."
+
+[[items]]
+legacyName = "arrow_sensor_161"
+description = "Collects arrows that strike it and sends a redstone pulse."
+
+[[blocks]]
+legacyName = "drill_166"
+description = "Digs a vertical shaft and drops the mined materials above it."
+
+[[items]]
+legacyName = "drill_166"
+description = "Digs a vertical shaft and drops the mined materials above it."
+
+[[blocks]]
+legacyName = "fire_sensor_164"
+description = "Emits a redstone signal when fire burns nearby below it."
+
+[[items]]
+legacyName = "fire_sensor_164"
+description = "Emits a redstone signal when fire burns nearby below it."
+
+[[blocks]]
+legacyName = "metal_mesh_168"
+description = "Lets dropped items pass through while supporting creatures."
+
+[[items]]
+legacyName = "metal_mesh_168"
+description = "Lets dropped items pass through while supporting creatures."
+
+[[blocks]]
+legacyName = "drill_head_167"
+description = "A temporary part of an operating drill."
+
+[[items]]
+legacyName = "drill_head_167"
+description = "A temporary part of an operating drill."
+
+[[blocks]]
+legacyName = "time_sensor_163"
+description = "Emits a redstone signal during the selected part of the day."
+
+[[items]]
+legacyName = "time_sensor_163"
+description = "Emits a redstone signal during the selected part of the day."
+
+[[blocks]]
+legacyName = "burner_165"
+description = "Produces a flame when clicked or powered by redstone."
+
+[[items]]
+legacyName = "burner_165"
+description = "Produces a flame when clicked or powered by redstone."
+
+[[blocks]]
+legacyName = "water_tank_162"
+description = "Stores a liquid source and releases it when powered."
+
+[[items]]
+legacyName = "water_tank_162"
+description = "Stores a liquid source and releases it when powered."
+
+[[items]]
+legacyName = "drill_head_4100"
+description = "Used to craft a drill."
+
+[[items]]
+legacyName = "metal_stick_4101"
+description = "A metal rod used in crafting machines and mesh."

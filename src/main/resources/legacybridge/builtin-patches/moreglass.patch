@@ -1,0 +1,83 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "moreglass"
+
+[[blocks]]
+# Source: 973:mod_moreGlass.java:50
+legacyName = "*"
+matchName = "Black Glass"
+description = "Glass stained black."
+
+[[blocks]]
+# Source: 973:mod_moreGlass.java:56
+legacyName = "*"
+matchName = "Blue Glass"
+description = "Glass stained blue."
+
+[[blocks]]
+# Source: 973:mod_moreGlass.java:41
+legacyName = "*"
+matchName = "Blue Glow Glass"
+description = "Glass stained blue. Gives off a bright light."
+
+[[blocks]]
+# Source: 973:mod_moreGlass.java:53
+legacyName = "*"
+matchName = "Brown Glass"
+description = "Glass stained brown."
+
+[[blocks]]
+# Source: 973:mod_moreGlass.java:32
+legacyName = "*"
+matchName = "Cathedral Glass"
+description = "Glass stained in several colors."
+
+[[blocks]]
+# Source: 973:mod_moreGlass.java:29
+legacyName = "*"
+matchName = "Cathedral Glow Glass"
+description = "Multicolored glass that gives off a bright light."
+
+[[blocks]]
+# Source: 973:mod_moreGlass.java:59
+legacyName = "*"
+matchName = "Green Glass"
+description = "Glass stained green."
+
+[[blocks]]
+# Source: 973:mod_moreGlass.java:44
+legacyName = "*"
+matchName = "Green Glow Glass"
+description = "Glass stained green. Gives off a bright light."
+
+[[blocks]]
+# Source: 973:mod_moreGlass.java:35
+legacyName = "*"
+matchName = "Obsidian Glass"
+description = "Glass reinforced with obsidian. Tough stuff!"
+
+[[blocks]]
+# Source: 973:mod_moreGlass.java:62
+legacyName = "*"
+matchName = "Red Glass"
+description = "Glass stained red."
+
+[[blocks]]
+# Source: 973:mod_moreGlass.java:47
+legacyName = "*"
+matchName = "Red Glow Glass"
+description = "Glass stained red. Gives off a bright light."
+
+[[blocks]]
+# Source: 973:mod_moreGlass.java:65
+legacyName = "*"
+matchName = "Yellow Glass"
+description = "Glass stained yellow."
+
+[[blocks]]
+# Source: 973:mod_moreGlass.java:38
+legacyName = "*"
+matchName = "Yellow Glow Glass"
+description = "Glass stained yellow. Gives off a bright light."
+

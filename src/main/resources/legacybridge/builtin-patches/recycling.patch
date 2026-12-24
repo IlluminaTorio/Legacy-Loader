@@ -1,0 +1,7 @@
+# Original RecyclingMod 0.1 adds one item.
+[meta]
+id = "recycling"
+
+[[items]]
+legacyName = "old_glass_2200"
+description = "Smelt in a furnace to make glass."

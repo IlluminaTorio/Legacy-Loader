@@ -1,0 +1,392 @@
+# mod	class	original itemName	combat%	blast%	fire%	fall%	mode	original durability (audit only)	display aliases
+ic2	ic2.ItemArmorIC2	itemArmorBronzeHelmet	6.75	6.75	6.75	6.75	normal	165	Bronze Helmet
+ic2	ic2.ItemArmorIC2	itemArmorBronzeChestplate	18.0	18.0	18.0	18.0	normal	240	Bronze Chestplate
+ic2	ic2.ItemArmorIC2	itemArmorBronzeLegs	13.5	13.5	13.5	13.5	normal	225	Bronze Legs
+ic2	ic2.ItemArmorIC2	itemArmorBronzeBoots	6.75	6.75	6.75	6.75	normal	195	Bronze Boots
+ic2	ic2.ItemArmorIC2	itemArmorAlloyChestplate	22	60	22	22	normal	800	Composite Vest
+ic2	ic2.ItemArmorRubBoots	itemArmorRubBoots	0.75	0.75	0.75	9	normal	64	Rubber Boots
+ic2	ic2.ItemArmorJetpack	itemArmorJetpack	0	0	0	0	utility	18002	Jetpack
+ic2	ic2.ItemArmorJetpackElectric	itemArmorJetpackElectric	0	0	0	0	utility	10002	Electric Jetpack
+ic2	ic2.ItemArmorBatpack	itemArmorBatpack	0	0	0	0	utility	30002	BatPack
+ic2	ic2.ItemArmorNanoSuit	itemArmorNanoHelmet	10.5	10.5	10.5	10.5	nano	252	NanoSuit Helmet
+ic2	ic2.ItemArmorNanoSuit	itemArmorNanoChestplate	28.0	28.0	28.0	28.0	nano	252	NanoSuit Bodyarmor
+ic2	ic2.ItemArmorNanoSuit	itemArmorNanoLegs	21.0	21.0	21.0	21.0	nano	252	NanoSuit Leggings
+ic2	ic2.ItemArmorNanoSuit	itemArmorNanoBoots	10.5	10.5	10.5	10.5	nano	252	NanoSuit Boots
+ic2	ic2.ItemArmorQuantumSuit	itemArmorQuantumHelmet	12.75	12.75	15.0	15.0	quantum	1002	QuantumSuit Helmet
+ic2	ic2.ItemArmorQuantumSuit	itemArmorQuantumChestplate	34.0	34.0	40.0	40.0	quantum	1002	QuantumSuit Bodyarmor
+ic2	ic2.ItemArmorQuantumSuit	itemArmorQuantumLegs	25.5	25.5	30.0	30.0	quantum	1002	QuantumSuit Leggings
+ic2	ic2.ItemArmorQuantumSuit	itemArmorQuantumBoots	12.75	12.75	15.0	15.0	quantum	1002	QuantumSuit Boots
+ee	net.minecraft.src.ItemArmor	darkMatterHelmet	19	19	19	10	normal	2112	Dark Matter Helmet
+ee	net.minecraft.src.ItemArmor	darkMatterArmor	30.4	30.4	30.4	16	normal	6144	Dark Matter Armor
+ee	net.minecraft.src.ItemArmor	darkMatterGreaves	26.6	26.6	26.6	14	normal	2880	Dark Matter Greaves
+ee	net.minecraft.src.ItemArmor	darkMatterBoots	19	19	19	10	normal	2496	Dark Matter Boots
+millenaire	MLGood$ItemNormanArmour	ml_normanHelmet	12.75	7.5	4.5	4.5	normal	264	Norman Helmet
+millenaire	MLGood$ItemNormanArmour	ml_normanPlate	34.0	20.0	12.0	12.0	normal	384	Norman Chestplate
+millenaire	MLGood$ItemNormanArmour	ml_normanLegs	25.5	15.0	9.0	9.0	normal	360	Norman Leggings
+millenaire	MLGood$ItemNormanArmour	ml_normanBoots	12.75	7.5	4.5	4.5	normal	312	Norman Boots
+moreores	net.minecraft.src.ItemArmor	Tin Helm	3.75	4.5	4.5	8.25	normal	66	
+moreores	net.minecraft.src.ItemArmor	Tin Chestplate	10.0	12.0	12.0	22.0	normal	96	
+moreores	net.minecraft.src.ItemArmor	Tin Platelegs	7.5	9.0	9.0	16.5	normal	90	
+moreores	net.minecraft.src.ItemArmor	Tin Boots	3.75	4.5	4.5	8.25	normal	78	
+moreores	net.minecraft.src.ItemArmor	Copper Helm	5.25	3.75	2.25	8.25	normal	66	
+moreores	net.minecraft.src.ItemArmor	Copper Chestplate	14.0	10.0	6.0	22.0	normal	96	
+moreores	net.minecraft.src.ItemArmor	Copper Platelegs	10.5	7.5	4.5	16.5	normal	90	
+moreores	net.minecraft.src.ItemArmor	Copper Boots	5.25	3.75	2.25	8.25	normal	78	
+moreores	net.minecraft.src.ItemArmor	Bronze Helm	6.75	6.75	6.75	6.75	normal	132	
+moreores	net.minecraft.src.ItemArmor	Bronze Chestplate	18.0	18.0	18.0	18.0	normal	192	
+moreores	net.minecraft.src.ItemArmor	Bronze Platelegs	13.5	13.5	13.5	13.5	normal	180	
+moreores	net.minecraft.src.ItemArmor	Bronze Boots	6.75	6.75	6.75	6.75	normal	156	
+moreores	net.minecraft.src.ItemArmor	tita Helm	9.0	11.25	6.75	9.0	normal	264	Titanium Helm
+moreores	net.minecraft.src.ItemArmor	tita Chestplate	24.0	30.0	18.0	24.0	normal	384	Titanium Chestplate
+moreores	net.minecraft.src.ItemArmor	tita Platelegs	18.0	22.5	13.5	18.0	normal	360	Titanium Platelegs
+moreores	net.minecraft.src.ItemArmor	tita Boots	9.0	11.25	6.75	9.0	normal	312	Titanium Boots
+moreores	net.minecraft.src.ItemArmor	Nano-diamond Helm	11.25	9.75	15.75	6.75	normal	528	
+moreores	net.minecraft.src.ItemArmor	Nano-diamond Chestplate	30.0	26.0	42.0	18.0	normal	768	
+moreores	net.minecraft.src.ItemArmor	Nano-diamond Platelegs	22.5	19.5	31.5	13.5	normal	720	
+moreores	net.minecraft.src.ItemArmor	Nano-diamond Boots	11.25	9.75	15.75	6.75	normal	624	
+moreores	net.minecraft.src.ItemArmor	Onyx Crown	10.5	10.5	10.5	10.5	normal	264	
+moreores	net.minecraft.src.ItemArmor	Ruby Crown	10.5	10.5	10.5	10.5	normal	264	
+moreores	net.minecraft.src.ItemArmor	Citrine Crown	10.5	10.5	10.5	10.5	normal	264	
+moreores	net.minecraft.src.ItemArmor	Diamond Crown	10.5	10.5	10.5	10.5	normal	264	
+moreores	net.minecraft.src.ItemArmor	Nano-Diamond Crown	10.5	10.5	10.5	10.5	normal	264	
+moreores	net.minecraft.src.ItemArmor	Aquamarine Crown	10.5	10.5	10.5	10.5	normal	264	
+moreores	net.minecraft.src.ItemArmor	Emerald Crown	10.5	10.5	10.5	10.5	normal	264	
+moreores	net.minecraft.src.ItemArmor	Netheremerald Crown	10.5	10.5	10.5	10.5	normal	264	Nether-emerald Crown
+moreores	net.minecraft.src.ItemArmor	Scarlet-Emerald Crown	10.5	10.5	10.5	10.5	normal	264	Scarlet-Emerald Crown
+moreores	net.minecraft.src.ItemArmor	Amethyst Crown	10.5	10.5	10.5	10.5	normal	264	
+nether	net.minecraft.src.ItemArmor	helmetN	6.75	6.75	11.25	5.25	normal	132	Neridium Helm
+nether	net.minecraft.src.ItemArmor	chestplateN	18.0	18.0	30.0	14.0	normal	192	Neridium Body
+nether	net.minecraft.src.ItemArmor	leggingsN	13.5	13.5	22.5	10.5	normal	180	Neridium Leggings|Neridium Leggins
+nether	net.minecraft.src.ItemArmor	bootsN	6.75	6.75	11.25	5.25	normal	156	Neridium Boots
+nether	net.minecraft.src.ItemArmor	helmetW	9.0	13.5	17.25	3.0	normal	528	W-Obsidian Helm
+nether	net.minecraft.src.ItemArmor	chestplateW	24.0	36.0	46.0	8.0	normal	768	W-Obsidian Body
+nether	net.minecraft.src.ItemArmor	leggingsW	18.0	27.0	34.5	6.0	normal	720	W-Obsidian Leggings|W-Obsidian Leggins
+nether	net.minecraft.src.ItemArmor	bootsW	9.0	13.5	17.25	3.0	normal	624	W-Obsidian Boots
+nether	net.minecraft.src.ItemArmor	helmetImp	3.0	3.0	12.0	13.5	normal	33	Imp Skin Helm
+nether	net.minecraft.src.ItemArmor	chestplateImp	8.0	8.0	32.0	36.0	normal	48	Imp Skin Body
+nether	net.minecraft.src.ItemArmor	leggingsImp	6.0	6.0	24.0	27.0	normal	45	Imp Skin Leggings|Imp Skin Leggins
+nether	net.minecraft.src.ItemArmor	bootsImp	3.0	3.0	12.0	13.5	normal	39	Imp Skin Boots
+fossil	net.minecraft.src.ItemArmor	ancientHelmet	9	5.25	3.75	5.25	normal	264	Ancient Helmet
+aether	ItemColouredArmor	PhoenixHelm	3.75	9.75	22.5	9.75	normal	264	Phoenix Helmet
+aether	ItemColouredArmor	PhoenixBody	10.0	26.0	60.0	26.0	normal	384	Phoenix Chestplate
+aether	ItemColouredArmor	PhoenixLegs	7.5	19.5	45.0	19.5	normal	360	Phoenix Leggings
+aether	ItemColouredArmor	PhoenixBoots	3.75	9.75	22.5	9.75	normal	312	Phoenix Boots
+aether	ItemColouredArmor	ObsidianHelm	9.75	22.5	9.75	3.75	normal	528	Obsidian Helmet
+aether	ItemColouredArmor	ObsidianBody	26.0	60.0	26.0	10.0	normal	768	Obsidian Chestplate
+aether	ItemColouredArmor	ObsidianLegs	19.5	45.0	19.5	7.5	normal	720	Obsidian Leggings
+aether	ItemColouredArmor	ObsidianBoots	9.75	22.5	9.75	3.75	normal	624	Obsidian Boots
+aether	ItemColouredArmor	GravHelm	8.4	8.4	8.4	23.1	normal	264	Gravitite Helmet
+aether	ItemColouredArmor	GravBody	22.4	22.4	22.4	61.6	normal	384	Gravitite Chestplate
+aether	ItemColouredArmor	GravLegs	16.8	16.8	16.8	46.2	normal	360	Gravitite Leggings
+aether	ItemColouredArmor	GravBoots	8.4	8.4	8.4	23.1	normal	312	Gravitite Boots
+aether	ItemColouredArmor	ZaniteHelm	12.0	12.0	12.0	12.0	zanite	132	Zanite Helmet
+aether	ItemColouredArmor	ZaniteBody	32.0	32.0	32.0	32.0	zanite	192	Zanite Chestplate
+aether	ItemColouredArmor	ZaniteLegs	24.0	24.0	24.0	24.0	zanite	180	Zanite Leggings
+aether	ItemColouredArmor	ZaniteBoots	12.0	12.0	12.0	12.0	zanite	156	Zanite Boots
+aether	ItemColouredArmor	NeptuneHelm	9.75	9.75	3.75	9.75	normal	264	Neptune Helmet
+aether	ItemColouredArmor	NeptuneBody	26.0	26.0	10.0	26.0	normal	384	Neptune Chestplate
+aether	ItemColouredArmor	NeptuneLegs	19.5	19.5	7.5	19.5	normal	360	Neptune Leggings
+aether	ItemColouredArmor	NeptuneBoots	9.75	9.75	3.75	9.75	normal	312	Neptune Boots
+aether	ItemMoreArmor	IronBubble	0	0	0	0	accessory	30	Iron Bubble|Iron Bubbles
+aether	ItemMoreArmor	GoldenFeather	0	0	0	0	accessory	30	Golden Feather|Golden Feathers
+aether	ItemMoreArmor	RepShield	0	0	0	0	accessory	512	Rep Shield|Rep Shields|Shield of Repulsion
+aether	ItemMoreArmor	IronRing	0	0	0	0	accessory	30	Iron Ring|Iron Rings
+aether	ItemMoreArmor	GoldRing	0	0	0	0	accessory	30	Gold Ring|Gold Rings
+aether	ItemMoreArmor	ZaniteRing	0	0	0	0	accessory	30	Zanite Ring|Zanite Rings
+aether	ItemMoreArmor	IronPendant	0	0	0	0	accessory	30	Iron Pendant|Iron Pendants
+aether	ItemMoreArmor	GoldPendant	0	0	0	0	accessory	30	Gold Pendant|Gold Pendants
+aether	ItemMoreArmor	ZanitePendant	0	0	0	0	accessory	30	Zanite Pendant|Zanite Pendants
+aether	ItemMoreArmor	RegenerationStone	0	0	0	0	accessory	30	Regeneration Stone|Regeneration Stones
+aether	ItemMoreArmor	InvisibilityCloak	4	4	4	4	accessory	30	Invisibility Cloak|Invisibility Cloaks
+aether	ItemMoreArmor	IceRing	0	0	0	0	accessory	30	Ice Ring|Ice Rings
+aether	ItemMoreArmor	IcePendant	0	0	0	0	accessory	30	Ice Pendant|Ice Pendants
+aether	ItemMoreArmor	AetherCape	4	4	4	4	accessory	30	Aether Cape|Aether Capes|Swet Cape
+aether	ItemMoreArmor	AgilityCape	4	4	4	4	accessory	30	Agility Cape|Agility Capes
+aether	ItemMoreArmor	WhiteCape	4	4	4	4	accessory	30	White Cape|White Capes
+aether	ItemMoreArmor	RedCape	4	4	4	4	accessory	30	Red Cape|Red Capes
+aether	ItemMoreArmor	YellowCape	4	4	4	4	accessory	30	Yellow Cape|Yellow Capes
+aether	ItemMoreArmor	BlueCape	4	4	4	4	accessory	30	Blue Cape|Blue Capes
+aether	ItemMoreArmor	LeatherGlove	8	8	8	8	accessory	30	Leather Glove|Leather Gloves
+aether	ItemMoreArmor	IronGlove	8	8	8	8	accessory	120	Iron Glove|Iron Gloves
+aether	ItemMoreArmor	GoldGlove	8	8	8	8	accessory	60	Gold Glove|Gold Gloves
+aether	ItemMoreArmor	DiamondGlove	8	8	8	8	accessory	240	Diamond Glove|Diamond Gloves
+aether	ItemMoreArmor	ZaniteGlove	8	8	8	8	accessory	120	Zanite Glove|Zanite Gloves
+aether	ItemMoreArmor	GravititeGlove	8	8	8	8	accessory	240	Gravitite Glove|Gravitite Gloves
+aether	ItemMoreArmor	PhoenixGlove	8	8	8	8	accessory	240	Phoenix Glove|Phoenix Gloves
+aether	ItemMoreArmor	ObsidianGlove	8	8	8	8	accessory	480	Obsidian Glove|Obsidian Gloves
+aether	ItemMoreArmor	NeptuneGlove	8	8	8	8	accessory	240	Neptune Glove|Neptune Gloves
+alchemy	ItemCopperArmor	helmetCopper	5.25	3.75	2.25	8.25	normal	132	Copper Helmet
+alchemy	ItemCopperArmor	chestplateCopper	14	10	6	22	normal	192	Copper Chestplate
+alchemy	ItemCopperArmor	leggingsCopper	10.5	7.5	4.5	16.5	normal	180	Copper Leggings
+alchemy	ItemCopperArmor	bootsCopper	5.25	3.75	2.25	8.25	normal	156	Copper Boots
+alchemy	ItemElementalArmor	helmetWater	8.25	6.75	6.75	6.75	normal	288	Water Helmet
+alchemy	ItemElementalArmor	helmetWind	6.75	6.75	6.75	9.75	normal	288	Wind Helmet
+alchemy	ItemElementalArmor	chestplateFire	20	20	40	20	normal	408	Fire Chestplate
+alchemy	ItemElementalArmor	chestplateEarth	30	36	18	18	normal	528	Earth Chestplate
+alchemy	ItemElementalArmor	leggingsWater	16.5	13.5	13.5	13.5	normal	360	Water Leggings
+alchemy	ItemElementalArmor	leggingsWind	13.5	13.5	13.5	30	normal	360	Wind Leggings
+alchemy	ItemElementalArmor	bootsFire	7.5	7.5	15	7.5	normal	312	Fire Boots
+alchemy	ItemElementalArmor	bootsEarth	9.75	9.75	6.75	8.25	normal	312	Earth Boots
+backpack	net.minecraft.src.ItemArmor	iBackpack	8	8	8	48	normal	48	Backpack
+backpack	net.minecraft.src.ItemArmor	iQuiver	8	8	8	48	normal	48	Quiver
+cobblearmour	net.minecraft.src.ItemArmor	Cobblestone Helmet	3	3.75	3.75	0.75	normal	66	chelmetig
+cobblearmour	net.minecraft.src.ItemArmor	Cobblestone Chest Plate	8	10	10	2	normal	96	cbodyig
+cobblearmour	net.minecraft.src.ItemArmor	Cobblestone Grieves	6	7.5	7.5	1.5	normal	90	clegsig
+cobblearmour	net.minecraft.src.ItemArmor	Cobblestone Boots	3	3.75	3.75	0.75	normal	78	cbootsig
+birthstones	net.minecraft.src.ItemArmor	EmeraldHelmet	6.75	6.75	6.75	6.75	normal	132	Emerald Helmet
+birthstones	net.minecraft.src.ItemArmor	EmeraldChestplate	18.00	18.00	18.00	18.00	normal	192	Emerald Chestplate
+birthstones	net.minecraft.src.ItemArmor	EmeraldLeggings	13.50	13.50	13.50	13.50	normal	180	Emerald Leggings
+birthstones	net.minecraft.src.ItemArmor	EmeraldBoots	6.75	6.75	6.75	6.75	normal	156	Emerald Boots
+birthstones	net.minecraft.src.ItemArmor	RubyHelmet	9.90	9.90	18.60	9.90	normal	264	Ruby Helmet
+birthstones	net.minecraft.src.ItemArmor	RubyChestplate	26.40	26.40	49.60	26.40	normal	384	Ruby Chestplate
+birthstones	net.minecraft.src.ItemArmor	RubyLeggings	19.80	19.80	37.20	19.80	normal	360	RubyLeggings
+birthstones	net.minecraft.src.ItemArmor	RubyBoots	9.90	9.90	18.60	9.90	normal	312	Ruby Boots
+dirtarmor	net.minecraft.src.ItemArmor	Dirt Cap	1.5	1.5	0.75	2.25	normal	66	ajsdf
+dirtarmor	net.minecraft.src.ItemArmor	Dirt Chestplate	4	4	2	6	normal	96	asdf
+dirtarmor	net.minecraft.src.ItemArmor	Dirt Chaps	3	3	1.5	4.5	normal	90	ajsfdf
+dirtarmor	net.minecraft.src.ItemArmor	Dirt Boots	1.5	1.5	0.75	2.25	normal	78	ajsfdgf
+blackarmor	net.minecraft.src.ItemArmor	blackbody	18.00	18.00	18.00	18.00	normal	192	Black Chestplate
+blackarmor	net.minecraft.src.ItemArmor	blacklegs	13.50	13.50	13.50	13.50	normal	180	Black Leggings
+blackarmor	net.minecraft.src.ItemArmor	blackhelm	6.75	6.75	6.75	6.75	normal	132	Black Helmet
+blackarmor	net.minecraft.src.ItemArmor	blackboots	6.75	6.75	6.75	6.75	normal	156	Black Boots
+blackarmor	net.minecraft.src.ItemArmor	dkbluebody	18.00	18.00	18.00	18.00	normal	192	Blue Chestplate
+blackarmor	net.minecraft.src.ItemArmor	dkbluelegs	13.50	13.50	13.50	13.50	normal	180	Blue Leggings
+blackarmor	net.minecraft.src.ItemArmor	dkbluehelm	6.75	6.75	6.75	6.75	normal	132	Blue Helmet
+blackarmor	net.minecraft.src.ItemArmor	dkblueboots	6.75	6.75	6.75	6.75	normal	156	Blue Boots
+blackarmor	net.minecraft.src.ItemArmor	dkgreenbody	18.00	18.00	18.00	18.00	normal	192	Green Chestplate
+blackarmor	net.minecraft.src.ItemArmor	dkgreenlegs	13.50	13.50	13.50	13.50	normal	180	Green Leggings
+blackarmor	net.minecraft.src.ItemArmor	dkgreenhelm	6.75	6.75	6.75	6.75	normal	132	Green Helmet
+blackarmor	net.minecraft.src.ItemArmor	dkgreenboots	6.75	6.75	6.75	6.75	normal	156	Green Boots
+blackarmor	net.minecraft.src.ItemArmor	ltbluebody	18.00	18.00	18.00	18.00	normal	192	Light Blue Chestplate
+blackarmor	net.minecraft.src.ItemArmor	ltbluelegs	13.50	13.50	13.50	13.50	normal	180	Light Blue Leggings
+blackarmor	net.minecraft.src.ItemArmor	ltbluehelm	6.75	6.75	6.75	6.75	normal	132	Light Blue Helmet
+blackarmor	net.minecraft.src.ItemArmor	ltblueboots	6.75	6.75	6.75	6.75	normal	156	Light Blue Boots
+blackarmor	net.minecraft.src.ItemArmor	ltgreenbody	18.00	18.00	18.00	18.00	normal	192	Lime Green Chestplate
+blackarmor	net.minecraft.src.ItemArmor	ltgreenlegs	13.50	13.50	13.50	13.50	normal	180	Lime Green Leggings
+blackarmor	net.minecraft.src.ItemArmor	ltgreenhelm	6.75	6.75	6.75	6.75	normal	132	Lime Green Helmet
+blackarmor	net.minecraft.src.ItemArmor	ltgreenboots	6.75	6.75	6.75	6.75	normal	156	Lime Green Boots
+blackarmor	net.minecraft.src.ItemArmor	orangebody	18.00	18.00	18.00	18.00	normal	192	Orange Chestplate
+blackarmor	net.minecraft.src.ItemArmor	orangelegs	13.50	13.50	13.50	13.50	normal	180	Orange Leggings
+blackarmor	net.minecraft.src.ItemArmor	orangehelm	6.75	6.75	6.75	6.75	normal	132	Orange Helmet
+blackarmor	net.minecraft.src.ItemArmor	orangeboots	6.75	6.75	6.75	6.75	normal	156	Orange Boots
+blackarmor	net.minecraft.src.ItemArmor	pinkbody	18.00	18.00	18.00	18.00	normal	192	Pink Chestplate
+blackarmor	net.minecraft.src.ItemArmor	pinklegs	13.50	13.50	13.50	13.50	normal	180	Pink Leggings
+blackarmor	net.minecraft.src.ItemArmor	pinkhelm	6.75	6.75	6.75	6.75	normal	132	Pink Helmet
+blackarmor	net.minecraft.src.ItemArmor	pinkboots	6.75	6.75	6.75	6.75	normal	156	Pink Boots
+blackarmor	net.minecraft.src.ItemArmor	purplebody	18.00	18.00	18.00	18.00	normal	192	Purple Chestplate
+blackarmor	net.minecraft.src.ItemArmor	purplelegs	13.50	13.50	13.50	13.50	normal	180	Purple Leggings
+blackarmor	net.minecraft.src.ItemArmor	purplehelm	6.75	6.75	6.75	6.75	normal	132	Purple Helmet
+blackarmor	net.minecraft.src.ItemArmor	purpleboots	6.75	6.75	6.75	6.75	normal	156	Purple Boots
+blackarmor	net.minecraft.src.ItemArmor	redbody	18.00	18.00	18.00	18.00	normal	192	Red Chestplate
+blackarmor	net.minecraft.src.ItemArmor	redlegs	13.50	13.50	13.50	13.50	normal	180	Red Leggings
+blackarmor	net.minecraft.src.ItemArmor	redhelm	6.75	6.75	6.75	6.75	normal	132	Red Helmet
+blackarmor	net.minecraft.src.ItemArmor	redboots	6.75	6.75	6.75	6.75	normal	156	Red Boots
+arcticcamo	net.minecraft.src.ItemArmor	Camo Helmet	6.75	6.75	6.75	6.75	normal	264	Camo Helmet
+arcticcamo	net.minecraft.src.ItemArmor	Camo Chest	18.00	18.00	18.00	18.00	normal	384	Camo Chest
+arcticcamo	net.minecraft.src.ItemArmor	Camo Leggings	13.50	13.50	13.50	13.50	normal	360	Camo Leggings
+arcticcamo	net.minecraft.src.ItemArmor	Camo Boots	6.75	6.75	6.75	6.75	normal	312	Camo Boots
+arcticcamo	net.minecraft.src.ItemArmor	Arctic Helm	6.75	6.75	6.75	6.75	normal	264	Arctic Helm
+arcticcamo	net.minecraft.src.ItemArmor	Arctic Chest	18.00	18.00	18.00	18.00	normal	384	Arctic Chest
+arcticcamo	net.minecraft.src.ItemArmor	Arctic Leggings	13.50	13.50	13.50	13.50	normal	360	Arctic Leggings
+arcticcamo	net.minecraft.src.ItemArmor	Arctic Boots	6.75	6.75	6.75	6.75	normal	312	Arctic Boots
+redsarmor	net.minecraft.src.ItemArmor	Helmet	4.5	5.25	3.75	2.25	normal	132	
+redsarmor	net.minecraft.src.ItemArmor	Chestplate	12	14	10	6	normal	192	
+redsarmor	net.minecraft.src.ItemArmor	Leggings	9	10.5	7.5	4.5	normal	180	
+redsarmor	net.minecraft.src.ItemArmor	Boots	4.5	5.25	3.75	2.25	normal	156	
+woolarmor	net.minecraft.src.ItemArmor	n3006	1.50	1.50	0.75	13.50	normal	132	Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3007	4.00	4.00	2.00	36.00	normal	192	Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3008	3.00	3.00	1.50	27.00	normal	180	Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3009	1.50	1.50	0.75	13.50	normal	156	Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3010	1.50	1.50	0.75	13.50	normal	132	Orange Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3011	4.00	4.00	2.00	36.00	normal	192	Orange Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3012	3.00	3.00	1.50	27.00	normal	180	Orange Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3013	1.50	1.50	0.75	13.50	normal	156	Orange Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3014	1.50	1.50	0.75	13.50	normal	132	Magenta Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3015	4.00	4.00	2.00	36.00	normal	192	Magenta Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3016	3.00	3.00	1.50	27.00	normal	180	Magenta Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3017	1.50	1.50	0.75	13.50	normal	156	Magenta Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3018	1.50	1.50	0.75	13.50	normal	132	Light Blue Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3019	4.00	4.00	2.00	36.00	normal	192	Light Blue Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3020	3.00	3.00	1.50	27.00	normal	180	Light Blue Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3021	1.50	1.50	0.75	13.50	normal	156	Light Blue Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3022	1.50	1.50	0.75	13.50	normal	132	Yellow Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3023	4.00	4.00	2.00	36.00	normal	192	Yellow Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3024	3.00	3.00	1.50	27.00	normal	180	Yellow Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3025	1.50	1.50	0.75	13.50	normal	156	Yellow Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3026	1.50	1.50	0.75	13.50	normal	132	Lime Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3027	4.00	4.00	2.00	36.00	normal	192	Lime Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3028	3.00	3.00	1.50	27.00	normal	180	Lime Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3029	1.50	1.50	0.75	13.50	normal	156	Lime Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3030	1.50	1.50	0.75	13.50	normal	132	Pink Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3031	4.00	4.00	2.00	36.00	normal	192	Pink Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3032	3.00	3.00	1.50	27.00	normal	180	Pink Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3033	1.50	1.50	0.75	13.50	normal	156	Pink Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3034	1.50	1.50	0.75	13.50	normal	132	Gray Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3035	4.00	4.00	2.00	36.00	normal	192	Gray Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3036	3.00	3.00	1.50	27.00	normal	180	Gray Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3037	1.50	1.50	0.75	13.50	normal	156	Gray Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3038	1.50	1.50	0.75	13.50	normal	132	Light Gray Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3039	4.00	4.00	2.00	36.00	normal	192	Light Gray Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3040	3.00	3.00	1.50	27.00	normal	180	Light Gray Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3041	1.50	1.50	0.75	13.50	normal	156	Light Gray Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3042	1.50	1.50	0.75	13.50	normal	132	Cyan Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3043	4.00	4.00	2.00	36.00	normal	192	Cyan Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3044	3.00	3.00	1.50	27.00	normal	180	Cyan Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3045	1.50	1.50	0.75	13.50	normal	156	Cyan Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3046	1.50	1.50	0.75	13.50	normal	132	Purple Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3047	4.00	4.00	2.00	36.00	normal	192	Purple Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3048	3.00	3.00	1.50	27.00	normal	180	Purple Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3049	1.50	1.50	0.75	13.50	normal	156	Purple Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3050	1.50	1.50	0.75	13.50	normal	132	Blue Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3051	4.00	4.00	2.00	36.00	normal	192	Blue Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3052	3.00	3.00	1.50	27.00	normal	180	Blue Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3053	1.50	1.50	0.75	13.50	normal	156	Blue Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3054	1.50	1.50	0.75	13.50	normal	132	Brown Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3055	4.00	4.00	2.00	36.00	normal	192	Brown Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3056	3.00	3.00	1.50	27.00	normal	180	Brown Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3057	1.50	1.50	0.75	13.50	normal	156	Brown Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3058	1.50	1.50	0.75	13.50	normal	132	Green Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3059	4.00	4.00	2.00	36.00	normal	192	Green Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3060	3.00	3.00	1.50	27.00	normal	180	Green Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3061	1.50	1.50	0.75	13.50	normal	156	Green Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3062	1.50	1.50	0.75	13.50	normal	132	Red Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3063	4.00	4.00	2.00	36.00	normal	192	Red Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3064	3.00	3.00	1.50	27.00	normal	180	Red Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3065	1.50	1.50	0.75	13.50	normal	156	Red Wool Boots
+woolarmor	net.minecraft.src.ItemArmor	n3066	1.50	1.50	0.75	13.50	normal	132	Black Wool Hat
+woolarmor	net.minecraft.src.ItemArmor	n3067	4.00	4.00	2.00	36.00	normal	192	Black Wool Shirt
+woolarmor	net.minecraft.src.ItemArmor	n3068	3.00	3.00	1.50	27.00	normal	180	Black Wool Leggings
+woolarmor	net.minecraft.src.ItemArmor	n3069	1.50	1.50	0.75	13.50	normal	156	Black Wool Boots
+specialarmor	net.minecraft.src.ItemArmor	cape	4.00	4.00	2.00	12.00	normal	96	Cape
+specialarmor	net.minecraft.src.ItemArmor	speedlegs	13.50	13.50	13.50	13.50	normal	180	Speed Leggings
+specialarmor	net.minecraft.src.ItemArmor	divinghelmet	6.75	6.75	6.75	6.75	normal	132	Diving Helmet
+specialarmor	net.minecraft.src.ItemArmor	fireplate	18.00	18.00	18.00	18.00	normal	192	Fire Plate
+specialarmor	net.minecraft.src.ItemArmor	heavyboots	6.75	6.75	6.75	3.75	normal	156	Heavy Boots
+specialarmor	net.minecraft.src.ItemArmor	jumpboots	6.75	6.75	6.75	6.75	normal	156	Jump Boots
+specialarmor	net.minecraft.src.ItemArmor	magicboots	3.75	3.75	3.75	6.75	normal	156	Magic Boots
+specialarmor	net.minecraft.src.ItemArmor	hoverboots	6.75	6.75	6.75	6.75	normal	156	Hover Boots
+specialarmor	net.minecraft.src.ItemArmor	obsidianplate	20.00	32.00	28.00	18.00	normal	192	Obsidian Plate
+specialarmor	net.minecraft.src.ItemArmor	slimehelmet	5.25	5.25	3.00	9.00	normal	132	Slime Helmet
+specialarmor	net.minecraft.src.ItemArmor	tntplate	6.00	4.00	2.00	6.00	normal	192	TNT Plate
+powerarmor	net.minecraft.src.ItemArmor	PowerArmorHelm	8.25	8.25	11.25	8.25	normal	264	Power Armor Helmet
+powerarmor	net.minecraft.src.ItemArmor	PowerArmorTorso	22.00	22.00	30.00	22.00	normal	384	Power Armor Torso
+powerarmor	net.minecraft.src.ItemArmor	PowerArmorGreaves	16.50	16.50	22.50	16.50	normal	360	Power Armor Greaves
+powerarmor	net.minecraft.src.ItemArmor	PowerArmorBoots	8.25	8.25	11.25	8.25	normal	312	Power Armor Boots
+powerarmor	net.minecraft.src.ItemArmor	ReconArmorHelm	6.75	5.25	5.25	5.25	normal	66	Recon Armor Helmet
+powerarmor	net.minecraft.src.ItemArmor	ReconArmorTorso	18.00	14.00	14.00	14.00	normal	96	Recon Armor Torso
+powerarmor	net.minecraft.src.ItemArmor	ReconArmorGreaves	13.50	10.50	10.50	10.50	normal	90	Recon Armor Greaves
+powerarmor	net.minecraft.src.ItemArmor	ReconArmorBoots	6.75	5.25	5.25	5.25	normal	78	Recon Armor Boots
+swat	net.minecraft.src.ItemArmor	ajsdf	7.50	12.00	10.50	6.75	normal	528	Face Shield
+swat	net.minecraft.src.ItemArmor	asdf	20.00	32.00	28.00	18.00	normal	768	Kevlar Vest
+swat	net.minecraft.src.ItemArmor	ajsfdf	15.00	24.00	21.00	13.50	normal	720	Kevlar Pants
+swat	net.minecraft.src.ItemArmor	ajsfdgf	7.50	12.00	10.50	6.75	normal	624	S.W.A.T. Boots
+moonarmor	MoonHelmet	Moon Helmet	6.00	5.25	4.50	0.75	normal	0	Moon Helmet
+moonarmor	MoonBody	Moon Body	16.00	14.00	12.00	2.00	normal	0	Moon Body
+moonarmor	MoonLegs	Moon Legs	12.00	10.50	9.00	1.50	normal	0	Moon Legs
+moonarmor	MoonBoots	Moon Boots	6.00	5.25	4.50	0.75	normal	0	Moon Boots
+something	net.minecraft.src.ItemArmor	stonehelmet	3.75	4.50	4.50	0.75	normal	4224	Stone Helmet
+something	net.minecraft.src.ItemArmor	stonechest	10.00	12.00	12.00	2.00	normal	6144	Stone Chestplate
+something	net.minecraft.src.ItemArmor	stonelegs	7.50	9.00	9.00	1.50	normal	5760	Stone Legs
+something	net.minecraft.src.ItemArmor	stoneboots	3.75	4.50	4.50	0.75	normal	4992	Stone Boots
+something	net.minecraft.src.ItemArmor	helmet	4.50	5.25	3.75	2.25	normal	2112	Redstone Helmet
+something	net.minecraft.src.ItemArmor	chest	12.00	14.00	10.00	6.00	normal	3072	Redstone Chestplate
+something	net.minecraft.src.ItemArmor	legs	9.00	10.50	7.50	4.50	normal	2880	Redstone Legs
+something	net.minecraft.src.ItemArmor	boots	4.50	5.25	3.75	2.25	normal	2496	Redstone Boots
+armour	net.minecraft.src.ItemArmor	ehelm	9.00	9.00	14.25	9.00	normal	1056	Emerald FullHelm
+armour	net.minecraft.src.ItemArmor	ebody	24.00	24.00	38.00	24.00	normal	1536	Emerald Chestplate
+armour	net.minecraft.src.ItemArmor	elegs	18.00	18.00	28.50	18.00	normal	1440	Emerald Platelegs
+armour	net.minecraft.src.ItemArmor	eboot	9.00	9.00	14.25	9.00	normal	1248	Emerald Boots
+armour	net.minecraft.src.ItemArmor	rhelm	9.00	9.00	14.25	9.00	normal	1056	Ruby FullHelm
+armour	net.minecraft.src.ItemArmor	rbody	24.00	24.00	38.00	24.00	normal	1536	Ruby Chestplate
+armour	net.minecraft.src.ItemArmor	rlegs	18.00	18.00	28.50	18.00	normal	1440	Ruby Platelegs
+armour	net.minecraft.src.ItemArmor	rboot	9.00	9.00	14.25	9.00	normal	1248	Ruby Boots
+armour	net.minecraft.src.ItemArmor	ohelm	9.00	9.00	14.25	9.00	normal	1056	Onyx FullHelm
+armour	net.minecraft.src.ItemArmor	obody	24.00	24.00	38.00	24.00	normal	1536	Onyx Chestplate
+armour	net.minecraft.src.ItemArmor	olegs	18.00	18.00	28.50	18.00	normal	1440	Onyx Platelegs
+armour	net.minecraft.src.ItemArmor	oboot	9.00	9.00	14.25	9.00	normal	1248	Onyx Boots
+# Tools n Stuff 0_5; original durability tiers 1/2/4, source material progression.
+armor	net.minecraft.src.ItemArmor	rubyHelm	5.25	5.25	5.25	5.25	normal	66	Ruby Helmet
+armor	net.minecraft.src.ItemArmor	rubyBody	14.0	14.0	14.0	14.0	normal	96	Ruby Chestplate
+armor	net.minecraft.src.ItemArmor	rubyLegs	10.5	10.5	10.5	10.5	normal	90	Ruby Leggings
+armor	net.minecraft.src.ItemArmor	rubyBoots	5.25	5.25	5.25	5.25	normal	78	Ruby Boots
+armor	net.minecraft.src.ItemArmor	lapisHelm	6.75	6.75	6.75	6.75	normal	132	Lapis Lazuli Helmet
+armor	net.minecraft.src.ItemArmor	lapisBody	18.0	18.0	18.0	18.0	normal	192	Lapis Lazuli Chestplate
+armor	net.minecraft.src.ItemArmor	lapisLegs	13.5	13.5	13.5	13.5	normal	180	Lapis Lazuli Leggings
+armor	net.minecraft.src.ItemArmor	lapisBoots	6.75	6.75	6.75	6.75	normal	156	Lapis Lazuli Boots
+armor	net.minecraft.src.ItemArmor	greenHelm	9.9	9.9	13.5	9.9	normal	528	Emerald Helmet
+armor	net.minecraft.src.ItemArmor	greenBody	26.4	26.4	36.0	26.4	normal	768	Emerald Chestplate
+armor	net.minecraft.src.ItemArmor	greenLegs	19.8	19.8	27.0	19.8	normal	720	Emerald Leggings
+armor	net.minecraft.src.ItemArmor	greenBoots	9.9	9.9	13.5	9.9	normal	624	Emerald Boots
+# SDK 1.7.3v1: original utility gear explicitly carries zero armor points.
+sdkflasher	net.minecraft.src.ItemArmor	itemJetPack	0	0	0	0	utility	0	Jet Pack
+sdkflasher	net.minecraft.src.ItemArmor	itemNightvision	0	0	0	0	utility	0	Nightvision Goggles
+sdkflasher	net.minecraft.src.ItemArmor	itemScubaTank	0	0	0	0	utility	0	Scuba Tank
+sdkflasher	SdkItemParachute	itemParachute	0	0	0	0	utility	0	Parachute
+kryptonite	net.minecraft.src.ItemArmor	Kryptonite Helmet	12	12	12	12	normal	528	Kryptonite Helmet
+kryptonite	net.minecraft.src.ItemArmor	Kryptonite Chestplate	32	32	32	32	normal	768	Kryptonite Chestplate
+kryptonite	net.minecraft.src.ItemArmor	Kryptonite Legs	24	24	24	24	normal	720	Kryptonite Legs
+kryptonite	net.minecraft.src.ItemArmor	Kryptonite Boots	12	12	12	12	normal	624	Kryptonite Boots
+
+# Source costume armor tiers matched to BTA material profiles; whitegold keeps original short durability.
+willy	net.minecraft.src.ItemArmor	Zombie Hat	6.75	6.75	6.75	6.75	normal	132	Zombie Hat
+willy	net.minecraft.src.ItemArmor	Zombie Shirt	18	18	18	18	normal	192	Zombie Shirt
+willy	net.minecraft.src.ItemArmor	Zombie Trousers	13.5	13.5	13.5	13.5	normal	180	Zombie Trousers
+willy	net.minecraft.src.ItemArmor	Zombie Shoes	6.75	6.75	6.75	6.75	normal	156	Zombie Shoes
+willy	net.minecraft.src.ItemArmor	Creeper Mask	6.75	6.75	6.75	6.75	normal	132	Creeper Mask
+willy	net.minecraft.src.ItemArmor	Creeper Body	18	18	18	18	normal	192	Creeper Body
+willy	net.minecraft.src.ItemArmor	Creeper Legs	13.5	13.5	13.5	13.5	normal	180	Creeper Legs
+willy	net.minecraft.src.ItemArmor	Creeper Feet	6.75	6.75	6.75	6.75	normal	156	Creeper Feet
+willy	net.minecraft.src.ItemArmor	Sheep Hat	18	5.25	5.25	5.25	normal	66	Sheep Hat
+willy	net.minecraft.src.ItemArmor	Sheep Jumper	48	14	14	14	normal	96	Sheep Jumper
+willy	net.minecraft.src.ItemArmor	Sheep Trousers	36	10.5	10.5	10.5	normal	90	Sheep Trousers
+willy	net.minecraft.src.ItemArmor	Sheep Shoes	18	5.25	5.25	5.25	normal	78	Sheep Shoes
+willy	net.minecraft.src.ItemArmor	Chicken Hat	18	5.25	5.25	5.25	normal	66	Chicken Hat
+willy	net.minecraft.src.ItemArmor	Chicken Body	48	14	14	14	normal	96	Chicken Body
+willy	net.minecraft.src.ItemArmor	Chicken Legs	36	10.5	10.5	10.5	normal	90	Chicken Legs
+willy	net.minecraft.src.ItemArmor	Chicken Feet	18	5.25	5.25	5.25	normal	78	Chicken Feet
+willy	net.minecraft.src.ItemArmor	Cow Hat	18	5.25	5.25	5.25	normal	66	Cow Hat
+willy	net.minecraft.src.ItemArmor	Cow Shirt	48	14	14	14	normal	96	Cow Shirt
+willy	net.minecraft.src.ItemArmor	Cow Trousers	36	10.5	10.5	10.5	normal	90	Cow Trousers
+willy	net.minecraft.src.ItemArmor	Cow Shoes	18	5.25	5.25	5.25	normal	78	Cow Shoes
+willy	net.minecraft.src.ItemArmor	Ghast Mask	9.9	9.9	18.6	9.9	normal	264	Ghast Mask
+willy	net.minecraft.src.ItemArmor	Ghast Body	26.4	26.4	49.6	26.4	normal	384	Ghast Body
+willy	net.minecraft.src.ItemArmor	Ghast Tentacles	19.8	19.8	37.2	19.8	normal	360	Ghast Tentacles
+willy	net.minecraft.src.ItemArmor	Ghast Shoes	9.9	9.9	18.6	9.9	normal	312	Ghast Shoes
+willy	net.minecraft.src.ItemArmor	Pigs Snout	18	5.25	5.25	5.25	normal	66	Pigs Snout
+willy	net.minecraft.src.ItemArmor	Pig Body	48	14	14	14	normal	96	Pig Body
+willy	net.minecraft.src.ItemArmor	Pig Legs	36	10.5	10.5	10.5	normal	90	Pig Legs
+willy	net.minecraft.src.ItemArmor	Pig Feet	18	5.25	5.25	5.25	normal	78	Pig Feet
+willy	net.minecraft.src.ItemArmor	Pig Zombie Mask	9.9	9.9	18.6	9.9	normal	264	Pig Zombie Mask
+willy	net.minecraft.src.ItemArmor	Pig Zombie Body	26.4	26.4	49.6	26.4	normal	384	Pig Zombie Body
+willy	net.minecraft.src.ItemArmor	Pig Zombie Legs	19.8	19.8	37.2	19.8	normal	360	Pig Zombie Legs
+willy	net.minecraft.src.ItemArmor	Pig Zombie Feet	9.9	9.9	18.6	9.9	normal	312	Pig Zombie Feet
+willy	net.minecraft.src.ItemArmor	Skeleton Skull	6.75	6.75	6.75	6.75	normal	132	Skeleton Skull
+willy	net.minecraft.src.ItemArmor	Skeleton Ribs	18	18	18	18	normal	192	Skeleton Ribs
+willy	net.minecraft.src.ItemArmor	Skeleton Pelvis	13.5	13.5	13.5	13.5	normal	180	Skeleton Pelvis
+willy	net.minecraft.src.ItemArmor	Skeleton Feet	6.75	6.75	6.75	6.75	normal	156	Skeleton Feet
+willy	net.minecraft.src.ItemArmor	Slime Head	9.9	9.9	18.6	9.9	normal	264	Slime Head
+willy	net.minecraft.src.ItemArmor	Slime	26.4	26.4	49.6	26.4	normal	384	Slime
+willy	net.minecraft.src.ItemArmor	Slime Legs	19.8	19.8	37.2	19.8	normal	360	Slime Legs
+willy	net.minecraft.src.ItemArmor	Slime Feet	9.9	9.9	18.6	9.9	normal	312	Slime Feet
+willy	net.minecraft.src.ItemArmor	Spider Eyepatch	6.75	6.75	6.75	6.75	normal	132	Spider Eyepatch
+willy	net.minecraft.src.ItemArmor	Spider Cape	18	18	18	18	normal	192	Spider Cape
+willy	net.minecraft.src.ItemArmor	Spider Leggins	13.5	13.5	13.5	13.5	normal	180	Spider Leggins
+willy	net.minecraft.src.ItemArmor	Spider Shoes	6.75	6.75	6.75	6.75	normal	156	Spider Shoes
+willy	net.minecraft.src.ItemArmor	Squid Snorkel	18	5.25	5.25	5.25	normal	66	Squid Snorkel
+willy	net.minecraft.src.ItemArmor	Squid Oxygen Tank	48	14	14	14	normal	96	Squid Oxygen Tank
+willy	net.minecraft.src.ItemArmor	Squid Leggins	36	10.5	10.5	10.5	normal	90	Squid Leggins
+willy	net.minecraft.src.ItemArmor	Squid Flippers	18	5.25	5.25	5.25	normal	78	Squid Flippers
+willy	net.minecraft.src.ItemArmor	Wolf Hat	6.75	6.75	6.75	6.75	normal	132	Wolf Hat
+willy	net.minecraft.src.ItemArmor	Wolf Cape	18	18	18	18	normal	192	Wolf Cape
+willy	net.minecraft.src.ItemArmor	Wolf Trousers	13.5	13.5	13.5	13.5	normal	180	Wolf Trousers
+willy	net.minecraft.src.ItemArmor	Wolf Shoes	6.75	6.75	6.75	6.75	normal	156	Wolf Shoes
+whitegold	net.minecraft.src.ItemArmor	whiteGoldHelmet	10.5	10.5	10.5	10.5	normal	33	Whitegold Helm
+whitegold	net.minecraft.src.ItemArmor	whiteGoldChest	28	28	28	28	normal	48	Whitegold ChestPlate
+whitegold	net.minecraft.src.ItemArmor	whiteGoldLegs	21	21	21	21	normal	45	Whitegold Legs
+whitegold	net.minecraft.src.ItemArmor	whiteGoldBoots	10.5	10.5	10.5	10.5	normal	39	Whitegold Boots
+
+# Ores 1.0 whitegold armor, original tier-five durability.
+ores	net.minecraft.src.ItemArmor	WhiteGoldHelmet	12	12	12	12	normal	1056	WhiteGold Helmet
+ores	net.minecraft.src.ItemArmor	WhiteGoldChest	32	32	32	32	normal	1536	WhiteGold Chestplate
+ores	net.minecraft.src.ItemArmor	WhiteGoldLegs	24	24	24	24	normal	1440	WhiteGold Leggings
+ores	net.minecraft.src.ItemArmor	WhiteGoldBoots	12	12	12	12	normal	1248	WhiteGold Boots

@@ -1,0 +1,13 @@
+# Original Glowstone Farming b1.7.3: source grows stock glowstone in radius 2.
+# Original GlowStoneSource ID is configurable; match registered original class.
+[meta]
+id = "glowstonefarm"
+
+[[blocks]]
+legacyName = "BlockGlowstoneSource"
+description = "Grows glowstone in the empty spaces around it."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Glowstone Source"
+description = "Grows glowstone in the empty spaces around it."

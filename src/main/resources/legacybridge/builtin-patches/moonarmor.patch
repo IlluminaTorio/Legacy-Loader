@@ -1,0 +1,27 @@
+# Standalone Moon Armor original non-wearing armour; four original movement pieces.
+[meta]
+id = "moonarmor"
+
+[[items]]
+legacyName = "MoonHelmet"
+matchName = "Moon Helmet"
+description = "Increases jump height when worn."
+armor = { combat = 6.00, blast = 5.25, fire = 4.50, fall = 0.75 }
+
+[[items]]
+legacyName = "MoonBody"
+matchName = "Moon Body"
+description = "Increases jump height when worn."
+armor = { combat = 16.00, blast = 14.00, fire = 12.00, fall = 2.00 }
+
+[[items]]
+legacyName = "MoonLegs"
+matchName = "Moon Legs"
+description = "Increases jump height when worn."
+armor = { combat = 12.00, blast = 10.50, fire = 9.00, fall = 1.50 }
+
+[[items]]
+legacyName = "MoonBoots"
+matchName = "Moon Boots"
+description = "Increases jump height and prevents fall damage when worn."
+armor = { combat = 6.00, blast = 5.25, fire = 4.50, fall = 0.75 }

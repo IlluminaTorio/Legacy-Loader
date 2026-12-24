@@ -1,0 +1,5 @@
+# ShockAhPI r8 dependency: verified startup for Chest Web r7, no own native content.
+# Metadata-only; no blanket API compatibility or other SAPI version claim.
+[meta]
+id = "sapi"
+name = "ShockAhPI"

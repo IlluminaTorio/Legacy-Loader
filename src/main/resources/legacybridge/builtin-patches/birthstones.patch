@@ -1,0 +1,166 @@
+# Original Birthstones 1.8: exact seven smeltable ores, seven gemstones/shard, emerald block, two armor sets.
+[meta]
+id = "birthstones"
+
+[[blocks]]
+legacyName = "BlockEmeraldOre"
+matchName = "Emerald Ore"
+description = "Emerald embedded in stone. Smelt to obtain emerald gems."
+
+[[items]]
+legacyName = "BlockEmeraldOre"
+matchName = "Emerald Ore"
+description = "Emerald embedded in stone. Smelt to obtain emerald gems."
+
+[[blocks]]
+legacyName = "BlockSapphireOre"
+matchName = "Sapphire Ore"
+description = "Sapphire embedded in stone. Smelt to obtain sapphire gems."
+
+[[items]]
+legacyName = "BlockSapphireOre"
+matchName = "Sapphire Ore"
+description = "Sapphire embedded in stone. Smelt to obtain sapphire gems."
+
+[[blocks]]
+legacyName = "BlockRubyOre"
+matchName = "Ruby Ore"
+description = "Ruby embedded in stone. Smelt to obtain ruby gems."
+
+[[items]]
+legacyName = "BlockRubyOre"
+matchName = "Ruby Ore"
+description = "Ruby embedded in stone. Smelt to obtain ruby gems."
+
+[[blocks]]
+legacyName = "BlockGarnetOre"
+matchName = "Garnet Ore"
+description = "Garnet embedded in stone. Smelt to obtain garnet gems."
+
+[[items]]
+legacyName = "BlockGarnetOre"
+matchName = "Garnet Ore"
+description = "Garnet embedded in stone. Smelt to obtain garnet gems."
+
+[[blocks]]
+legacyName = "BlockAmethystOre"
+matchName = "Amethyst Ore"
+description = "Amethyst embedded in stone. Smelt to obtain amethyst gems."
+
+[[items]]
+legacyName = "BlockAmethystOre"
+matchName = "Amethyst Ore"
+description = "Amethyst embedded in stone. Smelt to obtain amethyst gems."
+
+[[blocks]]
+legacyName = "BlockAquamarineOre"
+matchName = "Aquamarine Ore"
+description = "Aquamarine embedded in stone. Smelt to obtain aquamarine gems."
+
+[[items]]
+legacyName = "BlockAquamarineOre"
+matchName = "Aquamarine Ore"
+description = "Aquamarine embedded in stone. Smelt to obtain aquamarine gems."
+
+[[blocks]]
+legacyName = "BlockCrystalOre"
+matchName = "Crystal Ore"
+description = "Crystal embedded in stone. Smelt to obtain a crystal shard."
+
+[[items]]
+legacyName = "BlockCrystalOre"
+matchName = "Crystal Ore"
+description = "Crystal embedded in stone. Smelt to obtain a crystal shard."
+
+[[blocks]]
+legacyName = "BlockEmeraldBlock"
+matchName = "Emerald Block"
+description = "A decorative block made from nine emerald gems."
+
+[[items]]
+legacyName = "BlockEmeraldBlock"
+matchName = "Emerald Block"
+description = "A decorative block made from nine emerald gems."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Emerald Gem"
+description = "A green gemstone. Can be crafted into armour or stored as a block."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Sapphire Gem"
+description = "A sapphire gemstone, obtained by smelting sapphire ore."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Ruby Gem"
+description = "A red gemstone. Can be crafted into armour."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Garnet Gem"
+description = "A garnet gemstone, obtained by smelting garnet ore."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Amethyst Gem"
+description = "An amethyst gemstone, obtained by smelting amethyst ore."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "AquaMarine Gem"
+description = "An aquamarine gemstone, obtained by smelting aquamarine ore."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Crystal Shard"
+description = "A shard of crystal, obtained by smelting crystal ore."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Emerald Helmet"
+description = "A helmet made from emerald gems."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Emerald Chestplate"
+description = "A chestplate made from emerald gems."
+armor = { combat = 18.00, blast = 18.00, fire = 18.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Emerald Leggings"
+description = "A pair of leggings made from emerald gems."
+armor = { combat = 13.50, blast = 13.50, fire = 13.50, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Emerald Boots"
+description = "A pair of boots made from emerald gems."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ruby Helmet"
+description = "A helmet made from ruby gems."
+armor = { combat = 9.90, blast = 9.90, fire = 18.60, fall = 9.90 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ruby Chestplate"
+description = "A chestplate made from ruby gems."
+armor = { combat = 26.40, blast = 26.40, fire = 49.60, fall = 26.40 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "RubyLeggings"
+description = "A pair of leggings made from ruby gems."
+armor = { combat = 19.80, blast = 19.80, fire = 37.20, fall = 19.80 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Ruby Boots"
+description = "A pair of boots made from ruby gems."
+armor = { combat = 9.90, blast = 9.90, fire = 18.60, fall = 9.90 }

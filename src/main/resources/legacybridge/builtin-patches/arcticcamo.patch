@@ -1,0 +1,51 @@
+# Original Camo Armor a2.3: two visual camouflage suits, iron protection with original enhanced durability.
+[meta]
+id = "arcticcamo"
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Camo Helmet"
+description = "A strong iron helmet with a leafy camouflage pattern."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Camo Chest"
+description = "A strong iron chestplate with a leafy camouflage pattern."
+armor = { combat = 18.00, blast = 18.00, fire = 18.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Camo Leggings"
+description = "A pair of strong iron leggings with a leafy camouflage pattern."
+armor = { combat = 13.50, blast = 13.50, fire = 13.50, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Camo Boots"
+description = "A pair of strong iron boots with a leafy camouflage pattern."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Arctic Helm"
+description = "A strong iron helmet with a snowy camouflage pattern."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Arctic Chest"
+description = "A strong iron chestplate with a snowy camouflage pattern."
+armor = { combat = 18.00, blast = 18.00, fire = 18.00, fall = 18.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Arctic Leggings"
+description = "A pair of strong iron leggings with a snowy camouflage pattern."
+armor = { combat = 13.50, blast = 13.50, fire = 13.50, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Arctic Boots"
+description = "A pair of strong iron boots with a snowy camouflage pattern."
+armor = { combat = 6.75, blast = 6.75, fire = 6.75, fall = 6.75 }

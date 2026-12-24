@@ -1,0 +1,93 @@
+# Source-audited descriptions, original Beta 1.7.3 archive.
+[meta]
+id = "kryptonite"
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Kyptonite Gem"
+description = "A green gemstone used to craft powerful tools and armor."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Kryptonite Helmet"
+description = "A helmet crafted from kryptonite."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Kryptonite Helmet"
+armor = { combat = 12, blast = 12, fire = 12, fall = 12 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Kryptonite Chestplate"
+description = "A chestplate crafted from kryptonite."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Kryptonite Chestplate"
+armor = { combat = 32, blast = 32, fire = 32, fall = 32 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Kryptonite Legs"
+description = "Leggings crafted from kryptonite."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Kryptonite Legs"
+armor = { combat = 24, blast = 24, fire = 24, fall = 24 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Kryptonite Boots"
+description = "Boots crafted from kryptonite."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Kryptonite Boots"
+armor = { combat = 12, blast = 12, fire = 12, fall = 12 }
+
+[[items]]
+legacyName = "ItemKryptonitePickaxe"
+matchName = "Kryptonite Pickaxe"
+description = "A sturdy pickaxe crafted from kryptonite."
+
+[[items]]
+legacyName = "ItemKryptoniteHoe"
+matchName = "Kryptonite Hoe"
+description = "A hoe crafted from kryptonite."
+
+[[items]]
+legacyName = "ItemKryptoniteAxe"
+matchName = "Kryptonite Axe"
+description = "A sturdy axe crafted from kryptonite."
+
+[[items]]
+legacyName = "ItemKryptoniteSpade"
+matchName = "Kryptonite Shovel"
+description = "A sturdy shovel crafted from kryptonite."
+
+[[items]]
+legacyName = "ItemKryptoniteSword"
+matchName = "Kryptonite Sword"
+description = "A sword crafted from kryptonite."
+
+[[blocks]]
+legacyName = "BlockKryptoniteOre"
+matchName = "Kryptonite Ore"
+description = "An ore that can be smelted into kryptonite gems."
+
+[[blocks]]
+legacyName = "BlockKryptoniteBlock"
+matchName = "Kryptonite Block"
+description = "A block of nine kryptonite gems."
+
+[[blocks]]
+legacyName = "BlockLavaBlock"
+matchName = "Kreeper Block"
+description = "A brightly glowing decorative block made from wool."
+
+[[blocks]]
+legacyName = "BlockKreeperBlock"
+matchName = "Lava Block"
+description = "A brightly glowing block made using a bucket of lava."

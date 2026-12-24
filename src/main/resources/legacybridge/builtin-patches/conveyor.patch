@@ -1,0 +1,91 @@
+# Original Conveyor Belts 3.8, includes Redstone Divider.
+[meta]
+id = "conveyor"
+
+[[blocks]]
+legacyName = "conveyor_belt_212"
+description = "Moves items and entities along the belt."
+
+[[items]]
+legacyName = "block_212"
+description = "Moves items and entities along the belt."
+
+[[blocks]]
+legacyName = "conveyor_furnace_213"
+description = "Ejects items from adjacent storage or a furnace."
+
+[[items]]
+legacyName = "block_213"
+description = "Ejects items from adjacent storage or a furnace."
+
+[[blocks]]
+legacyName = "conveyor_detector_214"
+description = "Emits a redstone signal when an entity passes over it."
+
+[[items]]
+legacyName = "block_214"
+description = "Emits a redstone signal when an entity passes over it."
+
+[[blocks]]
+legacyName = "conveyor_filter_215"
+description = "Routes items according to the filters set in its inventory."
+
+[[items]]
+legacyName = "block_215"
+description = "Routes items according to the filters set in its inventory."
+
+[[blocks]]
+legacyName = "conveyor_brake_216"
+description = "Slows entities when powered by redstone."
+
+[[items]]
+legacyName = "block_216"
+description = "Slows entities when powered by redstone."
+
+[[blocks]]
+legacyName = "conveyor_a_c_t_217"
+description = "Automatically crafts a set recipe from stored ingredients."
+
+[[items]]
+legacyName = "block_217"
+description = "Automatically crafts a set recipe from stored ingredients."
+
+[[blocks]]
+legacyName = "conveyor_redirector_218"
+description = "Redirects moving items when powered by redstone."
+
+[[items]]
+legacyName = "block_218"
+description = "Redirects moving items when powered by redstone."
+
+[[blocks]]
+legacyName = "conveyor_item_elevator_219"
+description = "Moves items vertically through a column of Item Elevators."
+
+[[items]]
+legacyName = "block_219"
+description = "Moves items vertically through a column of Item Elevators."
+
+[[blocks]]
+legacyName = "conveyor_speed_belt_220"
+description = "Moves entities twice as fast as a Conveyor Belt."
+
+[[items]]
+legacyName = "block_220"
+description = "Moves entities twice as fast as a Conveyor Belt."
+
+[[blocks]]
+legacyName = "flip_flop_on_197"
+description = "Toggles its redstone output with each incoming pulse."
+
+[[items]]
+legacyName = "block_197"
+description = "Toggles its redstone output with each incoming pulse."
+
+[[blocks]]
+legacyName = "flip_flop_off_198"
+description = "Toggles its redstone output with each incoming pulse."
+
+[[items]]
+legacyName = "block_198"
+description = "Toggles its redstone output with each incoming pulse."

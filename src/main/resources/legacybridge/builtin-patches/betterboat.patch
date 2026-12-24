@@ -1,0 +1,8 @@
+# Original Better Boat v1.0.0 source Log Boat.
+[meta]
+id = "betterboat"
+
+[[items]]
+legacyName = "ItemBoatLog"
+matchName = "Log Boat"
+description = "A boat crafted from logs and wool."

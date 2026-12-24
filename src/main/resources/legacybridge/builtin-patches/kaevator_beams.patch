@@ -1,0 +1,8 @@
+# Kaevator Timber Framing 1.2, original Beams item and entity interaction.
+[meta]
+id = "kaevator_beams"
+
+[[items]]
+legacyName = "ItemBeams_Kaevator"
+matchName = "Beams"
+description = "Decorative wooden beams. Use dye to recolour or another beam to change the pattern."

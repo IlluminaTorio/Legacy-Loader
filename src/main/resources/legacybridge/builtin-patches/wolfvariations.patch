@@ -1,0 +1,107 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "wolfvariations"
+
+[[blocks]]
+# Source: 841:mod_wolfvariations.java:167
+legacyName = "*"
+matchName = "Clothing Maker"
+description = "Makes outfits for your canine companion."
+
+[[items]]
+# Source: exact original WolfVariations/Clothing/*.txt
+legacyName = "*"
+matchName = "Argyle Shirt"
+description = "A patterned shirt for your canine companion."
+
+[[items]]
+# Source: exact original WolfVariations/Clothing/*.txt
+legacyName = "*"
+matchName = "Backpack"
+description = "A little backpack for carrying your wolf-sized supplies."
+
+[[items]]
+# Source: mod_wolfvariations InitializeClothing
+legacyName = "*"
+matchName = "Bag"
+description = "A piece of clothing made for your wolf."
+
+[[items]]
+# Source: mod_wolfvariations InitializeClothing
+legacyName = "*"
+matchName = "wolves"
+description = "A piece of clothing made for your wolf."
+
+[[items]]
+# Source: mod_wolfvariations InitializeClothing
+legacyName = "*"
+matchName = "Body"
+description = "A piece of clothing made for your wolf."
+
+[[items]]
+# Source: 841:mod_wolfvariations.java:201
+legacyName = "*"
+matchName = "BreedingBone"
+description = "A meaty bone to help two wolves start a family."
+
+[[items]]
+# Source: exact original WolfVariations/Clothing/*.txt
+legacyName = "*"
+matchName = "Brown Cap"
+description = "A brown cap to keep your wolf looking stylish."
+
+[[items]]
+# Source: mod_wolfvariations InitializeClothing
+legacyName = "*"
+matchName = "Collar"
+description = "A piece of clothing made for your wolf."
+
+[[items]]
+# Source: exact original WolfVariations/Clothing/*.txt
+legacyName = "*"
+matchName = "Colored Collar"
+description = "A coloured collar for your pet wolf."
+
+[[items]]
+# Source: mod_wolfvariations InitializeClothing
+legacyName = "*"
+matchName = "Head"
+description = "A piece of clothing made for your wolf."
+
+[[items]]
+# Source: exact original WolfVariations/Clothing/*.txt
+legacyName = "*"
+matchName = "Spiked Collar"
+description = "An intimidating collar for your wolf."
+
+[[items]]
+# Source: exact original WolfVariations/Clothing/*.txt
+legacyName = "*"
+matchName = "Sunglasses"
+description = "A cool pair of shades for your best friend."
+
+[[items]]
+# Source: 841:mod_wolfvariations.java:173
+legacyName = "*"
+matchName = "Wolf Backpack Supplies"
+description = "Materials used to make a little backpack for your wolf."
+
+[[items]]
+# Source: 841:mod_wolfvariations.java:171
+legacyName = "*"
+matchName = "Wolf Bodygear Supplies"
+description = "Materials used to make a cosy outfit for your wolf."
+
+[[items]]
+# Source: 841:mod_wolfvariations.java:172
+legacyName = "*"
+matchName = "Wolf Collar Supplies"
+description = "Materials used to make a wolf's collar."
+
+[[items]]
+# Source: 841:mod_wolfvariations.java:170
+legacyName = "*"
+matchName = "Wolf Headgear Supplies"
+description = "Materials used to make headgear for your wolf."
+

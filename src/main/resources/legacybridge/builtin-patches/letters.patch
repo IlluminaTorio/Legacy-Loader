@@ -1,0 +1,263 @@
+# Original LettersMod alphabet blocks A–Z.
+[meta]
+id = "letters"
+
+[[blocks]]
+legacyName = "*"
+matchName = "A Block"
+description = "A decorative block marked with the letter A."
+
+[[blocks]]
+legacyName = "*"
+matchName = "B Block"
+description = "A decorative block marked with the letter B."
+
+[[blocks]]
+legacyName = "*"
+matchName = "C Block"
+description = "A decorative block marked with the letter C."
+
+[[blocks]]
+legacyName = "*"
+matchName = "D Block"
+description = "A decorative block marked with the letter D."
+
+[[blocks]]
+legacyName = "*"
+matchName = "E Block"
+description = "A decorative block marked with the letter E."
+
+[[blocks]]
+legacyName = "*"
+matchName = "F Block"
+description = "A decorative block marked with the letter F."
+
+[[blocks]]
+legacyName = "*"
+matchName = "G Block"
+description = "A decorative block marked with the letter G."
+
+[[blocks]]
+legacyName = "*"
+matchName = "H Block"
+description = "A decorative block marked with the letter H."
+
+[[blocks]]
+legacyName = "*"
+matchName = "I Block"
+description = "A decorative block marked with the letter I."
+
+[[blocks]]
+legacyName = "*"
+matchName = "J Block"
+description = "A decorative block marked with the letter J."
+
+[[blocks]]
+legacyName = "*"
+matchName = "K Block"
+description = "A decorative block marked with the letter K."
+
+[[blocks]]
+legacyName = "*"
+matchName = "L Block"
+description = "A decorative block marked with the letter L."
+
+[[blocks]]
+legacyName = "*"
+matchName = "M Block"
+description = "A decorative block marked with the letter M."
+
+[[blocks]]
+legacyName = "*"
+matchName = "N Block"
+description = "A decorative block marked with the letter N."
+
+[[blocks]]
+legacyName = "*"
+matchName = "O Block"
+description = "A decorative block marked with the letter O."
+
+[[blocks]]
+legacyName = "*"
+matchName = "P Block"
+description = "A decorative block marked with the letter P."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Q Block"
+description = "A decorative block marked with the letter Q."
+
+[[blocks]]
+legacyName = "*"
+matchName = "R Block"
+description = "A decorative block marked with the letter R."
+
+[[blocks]]
+legacyName = "*"
+matchName = "S Block"
+description = "A decorative block marked with the letter S."
+
+[[blocks]]
+legacyName = "*"
+matchName = "T Block"
+description = "A decorative block marked with the letter T."
+
+[[blocks]]
+legacyName = "*"
+matchName = "U Block"
+description = "A decorative block marked with the letter U."
+
+[[blocks]]
+legacyName = "*"
+matchName = "V Block"
+description = "A decorative block marked with the letter V."
+
+[[blocks]]
+legacyName = "*"
+matchName = "W Block"
+description = "A decorative block marked with the letter W."
+
+[[blocks]]
+legacyName = "*"
+matchName = "X Block"
+description = "A decorative block marked with the letter X."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Y Block"
+description = "A decorative block marked with the letter Y."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Z Block"
+description = "A decorative block marked with the letter Z."
+
+[[items]]
+legacyName = "*"
+matchName = "A Block"
+description = "A decorative block marked with the letter A."
+
+[[items]]
+legacyName = "*"
+matchName = "B Block"
+description = "A decorative block marked with the letter B."
+
+[[items]]
+legacyName = "*"
+matchName = "C Block"
+description = "A decorative block marked with the letter C."
+
+[[items]]
+legacyName = "*"
+matchName = "D Block"
+description = "A decorative block marked with the letter D."
+
+[[items]]
+legacyName = "*"
+matchName = "E Block"
+description = "A decorative block marked with the letter E."
+
+[[items]]
+legacyName = "*"
+matchName = "F Block"
+description = "A decorative block marked with the letter F."
+
+[[items]]
+legacyName = "*"
+matchName = "G Block"
+description = "A decorative block marked with the letter G."
+
+[[items]]
+legacyName = "*"
+matchName = "H Block"
+description = "A decorative block marked with the letter H."
+
+[[items]]
+legacyName = "*"
+matchName = "I Block"
+description = "A decorative block marked with the letter I."
+
+[[items]]
+legacyName = "*"
+matchName = "J Block"
+description = "A decorative block marked with the letter J."
+
+[[items]]
+legacyName = "*"
+matchName = "K Block"
+description = "A decorative block marked with the letter K."
+
+[[items]]
+legacyName = "*"
+matchName = "L Block"
+description = "A decorative block marked with the letter L."
+
+[[items]]
+legacyName = "*"
+matchName = "M Block"
+description = "A decorative block marked with the letter M."
+
+[[items]]
+legacyName = "*"
+matchName = "N Block"
+description = "A decorative block marked with the letter N."
+
+[[items]]
+legacyName = "*"
+matchName = "O Block"
+description = "A decorative block marked with the letter O."
+
+[[items]]
+legacyName = "*"
+matchName = "P Block"
+description = "A decorative block marked with the letter P."
+
+[[items]]
+legacyName = "*"
+matchName = "Q Block"
+description = "A decorative block marked with the letter Q."
+
+[[items]]
+legacyName = "*"
+matchName = "R Block"
+description = "A decorative block marked with the letter R."
+
+[[items]]
+legacyName = "*"
+matchName = "S Block"
+description = "A decorative block marked with the letter S."
+
+[[items]]
+legacyName = "*"
+matchName = "T Block"
+description = "A decorative block marked with the letter T."
+
+[[items]]
+legacyName = "*"
+matchName = "U Block"
+description = "A decorative block marked with the letter U."
+
+[[items]]
+legacyName = "*"
+matchName = "V Block"
+description = "A decorative block marked with the letter V."
+
+[[items]]
+legacyName = "*"
+matchName = "W Block"
+description = "A decorative block marked with the letter W."
+
+[[items]]
+legacyName = "*"
+matchName = "X Block"
+description = "A decorative block marked with the letter X."
+
+[[items]]
+legacyName = "*"
+matchName = "Y Block"
+description = "A decorative block marked with the letter Y."
+
+[[items]]
+legacyName = "*"
+matchName = "Z Block"
+description = "A decorative block marked with the letter Z."

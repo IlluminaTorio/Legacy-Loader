@@ -1,0 +1,7 @@
+[meta]
+id = "vader"
+
+[[items]]
+legacyName = "VA_ItemSaber"
+matchName = "Red Saber"
+description = "The red lightsaber carried by Darth Vader."

@@ -1,0 +1,5 @@
+# Original Death Chest b173 is only a Beta inventory base edit, no items/blocks/recipes added.
+[meta]
+id = "death_chest_b173"
+name = "Death Chest"
+description = "Places a chest on death if one is carried, storing items inside."

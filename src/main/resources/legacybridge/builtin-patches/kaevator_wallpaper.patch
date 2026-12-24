@@ -1,0 +1,8 @@
+# Kaevator Wallpaper 1.1, original wall item and pattern/dye interaction.
+[meta]
+id = "kaevator_wallpaper"
+
+[[items]]
+legacyName = "ItemWallpaper_Kaevator"
+matchName = "Wallpaper"
+description = "Decorative wallpaper. Use dye to recolour or more wallpaper to change the pattern."

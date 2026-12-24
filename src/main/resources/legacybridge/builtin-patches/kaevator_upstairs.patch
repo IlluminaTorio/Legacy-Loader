@@ -1,0 +1,568 @@
+# Exact original Kaevator CeilingStairs v2.1, four shape names for each of 14 materials.
+[meta]
+id = "kaevator_upstairs"
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks ceiling stairs"
+description = "Upside-down stairs made of brick."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks exterior corner"
+description = "An outside corner for brick ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks interior corner"
+description = "An inside corner for brick ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "bricks vertical steps"
+description = "Vertical steps made of brick."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone ceiling stairs"
+description = "Upside-down stairs made of cobblestone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone exterior corner"
+description = "An outside corner for cobblestone ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone interior corner"
+description = "An inside corner for cobblestone ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "cobblestone vertical steps"
+description = "Vertical steps made of cobblestone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond ceiling stairs"
+description = "Upside-down stairs made of diamond."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond exterior corner"
+description = "An outside corner for diamond ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond interior corner"
+description = "An inside corner for diamond ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "diamond vertical steps"
+description = "Vertical steps made of diamond."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt ceiling stairs"
+description = "Upside-down stairs made of dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt exterior corner"
+description = "An outside corner for dirt ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt interior corner"
+description = "An inside corner for dirt ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "dirt vertical steps"
+description = "Vertical steps made of dirt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass ceiling stairs"
+description = "Upside-down stairs made of glass."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass exterior corner"
+description = "An outside corner for glass ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass interior corner"
+description = "An inside corner for glass ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "glass vertical steps"
+description = "Vertical steps made of glass."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden ceiling stairs"
+description = "Upside-down stairs made of gold."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden exterior corner"
+description = "An outside corner for gold ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden interior corner"
+description = "An inside corner for gold ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "golden vertical steps"
+description = "Vertical steps made of gold."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel ceiling stairs"
+description = "Upside-down stairs made of gravel."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel exterior corner"
+description = "An outside corner for gravel ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel interior corner"
+description = "An inside corner for gravel ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "gravel vertical steps"
+description = "Vertical steps made of gravel."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian ceiling stairs"
+description = "Upside-down stairs made of obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian exterior corner"
+description = "An outside corner for obsidian ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian interior corner"
+description = "An inside corner for obsidian ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "obsidian vertical steps"
+description = "Vertical steps made of obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand ceiling stairs"
+description = "Upside-down stairs made of sand."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand exterior corner"
+description = "An outside corner for sand ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand interior corner"
+description = "An inside corner for sand ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sand vertical steps"
+description = "Vertical steps made of sand."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone ceiling stairs"
+description = "Upside-down stairs made of sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone exterior corner"
+description = "An outside corner for sandstone ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone interior corner"
+description = "An inside corner for sandstone ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "sandstone vertical steps"
+description = "Vertical steps made of sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow ceiling stairs"
+description = "Upside-down stairs made of snow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow exterior corner"
+description = "An outside corner for snow ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow interior corner"
+description = "An inside corner for snow ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "snow vertical steps"
+description = "Vertical steps made of snow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel ceiling stairs"
+description = "Upside-down stairs made of iron."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel exterior corner"
+description = "An outside corner for iron ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel interior corner"
+description = "An inside corner for iron ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "steel vertical steps"
+description = "Vertical steps made of iron."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone ceiling stairs"
+description = "Upside-down stairs made of stone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone exterior corner"
+description = "An outside corner for stone ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone interior corner"
+description = "An inside corner for stone ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "stone vertical steps"
+description = "Vertical steps made of stone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden ceiling stairs"
+description = "Upside-down stairs made of wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden exterior corner"
+description = "An outside corner for wood ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden interior corner"
+description = "An inside corner for wood ceiling stairs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "wooden vertical steps"
+description = "Vertical steps made of wood."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks ceiling stairs"
+description = "Upside-down stairs made of brick."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks exterior corner"
+description = "An outside corner for brick ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks interior corner"
+description = "An inside corner for brick ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "bricks vertical steps"
+description = "Vertical steps made of brick."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone ceiling stairs"
+description = "Upside-down stairs made of cobblestone."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone exterior corner"
+description = "An outside corner for cobblestone ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone interior corner"
+description = "An inside corner for cobblestone ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "cobblestone vertical steps"
+description = "Vertical steps made of cobblestone."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond ceiling stairs"
+description = "Upside-down stairs made of diamond."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond exterior corner"
+description = "An outside corner for diamond ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond interior corner"
+description = "An inside corner for diamond ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "diamond vertical steps"
+description = "Vertical steps made of diamond."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt ceiling stairs"
+description = "Upside-down stairs made of dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt exterior corner"
+description = "An outside corner for dirt ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt interior corner"
+description = "An inside corner for dirt ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "dirt vertical steps"
+description = "Vertical steps made of dirt."
+
+[[items]]
+legacyName = "*"
+matchName = "glass ceiling stairs"
+description = "Upside-down stairs made of glass."
+
+[[items]]
+legacyName = "*"
+matchName = "glass exterior corner"
+description = "An outside corner for glass ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "glass interior corner"
+description = "An inside corner for glass ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "glass vertical steps"
+description = "Vertical steps made of glass."
+
+[[items]]
+legacyName = "*"
+matchName = "golden ceiling stairs"
+description = "Upside-down stairs made of gold."
+
+[[items]]
+legacyName = "*"
+matchName = "golden exterior corner"
+description = "An outside corner for gold ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "golden interior corner"
+description = "An inside corner for gold ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "golden vertical steps"
+description = "Vertical steps made of gold."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel ceiling stairs"
+description = "Upside-down stairs made of gravel."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel exterior corner"
+description = "An outside corner for gravel ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel interior corner"
+description = "An inside corner for gravel ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "gravel vertical steps"
+description = "Vertical steps made of gravel."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian ceiling stairs"
+description = "Upside-down stairs made of obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian exterior corner"
+description = "An outside corner for obsidian ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian interior corner"
+description = "An inside corner for obsidian ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "obsidian vertical steps"
+description = "Vertical steps made of obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "sand ceiling stairs"
+description = "Upside-down stairs made of sand."
+
+[[items]]
+legacyName = "*"
+matchName = "sand exterior corner"
+description = "An outside corner for sand ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "sand interior corner"
+description = "An inside corner for sand ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "sand vertical steps"
+description = "Vertical steps made of sand."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone ceiling stairs"
+description = "Upside-down stairs made of sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone exterior corner"
+description = "An outside corner for sandstone ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone interior corner"
+description = "An inside corner for sandstone ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "sandstone vertical steps"
+description = "Vertical steps made of sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "snow ceiling stairs"
+description = "Upside-down stairs made of snow."
+
+[[items]]
+legacyName = "*"
+matchName = "snow exterior corner"
+description = "An outside corner for snow ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "snow interior corner"
+description = "An inside corner for snow ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "snow vertical steps"
+description = "Vertical steps made of snow."
+
+[[items]]
+legacyName = "*"
+matchName = "steel ceiling stairs"
+description = "Upside-down stairs made of iron."
+
+[[items]]
+legacyName = "*"
+matchName = "steel exterior corner"
+description = "An outside corner for iron ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "steel interior corner"
+description = "An inside corner for iron ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "steel vertical steps"
+description = "Vertical steps made of iron."
+
+[[items]]
+legacyName = "*"
+matchName = "stone ceiling stairs"
+description = "Upside-down stairs made of stone."
+
+[[items]]
+legacyName = "*"
+matchName = "stone exterior corner"
+description = "An outside corner for stone ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "stone interior corner"
+description = "An inside corner for stone ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "stone vertical steps"
+description = "Vertical steps made of stone."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden ceiling stairs"
+description = "Upside-down stairs made of wood."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden exterior corner"
+description = "An outside corner for wood ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden interior corner"
+description = "An inside corner for wood ceiling stairs."
+
+[[items]]
+legacyName = "*"
+matchName = "wooden vertical steps"
+description = "Vertical steps made of wood."
+
+[[items]]
+legacyName = "ItemSaw_Kaevator"
+matchName = "Saw"
+description = "Cuts blocks into decorative steps and ceiling corners."

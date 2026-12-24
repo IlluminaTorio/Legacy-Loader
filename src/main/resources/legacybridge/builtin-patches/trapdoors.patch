@@ -1,0 +1,19 @@
+# Original Trapdoors b173, material and functional style matching stock BTA trapdoors.
+[meta]
+id = "trapdoors"
+
+[[blocks]]
+legacyName = "iron_trapdoor_99"
+description = "Like a door, but flat and made of iron."
+
+[[blocks]]
+legacyName = "obsidian_trapdoor_100"
+description = "Like a door, but flat and made of blast-resistant obsidian."
+
+[[items]]
+legacyName = "iron_trapdoor_99"
+description = "Like a door, but flat and made of iron."
+
+[[items]]
+legacyName = "obsidian_trapdoor_100"
+description = "Like a door, but flat and made of blast-resistant obsidian."

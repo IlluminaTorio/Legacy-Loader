@@ -1,0 +1,5 @@
+# Original Armor Repair v1, no independent new items or blocks.
+[meta]
+id = "armorrepair"
+name = "Armor Repair"
+description = "Repairs the original leather, iron, gold and diamond armour using matching materials or another matching piece."

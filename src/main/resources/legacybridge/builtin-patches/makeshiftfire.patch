@@ -1,0 +1,35 @@
+# Original Makeshift Tools 1.0, all eight items.
+[meta]
+id = "makeshiftfire"
+
+[[items]]
+legacyName = "rock_3500"
+description = "Found when digging dirt. Can be thrown or used with a Sling Shot."
+
+[[items]]
+legacyName = "makeshift_fire_3501"
+description = "Has a chance to start a fire when used on a block."
+
+[[items]]
+legacyName = "sharp_stick_3502"
+description = "Has a chance to restore health when used on water."
+
+[[items]]
+legacyName = "scoop_3503"
+description = "Used to scoop up water."
+
+[[items]]
+legacyName = "scoop_filled_3504"
+description = "A scoop filled with water. Can be emptied."
+
+[[items]]
+legacyName = "scoop_raw_3505"
+description = "Smelt in a furnace to make a Scoop."
+
+[[items]]
+legacyName = "sling_shot_3506"
+description = "Uses rocks as ammunition."
+
+[[items]]
+legacyName = "i_ring_3507"
+description = "Used to craft chainmail armor."

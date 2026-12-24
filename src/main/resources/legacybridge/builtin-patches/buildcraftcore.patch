@@ -1,0 +1,41 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "buildcraftcore"
+
+[[items]]
+# Source: native buildcraftcore, 897:BuildCraftCore.java:117
+legacyName = "*"
+matchName = "Diamond Gear"
+description = "A diamond gear used to make machines."
+
+[[items]]
+# Source: native buildcraftcore, 897:BuildCraftCore.java:114
+legacyName = "*"
+matchName = "Gold Gear"
+description = "A gold gear used to make machines."
+
+[[items]]
+# Source: native buildcraftcore, 897:BuildCraftCore.java:111
+legacyName = "*"
+matchName = "Iron Gear"
+description = "An iron gear used to make machines."
+
+[[items]]
+# Source: native buildcraftcore, 897:BuildCraftCore.java:108
+legacyName = "*"
+matchName = "Stone Gear"
+description = "A stone gear used to make machines."
+
+[[items]]
+# Source: native buildcraftcore, 897:BuildCraftCore.java:105
+legacyName = "*"
+matchName = "Wooden Gear"
+description = "A wooden gear used to make machines."
+
+[[items]]
+# Source: native buildcraftcore, 897:BuildCraftCore.java:87
+legacyName = "*"
+matchName = "Wrench"
+description = "A handy tool for adjusting machines."
+

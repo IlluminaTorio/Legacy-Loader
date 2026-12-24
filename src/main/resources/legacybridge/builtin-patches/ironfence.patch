@@ -1,0 +1,13 @@
+# Byte-identical original IronFence 1-1 and 1-2 by MightyPork.
+[meta]
+id = "ironfence"
+
+[[blocks]]
+legacyName = "*"
+matchName = "Iron Fence"
+description = "A sturdy iron fence that can be stacked vertically."
+
+[[items]]
+legacyName = "*"
+matchName = "Iron Fence"
+description = "A sturdy iron fence that can be stacked vertically."

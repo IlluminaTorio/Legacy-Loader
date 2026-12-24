@@ -1,0 +1,168 @@
+[meta]
+id = "usefultnt"
+
+[[blocks]]
+legacyName = "usefulTNT.BlockDirectionUnit"
+matchName = "DirectionUnit"
+description = "Marks a direction for compatible blocks."
+
+[[items]]
+legacyName = "usefulTNT.BlockDirectionUnit"
+matchName = "DirectionUnit"
+description = "Marks a direction for compatible blocks."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockDirectionalTNT"
+matchName = "DirectionalTNT"
+description = "Changes blocks along a marked direction."
+
+[[items]]
+legacyName = "usefulTNT.BlockDirectionalTNT"
+matchName = "DirectionalTNT"
+description = "Changes blocks along a marked direction."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockDirectionalTNTWide"
+matchName = "DirectionalTNTWide"
+description = "A wider version of Directional TNT."
+
+[[items]]
+legacyName = "usefulTNT.BlockDirectionalTNTWide"
+matchName = "DirectionalTNTWide"
+description = "A wider version of Directional TNT."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockPlaneTNT"
+matchName = "PlaneTNT"
+description = "Changes blocks across a flat plane."
+
+[[items]]
+legacyName = "usefulTNT.BlockPlaneTNT"
+matchName = "PlaneTNT"
+description = "Changes blocks across a flat plane."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockCubeTNT"
+matchName = "CubeTNT"
+description = "Changes blocks within a cubical area."
+
+[[items]]
+legacyName = "usefulTNT.BlockCubeTNT"
+matchName = "CubeTNT"
+description = "Changes blocks within a cubical area."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockChunkTNT"
+matchName = "ChunkTNT"
+description = "A TNT variant affecting a chunk-shaped area."
+
+[[items]]
+legacyName = "usefulTNT.BlockChunkTNT"
+matchName = "ChunkTNT"
+description = "A TNT variant affecting a chunk-shaped area."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockFreezeBomb"
+matchName = "FreezeBomb"
+description = "Freezes nearby water and empty spaces."
+
+[[items]]
+legacyName = "usefulTNT.BlockFreezeBomb"
+matchName = "FreezeBomb"
+description = "Freezes nearby water and empty spaces."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockNetherBomb"
+matchName = "NetherBomb"
+description = "Changes surrounding terrain into Nether blocks."
+
+[[items]]
+legacyName = "usefulTNT.BlockNetherBomb"
+matchName = "NetherBomb"
+description = "Changes surrounding terrain into Nether blocks."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockSpongeBomb"
+matchName = "SpongeBomb"
+description = "Removes nearby water and other liquids."
+
+[[items]]
+legacyName = "usefulTNT.BlockSpongeBomb"
+matchName = "SpongeBomb"
+description = "Removes nearby water and other liquids."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockMeltBomb"
+matchName = "MeltBomb"
+description = "Melts ice, snow and other susceptible blocks."
+
+[[items]]
+legacyName = "usefulTNT.BlockMeltBomb"
+matchName = "MeltBomb"
+description = "Melts ice, snow and other susceptible blocks."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockWeatheringBomb"
+matchName = "WeatheringBomb"
+description = "Weathers surrounding blocks."
+
+[[items]]
+legacyName = "usefulTNT.BlockWeatheringBomb"
+matchName = "WeatheringBomb"
+description = "Weathers surrounding blocks."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockClusterBomb"
+matchName = "ClusterBomb"
+description = "A cluster of in-game TNT effects."
+
+[[items]]
+legacyName = "usefulTNT.BlockClusterBomb"
+matchName = "ClusterBomb"
+description = "A cluster of in-game TNT effects."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockCubeTNT"
+matchName = "Cube TNT"
+matchMeta = 0
+description = "A full-sized cube variant."
+
+[[items]]
+legacyName = "usefulTNT.BlockCubeTNT"
+matchName = "Cube TNT"
+matchMeta = 0
+description = "A full-sized cube variant."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockCubeTNT"
+matchName = "Cube TNT (Medium)"
+matchMeta = 1
+description = "A medium-sized cube variant."
+
+[[items]]
+legacyName = "usefulTNT.BlockCubeTNT"
+matchName = "Cube TNT (Medium)"
+matchMeta = 1
+description = "A medium-sized cube variant."
+
+[[blocks]]
+legacyName = "usefulTNT.BlockCubeTNT"
+matchName = "Cube TNT (Small)"
+matchMeta = 2
+description = "A small cube variant."
+
+[[items]]
+legacyName = "usefulTNT.BlockCubeTNT"
+matchName = "Cube TNT (Small)"
+matchMeta = 2
+description = "A small cube variant."
+
+[[items]]
+legacyName = "usefulTNT.ItemBlockLauncher"
+matchName = "BlockLauncher"
+description = "Moves blocks through the air."
+
+[[items]]
+legacyName = "usefulTNT.ItemTNTLauncher"
+matchName = "TNTLauncher"
+description = "An item that interacts with TNT blocks."

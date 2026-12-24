@@ -1,0 +1,24 @@
+[meta]
+id = "pokemobs"
+
+[[items]]
+legacyName = "PokeItempokedex"
+description = "Use on a tamed Pokémon to view its stats and give it commands."
+
+[[items]]
+legacyName = "PokeItemrarecandy"
+description = "Raises a tamed Pokémon's level."
+
+[[items]]
+legacyName = "ItemPokeballEmpty"
+description = "Stores the nearest tamed Pokémon."
+
+[[items]]
+legacyName = "ItemPokeballFilled"
+description = "Releases the Pokémon stored inside."
+
+[[items]]
+legacyName = "ItemPokeball"
+matchName = "Pokeball"
+description = "Throw to try to catch a Pokémon."
+

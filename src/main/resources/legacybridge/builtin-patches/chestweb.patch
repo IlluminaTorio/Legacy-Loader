@@ -1,0 +1,11 @@
+# Original Chest Web r7, one shared inventory per world.
+[meta]
+id = "chestweb"
+
+[[blocks]]
+legacyName = "b_chest_web_199"
+description = "Shares its inventory with all other Mobile Chests in the world."
+
+[[items]]
+legacyName = "block_199"
+description = "Shares its inventory with all other Mobile Chests in the world."

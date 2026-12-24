@@ -1,0 +1,23 @@
+# Exact ZLK MoreFood v1 nested original content.
+[meta]
+id = "zlkmorefood"
+
+[[blocks]]
+legacyName = "BlockCakeBlock"
+matchName = "Pumpkin Cake"
+description = "A cake made with pumpkin. Can be eaten in eight slices."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Pumpkin Cake"
+description = "A cake made with pumpkin. Can be eaten in eight slices."
+
+[[items]]
+legacyName = "ItemFoodItem"
+matchName = "Flower Pill"
+description = "Restores a small amount of health."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Flower Powder"
+description = "A powder made from flowers."

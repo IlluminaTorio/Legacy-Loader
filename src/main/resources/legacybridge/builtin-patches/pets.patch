@@ -1,0 +1,11 @@
+# Original Pets Mod 3.0; both domination rods.
+[meta]
+id = "pets"
+
+[[items]]
+legacyName = "dominationrod_22501"
+description = "Use on a creature to tame it or give it orders."
+
+[[items]]
+legacyName = "dominationrod_enhanced_22502"
+description = "An enhanced Domination Rod. Can enhance the health of newly tamed creatures."

@@ -1,0 +1,13 @@
+# Original Better Bread, Beta 1.7.3. Two source items and their authentic uses.
+[meta]
+id = "betterbread"
+
+[[items]]
+legacyName = "flour_1998"
+matchName = "Flour"
+description = "Ground wheat used to make dough."
+
+[[items]]
+legacyName = "uncooked_bread_1999"
+matchName = "Dough"
+description = "Uncooked dough. Can be baked into bread."

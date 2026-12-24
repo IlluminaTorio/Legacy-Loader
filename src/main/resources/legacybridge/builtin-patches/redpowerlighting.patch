@@ -1,0 +1,343 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "redpowerlighting"
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Black Lamp"
+matchMeta = 15
+description = "A redstone lamp tinted black."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Blue Lamp"
+matchMeta = 11
+description = "A redstone lamp tinted blue."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Brown Lamp"
+matchMeta = 12
+description = "A redstone lamp tinted brown."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Cyan Lamp"
+matchMeta = 9
+description = "A redstone lamp tinted cyan."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Gray Lamp"
+matchMeta = 7
+description = "A redstone lamp tinted gray."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Green Lamp"
+matchMeta = 13
+description = "A redstone lamp tinted green."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Light Blue Lamp"
+matchMeta = 3
+description = "A redstone lamp tinted light blue."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Light Gray Lamp"
+matchMeta = 8
+description = "A redstone lamp tinted light gray."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Lime Lamp"
+matchMeta = 5
+description = "A redstone lamp tinted lime."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Magenta Lamp"
+matchMeta = 2
+description = "A redstone lamp tinted magenta."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Orange Lamp"
+matchMeta = 1
+description = "A redstone lamp tinted orange."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Pink Lamp"
+matchMeta = 6
+description = "A redstone lamp tinted pink."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Purple Lamp"
+matchMeta = 10
+description = "A redstone lamp tinted purple."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Red Lamp"
+matchMeta = 14
+description = "A redstone lamp tinted red."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "White Lamp"
+matchMeta = 0
+description = "A redstone lamp tinted white."
+
+[[blocks]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Yellow Lamp"
+matchMeta = 4
+description = "A redstone lamp tinted yellow."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Black Lamp"
+matchMeta = 15
+description = "A redstone lamp tinted black."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Blue Lamp"
+matchMeta = 11
+description = "A redstone lamp tinted blue."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Brown Lamp"
+matchMeta = 12
+description = "A redstone lamp tinted brown."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Cyan Lamp"
+matchMeta = 9
+description = "A redstone lamp tinted cyan."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Gray Lamp"
+matchMeta = 7
+description = "A redstone lamp tinted gray."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Green Lamp"
+matchMeta = 13
+description = "A redstone lamp tinted green."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Light Blue Lamp"
+matchMeta = 3
+description = "A redstone lamp tinted light blue."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Light Gray Lamp"
+matchMeta = 8
+description = "A redstone lamp tinted light gray."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Lime Lamp"
+matchMeta = 5
+description = "A redstone lamp tinted lime."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Magenta Lamp"
+matchMeta = 2
+description = "A redstone lamp tinted magenta."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Orange Lamp"
+matchMeta = 1
+description = "A redstone lamp tinted orange."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Pink Lamp"
+matchMeta = 6
+description = "A redstone lamp tinted pink."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Purple Lamp"
+matchMeta = 10
+description = "A redstone lamp tinted purple."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Red Lamp"
+matchMeta = 14
+description = "A redstone lamp tinted red."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "White Lamp"
+matchMeta = 0
+description = "A redstone lamp tinted white."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "*"
+matchName = "Yellow Lamp"
+matchMeta = 4
+description = "A redstone lamp tinted yellow."
+
+[[blocks]]
+# Source: native redpowerlighting
+legacyName = "*"
+matchName = "rplampoff"
+description = "A lamp that lights up when supplied with a redstone signal."
+
+[[blocks]]
+# Source: native redpowerlighting
+legacyName = "*"
+matchName = "rplampon"
+description = "A lamp that lights up when supplied with a redstone signal."
+
+[[items]]
+# Source: native redpowerlighting
+legacyName = "*"
+matchName = "Lamp"
+description = "A lamp that lights up when supplied with a redstone signal."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 0
+description = "A redstone lamp tinted white."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 1
+description = "A redstone lamp tinted orange."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 2
+description = "A redstone lamp tinted magenta."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 3
+description = "A redstone lamp tinted light blue."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 4
+description = "A redstone lamp tinted yellow."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 5
+description = "A redstone lamp tinted lime."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 6
+description = "A redstone lamp tinted pink."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 7
+description = "A redstone lamp tinted gray."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 8
+description = "A redstone lamp tinted light gray."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 9
+description = "A redstone lamp tinted cyan."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 10
+description = "A redstone lamp tinted purple."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 11
+description = "A redstone lamp tinted blue."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 12
+description = "A redstone lamp tinted brown."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 13
+description = "A redstone lamp tinted green."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 14
+description = "A redstone lamp tinted red."
+
+[[items]]
+# Source: RedPowerLighting enColorNames
+legacyName = "eloraam.lighting.ItemLamp"
+matchMeta = 15
+description = "A redstone lamp tinted black."
+

@@ -1,0 +1,26 @@
+[meta]
+id = "trapcraft"
+
+[[blocks]]
+legacyName = "BlockOneWayView"
+description = "Glass with one face that looks like stone."
+
+[[blocks]]
+legacyName = "BlockIgniter"
+description = "Starts a fire above it when powered by redstone."
+
+[[blocks]]
+legacyName = "BlockTrapChest"
+description = "A disguise for a redstone switch."
+
+[[blocks]]
+legacyName = "BlockSpikes"
+description = "Hurts creatures that come into contact with it."
+
+[[blocks]]
+legacyName = "BlockStickySand"
+description = "Sand that falls when activated by redstone."
+
+[[blocks]]
+legacyName = "BlockStickyGravel"
+description = "Gravel that falls when activated by redstone."

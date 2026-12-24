@@ -1,0 +1,10 @@
+[meta]
+id = "pamflowers"
+
+[[blocks]]
+legacyName = "BlockPamFlower"
+description = "A decorative flower that can be used to dye white wool."
+
+[[items]]
+legacyName = "ItemPamFlower"
+description = "A decorative flower that can be used to dye white wool."

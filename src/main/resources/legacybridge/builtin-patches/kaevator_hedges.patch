@@ -1,0 +1,23 @@
+# Kaevator Hedges and Shears v1.1, original one hedge block and two iron tools.
+[meta]
+id = "kaevator_hedges"
+
+[[blocks]]
+legacyName = "BlockHedge_Kaevator"
+matchName = "Leaves"
+description = "Decorative leaves which can be shaped with hedge shears or hedge pruners."
+
+[[items]]
+legacyName = "BlockHedge_Kaevator"
+matchName = "Leaves"
+description = "Decorative leaves which can be shaped with hedge shears or hedge pruners."
+
+[[items]]
+legacyName = "ItemHedgeShears_Kaevator"
+matchName = "Hedge shears"
+description = "Use on oak, pine or birch leaves to collect decorative leaves, or on unshaped hedges to trim them into a corner."
+
+[[items]]
+legacyName = "ItemHedgePruners_Kaevator"
+matchName = "Hedge pruners"
+description = "Use on decorative leaves to prune them into progressively smaller shapes."

@@ -1,0 +1,6 @@
+[meta]
+id = "wirelessremote"
+
+[[items]]
+legacyName = "remote_6245"
+description = "Sends a short wireless redstone pulse on a selected frequency."

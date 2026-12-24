@@ -1,0 +1,253 @@
+# Source-audited descriptions, original Beta 1.7.3 archive.
+[meta]
+id = "nummynoms"
+
+[[items]]
+legacyName = "ItemAppleCrisp"
+matchName = "Apple Crisp"
+description = "A baked apple dessert with a crumbly crust."
+
+[[items]]
+legacyName = "ItemBakingPan"
+matchName = "Baking Pan"
+description = "A pan used to prepare baked foods."
+
+[[items]]
+legacyName = "ItemBowlofMilk"
+matchName = "Bowl of Milk"
+description = "A bowl of fresh milk."
+
+[[items]]
+legacyName = "ItemChocolateIcecream"
+matchName = "Chocolate Icecream"
+description = "Vanilla ice cream flavored with chocolate."
+
+[[items]]
+legacyName = "ItemChocolateSyrup"
+matchName = "Chocolate Syrup"
+description = "A sweet chocolate topping."
+
+[[items]]
+legacyName = "ItemCocoaPowder"
+matchName = "Cocoa Powder"
+description = "Ground cocoa used in chocolate recipes."
+
+[[items]]
+legacyName = "ItemCrust"
+matchName = "Crust"
+description = "A crust used when preparing apple crisp."
+
+[[items]]
+legacyName = "ItemFlour"
+matchName = "Flour"
+description = "Ground wheat used for baking."
+
+[[items]]
+legacyName = "ItemOatmeal"
+matchName = "Oatmeal"
+description = "A warm bowl of oats."
+
+[[items]]
+legacyName = "ItemOatmealMix"
+matchName = "Oatmeal Mix"
+description = "A mixture of oats, ready to be prepared."
+
+[[items]]
+legacyName = "ItemSlicedApple"
+matchName = "Sliced Apple"
+description = "An apple cut into small slices."
+
+[[items]]
+legacyName = "ItemVanillaIcecream"
+matchName = "Vanilla Icecream"
+description = "A cold vanilla dessert."
+
+[[items]]
+legacyName = "ItemWholemealBread"
+matchName = "Wholemeal Bread"
+description = "Bread made with whole grains."
+
+[[items]]
+legacyName = "ItemJaffaCake"
+matchName = "Jaffa Cake"
+description = "A small chocolate-topped cake."
+
+[[items]]
+legacyName = "ItemCheese"
+matchName = "Slice of Cheese"
+description = "A slice of cheese for cooking."
+
+[[items]]
+legacyName = "ItemBun"
+matchName = "Bun"
+description = "A small bread roll used to make burgers."
+
+[[items]]
+legacyName = "ItemCheeseburger"
+matchName = "Cheeseburger"
+description = "A burger topped with cheese."
+
+[[items]]
+legacyName = "ItemHamburger"
+matchName = "Hamburger"
+description = "A cooked meat patty in a bun."
+
+[[items]]
+legacyName = "ItemScrambledEggs"
+matchName = "Scrambled Eggs"
+description = "A serving of scrambled eggs."
+
+[[items]]
+legacyName = "ItemMacaroni"
+matchName = "Macaroni"
+description = "A serving of pasta."
+
+[[items]]
+legacyName = "ItemMacaroniandCheese"
+matchName = "Macaroni and Cheese"
+description = "Macaroni with melted cheese."
+
+[[items]]
+legacyName = "ItemIcecube"
+matchName = "Icecube"
+description = "A piece of ice used to prepare cold treats."
+
+[[items]]
+legacyName = "ItemPopsicle"
+matchName = "Popsicle"
+description = "A frozen treat on a stick."
+
+[[items]]
+legacyName = "ItemFudgesicle"
+matchName = "Fudgeicle"
+description = "A frozen chocolate treat."
+
+[[items]]
+legacyName = "ItemButter"
+matchName = "Butter"
+description = "A portion of butter used in cooking."
+
+[[items]]
+legacyName = "ItemCupofMilk"
+matchName = "Cup of Milk"
+description = "A cup of milk used in a variety of recipes."
+
+[[items]]
+legacyName = "ItemMilkshake"
+matchName = "Milkshake"
+description = "A cold milk-based drink."
+
+[[items]]
+legacyName = "ItemCupcake"
+matchName = "Iced Cupcake"
+description = "A cupcake topped with sweet icing."
+
+[[items]]
+legacyName = "ItemIcing"
+matchName = "Icing"
+description = "A sweet topping for cakes and donuts."
+
+[[items]]
+legacyName = "ItemCholesterolBar"
+matchName = "Cholesterol Bar"
+description = "A rich, indulgent snack."
+
+[[items]]
+legacyName = "ItemChocolateCupcake"
+matchName = "Chocolate Cupcake"
+description = "A cupcake with chocolate icing."
+
+[[items]]
+legacyName = "ItemChocolateIcing"
+matchName = "Chocolate Icing"
+description = "Chocolate-flavored icing."
+
+[[items]]
+legacyName = "ItemUncookedCustard"
+matchName = "Uncooked Custard"
+description = "A custard mixture ready to be cooked."
+
+[[items]]
+legacyName = "ItemCustard"
+matchName = "Custard"
+description = "A smooth, sweet custard."
+
+[[items]]
+legacyName = "ItemPlainCupcake"
+matchName = "Cupcake"
+description = "A small cake, ready to be iced."
+
+[[items]]
+legacyName = "ItemDough"
+matchName = "Dough"
+description = "Unbaked dough used in baked goods."
+
+[[items]]
+legacyName = "ItemUnsaltedPretzel"
+matchName = "Unsalted Pretzel"
+description = "A baked pretzel without salt."
+
+[[items]]
+legacyName = "ItemChocolateMilk"
+matchName = "Chocolate Milk"
+description = "Milk flavored with chocolate."
+
+[[items]]
+legacyName = "ItemDeluxeBurger"
+matchName = "Deluxe Burger"
+description = "A larger, more filling burger."
+
+[[items]]
+legacyName = "ItemSlicedBread"
+matchName = "Sliced Bread"
+description = "A slice of bread."
+
+[[items]]
+legacyName = "ItemFrenchToast"
+matchName = "French Toast"
+description = "A slice of bread prepared with eggs."
+
+[[items]]
+legacyName = "ItemCup"
+matchName = "Cup"
+description = "An empty cup used for drinks."
+
+[[items]]
+legacyName = "ItemAppleJuice"
+matchName = "Apple Juice"
+description = "A cup of apple juice. Can be drunk in several sips."
+
+[[items]]
+legacyName = "ItemAppleJuice2"
+matchName = "Apple Juice"
+description = "A cup of apple juice. Can be drunk in several sips."
+
+[[items]]
+legacyName = "ItemAppleJuice3"
+matchName = "Apple Juice"
+description = "A cup of apple juice. Can be drunk in several sips."
+
+[[items]]
+legacyName = "ItemAppleJuice4"
+matchName = "Apple Juice"
+description = "A cup of apple juice. Can be drunk in several sips."
+
+[[items]]
+legacyName = "ItemDonut"
+matchName = "Donut"
+description = "A sweet ring of fried dough."
+
+[[items]]
+legacyName = "ItemIcedDonut"
+matchName = "Iced Donut"
+description = "A donut covered with sweet icing."
+
+[[items]]
+legacyName = "ItemChocolateCoveredDonut"
+matchName = "Chocolate Covered Donut"
+description = "A donut covered with chocolate."
+
+[[items]]
+legacyName = "ItemSaltedPretzel"
+matchName = "Salted Pretzel"
+description = "A salted, baked pretzel."

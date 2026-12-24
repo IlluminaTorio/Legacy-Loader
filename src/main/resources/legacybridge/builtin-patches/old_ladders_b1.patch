@@ -1,0 +1,5 @@
+# Original Old Ladders base edit; no independent content.
+[meta]
+id = "old_ladders_b1"
+name = "Old Ladders"
+description = "Allows climbing ladders separated by a one-block gap."

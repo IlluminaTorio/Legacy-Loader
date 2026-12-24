@@ -1,0 +1,387 @@
+# Original Woolarmor: all 64 exact colour items, soft flammable farmable fabric.
+[meta]
+id = "woolarmor"
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Wool Hat"
+description = "A hat made from soft white wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Wool Shirt"
+description = "A shirt made from soft white wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Wool Leggings"
+description = "A pair of leggings made from soft white wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Wool Boots"
+description = "A pair of boots made from soft white wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Orange Wool Hat"
+description = "A hat made from soft orange wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Orange Wool Shirt"
+description = "A shirt made from soft orange wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Orange Wool Leggings"
+description = "A pair of leggings made from soft orange wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Orange Wool Boots"
+description = "A pair of boots made from soft orange wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Magenta Wool Hat"
+description = "A hat made from soft magenta wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Magenta Wool Shirt"
+description = "A shirt made from soft magenta wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Magenta Wool Leggings"
+description = "A pair of leggings made from soft magenta wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Magenta Wool Boots"
+description = "A pair of boots made from soft magenta wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Light Blue Wool Hat"
+description = "A hat made from soft light blue wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Light Blue Wool Shirt"
+description = "A shirt made from soft light blue wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Light Blue Wool Leggings"
+description = "A pair of leggings made from soft light blue wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Light Blue Wool Boots"
+description = "A pair of boots made from soft light blue wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Yellow Wool Hat"
+description = "A hat made from soft yellow wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Yellow Wool Shirt"
+description = "A shirt made from soft yellow wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Yellow Wool Leggings"
+description = "A pair of leggings made from soft yellow wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Yellow Wool Boots"
+description = "A pair of boots made from soft yellow wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Lime Wool Hat"
+description = "A hat made from soft lime wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Lime Wool Shirt"
+description = "A shirt made from soft lime wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Lime Wool Leggings"
+description = "A pair of leggings made from soft lime wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Lime Wool Boots"
+description = "A pair of boots made from soft lime wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pink Wool Hat"
+description = "A hat made from soft pink wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pink Wool Shirt"
+description = "A shirt made from soft pink wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pink Wool Leggings"
+description = "A pair of leggings made from soft pink wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Pink Wool Boots"
+description = "A pair of boots made from soft pink wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Gray Wool Hat"
+description = "A hat made from soft gray wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Gray Wool Shirt"
+description = "A shirt made from soft gray wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Gray Wool Leggings"
+description = "A pair of leggings made from soft gray wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Gray Wool Boots"
+description = "A pair of boots made from soft gray wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Light Gray Wool Hat"
+description = "A hat made from soft light gray wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Light Gray Wool Shirt"
+description = "A shirt made from soft light gray wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Light Gray Wool Leggings"
+description = "A pair of leggings made from soft light gray wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Light Gray Wool Boots"
+description = "A pair of boots made from soft light gray wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cyan Wool Hat"
+description = "A hat made from soft cyan wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cyan Wool Shirt"
+description = "A shirt made from soft cyan wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cyan Wool Leggings"
+description = "A pair of leggings made from soft cyan wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Cyan Wool Boots"
+description = "A pair of boots made from soft cyan wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Purple Wool Hat"
+description = "A hat made from soft purple wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Purple Wool Shirt"
+description = "A shirt made from soft purple wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Purple Wool Leggings"
+description = "A pair of leggings made from soft purple wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Purple Wool Boots"
+description = "A pair of boots made from soft purple wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Blue Wool Hat"
+description = "A hat made from soft blue wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Blue Wool Shirt"
+description = "A shirt made from soft blue wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Blue Wool Leggings"
+description = "A pair of leggings made from soft blue wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Blue Wool Boots"
+description = "A pair of boots made from soft blue wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Brown Wool Hat"
+description = "A hat made from soft brown wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Brown Wool Shirt"
+description = "A shirt made from soft brown wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Brown Wool Leggings"
+description = "A pair of leggings made from soft brown wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Brown Wool Boots"
+description = "A pair of boots made from soft brown wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Green Wool Hat"
+description = "A hat made from soft green wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Green Wool Shirt"
+description = "A shirt made from soft green wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Green Wool Leggings"
+description = "A pair of leggings made from soft green wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Green Wool Boots"
+description = "A pair of boots made from soft green wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Red Wool Hat"
+description = "A hat made from soft red wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Red Wool Shirt"
+description = "A shirt made from soft red wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Red Wool Leggings"
+description = "A pair of leggings made from soft red wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Red Wool Boots"
+description = "A pair of boots made from soft red wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Black Wool Hat"
+description = "A hat made from soft black wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Black Wool Shirt"
+description = "A shirt made from soft black wool."
+armor = { combat = 4.00, blast = 4.00, fire = 2.00, fall = 36.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Black Wool Leggings"
+description = "A pair of leggings made from soft black wool."
+armor = { combat = 3.00, blast = 3.00, fire = 1.50, fall = 27.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Black Wool Boots"
+description = "A pair of boots made from soft black wool."
+armor = { combat = 1.50, blast = 1.50, fire = 0.75, fall = 13.50 }

@@ -1,0 +1,8 @@
+# Source-audited descriptions, original Beta 1.7.3 archive.
+[meta]
+id = "extinguisher"
+
+[[items]]
+legacyName = "ItemExtinguisher"
+matchName = "Fire extinguisher"
+description = "Use to extinguish nearby fire and remove lava."

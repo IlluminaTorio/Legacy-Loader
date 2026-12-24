@@ -1,0 +1,10 @@
+[meta]
+id = "creeper"
+
+[[blocks]]
+legacyName = "nest_block"
+description = "A nest where a baby creeper will hatch."
+
+[[items]]
+legacyName = "nest_block"
+description = "A nest where a baby creeper will hatch."

@@ -1,0 +1,121 @@
+# Original NewFood&Armor / mod_Something: all 22 actual items.
+[meta]
+id = "something"
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Stone Helmet"
+description = "A helmet crafted from stone."
+armor = { combat = 3.75, blast = 4.50, fire = 4.50, fall = 0.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Stone Chestplate"
+description = "A chestplate crafted from stone."
+armor = { combat = 10.00, blast = 12.00, fire = 12.00, fall = 2.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Stone Legs"
+description = "A pair of leggings crafted from stone."
+armor = { combat = 7.50, blast = 9.00, fire = 9.00, fall = 1.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Stone Boots"
+description = "A pair of boots crafted from stone."
+armor = { combat = 3.75, blast = 4.50, fire = 4.50, fall = 0.75 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Redstone Helmet"
+description = "A helmet crafted from redstone dust."
+armor = { combat = 4.50, blast = 5.25, fire = 3.75, fall = 2.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Redstone Chestplate"
+description = "A chestplate crafted from redstone dust."
+armor = { combat = 12.00, blast = 14.00, fire = 10.00, fall = 6.00 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Redstone Legs"
+description = "A pair of leggings crafted from redstone dust."
+armor = { combat = 9.00, blast = 10.50, fire = 7.50, fall = 4.50 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Redstone Boots"
+description = "A pair of boots crafted from redstone dust."
+armor = { combat = 4.50, blast = 5.25, fire = 3.75, fall = 2.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "Nudels"
+description = "Noodles crafted from wheat."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "Raw Spaghetti"
+description = "A dish of noodles and raw meatballs."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "Cooked Spaghetti"
+description = "A dish of noodles and cooked meatballs."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Stamper"
+description = "A wooden-handled tool used to craft cheese."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "Raw Meatball"
+description = "A ball of raw pork."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "Cooked Meatball"
+description = "A ball of cooked pork."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "Cheese"
+description = "A food crafted from milk using a stamper."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Stricknadel Links"
+description = "A left-handed knitting needle crafted from cobblestone."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Stricknadel Rechts"
+description = "A right-handed knitting needle crafted from cobblestone."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "CheeseBurger"
+description = "A sandwich filled with cheese."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "Sandwich"
+description = "A sandwich filled with raw pork."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "Pumpkin Soup"
+description = "A bowl of pumpkin soup."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "Slime Sandwich"
+description = "A sandwich filled with slime. Reduces health when eaten."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemFood"
+matchName = "HamBurger"
+description = "A sandwich filled with cooked pork."

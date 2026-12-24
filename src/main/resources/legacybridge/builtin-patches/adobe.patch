@@ -1,0 +1,53 @@
+# Exact composite original Adobe, Grey Bricks and byte-identical Star Flower.
+[meta]
+id = "adobe"
+
+[[blocks]]
+legacyName = "BlockAdobe"
+matchName = "Adobe"
+description = "Packed dirt used to make adobe bricks."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Adobe"
+description = "Packed dirt used to make adobe bricks."
+
+[[blocks]]
+legacyName = "BlockAdobeBricks"
+matchName = "Adobe Bricks"
+description = "A block of stacked adobe bricks."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Adobe Bricks"
+description = "A block of stacked adobe bricks."
+
+[[items]]
+legacyName = "ItemAdobeBrick"
+matchName = "Adobe Brick"
+description = "A brick made from packed dirt."
+
+[[blocks]]
+legacyName = "BlockGreyBricks"
+matchName = "Grey Bricks"
+description = "A block of stacked grey bricks."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Grey Bricks"
+description = "A block of stacked grey bricks."
+
+[[items]]
+legacyName = "ItemGreyBrick"
+matchName = "Grey Brick"
+description = "A grey brick made by smelting stone."
+
+[[blocks]]
+legacyName = "net.minecraft.src.BlockFlower"
+matchName = "Star Flower"
+description = "A star-shaped flower that emits light."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Star Flower"
+description = "A star-shaped flower that emits light."

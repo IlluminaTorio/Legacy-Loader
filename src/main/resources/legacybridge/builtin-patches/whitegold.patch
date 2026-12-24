@@ -1,0 +1,94 @@
+# Source-audited descriptions and native BTA armor profiles.
+[meta]
+id = "whitegold"
+
+[[items]]
+legacyName = "ItemWhiteGoldPick"
+matchName = "Whitegold Pickaxe"
+description = "A pickaxe crafted from whitegold."
+
+[[items]]
+legacyName = "ItemWhiteGoldSpade"
+matchName = "Whitegold Shovel"
+description = "A shovel crafted from whitegold."
+
+[[items]]
+legacyName = "ItemWhiteGoldAxe"
+matchName = "Whitegold Axe"
+description = "A axe crafted from whitegold."
+
+[[items]]
+legacyName = "ItemWhiteGoldHoe"
+matchName = "Whitegold Hoe"
+description = "A hoe crafted from whitegold."
+
+[[items]]
+legacyName = "ItemWhiteGoldSword"
+matchName = "Whitegold Sword"
+description = "A sword crafted from whitegold."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Whitegold Ingot"
+description = "Smelted from whitegold ore and used to craft tools and armor."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Whitegold Helm"
+description = "A golden-white helmet made from whitegold."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Whitegold Helm"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Whitegold ChestPlate"
+description = "A chestplate made from whitegold."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Whitegold ChestPlate"
+armor = { combat = 28, blast = 28, fire = 28, fall = 28 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Whitegold Legs"
+description = "Leggings made from whitegold."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Whitegold Legs"
+armor = { combat = 21, blast = 21, fire = 21, fall = 21 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Whitegold Boots"
+description = "Boots made from whitegold."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Whitegold Boots"
+armor = { combat = 10.5, blast = 10.5, fire = 10.5, fall = 10.5 }
+
+[[blocks]]
+legacyName = "BlockWhiteGold"
+matchName = "Block Of Whitegold"
+description = "A block of refined whitegold."
+
+[[blocks]]
+legacyName = "BlockWhiteGoldSingle"
+matchName = "Whitegold Step"
+description = "A half-height whitegold slab."
+
+[[blocks]]
+legacyName = "BlockWhiteGoldDouble"
+matchName = "Whitegold Double"
+description = "Two whitegold slabs stacked together."
+
+[[blocks]]
+legacyName = "BlockWhiteGoldOre"
+matchName = "Whitegold Ore"
+description = "An ore that can be smelted into whitegold ingots."
+

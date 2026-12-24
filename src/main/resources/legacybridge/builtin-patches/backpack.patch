@@ -1,0 +1,29 @@
+# Original Backpack r4, tier 0 chest armor (durability 48).
+# Native BTA leather chest contribution: 8/8/8/48 percent.
+[meta]
+id = "backpack"
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Backpack"
+description = "A wearable pack with eighteen extra inventory slots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Quiver"
+description = "A wearable pouch with four slots for arrows."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "iBackpack"
+armor = { combat = 8.0, blast = 8.0, fire = 8.0, fall = 48.0 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "iQuiver"
+armor = { combat = 8.0, blast = 8.0, fire = 8.0, fall = 48.0 }
+
+# MightyPork's standalone Backpack 1.2 for Beta 1.7.3.
+[[items]]
+legacyName = "ItemBackpack"
+description = "A portable inventory for carrying extra items."

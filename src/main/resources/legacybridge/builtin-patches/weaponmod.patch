@@ -1,0 +1,257 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "weaponmod"
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:419
+legacyName = "*"
+matchName = "Blowgun"
+description = "A tube for launching little darts."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:412
+legacyName = "*"
+matchName = "Crossbow"
+description = "A bow with a trigger for firing bolts."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:413
+legacyName = "*"
+matchName = "Crossbow Bolt"
+description = "A short projectile for a crossbow."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:391
+legacyName = "*"
+matchName = "Diamond Battleaxe"
+description = "A broad diamond blade for fending off monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:434
+legacyName = "*"
+matchName = "Diamond Flail"
+description = "A diamond flail that swings on a chain."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:346
+legacyName = "*"
+matchName = "Diamond Halberd"
+description = "A diamond weapon with a long handle."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:358
+legacyName = "*"
+matchName = "Diamond Knife"
+description = "A little diamond blade."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:333
+legacyName = "*"
+matchName = "Diamond Spear"
+description = "A diamond spear for reaching pesky monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:403
+legacyName = "*"
+matchName = "Diamond Warhammer"
+description = "A hefty diamond hammer for fighting monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:426
+legacyName = "*"
+matchName = "Dynamite"
+description = "A small throwable explosive."
+
+[[items]]
+# Source: display spelling alias
+legacyName = "*"
+matchName = "Gold Battleaxe"
+description = "A broad golden blade for fending off monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:392
+legacyName = "*"
+matchName = "Golden Battleaxe"
+description = "A broad golden blade for fending off monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:435
+legacyName = "*"
+matchName = "Golden Flail"
+description = "A golden flail that swings on a chain."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:347
+legacyName = "*"
+matchName = "Golden Halberd"
+description = "A golden weapon with a long handle."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:359
+legacyName = "*"
+matchName = "Golden Knife"
+description = "A little golden blade."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:334
+legacyName = "*"
+matchName = "Golden Spear"
+description = "A golden spear for reaching pesky monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:404
+legacyName = "*"
+matchName = "Golden Warhammer"
+description = "A hefty golden hammer for fighting monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:390
+legacyName = "*"
+matchName = "Iron Battleaxe"
+description = "A broad iron blade for fending off monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:433
+legacyName = "*"
+matchName = "Iron Flail"
+description = "A iron flail that swings on a chain."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:345
+legacyName = "*"
+matchName = "Iron Halberd"
+description = "A iron weapon with a long handle."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:357
+legacyName = "*"
+matchName = "Iron Knife"
+description = "A little iron blade."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:332
+legacyName = "*"
+matchName = "Iron Spear"
+description = "A iron spear for reaching pesky monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:402
+legacyName = "*"
+matchName = "Iron Warhammer"
+description = "A hefty iron hammer for fighting monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:368
+legacyName = "*"
+matchName = "Javelin"
+description = "A throwable weapon for fending off monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:377
+legacyName = "*"
+matchName = "Musket"
+description = "An old-fashioned weapon."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:380
+legacyName = "*"
+matchName = "Musket Barrel"
+description = "A metal musket part."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:378
+legacyName = "*"
+matchName = "Musket Round"
+description = "A round for the musket."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:379
+legacyName = "*"
+matchName = "Musket Stock"
+description = "A wooden musket part."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:374
+legacyName = "*"
+matchName = "Musket with Bayonet"
+description = "A musket with a blade for close encounters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:420
+legacyName = "*"
+matchName = "Poisoned Dart"
+description = "A dart that poisons creatures."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:389
+legacyName = "*"
+matchName = "Stone Battleaxe"
+description = "A broad stone blade for fending off monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:432
+legacyName = "*"
+matchName = "Stone Flail"
+description = "A stone flail that swings on a chain."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:344
+legacyName = "*"
+matchName = "Stone Halberd"
+description = "A stone weapon with a long handle."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:356
+legacyName = "*"
+matchName = "Stone Knife"
+description = "A little stone blade."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:331
+legacyName = "*"
+matchName = "Stone Spear"
+description = "A stone spear for reaching pesky monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:401
+legacyName = "*"
+matchName = "Stone Warhammer"
+description = "A hefty stone hammer for fighting monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:388
+legacyName = "*"
+matchName = "Wooden Battleaxe"
+description = "A broad wooden blade for fending off monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:431
+legacyName = "*"
+matchName = "Wooden Flail"
+description = "A wooden flail that swings on a chain."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:343
+legacyName = "*"
+matchName = "Wooden Halberd"
+description = "A wooden weapon with a long handle."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:355
+legacyName = "*"
+matchName = "Wooden Knife"
+description = "A little wooden blade."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:330
+legacyName = "*"
+matchName = "Wooden Spear"
+description = "A wooden spear for reaching pesky monsters."
+
+[[items]]
+# Source: native weaponmod, 63:mod_WeaponMod.java:400
+legacyName = "*"
+matchName = "Wooden Warhammer"
+description = "A hefty wooden hammer for fighting monsters."
+

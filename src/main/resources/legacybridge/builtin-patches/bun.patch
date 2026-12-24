@@ -1,0 +1,33 @@
+# Source-audited descriptions, original Beta 1.7.3 archive.
+[meta]
+id = "bun"
+
+[[items]]
+legacyName = "ItemBun"
+matchName = "Bun"
+description = "A small bread roll used to make burgers."
+
+[[items]]
+legacyName = "ItemHamburger"
+matchName = "Hamburger"
+description = "A cooked meat patty in a bun."
+
+[[items]]
+legacyName = "ItemCheeseburger"
+matchName = "Cheeseburger"
+description = "A burger with cheese."
+
+[[items]]
+legacyName = "ItemCheese"
+matchName = "Cheese"
+description = "Cheese made from milk."
+
+[[items]]
+legacyName = "ItemCheesepatty"
+matchName = "Cheese Patty"
+description = "A cooked meat patty topped with cheese."
+
+[[blocks]]
+legacyName = "BlockBurgerblock"
+matchName = "Burger Block"
+description = "A decorative block made of buns, burgers and cheese."

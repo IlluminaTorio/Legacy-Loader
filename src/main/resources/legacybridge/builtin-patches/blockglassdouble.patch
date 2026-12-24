@@ -1,0 +1,13 @@
+# Original Double Glazed Glass: re-smelted glass, full transparent cube.
+[meta]
+id = "blockglassdouble"
+
+[[blocks]]
+legacyName = "BlockGlassDoubleGlazed"
+matchName = "Double Glazed Glass"
+description = "A sturdier glass block made by smelting glass again."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Double Glazed Glass"
+description = "A sturdier glass block made by smelting glass again."

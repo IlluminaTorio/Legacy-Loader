@@ -1,0 +1,303 @@
+# Exact PremiumWood 14.1; all 34 registered blocks and 41 catalog items.
+[meta]
+id = "betterwood"
+
+[[items]]
+legacyName = "doorwood_item_1200"
+description = "A wooden door. Can be opened and closed by hand."
+
+[[items]]
+legacyName = "magic_axe_1201"
+description = "An axe made from magic wood. Effective at chopping wood."
+
+[[items]]
+legacyName = "magic_hoe_1202"
+description = "A magic wood hoe. Tills soil for planting crops."
+
+[[items]]
+legacyName = "magic_pickaxe_1203"
+description = "A pickaxe made from magic wood. Mines stone and ores."
+
+[[items]]
+legacyName = "magic_shovel_1204"
+description = "A shovel made from magic wood. Digs dirt and other soft blocks."
+
+[[items]]
+legacyName = "magic_sword_1205"
+description = "A sword made from magic wood."
+
+[[items]]
+legacyName = "machete_magic_wood_1206"
+description = "A blade made from magic wood. Clears vegetation."
+
+[[blocks]]
+legacyName = "doorbirch_179"
+description = "A door made from birch. Can be opened and closed by hand."
+
+[[items]]
+legacyName = "doorbirch_179"
+description = "A door made from birch. Can be opened and closed by hand."
+
+[[blocks]]
+legacyName = "doorspruce_178"
+description = "A door made from spruce. Can be opened and closed by hand."
+
+[[items]]
+legacyName = "doorspruce_178"
+description = "A door made from spruce. Can be opened and closed by hand."
+
+[[blocks]]
+legacyName = "doortiger_152"
+description = "A door made from tiger wood. Can be opened and closed by hand."
+
+[[items]]
+legacyName = "doortiger_152"
+description = "A door made from tiger wood. Can be opened and closed by hand."
+
+[[blocks]]
+legacyName = "doormaple_171"
+description = "A door made from maple. Can be opened and closed by hand."
+
+[[items]]
+legacyName = "doormaple_171"
+description = "A door made from maple. Can be opened and closed by hand."
+
+[[blocks]]
+legacyName = "doorwillow_147"
+description = "A door made from willow wood. Can be opened and closed by hand."
+
+[[items]]
+legacyName = "doorwillow_147"
+description = "A door made from willow wood. Can be opened and closed by hand."
+
+[[blocks]]
+legacyName = "torchbirch_177"
+description = "A torch made from birch. Illuminates the surrounding area."
+
+[[items]]
+legacyName = "torchbirch_177"
+description = "A torch made from birch. Illuminates the surrounding area."
+
+[[blocks]]
+legacyName = "torchspruce_176"
+description = "A torch made from spruce. Illuminates the surrounding area."
+
+[[items]]
+legacyName = "torchspruce_176"
+description = "A torch made from spruce. Illuminates the surrounding area."
+
+[[blocks]]
+legacyName = "stairbirch_175"
+description = "Stairs made from birch."
+
+[[items]]
+legacyName = "stairbirch_175"
+description = "Stairs made from birch."
+
+[[blocks]]
+legacyName = "stairspruce_174"
+description = "Stairs made from spruce."
+
+[[items]]
+legacyName = "stairspruce_174"
+description = "Stairs made from spruce."
+
+[[blocks]]
+legacyName = "stairwillow_149"
+description = "Stairs made from willow wood."
+
+[[items]]
+legacyName = "stairwillow_149"
+description = "Stairs made from willow wood."
+
+[[blocks]]
+legacyName = "torchmagic_180"
+description = "A torch made from magic wood. Illuminates the surrounding area."
+
+[[items]]
+legacyName = "torchmagic_180"
+description = "A torch made from magic wood. Illuminates the surrounding area."
+
+[[blocks]]
+legacyName = "stairmagic_173"
+description = "Stairs made from magic wood."
+
+[[items]]
+legacyName = "stairmagic_173"
+description = "Stairs made from magic wood."
+
+[[blocks]]
+legacyName = "doormagic_172"
+description = "A door made from magic wood. Can be opened and closed by hand."
+
+[[items]]
+legacyName = "doormagic_172"
+description = "A door made from magic wood. Can be opened and closed by hand."
+
+[[blocks]]
+legacyName = "torchmaple_170"
+description = "A torch made from maple. Illuminates the surrounding area."
+
+[[items]]
+legacyName = "torchmaple_170"
+description = "A torch made from maple. Illuminates the surrounding area."
+
+[[blocks]]
+legacyName = "stairmaple_169"
+description = "Stairs made from maple."
+
+[[items]]
+legacyName = "stairmaple_169"
+description = "Stairs made from maple."
+
+[[blocks]]
+legacyName = "leavesmore_167"
+description = "Leaves from premium trees. Occasionally drop a sapling."
+
+[[items]]
+legacyName = "leavesmore_167"
+description = "Leaves from premium trees. Occasionally drop a sapling."
+
+[[blocks]]
+legacyName = "torchsilver_166"
+description = "A torch made from silverbell. Illuminates the surrounding area."
+
+[[items]]
+legacyName = "torchsilver_166"
+description = "A torch made from silverbell. Illuminates the surrounding area."
+
+[[blocks]]
+legacyName = "doorbell_165"
+description = "A door made from silverbell. Can be opened and closed by hand."
+
+[[items]]
+legacyName = "doorbell_165"
+description = "A door made from silverbell. Can be opened and closed by hand."
+
+[[blocks]]
+legacyName = "stairsilver_164"
+description = "Stairs made from silverbell."
+
+[[items]]
+legacyName = "stairsilver_164"
+description = "Stairs made from silverbell."
+
+[[blocks]]
+legacyName = "planks_161"
+description = "Planks made from purple heart wood. Used for building and crafting."
+
+[[items]]
+legacyName = "planks_161"
+description = "Planks made from purple heart wood. Used for building and crafting."
+
+[[blocks]]
+legacyName = "stairpurple_160"
+description = "Stairs made from purple heart wood."
+
+[[items]]
+legacyName = "stairpurple_160"
+description = "Stairs made from purple heart wood."
+
+[[blocks]]
+legacyName = "doorpurple_159"
+description = "A door made from purple heart wood. Can be opened and closed by hand."
+
+[[items]]
+legacyName = "doorpurple_159"
+description = "A door made from purple heart wood. Can be opened and closed by hand."
+
+[[blocks]]
+legacyName = "torchpurple_158"
+description = "A torch made from purple heart wood. Illuminates the surrounding area."
+
+[[items]]
+legacyName = "torchpurple_158"
+description = "A torch made from purple heart wood. Illuminates the surrounding area."
+
+[[blocks]]
+legacyName = "torchtiger_155"
+description = "A torch made from tiger wood. Illuminates the surrounding area."
+
+[[items]]
+legacyName = "torchtiger_155"
+description = "A torch made from tiger wood. Illuminates the surrounding area."
+
+[[blocks]]
+legacyName = "torchwillow_148"
+description = "A torch made from willow wood. Illuminates the surrounding area."
+
+[[items]]
+legacyName = "torchwillow_148"
+description = "A torch made from willow wood. Illuminates the surrounding area."
+
+[[blocks]]
+legacyName = "saplingapple_157"
+description = "A sapling that grows into an apple tree."
+
+[[items]]
+legacyName = "saplingapple_157"
+description = "A sapling that grows into an apple tree."
+
+[[blocks]]
+legacyName = "leavesapple_156"
+description = "Leaves from an apple tree. Sometimes drop apples or saplings."
+
+[[items]]
+legacyName = "leavesapple_156"
+description = "Leaves from an apple tree. Sometimes drop apples or saplings."
+
+[[blocks]]
+legacyName = "stairtiger_153"
+description = "Stairs made from tiger wood."
+
+[[items]]
+legacyName = "stairtiger_153"
+description = "Stairs made from tiger wood."
+
+[[blocks]]
+legacyName = "sapling_154"
+description = "A sapling that grows into a tiger wood tree."
+
+[[items]]
+legacyName = "sapling_154"
+description = "A sapling that grows into a tiger wood tree."
+
+[[blocks]]
+legacyName = "sapling_168"
+description = "A sapling that grows into a maple tree."
+
+[[items]]
+legacyName = "sapling_168"
+description = "A sapling that grows into a maple tree."
+
+[[blocks]]
+legacyName = "sapling_163"
+description = "A sapling that grows into a silverbell tree."
+
+[[items]]
+legacyName = "sapling_163"
+description = "A sapling that grows into a silverbell tree."
+
+[[blocks]]
+legacyName = "sapling_162"
+description = "A sapling that grows into a purple heart tree."
+
+[[items]]
+legacyName = "sapling_162"
+description = "A sapling that grows into a purple heart tree."
+
+[[blocks]]
+legacyName = "leavesmore2_151"
+description = "Leaves from premium trees. Occasionally drop a sapling."
+
+[[items]]
+legacyName = "leavesmore2_151"
+description = "Leaves from premium trees. Occasionally drop a sapling."
+
+[[blocks]]
+legacyName = "sapling_150"
+description = "A sapling that grows into a willow tree."
+
+[[items]]
+legacyName = "sapling_150"
+description = "A sapling that grows into a willow tree."

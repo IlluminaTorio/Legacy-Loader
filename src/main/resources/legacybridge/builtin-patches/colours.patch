@@ -1,0 +1,223 @@
+# Exact PrettyTools Beta 1.7.3. All 55 colored tools.
+[meta]
+id = "colours"
+
+[[items]]
+legacyName = "asdf_2001"
+description = "An iron pickaxe dyed red. Used to mine stone and ores."
+
+[[items]]
+legacyName = "sdfa_2002"
+description = "An iron shovel dyed red. Effective at digging soft blocks."
+
+[[items]]
+legacyName = "dfas_2003"
+description = "An iron axe dyed red. Effective at chopping wood."
+
+[[items]]
+legacyName = "fasd_2004"
+description = "An iron hoe dyed red. Used to till soil."
+
+[[items]]
+legacyName = "adsf_2005"
+description = "An iron sword dyed red."
+
+[[items]]
+legacyName = "qwer_2006"
+description = "An iron pickaxe dyed yellow. Used to mine stone and ores."
+
+[[items]]
+legacyName = "vcdf_2007"
+description = "An iron shovel dyed yellow. Effective at digging soft blocks."
+
+[[items]]
+legacyName = "adse_2008"
+description = "An iron axe dyed yellow. Effective at chopping wood."
+
+[[items]]
+legacyName = "fdsf_2009"
+description = "An iron hoe dyed yellow. Used to till soil."
+
+[[items]]
+legacyName = "aodf_2010"
+description = "An iron sword dyed yellow."
+
+[[items]]
+legacyName = "qeer_2011"
+description = "An iron pickaxe dyed green. Used to mine stone and ores."
+
+[[items]]
+legacyName = "vctg_2012"
+description = "An iron shovel dyed green. Effective at digging soft blocks."
+
+[[items]]
+legacyName = "admn_2013"
+description = "An iron axe dyed green. Effective at chopping wood."
+
+[[items]]
+legacyName = "sdcf_2014"
+description = "An iron hoe dyed green. Used to till soil."
+
+[[items]]
+legacyName = "azxp_2015"
+description = "An iron sword dyed green."
+
+[[items]]
+legacyName = "qdvr_2016"
+description = "An iron pickaxe dyed light green. Used to mine stone and ores."
+
+[[items]]
+legacyName = "vopi_2017"
+description = "An iron shovel dyed light green. Effective at digging soft blocks."
+
+[[items]]
+legacyName = "avcn_2018"
+description = "An iron axe dyed light green. Effective at chopping wood."
+
+[[items]]
+legacyName = "p9uj_2019"
+description = "An iron hoe dyed light green. Used to till soil."
+
+[[items]]
+legacyName = "qxhd_2020"
+description = "An iron sword dyed light green."
+
+[[items]]
+legacyName = "qy0r_2021"
+description = "An iron pickaxe dyed black. Used to mine stone and ores."
+
+[[items]]
+legacyName = "v6yh_2022"
+description = "An iron shovel dyed black. Effective at digging soft blocks."
+
+[[items]]
+legacyName = "a1cn_2023"
+description = "An iron axe dyed black."
+
+[[items]]
+legacyName = "po0j_2024"
+description = "An iron hoe dyed black. Used to till soil."
+
+[[items]]
+legacyName = "qyho_2025"
+description = "An iron sword dyed black."
+
+[[items]]
+legacyName = "g3mm_2026"
+description = "An iron pickaxe dyed orange. Used to mine stone and ores."
+
+[[items]]
+legacyName = "1234_2027"
+description = "An iron shovel dyed orange. Effective at digging soft blocks."
+
+[[items]]
+legacyName = "4321_2028"
+description = "An iron axe dyed orange. Effective at chopping wood."
+
+[[items]]
+legacyName = "2341_2029"
+description = "An iron hoe dyed orange. Used to till soil."
+
+[[items]]
+legacyName = "1432_2030"
+description = "An iron sword dyed orange."
+
+[[items]]
+legacyName = "jhbu_2031"
+description = "An iron pickaxe dyed blue. Used to mine stone and ores."
+
+[[items]]
+legacyName = "yjne_2032"
+description = "An iron shovel dyed blue. Effective at digging soft blocks."
+
+[[items]]
+legacyName = "rtzl_2033"
+description = "An iron axe dyed blue. Effective at chopping wood."
+
+[[items]]
+legacyName = "munj_2034"
+description = "An iron hoe dyed blue. Used to till soil."
+
+[[items]]
+legacyName = "gfuw_2035"
+description = "An iron sword dyed blue."
+
+[[items]]
+legacyName = "jef0_2036"
+description = "An iron pickaxe dyed white. Used to mine stone and ores."
+
+[[items]]
+legacyName = "efge_2037"
+description = "An iron shovel dyed white. Effective at digging soft blocks."
+
+[[items]]
+legacyName = "rtzp_2038"
+description = "An iron axe dyed white. Effective at chopping wood."
+
+[[items]]
+legacyName = "mu9d_2039"
+description = "An iron hoe dyed white. Used to till soil."
+
+[[items]]
+legacyName = "df1w_2040"
+description = "An iron sword dyed white."
+
+[[items]]
+legacyName = "j2f0_2041"
+description = "An iron pickaxe dyed pink. Used to mine stone and ores."
+
+[[items]]
+legacyName = "evpe_2042"
+description = "An iron shovel dyed pink. Effective at digging soft blocks."
+
+[[items]]
+legacyName = "aqv1_2043"
+description = "An iron axe dyed pink. Effective at chopping wood."
+
+[[items]]
+legacyName = "cd2b_2044"
+description = "An iron hoe dyed pink. Used to till soil."
+
+[[items]]
+legacyName = "fv10_2045"
+description = "An iron sword dyed pink."
+
+[[items]]
+legacyName = "gfgt_2046"
+description = "An iron pickaxe dyed purple. Used to mine stone and ores."
+
+[[items]]
+legacyName = "abcd_2047"
+description = "An iron shovel dyed purple. Effective at digging soft blocks."
+
+[[items]]
+legacyName = "efgh_2048"
+description = "An iron axe dyed purple. Effective at chopping wood."
+
+[[items]]
+legacyName = "ijkl_2049"
+description = "An iron hoe dyed purple. Used to till soil."
+
+[[items]]
+legacyName = "mnop_2050"
+description = "An iron sword dyed purple."
+
+[[items]]
+legacyName = "345t_2051"
+description = "An iron pickaxe dyed light blue. Used to mine stone and ores."
+
+[[items]]
+legacyName = "t57j_2052"
+description = "An iron shovel dyed light blue. Effective at digging soft blocks."
+
+[[items]]
+legacyName = "89hz_2053"
+description = "An iron axe dyed light blue. Effective at chopping wood."
+
+[[items]]
+legacyName = "23b7_2054"
+description = "An iron hoe dyed light blue. Used to till soil."
+
+[[items]]
+legacyName = "56ht_2055"
+description = "An iron sword dyed light blue."

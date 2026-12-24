@@ -1,0 +1,83 @@
+# Original Armored Zombies: broken non-wearable repair components, no new armor profiles.
+[meta]
+id = "zombiesarecool"
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Leather Helmet"
+description = "A broken leather helmet. Can be repaired with leather."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Leather Plate"
+description = "A broken leather chestplate. Can be repaired with leather."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Leather Legs"
+description = "A pair of broken leather leggings. Can be repaired with leather."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Leather Boots"
+description = "A pair of broken leather boots. Can be repaired with leather."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Steel Helmet"
+description = "A broken steel helmet. Can be repaired with an iron ingot."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Steel Plate"
+description = "A broken steel chestplate. Can be repaired with an iron ingot."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Steel Legs"
+description = "A pair of broken steel leggings. Can be repaired with an iron ingot."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Steel Boots"
+description = "A pair of broken steel boots. Can be repaired with an iron ingot."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Gold Helmet"
+description = "A broken gold helmet. Can be repaired with a gold ingot."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Gold Plate"
+description = "A broken gold chestplate. Can be repaired with a gold ingot."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Gold Legs"
+description = "A pair of broken gold leggings. Can be repaired with a gold ingot."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Gold Boots"
+description = "A pair of broken gold boots. Can be repaired with a gold ingot."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Diamond Helmet"
+description = "A broken diamond helmet. Can be repaired with a diamond."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Diamond Plate"
+description = "A broken diamond chestplate. Can be repaired with a diamond."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Diamond Legs"
+description = "A pair of broken diamond leggings. Can be repaired with a diamond."
+
+[[items]]
+legacyName = "ItemBrokenArmor"
+matchName = "Broken Diamond Boots"
+description = "A pair of broken diamond boots. Can be repaired with a diamond."

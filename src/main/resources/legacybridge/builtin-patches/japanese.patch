@@ -1,0 +1,43 @@
+# Japanese mod 1.2: three BaseMod entrypoints, eight original items.
+[meta]
+id = "japanese"
+
+[[items]]
+legacyName = "*"
+matchName = "Katana"
+description = "A steel sword."
+
+[[items]]
+legacyName = "*"
+matchName = "Bamboo sword"
+description = "A lightweight sword made from sugar cane."
+
+[[items]]
+legacyName = "*"
+matchName = "Steel ingot"
+description = "Used to craft the katana."
+
+[[items]]
+legacyName = "*"
+matchName = "Ghost Katana"
+description = "A powerful sword with very little durability."
+
+[[items]]
+legacyName = "*"
+matchName = "Samurai Sword"
+description = "A sword carried by samurai."
+
+[[items]]
+legacyName = "*"
+matchName = "Blade"
+description = "A powerful blade that wears out quickly."
+
+[[items]]
+legacyName = "*"
+matchName = "Box Of Pocki"
+description = "Use to open the box and get Pocki."
+
+[[items]]
+legacyName = "*"
+matchName = "Pocki"
+description = "A sweet snack that restores health when eaten."

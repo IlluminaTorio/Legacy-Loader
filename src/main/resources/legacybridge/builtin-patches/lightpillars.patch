@@ -1,0 +1,23 @@
+# Original LightPillars 0.1, base and internal generated light.
+[meta]
+id = "lightpillars"
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pillar Base"
+description = "Creates a pillar of light when powered. Arrange glass inside to choose its shape."
+
+[[items]]
+legacyName = "*"
+matchName = "Pillar Base"
+description = "Creates a pillar of light when powered. Arrange glass inside to choose its shape."
+
+[[blocks]]
+legacyName = "*"
+matchName = "pillarlight"
+description = "A luminous block projected by a powered pillar base."
+
+[[items]]
+legacyName = "*"
+matchName = "pillarlight"
+description = "A luminous block projected by a powered pillar base."

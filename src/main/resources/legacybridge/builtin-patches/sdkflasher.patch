@@ -1,0 +1,467 @@
+[meta]
+id = "sdkflasher"
+
+[[items]]
+legacyName = "item_player_spawner_2528"
+matchName = "Player Spawner"
+description = "Defines a player spawn point for a game."
+
+[[items]]
+legacyName = "item_weapon_spawner_guns_2529"
+matchName = "Weapon Spawner (Guns)"
+description = "A game-mode item spawn point."
+
+[[items]]
+legacyName = "item_weapon_spawner_not_guns_2533"
+matchName = "Weapon Spawner (Not Guns)"
+description = "A game-mode equipment spawn point."
+
+[[items]]
+legacyName = "item_rope_2511"
+matchName = "Rope"
+description = "A climbable rope for reaching high places."
+
+[[items]]
+legacyName = "item_grappling_hook_2512"
+matchName = "Grappling Hook"
+description = "Lets you reach otherwise inaccessible places."
+
+[[items]]
+legacyName = "bullet_casing_2500"
+matchName = "Bullet Casing"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "bullet9mm_2501"
+matchName = "Light Bullet"
+description = "A consumable item used by SDK equipment."
+
+[[items]]
+legacyName = "bullet357_2502"
+matchName = "Medium Bullet"
+description = "A consumable item used by SDK equipment."
+
+[[items]]
+legacyName = "bullet_shell_2503"
+matchName = "Shotgun Shell"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "gun_ak47_2504"
+matchName = "AK47"
+description = "A ranged item from SDK."
+
+[[items]]
+legacyName = "gun_mp5_2505"
+matchName = "MP5"
+description = "A ranged item from SDK."
+
+[[items]]
+legacyName = "gun_shotgun_2506"
+matchName = "Shotgun"
+description = "A ranged item from SDK."
+
+[[items]]
+legacyName = "gun_deagle_2507"
+matchName = "Desert Eagle"
+description = "A ranged item from SDK."
+
+[[items]]
+legacyName = "grenade_2508"
+matchName = "Grenade"
+description = "A throwable game item."
+
+[[items]]
+legacyName = "metal_parts_2514"
+matchName = "Metal Parts"
+description = "A crafting component."
+
+[[items]]
+legacyName = "bullet_rocket_2515"
+matchName = "Rocket"
+description = "A consumable item used by SDK equipment."
+
+[[items]]
+legacyName = "gun_rocket_launcher_2516"
+matchName = "Rocket Launcher"
+description = "A ranged item from SDK."
+
+[[items]]
+legacyName = "bullet_rocket_laser_2517"
+matchName = "Laser-Guided Rocket"
+description = "A consumable item used by SDK equipment."
+
+[[items]]
+legacyName = "gun_rocket_launcher_laser_2518"
+matchName = "Laser-Guided Rocket Launcher"
+description = "A ranged item from SDK."
+
+[[items]]
+legacyName = "bullet50_cal_2519"
+matchName = "Heavy Bullet"
+description = "A consumable item used by SDK equipment."
+
+[[items]]
+legacyName = "gun_sniper_2520"
+matchName = "Sniper Rifle"
+description = "A ranged item from SDK."
+
+[[items]]
+legacyName = "grenade_stun_2522"
+matchName = "Stun Grenade"
+description = "A throwable game item."
+
+[[items]]
+legacyName = "grenade_smoke_2524"
+matchName = "Smoke Grenade"
+description = "A throwable game item."
+
+[[items]]
+legacyName = "bullet_casing_shell_2525"
+matchName = "Shell Casing"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_oil_2526"
+matchName = "Oil"
+description = "A dark liquid used by SDK."
+
+[[items]]
+legacyName = "gun_flamethrower_2527"
+matchName = "Flamethrower"
+description = "A ranged item from SDK."
+
+[[items]]
+legacyName = "grenade_sticky_2530"
+matchName = "Sticky Grenade"
+description = "A throwable game item."
+
+[[items]]
+legacyName = "gun_sg552_2531"
+matchName = "SG552"
+description = "A ranged item from SDK."
+
+[[items]]
+legacyName = "gun_minigun_2532"
+matchName = "Minigun"
+description = "A ranged item from SDK."
+
+[[items]]
+legacyName = "gun_laser_2535"
+matchName = "Laser"
+description = "A ranged item from SDK."
+
+[[items]]
+legacyName = "gun_m4_2536"
+matchName = "M4"
+description = "A ranged item from SDK."
+
+[[items]]
+legacyName = "grenade_incendiary_2537"
+matchName = "Molotov Cocktail"
+description = "A throwable game item."
+
+[[items]]
+legacyName = "grenade_incendiary_lit_2554"
+matchName = "grenadeIncendiaryLit"
+description = "An active SDK game item."
+
+[[items]]
+legacyName = "item_barrel_long_2538"
+matchName = "Long Barrel"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_barrel_short_2539"
+matchName = "Short Barrel"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_barrel_fat_2540"
+matchName = "Fat Barrel"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_barrel_shotgun_2541"
+matchName = "Shotgun Barrel"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_barrel_minigun_2542"
+matchName = "Minigun Barrel"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_grip_wood_2543"
+matchName = "Wooden Grip"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_grip_metal_2544"
+matchName = "Metal Grip"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_handle_minigun_2545"
+matchName = "Minigun Handle"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_stock_wood_2546"
+matchName = "Wooden Stock"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_stock_metal_2547"
+matchName = "Metal Stock"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_receiver_metal_2548"
+matchName = "Receiver"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_receiver_diamond_2549"
+matchName = "Redstone -> Laser Converter"
+description = "A special SDK crafting component."
+
+[[items]]
+legacyName = "item_magazine_2550"
+matchName = "Magazine"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_scope_2551"
+matchName = "Scope"
+description = "A component for SDK equipment."
+
+[[items]]
+legacyName = "item_atv_2552"
+matchName = "ATV"
+description = "A small rideable vehicle."
+
+[[items]]
+legacyName = "item_atv_body_2553"
+matchName = "ATV Body"
+description = "The frame of an ATV."
+
+[[items]]
+legacyName = "item_wrench_2555"
+matchName = "Wrench"
+description = "Used to repair and maintain SDK vehicles."
+
+[[items]]
+legacyName = "item_sentry_2556"
+matchName = "AK47 Sentry"
+description = "An automated game entity."
+
+[[items]]
+legacyName = "item_sentry_2556"
+matchName = "MP5 Sentry"
+description = "An automated game entity."
+
+[[items]]
+legacyName = "item_sentry_2556"
+matchName = "Shotgun Sentry"
+description = "An automated game entity."
+
+[[items]]
+legacyName = "item_sentry_2556"
+matchName = "Desert Eagle Sentry"
+description = "An automated game entity."
+
+[[items]]
+legacyName = "item_sentry_2556"
+matchName = "Rocket Launcher Sentry"
+description = "An automated game entity."
+
+[[items]]
+legacyName = "item_sentry_2556"
+matchName = "Laser-Guided Rocket Launcher Sentry"
+description = "An automated game entity."
+
+[[items]]
+legacyName = "item_sentry_2556"
+matchName = "Sniper Rifle Sentry"
+description = "An automated game entity."
+
+[[items]]
+legacyName = "item_sentry_2556"
+matchName = "Flamethrower Sentry"
+description = "An automated game entity."
+
+[[items]]
+legacyName = "item_sentry_2556"
+matchName = "SG552 Sentry"
+description = "An automated game entity."
+
+[[items]]
+legacyName = "item_sentry_2556"
+matchName = "Minigun Sentry"
+description = "An automated game entity."
+
+[[items]]
+legacyName = "item_sentry_2556"
+matchName = "Laser Sentry"
+description = "An automated game entity."
+
+[[items]]
+legacyName = "item_sentry_2556"
+matchName = "M4 Sentry"
+description = "An automated game entity."
+
+[[items]]
+legacyName = "item_oil_drop_2557"
+matchName = "Oil Drop"
+description = "A small amount of oil."
+
+[[items]]
+legacyName = "item_jet_pack_2558"
+matchName = "Jet Pack"
+description = "A wearable device for moving through the air."
+
+[[items]]
+legacyName = "item_atv_wheel_23004"
+matchName = "ATV Wheel"
+description = "A wheel for the ATV."
+
+[[items]]
+legacyName = "item_gold_coin_2509"
+matchName = "Gold Coin"
+description = "A shiny coin made from gold."
+
+[[items]]
+legacyName = "item_lightometer_2510"
+matchName = "Lightometer"
+description = "Measures the light level around the player."
+
+[[items]]
+legacyName = "item_nightvision_2513"
+matchName = "Nightvision Goggles"
+description = "Allows you to see in the dark."
+
+[[items]]
+legacyName = "item_scuba_tank_2521"
+matchName = "Scuba Tank"
+description = "Helps you breathe underwater."
+
+[[items]]
+legacyName = "item_parachute_2523"
+matchName = "Parachute"
+description = "Slows your descent when equipped."
+
+[[items]]
+legacyName = "item_telescope_2534"
+matchName = "Telescope"
+description = "Lets you see distant objects more clearly."
+
+[[items]]
+legacyName = "block_player_spawner_117"
+matchName = "Player Spawner"
+description = "Defines a player spawn point for a game."
+
+[[blocks]]
+legacyName = "block_player_spawner_117"
+matchName = "Player Spawner"
+description = "Defines a player spawn point for a game."
+
+[[items]]
+legacyName = "block_weapon_spawner_guns_118"
+matchName = "Weapon Spawner (Guns)"
+description = "A game-mode item spawn point."
+
+[[blocks]]
+legacyName = "block_weapon_spawner_guns_118"
+matchName = "Weapon Spawner (Guns)"
+description = "A game-mode item spawn point."
+
+[[items]]
+legacyName = "block_weapon_spawner_not_guns_119"
+matchName = "Weapon Spawner (Not Guns)"
+description = "A game-mode equipment spawn point."
+
+[[blocks]]
+legacyName = "block_weapon_spawner_not_guns_119"
+matchName = "Weapon Spawner (Not Guns)"
+description = "A game-mode equipment spawn point."
+
+[[items]]
+legacyName = "block_rope_115"
+matchName = "Rope"
+description = "A climbable rope for reaching high places."
+
+[[blocks]]
+legacyName = "block_rope_115"
+matchName = "Rope"
+description = "A climbable rope for reaching high places."
+
+[[items]]
+legacyName = "block_grappling_hook_116"
+matchName = "Grappling Hook"
+description = "Lets you reach otherwise inaccessible places."
+
+[[blocks]]
+legacyName = "block_grappling_hook_116"
+matchName = "Grappling Hook"
+description = "Lets you reach otherwise inaccessible places."
+
+[[items]]
+legacyName = "block_nuke_110"
+matchName = "Nuke"
+description = "A special block from SDK."
+
+[[blocks]]
+legacyName = "block_nuke_110"
+matchName = "Nuke"
+description = "A special block from SDK."
+
+[[items]]
+legacyName = "block_lighter_112"
+matchName = "Lighter"
+description = "A utility block."
+
+[[blocks]]
+legacyName = "block_lighter_112"
+matchName = "Lighter"
+description = "A utility block."
+
+[[items]]
+legacyName = "block_oil_113"
+matchName = "Oil"
+description = "A dark liquid used by SDK."
+
+[[blocks]]
+legacyName = "block_oil_113"
+matchName = "Oil"
+description = "A dark liquid used by SDK."
+
+[[items]]
+legacyName = "block_cannon_114"
+matchName = "Cannon"
+description = "A decorative and interactive SDK game block."
+
+[[blocks]]
+legacyName = "block_cannon_114"
+matchName = "Cannon"
+description = "A decorative and interactive SDK game block."
+
+[[items]]
+legacyName = "block_grinder_120"
+matchName = "Grinder"
+description = "Processes materials in its three-slot inventory."
+
+[[blocks]]
+legacyName = "block_grinder_120"
+matchName = "Grinder"
+description = "Processes materials in its three-slot inventory."
+
+[[items]]
+legacyName = "block_plaque_121"
+matchName = "Plaque"
+description = "Displays an item on a wall."
+
+[[blocks]]
+legacyName = "block_plaque_121"
+matchName = "Plaque"
+description = "Displays an item on a wall."

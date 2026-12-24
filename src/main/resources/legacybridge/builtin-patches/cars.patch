@@ -1,0 +1,10 @@
+[meta]
+id = "cars"
+
+[[items]]
+legacyName = "wheels_149"
+description = "Used to craft the car."
+
+[[items]]
+legacyName = "car_150"
+description = "A small vehicle that runs on coal."

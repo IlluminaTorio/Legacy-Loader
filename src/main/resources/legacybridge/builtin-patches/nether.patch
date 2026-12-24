@@ -1,0 +1,855 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# BTA-style descriptions and balanced built-in armor defaults; custom patch text and armor overrides take precedence.
+[meta]
+id = "nether"
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:364
+legacyName = "*"
+matchName = "Charcoal Torch"
+description = "A torch that burns a little piece of charcoal."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:334
+legacyName = "*"
+matchName = "Foulite Ore"
+description = "Foulite embedded in stone."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:337
+legacyName = "*"
+matchName = "Foulite Torch"
+description = "A torch that glows with the light of foulite."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:370
+legacyName = "*"
+matchName = "Ghast Bomb"
+description = "A ghastly block that goes off with a bang."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:392
+legacyName = "*"
+matchName = "Glowood Bookshelf"
+description = "A collection of books in a Glowood shelf."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:379
+legacyName = "*"
+matchName = "Glowood Chest"
+description = "A chest made of Glowood."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:406
+legacyName = "*"
+matchName = "Glowood Door"
+description = "A door made from Glowood."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:359
+legacyName = "*"
+matchName = "Glowood Fence"
+description = "A fence built with Glowood."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:404
+legacyName = "*"
+matchName = "Glowood Ladder"
+description = "A Glowood ladder for climbing."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:331
+legacyName = "*"
+matchName = "Glowood Leaves"
+description = "Leaves from a glowing Nether tree."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:326
+legacyName = "*"
+matchName = "Glowood Log"
+description = "A log from a Glowood tree."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:328
+legacyName = "*"
+matchName = "Glowood Planks"
+description = "Planks cut from a Glowood log."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:408
+legacyName = "*"
+matchName = "Glowood Pressure Plate"
+description = "A pressure plate made from Glowood."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:342
+legacyName = "*"
+matchName = "Glowood Sapling"
+description = "Plant to grow a Glowood tree."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:366
+legacyName = "*"
+matchName = "Glowood Stairs"
+description = "Steps made from Glowood planks."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:349
+legacyName = "*"
+matchName = "Green Gloshroom"
+description = "A green mushroom that grows in the Nether."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:346
+legacyName = "*"
+matchName = "Heat Glass"
+description = "Glass made from sand found in the Nether."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:344
+legacyName = "*"
+matchName = "Heat Sand"
+description = "Scorching sand found in the Nether."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:401
+legacyName = "*"
+matchName = "Linium Block"
+description = "A solid block of linium."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:384
+legacyName = "*"
+matchName = "Linium Ore"
+description = "Linium embedded in stone."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:395
+legacyName = "*"
+matchName = "Neridium Block"
+description = "A solid block of neridium."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:339
+legacyName = "*"
+matchName = "Neridium Ore"
+description = "Neridium embedded in stone."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:387
+legacyName = "*"
+matchName = "Nether Crops"
+description = "Dark wheat growing in Nether soil."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:324
+legacyName = "*"
+matchName = "Nether Dirt"
+description = "Dark crumbly soil from the Nether."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:389
+legacyName = "*"
+matchName = "Nether Reed"
+description = "A hardy reed from the fiery depths."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:375
+legacyName = "*"
+matchName = "Netherrack Furnace"
+description = "A furnace made from Netherrack."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:368
+legacyName = "*"
+matchName = "Netherrack Stairs"
+description = "Steps made of Netherrack."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:351
+legacyName = "*"
+matchName = "Purple Gloshroom"
+description = "A purple mushroom that grows in the Nether."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:398
+legacyName = "*"
+matchName = "Pyridium Block"
+description = "A solid block of pyridium."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:353
+legacyName = "*"
+matchName = "Pyridium Ore"
+description = "Pyridium embedded in stone."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:361
+legacyName = "*"
+matchName = "Smooth Netherrack"
+description = "A polished block of Netherrack."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:356
+legacyName = "*"
+matchName = "Soul Glass"
+description = "Glass formed with the essence of soul sand."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:373
+legacyName = "*"
+matchName = "The NetherCrafter"
+description = "A crafting table made for Nether projects."
+
+[[blocks]]
+# Source: native nether, 524:mod_Nether.java:381
+legacyName = "*"
+matchName = "W Ore"
+description = "W embedded in stone."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:453
+legacyName = "*"
+matchName = "Charcoal"
+description = "A charred lump of wood used for fuel."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:505
+legacyName = "*"
+matchName = "Dark Wheat"
+description = "A dark crop used for making bread."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:503
+legacyName = "*"
+matchName = "Dark Wheat Seeds"
+description = "Plant to grow dark wheat."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:507
+legacyName = "*"
+matchName = "Devil's Bread"
+description = "A loaf baked from dark wheat."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:441
+legacyName = "*"
+matchName = "Empty Glowood Bowl"
+description = "A bowl made from Glowood."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:477
+legacyName = "*"
+matchName = "Flint and Neridium"
+description = "A tool for lighting fires in the Nether."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:409
+legacyName = "*"
+matchName = "Foulite Dust"
+description = "A bright dust that can be used to make torches."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:549
+legacyName = "*"
+matchName = "Ghast Bone Rod"
+description = "A long rod made from Ghast bones."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:513
+legacyName = "*"
+matchName = "Ghast Bonemeal"
+description = "Crushed Ghast bones. Helps Nether plants grow."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:437
+legacyName = "*"
+matchName = "Ghast Bones"
+description = "Bones gathered from a Ghast. Spooky..."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:439
+legacyName = "*"
+matchName = "GloShroom Stew"
+description = "A warm stew made from glowing mushrooms."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:479
+legacyName = "*"
+matchName = "Glowood Apple"
+description = "A juicy apple from a Glowood tree."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:471
+legacyName = "*"
+matchName = "Glowood Axe"
+description = "Chop down trees with this glowood tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:406
+legacyName = "*"
+matchName = "Glowood Door"
+description = "A door made from Glowood."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:475
+legacyName = "*"
+matchName = "Glowood Hoe"
+description = "Till the soil with this glowood tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:467
+legacyName = "*"
+matchName = "Glowood Pick"
+description = "Pick at stone with this glowood tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:469
+legacyName = "*"
+matchName = "Glowood Shovel"
+description = "Dig up dirt with this glowood tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:411
+legacyName = "*"
+matchName = "Glowood Stick"
+description = "A little piece of Glowood."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:473
+legacyName = "*"
+matchName = "Glowood Sword"
+description = "Slay pesky monsters with this glowood tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "hatchetDiamond"
+description = "Chop down trees with this diamond tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "hatchetGold"
+description = "Chop down trees with this gold tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "hatchetIron"
+description = "Chop down trees with this iron tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "hatchetStone"
+description = "Chop down trees with this stone tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "hatchetWood"
+description = "Chop down trees with this wood tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:523
+legacyName = "*"
+matchName = "Imp Skin Body"
+description = "A imp skin chestplate."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:527
+legacyName = "*"
+matchName = "Imp Skin Boots"
+description = "A pair of imp skin boots."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:521
+legacyName = "*"
+matchName = "Imp Skin Helm"
+description = "A imp skin helmet."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:525
+legacyName = "*"
+matchName = "Imp Skin Leggins"
+description = "A pair of imp skin leggings."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:519
+legacyName = "*"
+matchName = "Imp's Skin"
+description = "A piece of skin from an Imp."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:545
+legacyName = "*"
+matchName = "Lava Book"
+description = "A book made with Nether paper."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:547
+legacyName = "*"
+matchName = "Lava Paper"
+description = "Paper made from lava reeds."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:509
+legacyName = "*"
+matchName = "Lava Reed"
+description = "A hardy reed that grows in the Nether."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:555
+legacyName = "*"
+matchName = "Lavaboat"
+description = "A boat to sail the fiery seas!"
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:535
+legacyName = "*"
+matchName = "Linium Arrow"
+description = "An arrow made with linium."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:541
+legacyName = "*"
+matchName = "Linium Axe"
+description = "Chop down trees with this linium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:533
+legacyName = "*"
+matchName = "Linium Bow"
+description = "A bow made from linium."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:543
+legacyName = "*"
+matchName = "Linium Hoe"
+description = "Till the soil with this linium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:501
+legacyName = "*"
+matchName = "Linium Ingot"
+description = "A bar of linium used for crafting."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:537
+legacyName = "*"
+matchName = "Linium Pick"
+description = "Pick at stone with this linium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:539
+legacyName = "*"
+matchName = "Linium Shovel"
+description = "Dig up dirt with this linium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:499
+legacyName = "*"
+matchName = "Linium Sword"
+description = "Slay pesky monsters with this linium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:511
+legacyName = "*"
+matchName = "Magma Caramel"
+description = "A sticky sweet made from Nether ingredients."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:435
+legacyName = "*"
+matchName = "Neridium Arrow"
+description = "An arrow made with neridium."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:419
+legacyName = "*"
+matchName = "Neridium Axe"
+description = "Chop down trees with this neridium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:427
+legacyName = "*"
+matchName = "Neridium Body"
+description = "A neridium chestplate."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:431
+legacyName = "*"
+matchName = "Neridium Boots"
+description = "A pair of neridium boots."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:433
+legacyName = "*"
+matchName = "Neridium Bow"
+description = "A bow made from neridium."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:481
+legacyName = "*"
+matchName = "Neridium Bucket"
+description = "A bucket made from neridium."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:425
+legacyName = "*"
+matchName = "Neridium Helm"
+description = "A neridium helmet."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:423
+legacyName = "*"
+matchName = "Neridium Hoe"
+description = "Till the soil with this neridium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:413
+legacyName = "*"
+matchName = "Neridium Ingot"
+description = "A bar of neridium used for crafting."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:483
+legacyName = "*"
+matchName = "Neridium Lava Bucket"
+description = "A sturdy bucket filled with lava."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:429
+legacyName = "*"
+matchName = "Neridium Leggins"
+description = "A pair of neridium leggings."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:415
+legacyName = "*"
+matchName = "Neridium Pick"
+description = "Pick at stone with this neridium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:417
+legacyName = "*"
+matchName = "Neridium Shovel"
+description = "Dig up dirt with this neridium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:421
+legacyName = "*"
+matchName = "Neridium Sword"
+description = "Slay pesky monsters with this neridium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:517
+legacyName = "*"
+matchName = "Netherrack Arrow"
+description = "An arrow made with netherrack."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:461
+legacyName = "*"
+matchName = "Netherrack Axe"
+description = "Chop down trees with this netherrack tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:529
+legacyName = "*"
+matchName = "Netherrack Bow"
+description = "A bow made from netherrack."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:465
+legacyName = "*"
+matchName = "Netherrack Hoe"
+description = "Till the soil with this netherrack tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:457
+legacyName = "*"
+matchName = "Netherrack Pick"
+description = "Pick at stone with this netherrack tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:459
+legacyName = "*"
+matchName = "Netherrack Shovel"
+description = "Dig up dirt with this netherrack tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:463
+legacyName = "*"
+matchName = "Netherrack Sword"
+description = "Slay pesky monsters with this netherrack tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:551
+legacyName = "*"
+matchName = "Parchment Painting"
+description = "A decorative painting on parchment."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "pickaxeDiamond"
+description = "Pick at stone with this diamond tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "pickaxeGold"
+description = "Pick at stone with this gold tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "pickaxeIron"
+description = "Pick at stone with this iron tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "pickaxeStone"
+description = "Pick at stone with this stone tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "pickaxeWood"
+description = "Pick at stone with this wood tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:515
+legacyName = "*"
+matchName = "Pyridium Arrow"
+description = "An arrow made with pyridium."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:447
+legacyName = "*"
+matchName = "Pyridium Axe"
+description = "Chop down trees with this pyridium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:531
+legacyName = "*"
+matchName = "Pyridium Bow"
+description = "A bow made from pyridium."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:451
+legacyName = "*"
+matchName = "Pyridium Hoe"
+description = "Till the soil with this pyridium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:455
+legacyName = "*"
+matchName = "Pyridium Ingot"
+description = "A bar of pyridium used for crafting."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:443
+legacyName = "*"
+matchName = "Pyridium Pick"
+description = "Pick at stone with this pyridium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:445
+legacyName = "*"
+matchName = "Pyridium Shovel"
+description = "Dig up dirt with this pyridium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:449
+legacyName = "*"
+matchName = "Pyridium Sword"
+description = "Slay pesky monsters with this pyridium tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:485
+legacyName = "*"
+matchName = "Red Feather"
+description = "A fiery red feather."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "shovelDiamond"
+description = "Dig up dirt with this diamond tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "shovelGold"
+description = "Dig up dirt with this gold tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "shovelIron"
+description = "Dig up dirt with this iron tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "shovelStone"
+description = "Dig up dirt with this stone tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "shovelWood"
+description = "Dig up dirt with this wood tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:557
+legacyName = "*"
+matchName = "Slime Eggs"
+description = "Eggs from a little Nether creature."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "swordDiamond"
+description = "Slay pesky monsters with this diamond tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "swordGold"
+description = "Slay pesky monsters with this gold tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "swordIron"
+description = "Slay pesky monsters with this iron tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "swordStone"
+description = "Slay pesky monsters with this stone tool."
+
+[[items]]
+# Source: native nether
+legacyName = "*"
+matchName = "swordWood"
+description = "Slay pesky monsters with this wood tool."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:487
+legacyName = "*"
+matchName = "W Dust"
+description = "A dusty material from the depths of the Nether."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:493
+legacyName = "*"
+matchName = "W-Obsidian Body"
+description = "A w-obsidian chestplate."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:497
+legacyName = "*"
+matchName = "W-Obsidian Boots"
+description = "A pair of w-obsidian boots."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:491
+legacyName = "*"
+matchName = "W-Obsidian Helm"
+description = "A w-obsidian helmet."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:489
+legacyName = "*"
+matchName = "W-Obsidian Ingot"
+description = "A bar of w-obsidian used for crafting."
+
+[[items]]
+# Source: native nether, 524:mod_Nether.java:495
+legacyName = "*"
+matchName = "W-Obsidian Leggins"
+description = "A pair of w-obsidian leggings."
+
+
+## BUILTIN ARMOR FINAL PIECE PROFILES
+# Values are direct percentages for each BTA damage type, not material multipliers.
+# Exact original identifier preserves wear, charge, durability and special callbacks.
+
+[[items]]
+# Neridium Helm; original durability 132; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "helmetN"
+armor = { combat = 6.75, blast = 6.75, fire = 11.25, fall = 5.25 }
+
+[[items]]
+# Neridium Body; original durability 192; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "chestplateN"
+armor = { combat = 18.0, blast = 18.0, fire = 30.0, fall = 14.0 }
+
+[[items]]
+# Neridium Leggings|Neridium Leggins; original durability 180; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "leggingsN"
+armor = { combat = 13.5, blast = 13.5, fire = 22.5, fall = 10.5 }
+
+[[items]]
+# Neridium Boots; original durability 156; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "bootsN"
+armor = { combat = 6.75, blast = 6.75, fire = 11.25, fall = 5.25 }
+
+[[items]]
+# W-Obsidian Helm; original durability 528; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "helmetW"
+armor = { combat = 9.0, blast = 13.5, fire = 17.25, fall = 3.0 }
+
+[[items]]
+# W-Obsidian Body; original durability 768; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "chestplateW"
+armor = { combat = 24.0, blast = 36.0, fire = 46.0, fall = 8.0 }
+
+[[items]]
+# W-Obsidian Leggings|W-Obsidian Leggins; original durability 720; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "leggingsW"
+armor = { combat = 18.0, blast = 27.0, fire = 34.5, fall = 6.0 }
+
+[[items]]
+# W-Obsidian Boots; original durability 624; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "bootsW"
+armor = { combat = 9.0, blast = 13.5, fire = 17.25, fall = 3.0 }
+
+[[items]]
+# Imp Skin Helm; original durability 33; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "helmetImp"
+armor = { combat = 3.0, blast = 3.0, fire = 12.0, fall = 13.5 }
+
+[[items]]
+# Imp Skin Body; original durability 48; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "chestplateImp"
+armor = { combat = 8.0, blast = 8.0, fire = 32.0, fall = 36.0 }
+
+[[items]]
+# Imp Skin Leggings|Imp Skin Leggins; original durability 45; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "leggingsImp"
+armor = { combat = 6.0, blast = 6.0, fire = 24.0, fall = 27.0 }
+
+[[items]]
+# Imp Skin Boots; original durability 39; mode normal
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "bootsImp"
+armor = { combat = 3.0, blast = 3.0, fire = 12.0, fall = 13.5 }

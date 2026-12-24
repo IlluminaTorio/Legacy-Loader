@@ -1,0 +1,8 @@
+# Built-in BTA-style tooltip, original Crystal Wing (1.7.2-DaftPVF).
+[meta]
+id = "crystalwing"
+
+[[items]]
+legacyName = "ItemWingCrystal"
+matchName = "Crystal Wing"
+description = "Carries you home on magical winds, but leads you to lava in the Nether."

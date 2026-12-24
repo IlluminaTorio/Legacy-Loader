@@ -1,0 +1,30 @@
+[meta]
+id = "regenores"
+
+[[blocks]]
+legacyName = "BlockOreStone"
+matchName = "Ore Regen Cobblestone"
+description = "A depleted ore block that slowly turns back into stone."
+
+[[blocks]]
+legacyName = "BlockOreStone"
+matchName = "Ore Regen Stone"
+description = "A depleted ore block that slowly regenerates its ore."
+
+[[blocks]]
+legacyName = "BlockOreRegen"
+description = "An ore deposit that regenerates after mining."
+
+[[blocks]]
+legacyName = "BlockOreRegenR"
+description = "A redstone ore deposit that regenerates after mining."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Iron Nugget"
+description = "A piece of iron that can be smelted into an ingot."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Gold Nugget"
+description = "A piece of gold that can be smelted into an ingot."

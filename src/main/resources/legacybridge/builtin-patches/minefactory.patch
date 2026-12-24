@@ -1,0 +1,41 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "minefactory"
+
+[[blocks]]
+# Source: native minefactory, 442:mod_MineFactory.java:91
+legacyName = "*"
+matchName = "Conveyor Belt Block"
+description = "Carries anything that comes to rest on its surface."
+
+[[blocks]]
+# Source: native minefactory, 442:mod_MineFactory.java:92
+legacyName = "*"
+matchName = "Fertilizer Block"
+description = "A machine that nourishes the crops around it."
+
+[[blocks]]
+# Source: native minefactory, 442:mod_MineFactory.java:94
+legacyName = "*"
+matchName = "Harvester"
+description = "Harvests fully grown crops for you."
+
+[[blocks]]
+# Source: native minefactory, 442:mod_MineFactory.java:95
+legacyName = "*"
+matchName = "Planter"
+description = "Plants crops from the seeds stored inside."
+
+[[items]]
+# Source: native minefactory, 442:mod_MineFactory.java:93
+legacyName = "*"
+matchName = "Fertilizer"
+description = "Packed with nutrients for the plants in your factory."
+
+[[items]]
+# Source: native minefactory, 442:mod_MineFactory.java:96
+legacyName = "*"
+matchName = "Steel Ingot"
+description = "A bar of steel used for making machinery."
+

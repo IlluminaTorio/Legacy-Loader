@@ -1,0 +1,14 @@
+# Exact original More Health 7.5: two items, no blocks or armor.
+# Source: ItemHeart, mod_moreHealth and WorldGenDungeons base edit.
+[meta]
+id = "morehealth"
+
+[[items]]
+legacyName = "*"
+matchName = "Heart Container"
+description = "Increases your maximum health by one heart."
+
+[[items]]
+legacyName = "*"
+matchName = "Heart Piece"
+description = "Combine four pieces to make a Heart Container."

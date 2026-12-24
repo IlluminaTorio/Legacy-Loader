@@ -1,0 +1,10 @@
+[meta]
+id = "wirelessclocker"
+
+[[blocks]]
+legacyName = "clocker_116"
+description = "Sends a repeating wireless redstone signal when powered."
+
+[[items]]
+legacyName = "clocker_116"
+description = "Sends a repeating wireless redstone signal when powered."

@@ -1,0 +1,92 @@
+[meta]
+id = "melaphyre"
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Crystal"
+description = "A crystal found within melaphyre."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Emerald"
+description = "A green gemstone found within melaphyre."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Ruby"
+description = "A red gemstone found within melaphyre."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Topaz"
+description = "A golden gemstone found within melaphyre."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Sapphire"
+description = "A blue gemstone found within melaphyre."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Silmaril"
+description = "A luminous gemstone used to craft light bulbs."
+
+[[items]]
+legacyName = "ItemExplorationWand"
+matchName = "Exploration Wand"
+description = "Select an area to count the ores beneath it."
+
+[[blocks]]
+legacyName = "BlockGem"
+matchName = "Crystal Block"
+description = "A block crafted from nine crystal gemstones."
+
+[[blocks]]
+legacyName = "BlockGem"
+matchName = "Emerald Block"
+description = "A block crafted from nine emerald gemstones."
+
+[[blocks]]
+legacyName = "BlockGem"
+matchName = "Ruby Block"
+description = "A block crafted from nine ruby gemstones."
+
+[[blocks]]
+legacyName = "BlockGem"
+matchName = "Topaz Block"
+description = "A block crafted from nine topaz gemstones."
+
+[[blocks]]
+legacyName = "BlockGem"
+matchName = "Sapphire Block"
+description = "A block crafted from nine sapphire gemstones."
+
+[[blocks]]
+legacyName = "BlockGem"
+matchName = "Silmaril Block"
+description = "A block crafted from nine silmaril gemstones."
+
+[[blocks]]
+legacyName = "BlockMelaphyre"
+matchName = "Melaphyre"
+description = "A tough stone that may yield gemstones when mined."
+
+[[blocks]]
+legacyName = "net.minecraft.src.Block"
+matchName = "Hot stone"
+description = "Stone heated by nearby sources of heat."
+
+[[blocks]]
+legacyName = "BlockLightBulb"
+matchName = "Light Bulb"
+description = "A lamp that can be toggled by hand or redstone."
+
+[[blocks]]
+legacyName = "BlockLightBulb"
+matchName = "Light Bulb (On)"
+description = "A lit lamp that can be toggled by hand or redstone."
+
+[[blocks]]
+legacyName = "BlockStoneHot"
+matchName = "stone"
+description = "Stone that can heat up near sources of heat."

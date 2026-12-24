@@ -1,0 +1,38 @@
+# Source-audited descriptions, original Beta 1.7.3 archive.
+[meta]
+id = "slimeingot"
+
+[[items]]
+legacyName = "ItemSlimeIngot"
+matchName = "Slime Ingot"
+description = "An ingot made from slimeballs, used to craft tools."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemPickaxe"
+matchName = "Slime Pickaxe"
+description = "A pickaxe crafted from slime ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemAxe"
+matchName = "Slime Axe"
+description = "An axe crafted from slime ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSpade"
+matchName = "Slime Spade"
+description = "A shovel crafted from slime ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemHoe"
+matchName = "Slime Hoe"
+description = "A hoe crafted from slime ingots."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemSword"
+matchName = "Slime Sword"
+description = "A sword crafted from slime ingots."
+
+[[blocks]]
+legacyName = "BlockSlimeOre"
+matchName = "Slime Ore"
+description = "A naturally occurring ore that can be processed for slime."

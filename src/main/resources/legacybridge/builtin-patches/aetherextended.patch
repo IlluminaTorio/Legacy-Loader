@@ -1,0 +1,17 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "aetherextended"
+
+[[items]]
+# Source: mod_AetherExtended constructor and original Lore
+legacyName = "*"
+matchName = "Moa Whistle"
+description = "Calls your last ridden moa back to you."
+
+[[items]]
+# Source: mod_AetherExtended constructor and enchantment recipe
+legacyName = "*"
+matchName = "Zanite Whistle"
+description = "A depleted whistle. Recharge it in an enchanter."
+

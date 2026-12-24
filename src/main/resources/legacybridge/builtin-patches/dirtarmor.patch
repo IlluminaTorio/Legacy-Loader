@@ -1,0 +1,48 @@
+# Exact Dirt Armor source, cheap soft dirt suit, native namespace separate from Armor Stand.
+[meta]
+id = "dirtarmor"
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Dirt Cap"
+description = "A cap made from dirt."
+
+[[items]]
+# original durability 66; normal wear
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Dirt Cap"
+armor = { combat = 1.5, blast = 1.5, fire = 0.75, fall = 2.25 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Dirt Chestplate"
+description = "A chestplate made from dirt."
+
+[[items]]
+# original durability 96; normal wear
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Dirt Chestplate"
+armor = { combat = 4, blast = 4, fire = 2, fall = 6 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Dirt Chaps"
+description = "Chaps made from dirt."
+
+[[items]]
+# original durability 90; normal wear
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Dirt Chaps"
+armor = { combat = 3, blast = 3, fire = 1.5, fall = 4.5 }
+
+[[items]]
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Dirt Boots"
+description = "Boots made from dirt."
+
+[[items]]
+# original durability 78; normal wear
+legacyName = "net.minecraft.src.ItemArmor"
+matchName = "Dirt Boots"
+armor = { combat = 1.5, blast = 1.5, fire = 0.75, fall = 2.25 }
+

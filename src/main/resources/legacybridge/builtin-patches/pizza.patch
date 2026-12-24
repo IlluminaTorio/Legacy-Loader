@@ -1,0 +1,93 @@
+# Source-audited descriptions, original Beta 1.7.3 archive.
+[meta]
+id = "pizza"
+
+[[items]]
+legacyName = "ItemTomato"
+matchName = "Tomatoes"
+description = "Tomatoes grown from tomato seeds."
+
+[[items]]
+legacyName = "ItemTomatoSeed"
+matchName = "Tomato Seeds"
+description = "Plant on farmland to grow tomatoes."
+
+[[items]]
+legacyName = "ItemPizza"
+matchName = "Tomato Pizza"
+description = "A pizza topped with tomatoes."
+
+[[items]]
+legacyName = "ItemPizza"
+matchName = "Pizza"
+description = "A pizza base ready to be placed."
+
+[[items]]
+legacyName = "ItemPizza"
+matchName = "Cheese Pizza"
+description = "A tomato pizza topped with cheese."
+
+[[items]]
+legacyName = "ItemPizza"
+matchName = "Fish Pizza"
+description = "A pizza topped with fish."
+
+[[items]]
+legacyName = "ItemPizza"
+matchName = "Pork Pizza"
+description = "A pizza topped with pork."
+
+[[items]]
+legacyName = "ItemPizza"
+matchName = "Full House Pizza"
+description = "A pizza topped with both fish and pork."
+
+[[items]]
+legacyName = "ItemCheese"
+matchName = "Cheese"
+description = "Cheese made from milk, used in pizza recipes."
+
+[[items]]
+legacyName = "net.minecraft.src.Item"
+matchName = "Flour"
+description = "Ground wheat used to make pizza bases."
+
+[[items]]
+legacyName = "ItemDonut"
+matchName = "A Donut"
+description = "A donut made by baking flour."
+
+[[blocks]]
+legacyName = "BlockPizza"
+matchName = "Pizza Base"
+description = "A placed pizza base."
+
+[[blocks]]
+legacyName = "BlockTomatoPizza"
+matchName = "Tomato Pizza"
+description = "A pizza topped with tomatoes."
+
+[[blocks]]
+legacyName = "BlockCheesePizza"
+matchName = "Cheese Pizza"
+description = "A tomato pizza topped with cheese."
+
+[[blocks]]
+legacyName = "BlockFishPizza"
+matchName = "Fish Pizza"
+description = "A pizza topped with fish."
+
+[[blocks]]
+legacyName = "BlockPorkPizza"
+matchName = "Pork Pizza"
+description = "A pizza topped with pork."
+
+[[blocks]]
+legacyName = "BlockAllPizza"
+matchName = "Full House Pizza"
+description = "A pizza topped with both fish and pork."
+
+[[blocks]]
+legacyName = "BlockTomatoCrops"
+matchName = "Tomato Crop"
+description = "A tomato plant growing on farmland."

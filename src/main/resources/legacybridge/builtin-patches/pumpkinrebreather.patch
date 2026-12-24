@@ -1,0 +1,5 @@
+# Original Pumpkin Rebreather v1/v2: client-only behavior, no added registry content.
+[meta]
+id = "pumpkinrebreather"
+name = "Pumpkin Rebreather"
+description = "Wear a pumpkin to recover air when drowning."

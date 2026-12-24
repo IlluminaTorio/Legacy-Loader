@@ -1,0 +1,1613 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# BTA-style descriptions and balanced built-in armor defaults; custom patch text and armor overrides take precedence.
+[meta]
+id = "aether"
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Angelic Stone"
+matchMeta = 1
+description = "Pale stone found in angelic dungeons."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Blue Aercloud"
+matchMeta = 1
+description = "A springy blue cloud. Up you go!"
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Carved Stone"
+matchMeta = 0
+description = "Stone carved by the ancient inhabitants of the Aether."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Cold Aercloud"
+matchMeta = 0
+description = "A soft white cloud that cushions a fall."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Gold Aercloud"
+matchMeta = 2
+description = "A golden cloud that can be woven into a parachute."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Golden Oak Log"
+matchMeta = 2
+description = "A log from a Golden Oak tree."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Hellfire Stone"
+matchMeta = 2
+description = "Dark stone from the fiery dungeon."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Holystone"
+matchMeta = 0
+description = "A pale stone that makes up the Aether's islands."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Light Angelic Stone"
+matchMeta = 1
+description = "Angelic stone that gives off a soft light."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Light Hellfire Stone"
+matchMeta = 2
+description = "Hellfire stone that emits an eerie light."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Mossy Holystone"
+matchMeta = 2
+description = "Holystone with a little added greenery."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Pillar"
+matchMeta = 0
+description = "A sculpted pillar from an ancient dungeon."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Pillar Top"
+matchMeta = 1
+description = "The decorative top of a stone pillar."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Pillar Top"
+matchMeta = 2
+description = "The decorative top of a stone pillar."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Sentry Stone"
+matchMeta = 0
+description = "Ancient carved stone with a watchful appearance."
+
+[[blocks]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Skyroot Log"
+matchMeta = 0
+description = "A log from a Skyroot tree."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Angelic Stone"
+matchMeta = 1
+description = "Pale stone found in angelic dungeons."
+
+[[items]]
+# Source: MoaColour and AetherItems.AddName loop
+legacyName = "*"
+matchName = "Black Moa Egg"
+matchMeta = 1
+description = "An egg from a black moa. Warm it in an incubator."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Blue Aercloud"
+matchMeta = 1
+description = "A springy blue cloud. Up you go!"
+
+[[items]]
+# Source: MoaColour and AetherItems.AddName loop
+legacyName = "*"
+matchName = "Blue Moa Egg"
+matchMeta = 0
+description = "An egg from a blue moa. Warm it in an incubator."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Book of Lore : Volume 1"
+matchMeta = 0
+description = "A book filled with knowledge about the treasures of the Aether."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Book of Lore : Volume 2"
+matchMeta = 1
+description = "A book filled with knowledge about the treasures of the Aether."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Book of Lore : Volume 3"
+matchMeta = 2
+description = "A book filled with knowledge about the treasures of the Aether."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Bronze Key"
+matchMeta = 0
+description = "A key to the bronze dungeon treasure chest."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Carved Stone"
+matchMeta = 0
+description = "Stone carved by the ancient inhabitants of the Aether."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Cold Aercloud"
+matchMeta = 0
+description = "A soft white cloud that cushions a fall."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Dart Shooter"
+matchMeta = 0
+description = "Fires darts at pesky creatures."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Enchanted Dart"
+matchMeta = 2
+description = "A dart imbued with magical energy."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Enchanted Shooter"
+matchMeta = 2
+description = "An enchanted shooter for special darts."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Gold Aercloud"
+matchMeta = 2
+description = "A golden cloud that can be woven into a parachute."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Gold Key"
+matchMeta = 2
+description = "A key to the gold dungeon treasure chest."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Golden Dart"
+matchMeta = 0
+description = "A golden projectile for firing from a dart shooter."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Golden Oak Log"
+matchMeta = 2
+description = "A log from a Golden Oak tree."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Hellfire Stone"
+matchMeta = 2
+description = "Dark stone from the fiery dungeon."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Holystone"
+matchMeta = 0
+description = "A pale stone that makes up the Aether's islands."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Light Angelic Stone"
+matchMeta = 1
+description = "Angelic stone that gives off a soft light."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Light Hellfire Stone"
+matchMeta = 2
+description = "Hellfire stone that emits an eerie light."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Milk Bucket"
+matchMeta = 1
+description = "A Skyroot bucket full of milk."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Mossy Holystone"
+matchMeta = 2
+description = "Holystone with a little added greenery."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Pillar"
+matchMeta = 0
+description = "A sculpted pillar from an ancient dungeon."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Pillar Top"
+matchMeta = 1
+description = "The decorative top of a stone pillar."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Pillar Top"
+matchMeta = 2
+description = "The decorative top of a stone pillar."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Poison Bucket"
+matchMeta = 2
+description = "A Skyroot bucket full of nasty poison."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Poison Dart"
+matchMeta = 1
+description = "A dart coated in poison."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Poison Shooter"
+matchMeta = 1
+description = "A shooter for poisonous darts."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Remedy Bucket"
+matchMeta = 3
+description = "A restorative liquid for curing Aether poison."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Sentry Stone"
+matchMeta = 0
+description = "Ancient carved stone with a watchful appearance."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Silver Key"
+matchMeta = 1
+description = "A key to the silver dungeon treasure chest."
+
+[[items]]
+# Source: AetherItems.AddName metadata
+legacyName = "*"
+matchName = "Skyroot Bucket"
+matchMeta = 0
+description = "A wooden bucket made from Skyroot."
+
+[[items]]
+# Source: AetherBlocks.AddName metadata
+legacyName = "*"
+matchName = "Skyroot Log"
+matchMeta = 0
+description = "A log from a Skyroot tree."
+
+[[items]]
+# Source: MoaColour and AetherItems.AddName loop
+legacyName = "*"
+matchName = "White Moa Egg"
+matchMeta = 2
+description = "An egg from a white moa. Warm it in an incubator."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:121
+legacyName = "*"
+matchName = "Aerogel"
+description = "A pale, translucent block of solidified cloud."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:112
+legacyName = "*"
+matchName = "Aether Dirt"
+description = "Crumbly soil from islands in the sky."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:113
+legacyName = "*"
+matchName = "Aether Grass"
+description = "Lush grass from the islands above."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:111
+legacyName = "*"
+matchName = "Aether Portal"
+description = "A portal to the lands above the clouds."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:129
+legacyName = "*"
+matchName = "Ambrosium Ore"
+description = "Glowing ambrosium lodged in Holystone."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:130
+legacyName = "*"
+matchName = "Ambrosium Torch"
+description = "A bright torch made with glowing ambrosium."
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:145, 16:AetherBlocks.java:126
+legacyName = "*"
+matchName = "Angelic Stone"
+description = "Pale stone found in angelic dungeons."
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:119, 16:AetherBlocks.java:105
+legacyName = "*"
+matchName = "Blue Aercloud"
+description = "A springy blue cloud. Up you go!"
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:144
+legacyName = "*"
+matchName = "Carved Stone"
+description = "Stone carved by the ancient inhabitants of the Aether."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:118
+legacyName = "*"
+matchName = "Cold Aercloud"
+description = "A soft white cloud that cushions a fall."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:133
+legacyName = "*"
+matchName = "Enchanted Gravitite"
+description = "A block of enchanted ore that floats away when powered."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:137
+legacyName = "*"
+matchName = "Enchanter"
+description = "Uses ambrosium to imbue items with magic."
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:141
+legacyName = "*"
+matchName = "Freezer"
+description = "Freezes items into chilly new forms."
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:120, 16:AetherBlocks.java:106
+legacyName = "*"
+matchName = "Gold Aercloud"
+description = "A golden cloud that can be woven into a parachute."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:125
+legacyName = "*"
+matchName = "Golden Oak Leaves"
+description = "Leaves from a Golden Oak tree."
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:123, 16:AetherBlocks.java:109
+legacyName = "*"
+matchName = "Golden Oak Log"
+description = "A log from a Golden Oak tree."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:128
+legacyName = "*"
+matchName = "Golden Oak Sapling"
+description = "Plant to grow a Golden Oak tree."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:132
+legacyName = "*"
+matchName = "Gravitite Ore"
+description = "A strange pink ore with little regard for gravity."
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:146, 16:AetherBlocks.java:127
+legacyName = "*"
+matchName = "Hellfire Stone"
+description = "Dark stone from the fiery dungeon."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:115
+legacyName = "*"
+matchName = "Holystone"
+description = "A pale stone that makes up the Aether's islands."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:117
+legacyName = "*"
+matchName = "Icestone"
+description = "A chilly stone that freezes liquids nearby."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:138
+legacyName = "*"
+matchName = "Incubator"
+description = "Keeps a Moa egg warm until it hatches."
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:148, 16:AetherBlocks.java:129
+legacyName = "*"
+matchName = "Light Angelic Stone"
+description = "Angelic stone that gives off a soft light."
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:149, 16:AetherBlocks.java:130
+legacyName = "*"
+matchName = "Light Hellfire Stone"
+description = "Hellfire stone that emits an eerie light."
+
+[[blocks]]
+# Source: native aether
+legacyName = "*"
+matchName = "LightLockedDungeonStone"
+description = "Glowing dungeon stone protected by an enchantment."
+
+[[blocks]]
+# Source: native aether
+legacyName = "*"
+matchName = "LockedDungeonStone"
+description = "Dungeon stone protected by an ancient enchantment."
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:116, 16:AetherBlocks.java:102
+legacyName = "*"
+matchName = "Mossy Holystone"
+description = "Holystone with a little added greenery."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:150
+legacyName = "*"
+matchName = "Pillar"
+description = "A sculpted pillar from an ancient dungeon."
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:151, 11:AetherBlocks.java:152
+legacyName = "*"
+matchName = "Pillar Top"
+description = "The decorative top of a stone pillar."
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:143
+legacyName = "*"
+matchName = "Purple Flower"
+description = "A beautiful purple flower from the Aether."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:114
+legacyName = "*"
+matchName = "Quicksoil"
+description = "A golden soil that makes you move faster."
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:140
+legacyName = "*"
+matchName = "Quicksoil Glass"
+description = "Sand from the sky, melted into slippery glass."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:147
+legacyName = "*"
+matchName = "Sentry Stone"
+description = "Ancient carved stone with a watchful appearance."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:124
+legacyName = "*"
+matchName = "Skyroot Leaves"
+description = "Leaves from a Skyroot tree."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:122
+legacyName = "*"
+matchName = "Skyroot Log"
+description = "A log from a Skyroot tree."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:126
+legacyName = "*"
+matchName = "Skyroot Plank"
+description = "Planks cut from Skyroot wood."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:127
+legacyName = "*"
+matchName = "Skyroot Sapling"
+description = "Plant to grow a Skyroot tree."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:134
+legacyName = "*"
+matchName = "Trap"
+description = "A sneaky trap disguised as dungeon stone."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:136
+legacyName = "*"
+matchName = "Treasure Chest"
+description = "A locked chest holding the spoils of the dungeon."
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:142
+legacyName = "*"
+matchName = "White Flower"
+description = "A beautiful white flower from the Aether."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:135
+legacyName = "*"
+matchName = "Wooden Chest"
+description = "A chest found in dungeons. Is it really a chest?"
+
+[[blocks]]
+# Source: 11:AetherBlocks.java:139
+legacyName = "*"
+matchName = "Zanite Block"
+description = "A solid block of purple zanite."
+
+[[blocks]]
+# Source: native aether, 11:AetherBlocks.java:131
+legacyName = "*"
+matchName = "Zanite Ore"
+description = "Purple gemstones embedded in Holystone."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:249
+legacyName = "*"
+matchName = "Aechor Petal"
+description = "A petal from an Aechor plant. Moas find it tasty!"
+
+[[items]]
+# Source: 11:AetherItems.java:340
+legacyName = "*"
+matchName = "Agility Cape"
+description = "A light cape that helps you move more swiftly."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:258
+legacyName = "*"
+matchName = "Ambrosium Shard"
+description = "A glowing shard that restores a little health. Fuels an enchanter too."
+
+[[items]]
+# Source: native aether
+legacyName = "*"
+matchName = "BlockAercloud"
+description = "A soft cloud from the sky."
+
+[[items]]
+# Source: native aether
+legacyName = "*"
+matchName = "BlockAetherLog"
+description = "A log gathered from a tree in the Aether."
+
+[[items]]
+# Source: native aether
+legacyName = "*"
+matchName = "BlockHolystone"
+description = "Solid Holystone from the islands above."
+
+[[items]]
+# Source: native aether
+legacyName = "*"
+matchName = "BlockQuicksoil"
+description = "Golden soil that makes you move faster."
+
+[[items]]
+# Source: 11:AetherItems.java:344
+legacyName = "*"
+matchName = "Blue Cape"
+description = "A flowing blue cape to wear on your adventures."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:336
+legacyName = "*"
+matchName = "Blue Gummie Swet"
+description = "A blue jelly from a Swet."
+
+[[items]]
+# Source: native aether
+legacyName = "*"
+matchName = "Blue Moa Egg"
+description = "An egg that can be incubated to hatch a blue Moa."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:260
+legacyName = "*"
+matchName = "Blue Music Disk"
+description = "A curious blue disc that plays an Aether tune."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:246
+legacyName = "*"
+matchName = "Book of Lore : Volume 1"
+description = "A book filled with knowledge about the treasures of the Aether."
+
+[[items]]
+# Source: 11:AetherItems.java:247, 16:AetherItems.java:221
+legacyName = "*"
+matchName = "Book of Lore : Volume 2"
+description = "A book filled with knowledge about the treasures of the Aether."
+
+[[items]]
+# Source: 11:AetherItems.java:248, 16:AetherItems.java:222
+legacyName = "*"
+matchName = "Book of Lore : Volume 3"
+description = "A book filled with knowledge about the treasures of the Aether."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:243
+legacyName = "*"
+matchName = "Bronze Key"
+description = "A key to the bronze dungeon treasure chest."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:302
+legacyName = "*"
+matchName = "Cloud Parachute"
+description = "A soft cloud to slow your descent."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:292
+legacyName = "*"
+matchName = "Cloud Staff"
+description = "A staff that calls forth little clouds to protect you."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:255
+legacyName = "*"
+matchName = "Dart Shooter"
+description = "Fires darts at pesky creatures."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:330
+legacyName = "*"
+matchName = "Diamond Gloves"
+description = "A pair of diamond gloves."
+
+[[items]]
+# Source: native aether
+legacyName = "*"
+matchName = "DungeonBlock"
+description = "A carved block of ancient dungeon stone."
+
+[[items]]
+# Source: 11:AetherItems.java:254, 16:AetherItems.java:228
+legacyName = "*"
+matchName = "Enchanted Dart"
+description = "A dart imbued with magical energy."
+
+[[items]]
+# Source: 11:AetherItems.java:257, 16:AetherItems.java:231
+legacyName = "*"
+matchName = "Enchanted Shooter"
+description = "An enchanted shooter for special darts."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:286
+legacyName = "*"
+matchName = "Flaming Sword"
+description = "A blade that sets its victims alight."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:329
+legacyName = "*"
+matchName = "Gold Gloves"
+description = "A pair of gold gloves."
+
+[[items]]
+# Source: 11:AetherItems.java:337, 16:AetherItems.java:311
+legacyName = "*"
+matchName = "Gold Gummie Swet"
+description = "A golden jelly that turns Aether dirt into grass."
+
+[[items]]
+# Source: 11:AetherItems.java:245, 16:AetherItems.java:219
+legacyName = "*"
+matchName = "Gold Key"
+description = "A key to the gold dungeon treasure chest."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:324
+legacyName = "*"
+matchName = "Gold Pendant"
+description = "A shining pendant made from gold."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:321
+legacyName = "*"
+matchName = "Gold Ring"
+description = "A shiny golden ring."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:250
+legacyName = "*"
+matchName = "Golden Amber"
+description = "A golden substance found in Golden Oak wood."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:252
+legacyName = "*"
+matchName = "Golden Dart"
+description = "A golden projectile for firing from a dart shooter."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:317
+legacyName = "*"
+matchName = "Golden Feather"
+description = "A golden feather that lets you drift gently downwards."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:303
+legacyName = "*"
+matchName = "Golden Parachute"
+description = "A reusable cloud to slow a fall."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:280
+legacyName = "*"
+matchName = "Gravitite Axe"
+description = "Chop down trees with this gravitite tool. Can send blocks floating upwards."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:307
+legacyName = "*"
+matchName = "Gravitite Boots"
+description = "A pair of gravitite boots. A full set gives you a mighty jump."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:305
+legacyName = "*"
+matchName = "Gravitite Chestplate"
+description = "A gravitite chestplate. A full set gives you a mighty jump."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:332
+legacyName = "*"
+matchName = "Gravitite Gloves"
+description = "A pair of gravitite gloves. A full set gives you a mighty jump."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:304
+legacyName = "*"
+matchName = "Gravitite Helmet"
+description = "A gravitite helmet. A full set gives you a mighty jump."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:306
+legacyName = "*"
+matchName = "Gravitite Leggings"
+description = "A pair of gravitite leggings. A full set gives you a mighty jump."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:278
+legacyName = "*"
+matchName = "Gravitite Pickaxe"
+description = "Pick at stone with this gravitite tool. Can send blocks floating upwards."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:279
+legacyName = "*"
+matchName = "Gravitite Shovel"
+description = "Dig up dirt with this gravitite tool. Can send blocks floating upwards."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:281
+legacyName = "*"
+matchName = "Gravitite Sword"
+description = "Slay pesky monsters with this gravitite tool."
+
+[[items]]
+# Source: 11:AetherItems.java:290, 16:AetherItems.java:264
+legacyName = "*"
+matchName = "Gummie Swet"
+description = "A gooey lump from a Swet."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:291
+legacyName = "*"
+matchName = "Hammer of Notch"
+description = "A powerful hammer that can send a wave through the ground."
+
+[[items]]
+# Source: 11:AetherItems.java:345
+legacyName = "*"
+matchName = "Healing Stone"
+description = "An enchanted stone that restores health."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:287
+legacyName = "*"
+matchName = "Holy Sword"
+description = "A blessed blade for fighting evil creatures."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:272
+legacyName = "*"
+matchName = "Holystone Axe"
+description = "Chop down trees with this holystone tool. Sometimes yields ambrosium."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:270
+legacyName = "*"
+matchName = "Holystone Pickaxe"
+description = "Pick at stone with this holystone tool. Sometimes yields ambrosium."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:271
+legacyName = "*"
+matchName = "Holystone Shovel"
+description = "Dig up dirt with this holystone tool. Sometimes yields ambrosium."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:273
+legacyName = "*"
+matchName = "Holystone Sword"
+description = "Slay pesky monsters with this holystone tool."
+
+[[items]]
+# Source: 11:AetherItems.java:346
+legacyName = "*"
+matchName = "Ice Pendant"
+description = "A frosty pendant that chills nearby liquids."
+
+[[items]]
+# Source: 11:AetherItems.java:347
+legacyName = "*"
+matchName = "Ice Ring"
+description = "A ring that freezes nearby liquids."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:339
+legacyName = "*"
+matchName = "Invisibility Cloak"
+description = "A cloak that lets you disappear from sight."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:282
+legacyName = "*"
+matchName = "Iron Bubble"
+description = "A strange bubble that helps you breathe underwater."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:328
+legacyName = "*"
+matchName = "Iron Gloves"
+description = "A pair of iron gloves."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:323
+legacyName = "*"
+matchName = "Iron Pendant"
+description = "A pendant made from iron."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:320
+legacyName = "*"
+matchName = "Iron Ring"
+description = "A little ring made from iron."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:327
+legacyName = "*"
+matchName = "Leather Glove"
+description = "A leather glove."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:316
+legacyName = "*"
+matchName = "Life Shard"
+description = "A shard of life that grants an extra heart."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:289
+legacyName = "*"
+matchName = "Lightning Knife"
+description = "A throwable knife imbued with lightning."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:288
+legacyName = "*"
+matchName = "Lightning Sword"
+description = "A sword that strikes with the power of lightning."
+
+[[items]]
+# Source: 11:AetherItems.java:263, 16:AetherItems.java:237
+legacyName = "*"
+matchName = "Milk Bucket"
+description = "A Skyroot bucket full of milk."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:285
+legacyName = "*"
+matchName = "Nature Staff"
+description = "A staff that can change the behaviour of Moas."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:315
+legacyName = "*"
+matchName = "Neptune Boots"
+description = "A pair of neptune boots. A full set makes it easier to travel underwater."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:313
+legacyName = "*"
+matchName = "Neptune Chestplate"
+description = "A neptune chestplate. A full set makes it easier to travel underwater."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:335
+legacyName = "*"
+matchName = "Neptune Gloves"
+description = "A pair of neptune gloves. A full set makes it easier to travel underwater."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:312
+legacyName = "*"
+matchName = "Neptune Helmet"
+description = "A neptune helmet. A full set makes it easier to travel underwater."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:314
+legacyName = "*"
+matchName = "Neptune Leggings"
+description = "A pair of neptune leggings. A full set makes it easier to travel underwater."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:301
+legacyName = "*"
+matchName = "Obsidian Boots"
+description = "A pair of obsidian boots."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:299
+legacyName = "*"
+matchName = "Obsidian Chestplate"
+description = "A obsidian chestplate."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:334
+legacyName = "*"
+matchName = "Obsidian Gloves"
+description = "A pair of obsidian gloves."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:298
+legacyName = "*"
+matchName = "Obsidian Helmet"
+description = "A obsidian helmet."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:300
+legacyName = "*"
+matchName = "Obsidian Leggings"
+description = "A pair of obsidian leggings."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:297
+legacyName = "*"
+matchName = "Phoenix Boots"
+description = "A pair of phoenix boots. A full set protects from fire."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:293
+legacyName = "*"
+matchName = "Phoenix Bow"
+description = "A fiery bow that launches burning arrows."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:295
+legacyName = "*"
+matchName = "Phoenix Chestplate"
+description = "A phoenix chestplate. A full set protects from fire."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:333
+legacyName = "*"
+matchName = "Phoenix Gloves"
+description = "A pair of phoenix gloves. A full set protects from fire."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:294
+legacyName = "*"
+matchName = "Phoenix Helmet"
+description = "A phoenix helmet. A full set protects from fire."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:296
+legacyName = "*"
+matchName = "Phoenix Leggings"
+description = "A pair of phoenix leggings. A full set protects from fire."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:283
+legacyName = "*"
+matchName = "Pig Slayer"
+description = "A special blade for dealing with pesky pigs."
+
+[[items]]
+# Source: 11:AetherItems.java:264, 16:AetherItems.java:238
+legacyName = "*"
+matchName = "Poison Bucket"
+description = "A Skyroot bucket full of nasty poison."
+
+[[items]]
+# Source: 11:AetherItems.java:253, 16:AetherItems.java:227
+legacyName = "*"
+matchName = "Poison Dart"
+description = "A dart coated in poison."
+
+[[items]]
+# Source: 11:AetherItems.java:256, 16:AetherItems.java:230
+legacyName = "*"
+matchName = "Poison Shooter"
+description = "A shooter for poisonous darts."
+
+[[items]]
+# Source: 11:AetherItems.java:342
+legacyName = "*"
+matchName = "Red Cape"
+description = "A flowing red cape to wear on your adventures."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:338
+legacyName = "*"
+matchName = "Regeneration Stone"
+description = "An enchanted accessory that slowly restores health."
+
+[[items]]
+# Source: 11:AetherItems.java:265, 16:AetherItems.java:239
+legacyName = "*"
+matchName = "Remedy Bucket"
+description = "A restorative liquid for curing Aether poison."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:319
+legacyName = "*"
+matchName = "Shield of Repulsion"
+description = "Repels incoming projectiles."
+
+[[items]]
+# Source: 11:AetherItems.java:244, 16:AetherItems.java:218
+legacyName = "*"
+matchName = "Silver Key"
+description = "A key to the silver dungeon treasure chest."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:268
+legacyName = "*"
+matchName = "Skyroot Axe"
+description = "Chop down trees with this skyroot tool. Drops extra resources from the blocks it can harvest."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:261
+legacyName = "*"
+matchName = "Skyroot Bucket"
+description = "A wooden bucket made from Skyroot."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:266
+legacyName = "*"
+matchName = "Skyroot Pickaxe"
+description = "Pick at stone with this skyroot tool. Drops extra resources from the blocks it can harvest."
+
+[[items]]
+# Source: display spelling alias
+legacyName = "*"
+matchName = "Skyroot Planks"
+description = "Planks cut from Skyroot wood."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:267
+legacyName = "*"
+matchName = "Skyroot Shovel"
+description = "Dig up dirt with this skyroot tool. Drops extra resources from the blocks it can harvest."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:251
+legacyName = "*"
+matchName = "Skyroot Stick"
+description = "A little piece of Skyroot. Used for making tools."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:269
+legacyName = "*"
+matchName = "Skyroot Sword"
+description = "Slay pesky monsters with this skyroot tool."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:326
+legacyName = "*"
+matchName = "Swet Cape"
+description = "A flowing swet cape to wear on your adventures."
+
+[[items]]
+# Source: 11:AetherItems.java:350
+legacyName = "*"
+matchName = "Valkyrie Axe"
+description = "Chop down trees with this valkyrie tool. Has a very long reach."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:318
+legacyName = "*"
+matchName = "Valkyrie Lance"
+description = "A heavenly lance with a very long reach."
+
+[[items]]
+# Source: 11:AetherItems.java:348
+legacyName = "*"
+matchName = "Valkyrie Pickaxe"
+description = "Pick at stone with this valkyrie tool. Has a very long reach."
+
+[[items]]
+# Source: 11:AetherItems.java:349
+legacyName = "*"
+matchName = "Valkyrie Shovel"
+description = "Dig up dirt with this valkyrie tool. Has a very long reach."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:284
+legacyName = "*"
+matchName = "Vampire Blade"
+description = "A blade that draws life from its victims."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:242
+legacyName = "*"
+matchName = "Victory Medal"
+description = "A medal earned from a Valkyrie."
+
+[[items]]
+# Source: 11:AetherItems.java:262, 16:AetherItems.java:236
+legacyName = "*"
+matchName = "Water Bucket"
+description = "A Skyroot bucket filled with water."
+
+[[items]]
+# Source: 11:AetherItems.java:341
+legacyName = "*"
+matchName = "White Cape"
+description = "A flowing white cape to wear on your adventures."
+
+[[items]]
+# Source: 11:AetherItems.java:343
+legacyName = "*"
+matchName = "Yellow Cape"
+description = "A flowing yellow cape to wear on your adventures."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:276
+legacyName = "*"
+matchName = "Zanite Axe"
+description = "Chop down trees with this zanite tool. Works faster as it wears out."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:311
+legacyName = "*"
+matchName = "Zanite Boots"
+description = "A pair of zanite boots. Its protection grows as it wears out."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:309
+legacyName = "*"
+matchName = "Zanite Chestplate"
+description = "A zanite chestplate. Its protection grows as it wears out."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:259
+legacyName = "*"
+matchName = "Zanite Gemstone"
+description = "A purple gemstone used for tools and armour."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:331
+legacyName = "*"
+matchName = "Zanite Gloves"
+description = "A pair of zanite gloves. Its protection grows as it wears out."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:308
+legacyName = "*"
+matchName = "Zanite Helmet"
+description = "A zanite helmet. Its protection grows as it wears out."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:310
+legacyName = "*"
+matchName = "Zanite Leggings"
+description = "A pair of zanite leggings. Its protection grows as it wears out."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:325
+legacyName = "*"
+matchName = "Zanite Pendant"
+description = "A pendant set with a purple zanite gemstone."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:274
+legacyName = "*"
+matchName = "Zanite Pickaxe"
+description = "Pick at stone with this zanite tool. Works faster as it wears out."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:322
+legacyName = "*"
+matchName = "Zanite Ring"
+description = "A ring of zanite that helps you mine."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:275
+legacyName = "*"
+matchName = "Zanite Shovel"
+description = "Dig up dirt with this zanite tool. Works faster as it wears out."
+
+[[items]]
+# Source: native aether, 11:AetherItems.java:277
+legacyName = "*"
+matchName = "Zanite Sword"
+description = "Slay pesky monsters with this zanite tool."
+
+
+[[blocks]]
+legacyName = "*"
+matchName = "AetherBed"
+description = "A bed for resting in the Aether."
+
+## BUILTIN ARMOR FINAL PIECE PROFILES
+# Values are direct percentages for each BTA damage type, not material multipliers.
+# Exact original identifier preserves wear, charge, durability and special callbacks.
+
+[[items]]
+# Phoenix Helmet; original durability 264; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "PhoenixHelm"
+armor = { combat = 3.75, blast = 9.75, fire = 22.5, fall = 9.75 }
+
+[[items]]
+# Phoenix Chestplate; original durability 384; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "PhoenixBody"
+armor = { combat = 10.0, blast = 26.0, fire = 60.0, fall = 26.0 }
+
+[[items]]
+# Phoenix Leggings; original durability 360; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "PhoenixLegs"
+armor = { combat = 7.5, blast = 19.5, fire = 45.0, fall = 19.5 }
+
+[[items]]
+# Phoenix Boots; original durability 312; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "PhoenixBoots"
+armor = { combat = 3.75, blast = 9.75, fire = 22.5, fall = 9.75 }
+
+[[items]]
+# Obsidian Helmet; original durability 528; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "ObsidianHelm"
+armor = { combat = 9.75, blast = 22.5, fire = 9.75, fall = 3.75 }
+
+[[items]]
+# Obsidian Chestplate; original durability 768; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "ObsidianBody"
+armor = { combat = 26.0, blast = 60.0, fire = 26.0, fall = 10.0 }
+
+[[items]]
+# Obsidian Leggings; original durability 720; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "ObsidianLegs"
+armor = { combat = 19.5, blast = 45.0, fire = 19.5, fall = 7.5 }
+
+[[items]]
+# Obsidian Boots; original durability 624; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "ObsidianBoots"
+armor = { combat = 9.75, blast = 22.5, fire = 9.75, fall = 3.75 }
+
+[[items]]
+# Gravitite Helmet; original durability 264; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "GravHelm"
+armor = { combat = 8.4, blast = 8.4, fire = 8.4, fall = 23.1 }
+
+[[items]]
+# Gravitite Chestplate; original durability 384; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "GravBody"
+armor = { combat = 22.4, blast = 22.4, fire = 22.4, fall = 61.6 }
+
+[[items]]
+# Gravitite Leggings; original durability 360; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "GravLegs"
+armor = { combat = 16.8, blast = 16.8, fire = 16.8, fall = 46.2 }
+
+[[items]]
+# Gravitite Boots; original durability 312; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "GravBoots"
+armor = { combat = 8.4, blast = 8.4, fire = 8.4, fall = 23.1 }
+
+[[items]]
+# Zanite Helmet; original durability 132; mode zanite
+legacyName = "ItemColouredArmor"
+matchName = "ZaniteHelm"
+armor = { combat = 12.0, blast = 12.0, fire = 12.0, fall = 12.0 }
+
+[[items]]
+# Zanite Chestplate; original durability 192; mode zanite
+legacyName = "ItemColouredArmor"
+matchName = "ZaniteBody"
+armor = { combat = 32.0, blast = 32.0, fire = 32.0, fall = 32.0 }
+
+[[items]]
+# Zanite Leggings; original durability 180; mode zanite
+legacyName = "ItemColouredArmor"
+matchName = "ZaniteLegs"
+armor = { combat = 24.0, blast = 24.0, fire = 24.0, fall = 24.0 }
+
+[[items]]
+# Zanite Boots; original durability 156; mode zanite
+legacyName = "ItemColouredArmor"
+matchName = "ZaniteBoots"
+armor = { combat = 12.0, blast = 12.0, fire = 12.0, fall = 12.0 }
+
+[[items]]
+# Neptune Helmet; original durability 264; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "NeptuneHelm"
+armor = { combat = 9.75, blast = 9.75, fire = 3.75, fall = 9.75 }
+
+[[items]]
+# Neptune Chestplate; original durability 384; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "NeptuneBody"
+armor = { combat = 26.0, blast = 26.0, fire = 10.0, fall = 26.0 }
+
+[[items]]
+# Neptune Leggings; original durability 360; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "NeptuneLegs"
+armor = { combat = 19.5, blast = 19.5, fire = 7.5, fall = 19.5 }
+
+[[items]]
+# Neptune Boots; original durability 312; mode normal
+legacyName = "ItemColouredArmor"
+matchName = "NeptuneBoots"
+armor = { combat = 9.75, blast = 9.75, fire = 3.75, fall = 9.75 }
+
+[[items]]
+# Iron Bubble|Iron Bubbles; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "IronBubble"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# Golden Feather|Golden Feathers; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "GoldenFeather"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# Rep Shield|Rep Shields|Shield of Repulsion; original durability 512; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "RepShield"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# Iron Ring|Iron Rings; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "IronRing"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# Gold Ring|Gold Rings; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "GoldRing"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# Zanite Ring|Zanite Rings; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "ZaniteRing"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# Iron Pendant|Iron Pendants; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "IronPendant"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# Gold Pendant|Gold Pendants; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "GoldPendant"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# Zanite Pendant|Zanite Pendants; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "ZanitePendant"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# Regeneration Stone|Regeneration Stones; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "RegenerationStone"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# Invisibility Cloak|Invisibility Cloaks; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "InvisibilityCloak"
+armor = { combat = 4, blast = 4, fire = 4, fall = 4 }
+
+[[items]]
+# Ice Ring|Ice Rings; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "IceRing"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# Ice Pendant|Ice Pendants; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "IcePendant"
+armor = { combat = 0, blast = 0, fire = 0, fall = 0 }
+
+[[items]]
+# Aether Cape|Aether Capes|Swet Cape; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "AetherCape"
+armor = { combat = 4, blast = 4, fire = 4, fall = 4 }
+
+[[items]]
+# Agility Cape|Agility Capes; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "AgilityCape"
+armor = { combat = 4, blast = 4, fire = 4, fall = 4 }
+
+[[items]]
+# White Cape|White Capes; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "WhiteCape"
+armor = { combat = 4, blast = 4, fire = 4, fall = 4 }
+
+[[items]]
+# Red Cape|Red Capes; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "RedCape"
+armor = { combat = 4, blast = 4, fire = 4, fall = 4 }
+
+[[items]]
+# Yellow Cape|Yellow Capes; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "YellowCape"
+armor = { combat = 4, blast = 4, fire = 4, fall = 4 }
+
+[[items]]
+# Blue Cape|Blue Capes; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "BlueCape"
+armor = { combat = 4, blast = 4, fire = 4, fall = 4 }
+
+[[items]]
+# Leather Glove|Leather Gloves; original durability 30; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "LeatherGlove"
+armor = { combat = 8, blast = 8, fire = 8, fall = 8 }
+
+[[items]]
+# Iron Glove|Iron Gloves; original durability 120; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "IronGlove"
+armor = { combat = 8, blast = 8, fire = 8, fall = 8 }
+
+[[items]]
+# Gold Glove|Gold Gloves; original durability 60; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "GoldGlove"
+armor = { combat = 8, blast = 8, fire = 8, fall = 8 }
+
+[[items]]
+# Diamond Glove|Diamond Gloves; original durability 240; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "DiamondGlove"
+armor = { combat = 8, blast = 8, fire = 8, fall = 8 }
+
+[[items]]
+# Zanite Glove|Zanite Gloves; original durability 120; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "ZaniteGlove"
+armor = { combat = 8, blast = 8, fire = 8, fall = 8 }
+
+[[items]]
+# Gravitite Glove|Gravitite Gloves; original durability 240; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "GravititeGlove"
+armor = { combat = 8, blast = 8, fire = 8, fall = 8 }
+
+[[items]]
+# Phoenix Glove|Phoenix Gloves; original durability 240; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "PhoenixGlove"
+armor = { combat = 8, blast = 8, fire = 8, fall = 8 }
+
+[[items]]
+# Obsidian Glove|Obsidian Gloves; original durability 480; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "ObsidianGlove"
+armor = { combat = 8, blast = 8, fire = 8, fall = 8 }
+
+[[items]]
+# Neptune Glove|Neptune Gloves; original durability 240; mode accessory
+legacyName = "ItemMoreArmor"
+matchName = "NeptuneGlove"
+armor = { combat = 8, blast = 8, fire = 8, fall = 8 }

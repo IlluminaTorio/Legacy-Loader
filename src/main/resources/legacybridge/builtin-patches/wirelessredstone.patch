@@ -1,0 +1,18 @@
+[meta]
+id = "wirelessredstone"
+
+[[blocks]]
+legacyName = "wifit_115"
+description = "Transmits a redstone signal on a selected wireless frequency."
+
+[[items]]
+legacyName = "wifit_115"
+description = "Transmits a redstone signal on a selected wireless frequency."
+
+[[blocks]]
+legacyName = "wifir_113"
+description = "Receives a redstone signal on a selected wireless frequency."
+
+[[items]]
+legacyName = "wifir_113"
+description = "Receives a redstone signal on a selected wireless frequency."

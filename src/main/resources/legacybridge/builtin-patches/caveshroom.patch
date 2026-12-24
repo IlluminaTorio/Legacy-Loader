@@ -1,0 +1,23 @@
+# Original Glowing Mushrooms: all three Angler variants have the same behavior and name.
+[meta]
+id = "caveshroom"
+
+[[blocks]]
+legacyName = "BlockCaveshroom"
+matchName = "Angler Mushroom"
+description = "A glowing mushroom that releases clouds of poison."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Angler Mushroom"
+description = "A glowing mushroom that releases clouds of poison."
+
+[[blocks]]
+legacyName = "BlockPoison"
+matchName = "Poison"
+description = "A cloud of poison that slows creatures. Hurts players who enter it."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Poison"
+description = "A cloud of poison that slows creatures. Hurts players who enter it."

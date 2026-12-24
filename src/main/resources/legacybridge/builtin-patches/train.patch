@@ -1,0 +1,263 @@
+# Built-in BTA-style descriptions. Derived from original mod name/metadata and source code.
+# Descriptions only; custom patch text and armor overrides take precedence.
+[meta]
+id = "train"
+
+[[blocks]]
+# Source: 1014:mod_Train.java:150
+legacyName = "*"
+matchName = "Crude oil"
+description = "A thick liquid. Can be distilled into diesel oil."
+
+[[blocks]]
+# Source: 1014:mod_Train.java:151, 1014:mod_Train.java:152
+legacyName = "*"
+matchName = "Distillation tower"
+description = "Processes crude oil into fuel."
+
+[[blocks]]
+# Source: 1014:mod_Train.java:155
+legacyName = "*"
+matchName = "Freight carts detector"
+description = "Emits a redstone signal when a freight carriage crosses it."
+
+[[blocks]]
+# Source: 1014:mod_Train.java:153
+legacyName = "*"
+matchName = "Locomotives detector"
+description = "Emits a redstone signal when a locomotive crosses it."
+
+[[blocks]]
+# Source: 1014:mod_Train.java:149
+legacyName = "*"
+matchName = "Oil sands"
+description = "Sand rich in sticky black oil."
+
+[[blocks]]
+# Source: 1014:mod_Train.java:154
+legacyName = "*"
+matchName = "Passenger carts detector"
+description = "Emits a redstone signal when a passenger carriage crosses it."
+
+[[blocks]]
+# Source: 1014:mod_Train.java:174
+legacyName = "*"
+matchName = "Signal"
+description = "A signal used to control railway traffic."
+
+[[blocks]]
+# Source: 1014:mod_Train.java:176
+legacyName = "*"
+matchName = "Signal Active"
+description = "An active railway signal."
+
+[[items]]
+# Source: 1014:mod_Train.java:145
+legacyName = "*"
+matchName = "Balloon"
+description = "A balloon for keeping an airship aloft."
+
+[[items]]
+# Source: 1014:mod_Train.java:124
+legacyName = "*"
+matchName = "Big Steam Locomotive"
+description = "A large steam-driven engine."
+
+[[items]]
+# Source: 1014:mod_Train.java:138
+legacyName = "*"
+matchName = "Boiler"
+description = "A tank that heats water into steam."
+
+[[items]]
+# Source: 1014:mod_Train.java:126
+legacyName = "*"
+matchName = "Caboose"
+description = "A small carriage for the end of a train."
+
+[[items]]
+# Source: 1014:mod_Train.java:115
+legacyName = "*"
+matchName = "Camshaft"
+description = "A rotating part of a diesel engine."
+
+[[items]]
+# Source: 1014:mod_Train.java:136
+legacyName = "*"
+matchName = "Coal dust"
+description = "Coal ground into a fine black powder."
+
+[[items]]
+# Source: 1014:mod_Train.java:118
+legacyName = "*"
+matchName = "Cylinder"
+description = "A cylinder for an engine's moving parts."
+
+[[items]]
+# Source: 1014:mod_Train.java:116
+legacyName = "*"
+matchName = "Diesel engine"
+description = "The driving force of a diesel locomotive."
+
+[[items]]
+# Source: 1014:mod_Train.java:114
+legacyName = "*"
+matchName = "Diesel Oil"
+description = "A fuel made by distilling crude oil."
+
+[[items]]
+# Source: 1014:mod_Train.java:148
+legacyName = "*"
+matchName = "Electric motor"
+description = "An electric motor for making vehicles."
+
+[[items]]
+# Source: 1014:mod_Train.java:139
+legacyName = "*"
+matchName = "Firebox"
+description = "The part of a locomotive where fuel is heated."
+
+[[items]]
+# Source: 1014:mod_Train.java:120
+legacyName = "*"
+matchName = "Freight cart"
+description = "Great for transporting goods across a rail network."
+
+[[items]]
+# Source: 1014:mod_Train.java:125
+legacyName = "*"
+matchName = "GP-40"
+description = "A diesel locomotive for hauling trains."
+
+[[items]]
+# Source: 1014:mod_Train.java:130
+legacyName = "*"
+matchName = "GP-7"
+description = "A classic diesel locomotive."
+
+[[items]]
+# Source: 1014:mod_Train.java:127
+legacyName = "*"
+matchName = "Grain Hopper"
+description = "A freight car built to carry grain."
+
+[[items]]
+# Source: 1014:mod_Train.java:137
+legacyName = "*"
+matchName = "Graphite"
+description = "A dark carbon material used in making machinery."
+
+[[items]]
+# Source: 1014:mod_Train.java:113
+legacyName = "*"
+matchName = "High Speed train"
+description = "For getting somewhere very quickly by rail."
+
+[[items]]
+# Source: 1014:mod_Train.java:132, 1014:mod_Train.java:133
+legacyName = "*"
+matchName = "Passenger cart"
+description = "A carriage with room for passengers."
+
+[[items]]
+# Source: 1014:mod_Train.java:117
+legacyName = "*"
+matchName = "Piston"
+description = "A moving part of an engine."
+
+[[items]]
+# Source: 1014:mod_Train.java:146
+legacyName = "*"
+matchName = "Propeller"
+description = "Moves an airship through the air."
+
+[[items]]
+# Source: 1014:mod_Train.java:147
+legacyName = "*"
+matchName = "Small steam engine"
+description = "A small engine powered by steam."
+
+[[items]]
+# Source: 1014:mod_Train.java:123
+legacyName = "*"
+matchName = "Small Steam Locomotive"
+description = "A small engine driven by steam."
+
+[[items]]
+# Source: 1014:mod_Train.java:122
+legacyName = "*"
+matchName = "Steam Locomotive"
+description = "A locomotive driven by a heated boiler."
+
+[[items]]
+# Source: 1014:mod_Train.java:142
+legacyName = "*"
+matchName = "Steel cab"
+description = "A little steel cabin for a locomotive driver."
+
+[[items]]
+# Source: 1014:mod_Train.java:143
+legacyName = "*"
+matchName = "Steel chimney"
+description = "Carries exhaust from an engine."
+
+[[items]]
+# Source: 1014:mod_Train.java:135
+legacyName = "*"
+matchName = "Steel dust"
+description = "Ground steel used in crafting."
+
+[[items]]
+# Source: 1014:mod_Train.java:141
+legacyName = "*"
+matchName = "Steel frame"
+description = "The sturdy base of a railway vehicle."
+
+[[items]]
+# Source: 1014:mod_Train.java:134
+legacyName = "*"
+matchName = "Steel ingot"
+description = "A bar of steel used in railway construction."
+
+[[items]]
+# Source: 1014:mod_Train.java:128
+legacyName = "*"
+matchName = "Tank car"
+description = "A carriage for hauling fluids."
+
+[[items]]
+# Source: 1014:mod_Train.java:131
+legacyName = "*"
+matchName = "Tracks Builder"
+description = "Places tracks as it travels along a railway."
+
+[[items]]
+# Source: 1014:mod_Train.java:121
+legacyName = "*"
+matchName = "Tram"
+description = "A passenger vehicle for shorter rail journeys."
+
+[[items]]
+# Source: 1014:mod_Train.java:140
+legacyName = "*"
+matchName = "Wheels"
+description = "A set of wheels for a railway vehicle."
+
+[[items]]
+# Source: 1014:mod_Train.java:129
+legacyName = "*"
+matchName = "Wood transport"
+description = "A freight car for hauling logs."
+
+[[items]]
+# Source: 1014:mod_Train.java:144
+legacyName = "*"
+matchName = "Yoke"
+description = "A metal fitting for railway machinery."
+
+[[items]]
+# Source: 1014:mod_Train.java:119
+legacyName = "*"
+matchName = "Zepplin"
+description = "Take to the skies in this airship!"
+

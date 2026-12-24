@@ -1,0 +1,5 @@
+# Original LavaFurnace base edit, no independent content items or blocks.
+[meta]
+id = "lavafurnace_b173"
+name = "Lava Furnace"
+description = "Furnaces use adjacent lava as a heat source when no usable fuel is present."

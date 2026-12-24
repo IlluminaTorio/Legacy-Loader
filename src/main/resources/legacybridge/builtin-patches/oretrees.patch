@@ -1,0 +1,26 @@
+# Original Ore Trees b1.7.3 (Sargunster): two saplings and one growth wand.
+# Source IDs configurable, so match original registered classes/names.
+[meta]
+id = "oretrees"
+
+[[blocks]]
+legacyName = "BlockOreSapling"
+description = "Grows into an ore tree on mossy cobblestone or a mineral block."
+
+[[blocks]]
+legacyName = "BlockStoneSapling"
+description = "Grows into a stone tree on mossy cobblestone or a mineral block."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Golden Sapling"
+description = "Grows into an ore tree on mossy cobblestone or a mineral block."
+
+[[items]]
+legacyName = "net.minecraft.src.ItemBlock"
+matchName = "Stone Sapling"
+description = "Grows into a stone tree on mossy cobblestone or a mineral block."
+
+[[items]]
+legacyName = "ItemGrowerWand"
+description = "Grows golden and stone saplings instantly."
