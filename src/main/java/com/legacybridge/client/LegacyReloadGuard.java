@@ -1,6 +1,6 @@
 package com.legacybridge.client;
 
-                                                                       
+
 public final class LegacyReloadGuard {
     private final ThreadLocal<Boolean> active = new ThreadLocal<Boolean>();
 

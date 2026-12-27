@@ -1,0 +1,287 @@
+# Exact standalone Xie Farming 1.7b (not Xie's Forge).
+[meta]
+id = "xiefarming"
+
+[[items]]
+legacyName = "block_115"
+description = "Can be crafted into watermelon slices or harvested for seeds with a hoe."
+
+[[items]]
+legacyName = "block_113"
+description = "A young pumpkin growing on farmland."
+
+[[items]]
+legacyName = "block_114"
+description = "A young watermelon growing on farmland."
+
+[[items]]
+legacyName = "block_116"
+description = "A young yellow flower growing in the soil."
+
+[[items]]
+legacyName = "block_117"
+description = "A young red flower growing in the soil."
+
+[[items]]
+legacyName = "block_118"
+description = "A plant that bears ripe tomatoes."
+
+[[items]]
+legacyName = "block_119"
+description = "A tall crop that produces ears of corn."
+
+[[items]]
+legacyName = "block_125"
+description = "A plant that produces soft cotton fibres."
+
+[[items]]
+legacyName = "block_126"
+description = "A leafy crop growing in the soil."
+
+[[items]]
+legacyName = "block_101"
+description = "Wheat growing on farmland."
+
+[[items]]
+legacyName = "hybrid_seed_416"
+description = "Can be planted to grow hybrid wheat or combined with other seeds."
+
+[[items]]
+legacyName = "seeds_39"
+description = "Can be planted on farmland to grow wheat."
+
+[[items]]
+legacyName = "xie_watermelon_piece_300"
+description = "A juicy slice of watermelon. May yield a seed when eaten."
+
+[[items]]
+legacyName = "xie_watermelon_seed_301"
+description = "Can be planted on farmland to grow watermelons."
+
+[[items]]
+legacyName = "xie_pumpkin_seeds_302"
+description = "Can be planted on farmland to grow pumpkins."
+
+[[items]]
+legacyName = "xie_pumpkin_piece_303"
+description = "A piece of pumpkin. Can be roasted or used for seeds."
+
+[[items]]
+legacyName = "xie_roast_pumpkin_304"
+description = "A piece of pumpkin roasted in a furnace."
+
+[[items]]
+legacyName = "xie_yellow_seeds_305"
+description = "Can be planted to grow yellow flowers."
+
+[[items]]
+legacyName = "xie_red_seeds_306"
+description = "Can be planted to grow red flowers."
+
+[[items]]
+legacyName = "tomato_seeds_400"
+description = "Can be planted on farmland to grow tomatoes."
+
+[[items]]
+legacyName = "corn_seeds_401"
+description = "Can be planted on farmland to grow corn."
+
+[[items]]
+legacyName = "cotton_seeds_402"
+description = "Can be planted on farmland to grow cotton."
+
+[[items]]
+legacyName = "lettuce_seeds_403"
+description = "Can be planted on farmland to grow lettuce."
+
+[[items]]
+legacyName = "corn_kernels_404"
+description = "Can be planted, cooked into popcorn, or crafted into bread."
+
+[[items]]
+legacyName = "popcorn_405"
+description = "Corn kernels popped by heat."
+
+[[items]]
+legacyName = "corn_cob_406"
+description = "Freshly harvested corn. Can be cooked."
+
+[[items]]
+legacyName = "corn_cob_cooked_407"
+description = "Corn cooked on the cob."
+
+[[items]]
+legacyName = "tomato_408"
+description = "A ripe tomato. Can be used to make guacamole."
+
+[[items]]
+legacyName = "lettuce_410"
+description = "A freshly harvested leafy vegetable."
+
+[[items]]
+legacyName = "cotton_409"
+description = "Soft plant fibres that can be crafted into string."
+
+[[items]]
+legacyName = "orange_411"
+description = "A sweet, juicy fruit grown on orange trees."
+
+[[items]]
+legacyName = "lemon_412"
+description = "A sour fruit used to flavour food and make lemonade."
+
+[[items]]
+legacyName = "avocado_413"
+description = "A fruit used to make guacamole."
+
+[[items]]
+legacyName = "orange_juice_414"
+description = "A refreshing glass of freshly squeezed orange juice."
+
+[[items]]
+legacyName = "lemonade_415"
+description = "A sweetened drink made from lemons."
+
+[[items]]
+legacyName = "guacamole_417"
+description = "A bowl of avocado, tomato, and lemon."
+
+[[items]]
+legacyName = "hoe_wood_34"
+description = "Used to till soil and uncover seeds."
+
+[[items]]
+legacyName = "hoe_stone_35"
+description = "Used to till soil and uncover seeds."
+
+[[items]]
+legacyName = "hoe_iron_36"
+description = "Used to till soil and uncover seeds."
+
+[[items]]
+legacyName = "hoe_diamond_37"
+description = "Used to till soil and uncover seeds."
+
+[[items]]
+legacyName = "hoe_gold_38"
+description = "Used to till soil and uncover seeds."
+
+[[items]]
+legacyName = "hatchet_iron_258"
+description = "Used to chop wood, including fruit trees."
+
+[[items]]
+legacyName = "hatchet_wood_271"
+description = "Used to chop wood, including fruit trees."
+
+[[items]]
+legacyName = "hatchet_stone_275"
+description = "Used to chop wood, including fruit trees."
+
+[[items]]
+legacyName = "hatchet_diamond_279"
+description = "Used to chop wood, including fruit trees."
+
+[[items]]
+legacyName = "hatchet_gold_286"
+description = "Used to chop wood, including fruit trees."
+
+[[items]]
+legacyName = "dye_powder_351"
+description = "Used to colour blocks. Bone meal helps plants grow."
+
+[[items]]
+legacyName = "block_111"
+description = "The trunk of a fruit tree. Drops an oak log when broken."
+
+[[items]]
+legacyName = "block_110"
+description = "Fruit-bearing leaves. May drop fruit or a sapling."
+
+[[items]]
+legacyName = "block_112"
+description = "Can be planted to grow an apple tree."
+
+[[items]]
+legacyName = "block_103"
+description = "Can be planted to grow an orange tree."
+
+[[items]]
+legacyName = "block_104"
+description = "Can be planted to grow a lemon tree."
+
+[[items]]
+legacyName = "block_105"
+description = "Can be planted to grow an avocado tree."
+
+[[blocks]]
+legacyName = "watermelon_115"
+description = "Can be crafted into watermelon slices or harvested for seeds with a hoe."
+
+[[blocks]]
+legacyName = "pumpkin_vine_113"
+description = "A young pumpkin growing on farmland."
+
+[[blocks]]
+legacyName = "melon_vine_114"
+description = "A young watermelon growing on farmland."
+
+[[blocks]]
+legacyName = "yellow_seedling_116"
+description = "A young yellow flower growing in the soil."
+
+[[blocks]]
+legacyName = "red_seedling_117"
+description = "A young red flower growing in the soil."
+
+[[blocks]]
+legacyName = "tomato_plant_118"
+description = "A plant that bears ripe tomatoes."
+
+[[blocks]]
+legacyName = "corn_plant_119"
+description = "A tall crop that produces ears of corn."
+
+[[blocks]]
+legacyName = "cotton_plant_125"
+description = "A plant that produces soft cotton fibres."
+
+[[blocks]]
+legacyName = "lettuce_plant_126"
+description = "A leafy crop growing in the soil."
+
+[[blocks]]
+legacyName = "wheat_101"
+description = "Wheat growing on farmland."
+
+[[blocks]]
+legacyName = "h_wheat_102"
+description = "A taller variety of wheat grown from hybrid seeds."
+
+[[blocks]]
+legacyName = "xie_log_111"
+description = "The trunk of a fruit tree. Drops an oak log when broken."
+
+[[blocks]]
+legacyName = "xie_leaves_110"
+description = "Fruit-bearing leaves. May drop fruit or a sapling."
+
+[[blocks]]
+legacyName = "apple_sapling_112"
+description = "Can be planted to grow an apple tree."
+
+[[blocks]]
+legacyName = "orange_sapling_103"
+description = "Can be planted to grow an orange tree."
+
+[[blocks]]
+legacyName = "lemon_sapling_104"
+description = "Can be planted to grow a lemon tree."
+
+[[blocks]]
+legacyName = "avocado_sapling_105"
+description = "Can be planted to grow an avocado tree."
+
+[[items]]
+legacyName = "block_102"
+description = "A taller variety of wheat grown from hybrid seeds."

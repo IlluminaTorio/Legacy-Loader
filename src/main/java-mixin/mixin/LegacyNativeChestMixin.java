@@ -11,14 +11,14 @@ import net.minecraft.src.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
-                                                                      
-                                                                     
+
+
 @Mixin(value={TileEntityChest.class,TileEntityFurnace.class,TileEntityDispenser.class,EntityMinecart.class},remap=false)
 public abstract class LegacyNativeChestMixin implements IInventory {
-                                                                             
-                                                                                 
-                                                                             
-                                                                       
+
+
+
+
     @Unique private ItemStack[] legacy$views=new ItemStack[27];
     @Unique private int[] legacy$counts=new int[27],legacy$damage=new int[27],legacy$ids=new int[27],legacy$nativeDamage=new int[27];
     @Unique private Container legacy$native(){return (Container)(Object)this;}
@@ -48,7 +48,7 @@ public abstract class LegacyNativeChestMixin implements IInventory {
             legacy$views[i]=null;
             legacy$native().setItem(i,null);
         }else{
-                                                                          
+
             ItemStack actual=ItemStack.of(core);
             legacy$counts[i]=core.stackSize;legacy$nativeDamage[i]=core.getMetadata();
             legacy$damage[i]=actual.itemDamage;legacy$ids[i]=actual.itemID;

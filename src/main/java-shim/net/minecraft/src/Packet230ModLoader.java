@@ -2,22 +2,22 @@ package net.minecraft.src;
 
 import com.mojang.nbt.tags.CompoundTag;
 
-   
-                                                                          
-                                                                          
-                                                                         
-                                     
-  
-                                                                       
-                                                                           
-                                                                   
-                                                                     
-                                           
-   
+
+
+
+
+
+
+
+
+
+
+
+
 public class Packet230ModLoader extends net.minecraft.core.net.packet.Packet {
 
         public int packetType;
-                                                                                    
+
         public int[] dataInt = new int[0];
         public float[] dataFloat = new float[0];
         public String[] dataString = new String[0];
@@ -43,7 +43,7 @@ public class Packet230ModLoader extends net.minecraft.core.net.packet.Packet {
                 this.packetType = packetType;
         }
 
-                                                                                  
+
 
         @Override
         public void read(java.io.DataInputStream in) throws java.io.IOException {

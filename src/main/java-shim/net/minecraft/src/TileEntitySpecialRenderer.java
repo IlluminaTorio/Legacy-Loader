@@ -1,10 +1,10 @@
 package net.minecraft.src;
 
-   
-                                                                           
-                                                                            
-                                                                 
-   
+
+
+
+
+
 public abstract class TileEntitySpecialRenderer {
 
     protected TileEntityRenderer tileEntityRenderer;
@@ -13,7 +13,7 @@ public abstract class TileEntitySpecialRenderer {
         this.tileEntityRenderer = renderer;
     }
 
-                                                                                             
+
     public void bindTextureByName(String path) {
         com.legacybridge.bridge.LegacyEntityBridge.bindModTexture(path);
     }

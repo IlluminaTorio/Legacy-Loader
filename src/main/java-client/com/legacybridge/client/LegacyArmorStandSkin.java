@@ -5,13 +5,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.texture.TextureDownloaded;
 import com.legacybridge.LegacyGuiBridge;
 
-                                                                          
-                                                                           
-                                                                              
+
+
+
 public final class LegacyArmorStandSkin {
  private static BufferedImage lastSource,lastCrop;
  private LegacyArmorStandSkin(){}
-                                                                            
+
  public static synchronized BufferedImage cropDownloaded(TextureDownloaded texture){
   BufferedImage image=texture==null?null:texture.image;
   if(image==null||image.getWidth()<2||image.getHeight()<1||(long)image.getWidth()*image.getHeight()>4_194_304)return null;

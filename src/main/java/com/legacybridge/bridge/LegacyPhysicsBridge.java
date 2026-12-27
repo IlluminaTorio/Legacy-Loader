@@ -10,7 +10,7 @@ import net.minecraft.core.entity.EntityFallingBlock;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 
-                                                                             
+
 public final class LegacyPhysicsBridge {
     private LegacyPhysicsBridge(){}
     public static boolean inWeb(Entity entity){return entity.stuckInCobweb;}
@@ -21,9 +21,9 @@ public final class LegacyPhysicsBridge {
         Block<?> at=w.getBlockType(pos(x,y,z));
         return at!=null&&(LegacyVanillaVariants.family(at)==id||LegacyIdMap.legacyBlockId(at)==id||at.id()==id)?at:null;
     }
-                                                                           
-                                                                          
-                                                                        
+
+
+
     public static int fallingNativeId(World w,double x,double y,double z,int id){
         if(id<=0)return 0;
         var at=source(w,x,y,z,id);if(at!=null)return at.id();
@@ -36,12 +36,12 @@ public final class LegacyPhysicsBridge {
     public static int fallingMeta(World w,double x,double y,double z,int id){
         return source(w,x,y,z,id)==null?0:w.getBlockData(pos(x,y,z));
     }
-       
-                                                                            
-                                                                          
-                                                                             
-                                                                            
-       
+
+
+
+
+
+
     public static void initializeFalling(EntityFallingBlock entity,World w,double x,double y,double z,int id){
         if(entity.carriedBlock.blockId>0&&source(w,x,y,z,id)==null)entity.hasRemovedBlock=true;
     }

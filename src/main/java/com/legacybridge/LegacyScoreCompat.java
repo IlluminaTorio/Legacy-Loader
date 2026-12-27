@@ -5,8 +5,8 @@ import net.minecraft.core.entity.Mob;
 import net.minecraft.core.entity.player.Player;
 import java.lang.reflect.Method;
 
-                                                                      
-                                                                      
+
+
 public final class LegacyScoreCompat {
  private static Object mod;
  private static Method scoreFor;

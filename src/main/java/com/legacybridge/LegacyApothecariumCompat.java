@@ -5,16 +5,16 @@ import org.objectweb.asm.tree.*;
 import java.util.HexFormat;
 import java.security.MessageDigest;
 
-                                                                              
-                                                                           
-                                                                             
-                                                               
+
+
+
+
 public final class LegacyApothecariumCompat implements Opcodes {
  private LegacyApothecariumCompat(){}
  private static long serverTime;
  public static boolean dedicated(){return net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()==net.fabricmc.api.EnvType.SERVER;}
  public static double dedicatedElapsed(){if(serverTime==0)serverTime=System.currentTimeMillis();double elapsed=System.currentTimeMillis()-serverTime;serverTime=System.currentTimeMillis();return Math.min(elapsed,1000.0);}
-                                                                                                                                                                                                                                                                                           
+
  private static void addDedicatedTick(ClassNode c){
   for(MethodNode old:c.methods)if(old.name.equals("tickServer"))throw new IllegalStateException("unexpected preexisting tickServer");
   MethodNode m=new MethodNode(ACC_PUBLIC|ACC_STATIC,"tickServer","()V",null,null);InsnList a=m.instructions;String compat="com/legacybridge/LegacyApothecariumCompat", effects="java/util/ArrayList";
@@ -27,8 +27,8 @@ public final class LegacyApothecariumCompat implements Opcodes {
   a.add(next);a.add(new FrameNode(F_SAME,0,null,0,null));a.add(new IincInsnNode(2,1));a.add(new JumpInsnNode(GOTO,loop));
   a.add(done);a.add(new FrameNode(F_SAME,0,null,0,null));a.add(new InsnNode(RETURN));c.methods.add(m);
  }
-                                                                                
-                                                                              
+
+
  public static boolean dispenserProvider(net.minecraft.core.world.World world,int x,int y,int z,int id){
   if(id<=0||world==null)return false;
   for(int[] d:new int[][]{{0,-1,0},{0,1,0},{-1,0,0},{1,0,0},{0,0,-1},{0,0,1}}){

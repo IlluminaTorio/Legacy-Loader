@@ -2,7 +2,7 @@ package net.minecraft.src;
 
 import net.minecraft.client.model.ModelPart;
 
-                                                                               
+
 public class ModelSheep1 extends ModelBase {
         public ModelPart head;
         public ModelPart body;

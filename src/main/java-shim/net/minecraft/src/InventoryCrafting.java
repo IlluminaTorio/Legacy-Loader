@@ -1,5 +1,5 @@
 package net.minecraft.src;
-                                                                                   
+
 public class InventoryCrafting extends Container implements IInventory {
     private final Container eventHandler;
     private final int width,height;

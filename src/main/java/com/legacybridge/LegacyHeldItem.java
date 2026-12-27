@@ -5,20 +5,23 @@ import java.util.*;
 import net.minecraft.core.entity.Mob;
 import net.minecraft.core.entity.player.Player;
 
-                                                                            
-                                                                           
-                                                                             
+
+
+
 public final class LegacyHeldItem {
     private static final Map<Class<?>,Optional<Method>> GETTERS=new java.util.concurrent.ConcurrentHashMap<>();
     private static final ThreadLocal<Set<Mob>> ACTIVE=ThreadLocal.withInitial(()->Collections.newSetFromMap(new IdentityHashMap<>()));
     private LegacyHeldItem(){}
+    public static net.minecraft.core.item.ItemStack nativeStack(net.minecraft.src.ItemStack stack){return stack==null?null:stack.toCore();}
     private static Optional<Method> find(Class<?> type){
         for(Class<?> c=type;c!=null&&c.getClassLoader() instanceof LegacyClassLoader;c=c.getSuperclass()){
+            Method nativeFallback=null;
             for(Method m:c.getDeclaredMethods())if((m.getName().equals("getHeldItem")||m.getName().equals("r_"))&&
                     m.getParameterCount()==0&&!java.lang.reflect.Modifier.isStatic(m.getModifiers())&&
                     (m.getReturnType()==net.minecraft.src.ItemStack.class||m.getReturnType()==net.minecraft.core.item.ItemStack.class)){
-                try{m.setAccessible(true);return Optional.of(m);}catch(RuntimeException denied){}
+                try{m.setAccessible(true);if(m.getReturnType()==net.minecraft.src.ItemStack.class)return Optional.of(m);nativeFallback=m;}catch(RuntimeException denied){}
             }
+            if(nativeFallback!=null)return Optional.of(nativeFallback);
         }
         return Optional.empty();
     }

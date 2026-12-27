@@ -5,9 +5,9 @@ import java.util.*;
 import java.util.zip.ZipFile;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                       
-                                                                           
-                                                                  
+
+
+
 public final class LegacyLettersCompat {
  private static final String MOD_HASH="f7783f113d4b179840bd45d96e57dd525503cf5a66994ca1bcca46f58e805545";
  private static final Map<String,String> BLOCK_HASHES=Map.ofEntries(
@@ -62,8 +62,8 @@ public final class LegacyLettersCompat {
   }
   return false;
  }
-                                                                      
-                                                                              
+
+
  public static net.minecraft.src.Block setResistanceExact(net.minecraft.src.Block shim,float value){
   shim.setResistance(value);
   if(shim==null||value!=10f)return shim;
@@ -82,8 +82,8 @@ public final class LegacyLettersCompat {
  public static boolean recipeWildcard(String id,Object input,net.minecraft.core.item.ItemStack stack){
   if(!"letters".equals(id)||!(input instanceof net.minecraft.src.Block b)||stack==null)return false;
   var exact=false;for(var c:LegacyModManager.loaded())if(c.active()&&c.entryClasses.contains("mod_Letters")&&original(c)){exact=true;break;}if(!exact)return false;
-                                                                         
-                                                        
+
+
   return b==net.minecraft.src.Block.stone||b==net.minecraft.src.Block.cobblestone||b==net.minecraft.src.Block.planks
       ||b==net.minecraft.src.Block.stairSingle||b==net.minecraft.src.Block.sand||b==net.minecraft.src.Block.gravel
       ||b==net.minecraft.src.Block.wood||b==net.minecraft.src.Block.netherrack||b==net.minecraft.src.Block.sponge

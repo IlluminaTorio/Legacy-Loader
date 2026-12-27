@@ -1,6 +1,6 @@
-  
-                             
-   
+
+
+
 package com.legacybridge;
 
 import java.lang.reflect.InvocationTargetException;
@@ -85,11 +85,22 @@ public final class LegacyFossilCompat {
         ClassReader classReader = new ClassReader(byArray);
         String string = classReader.getClassName();
         String string2 = LegacyFossilCompat.expectedDigest(string);
-        if (string2 == null) {
-            return null;
-        }
+
         try {
-            return string2.equals(LegacyFossilCompat.hex(MessageDigest.getInstance("SHA-256").digest(byArray))) ? string : null;
+            String actual=LegacyFossilCompat.hex(MessageDigest.getInstance("SHA-256").digest(byArray));
+            if(actual.equals(string2))return string;
+
+
+            String mango=switch(string){
+                case "EntityRaptor" -> "371fdc824fec2c37371d3085fb980f59c9932ae29fbc1e3d247b2eb9d8a47b96";
+                case "EntityTRex" -> "9d31941fd09e9ec6b9cbf400a1e5e8e9a0d99cd7141e68a74fcd437251491ca6";
+                case "EntityTriceratops" -> "50aedf827339d0bbcb9f1e449c3849d1fa9120a57022114bb99c8396f1caf800";
+                case "EntityPterosaur" -> "2dc65e5ba909bba2444e5d558bda96a0926da796c9c1a109eff24cbd2d522666";
+                case "EntityMosasaurus" -> "ad304a63881c9c98164d77f517d997ab37a37ad549b0d07a949f8bc3826b98c0";
+                case "EntityPlesiosaur" -> "3da94ceeee89176175152103466e849954b02630eee4db8724dd50c27bb6ef7b";
+                default -> null;
+            };
+            return actual.equals(mango)?string:null;
         }
         catch (NoSuchAlgorithmException noSuchAlgorithmException) {
             return null;
@@ -100,8 +111,12 @@ public final class LegacyFossilCompat {
         return "EntityRaptor".equals(string) || "EntityTriceratops".equals(string) || "EntityTRex".equals(string);
     }
 
+    private static boolean watcherDinosaur(String string){
+        return dinosaur(string)||"EntityPterosaur".equals(string)||"EntityMosasaurus".equals(string)||"EntityPlesiosaur".equals(string);
+    }
     static byte[] remapOriginal(byte[] byArray, final String string) {
-        if (!LegacyFossilCompat.dinosaur(string)) {
+        boolean scaleOnly = "EntityPterosaur".equals(string) || "EntityMosasaurus".equals(string) || "EntityPlesiosaur".equals(string);
+        if (!scaleOnly && !LegacyFossilCompat.dinosaur(string)) {
             return byArray;
         }
         ClassReader classReader = new ClassReader(byArray);
@@ -112,7 +127,7 @@ public final class LegacyFossilCompat {
             public MethodVisitor visitMethod(int n, String string5, String string2, String string3, String[] stringArray) {
                 String string4 = "b".equals(string5) && "(FF)V".equals(string2) ? LegacyFossilCompat.SCALER : string5;
                 MethodVisitor methodVisitor = super.visitMethod(n, string4, string2, string3, stringArray);
-                if ("q_".equals(string5) && "()Ljava/lang/String;".equals(string2)) {
+                if (!scaleOnly && "q_".equals(string5) && "()Ljava/lang/String;".equals(string2)) {
                     methodVisitor.visitCode();
                     methodVisitor.visitVarInsn(25, 0);
                     methodVisitor.visitMethodInsn(184, "com/legacybridge/LegacyFossilCompat", "getTexture", "(Lnet/minecraft/core/entity/Entity;)Ljava/lang/String;", false);
@@ -125,11 +140,11 @@ public final class LegacyFossilCompat {
 
                     @Override
                     public void visitFieldInsn(int n, String string4, String string2, String string3) {
-                        if (n == 181 && string.equals(string4) && "Y".equals(string2) && "I".equals(string3)) {
+                        if (!scaleOnly && n == 181 && string.equals(string4) && "Y".equals(string2) && "I".equals(string3)) {
                             super.visitMethodInsn(184, "com/legacybridge/LegacyFossilCompat", "updateHealth", "(Lnet/minecraft/core/entity/Mob;I)V", false);
                             return;
                         }
-                        if (string.equals(string4) && "O".equals(string2) && "Ljava/lang/String;".equals(string3)) {
+                        if (!scaleOnly && string.equals(string4) && "O".equals(string2) && "Ljava/lang/String;".equals(string3)) {
                             if (n == 181) {
                                 super.visitMethodInsn(184, "com/legacybridge/LegacyFossilCompat", "setTexture", "(Lnet/minecraft/core/entity/Entity;Ljava/lang/String;)V", false);
                                 return;
@@ -351,19 +366,19 @@ public final class LegacyFossilCompat {
 
                     @Override
                     public void visitMethodInsn(int n, String string5, String string2, String string3, boolean bl2) {
-                                                                                              
-                                                                                                    
-                                                                                                    
-                        if (LegacyFossilCompat.dinosaur(string) && n == 184 &&
+
+
+
+                        if (LegacyFossilCompat.watcherDinosaur(string) && n == 184 &&
                             "com/legacybridge/bridge/LegacyEntityBridge".equals(string5) && "legacyDataWatcher".equals(string2) &&
                             "(Lnet/minecraft/core/entity/Entity;)Lnet/minecraft/src/DataWatcher;".equals(string3)) {
                             super.visitMethodInsn(182, LegacyFossilCompat.ENGINE_ENTITY, "getEntityData", "()Lnet/minecraft/core/world/data/SynchedEntityData;", false);
                             return;
                         }
-                                                                                                   
-                                                                                               
-                                                                         
-                        if (LegacyFossilCompat.dinosaur(string) && "defineSynchedData".equals(string4) && n == 184 &&
+
+
+
+                        if (LegacyFossilCompat.watcherDinosaur(string) && "defineSynchedData".equals(string4) && n == 184 &&
                             "com/legacybridge/bridge/LegacyEntityBridge".equals(string5) && "legacyMobHealth".equals(string2) &&
                             "(Lnet/minecraft/core/entity/Mob;)I".equals(string3)) {
                             super.visitMethodInsn(182, "net/minecraft/core/entity/Mob", "getMaxHealth", "()I", false);
@@ -392,7 +407,7 @@ public final class LegacyFossilCompat {
                                 if ("defineSynchedData".equals(string4) && string.equals(string5) && "getHealth".equals(string2) && "()I".equals(string3)) {
                                     string2 = "getMaxHealth";
                                 }
-                                if ("EntityRaptor".equals(string) && LegacyFossilCompat.ENGINE_ENTITY.equals(string5) && "causeFallDamage".equals(string2) && "(F)V".equals(string3) && n == 182) {
+                                if (LegacyFossilCompat.watcherDinosaur(string) && LegacyFossilCompat.ENGINE_ENTITY.equals(string5) && "causeFallDamage".equals(string2) && "(F)V".equals(string3) && n == 182) {
                                     super.visitMethodInsn(184, "com/legacybridge/LegacyFossilCompat", "passengerFall", "(Lnet/minecraft/core/entity/Entity;F)V", false);
                                     return;
                                 }

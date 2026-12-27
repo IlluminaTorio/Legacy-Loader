@@ -3,8 +3,8 @@ package com.legacybridge.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.item.ItemStack;
 
-                                                                               
-                                                                                  
+
+
 public final class LegacyQuickHeal {
     public static boolean healLocal(){
         Minecraft m=Minecraft.getMinecraft();
@@ -12,10 +12,10 @@ public final class LegacyQuickHeal {
         var player=m.thePlayer;
         if(!player.isAlive())return true;
         boolean[] refused=new boolean[36];
-                                                                        
-                                                                       
-                                                                          
-                                                                        
+
+
+
+
         for(int iterations=0;iterations<36*65;iterations++){
             int missing=player.getMaxHealth()-player.getHealth()-player.getTotalHealingRemaining();
             if(missing<=0)return true;

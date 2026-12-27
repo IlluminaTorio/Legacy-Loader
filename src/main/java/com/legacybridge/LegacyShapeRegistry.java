@@ -3,35 +3,35 @@ package com.legacybridge;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-   
-                                                                             
-                                                                          
-                                                                         
-                                                                            
-                                                                       
-                                                                           
-                                                                           
-                                                                             
-                                                                        
-                                                        
-  
-                                                                            
-                                                                          
-                                                                         
-                                                                            
-                                                         
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyShapeRegistry {
 
     private LegacyShapeRegistry() {
     }
 
-                                                                               
+
     private static final Map<String, String> SUPER_BY_CLASS = new ConcurrentHashMap<String, String>();
 
-                                                                                 
+
     private static final Map<String, String> OBF_PARENT;
-                                          
+
     private static final Map<String, String> OBF_SHAPE;
 
     public static final String CROSS = "cross";
@@ -40,150 +40,150 @@ public final class LegacyShapeRegistry {
     public static final String PORTAL = "portal";
     public static final String LEAVES = "leaves";
     public static final String CROPS = "crops";
-                                                                            
-                                                                         
-                                                                             
-                                                                          
-                                                                       
-                                                                           
-                                        
+    public static final String FLUID = "fluid";
+    public static final String SIGN = "sign";
+
+
+
+
+
+
+
     public static final String NON_OPAQUE = "non_opaque";
 
     static {
         OBF_PARENT = new ConcurrentHashMap<String, String>();
-                                                                             
-                                                                           
+
+
         OBF_PARENT.put("he", "wb");
-        OBF_PARENT.put("bk", "nr");                             
+        OBF_PARENT.put("bk", "nr");
         OBF_PARENT.put("wb", "uu");
-        OBF_PARENT.put("pc", "uu");                                
-        OBF_PARENT.put("ni", "wb");                                      
-        OBF_PARENT.put("jb", "wb");                                        
-        OBF_PARENT.put("ru", "wb");                                                 
-        OBF_PARENT.put("tl", "wb");                      
+        OBF_PARENT.put("pc", "uu");
+        OBF_PARENT.put("ni", "wb");
+        OBF_PARENT.put("jb", "wb");
+        OBF_PARENT.put("ru", "wb");
+        OBF_PARENT.put("tl", "wb");
 
         OBF_SHAPE = new ConcurrentHashMap<String, String>();
-        OBF_SHAPE.put("wb", CROSS);                                                    
-        OBF_SHAPE.put("he", CROSS);                 
-        OBF_SHAPE.put("pc", RAIL);                                                                    
-        OBF_SHAPE.put("ak", PORTAL);                                                                              
-        OBF_SHAPE.put("vm", TORCH);                
-        OBF_SHAPE.put("db", TORCH);                        
-        OBF_SHAPE.put("nr", LEAVES);                                             
-        OBF_SHAPE.put("ni", CROPS);                                         
-        OBF_SHAPE.put("jb", CROSS);                  
+        OBF_SHAPE.put("wb", CROSS);
+        OBF_SHAPE.put("he", CROSS);
+        OBF_SHAPE.put("pc", RAIL);
+        OBF_SHAPE.put("ak", PORTAL);
+        OBF_SHAPE.put("vm", TORCH);
+        OBF_SHAPE.put("db", TORCH);
+        OBF_SHAPE.put("nr", LEAVES);
+        OBF_SHAPE.put("ni", CROPS);
+        OBF_SHAPE.put("jb", CROSS);
         OBF_SHAPE.put("ru", CROSS);
         OBF_SHAPE.put("tl", CROSS);
 
-                                                                           
-                                
-        OBF_PARENT.put("fk", "jp");                                  
-        OBF_PARENT.put("bk", "nr");                                     
-        OBF_PARENT.put("ph", "pc");                           
 
-                                                                     
-                                                                       
-                                                                           
-                                                                      
-                                                                        
-                                                                        
-                                                                         
-                                                                           
-                                                                         
-                                
-                                                                        
-                                                                                      
-                                                                            
-                                                                               
-                                                                                
-                                                                                 
-                      
-                                                                     
-                                                         
-                                                                       
-                                                                     
+
+        OBF_PARENT.put("fk", "jp");
+        OBF_PARENT.put("bk", "nr");
+        OBF_PARENT.put("ph", "pc");
+
+        OBF_PARENT.put("nx", "rp");
+        OBF_PARENT.put("om", "rp");
+        OBF_SHAPE.put("rp", FLUID);
+
+        OBF_SHAPE.put("uj", SIGN);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         NON_OPAQUE_OBF = new java.util.HashSet<String>(java.util.Arrays.asList(
                         "ak", "bv", "dp", "h", "jq", "jr", "jw", "le",
                         "oi", "oq", "or", "ri", "rn", "sm", "ss",
                         "um", "ve", "vl", "wo", "xr", "yq",
                         "fk", "jp", "nk", "nr", "bk",
-                                                                             
-                                                                              
+
+
                         "he", "jb", "ru", "tl", "wb", "ni", "pc", "ph",
-                        "db", "vm"));
-                                                                           
-                                                                          
-                                                               
-                                                           
+                        "db", "vm", "rp", "uj"));
+
+
+
+
         NON_CUBE_RENDER_OBF = new java.util.HashSet<String>(java.util.Arrays.asList(
                         "ak", "bv", "dp", "h", "jq", "jr", "jw", "le",
                         "oi", "oq", "or", "ri", "rn", "sm", "ss",
                         "um", "ve", "vl", "wo", "xr", "yq",
                         "he", "jb", "ru", "tl", "wb", "ni", "pc", "ph",
-                        "db", "vm"));
+                        "db", "vm", "rp", "uj"));
     }
 
-                                                                     
+
     private static final java.util.Set<String> NON_OPAQUE_OBF;
-                                                                            
+
     private static final java.util.Set<String> NON_CUBE_RENDER_OBF;
 
-                                                                         
-                                                    
+
+
     public static void noteSuper(String modClassInternal, String obfSuperInternal) {
         if (modClassInternal == null || obfSuperInternal == null) return;
-        SUPER_BY_CLASS.put(modClassInternal, obfSuperInternal);
+        String old=SUPER_BY_CLASS.put(modClassInternal, obfSuperInternal);
+        if (!obfSuperInternal.equals(old)) SHAPE_REVISION.incrementAndGet();
     }
 
-                                                                            
-                                                                               
-                                                                          
-    public static String shapeOf(Class<?> clazz) {
-        int depth = 0;
-        for (Class<?> c = clazz; c != null && c != Object.class && depth < 24; c = c.getSuperclass(), depth++) {
-            String obf = SUPER_BY_CLASS.get(c.getName().replace('.', '/'));
-            if (obf != null) {
-                String shape = resolveObf(obf);
-                if (shape != null) return shape;
-            }
-        }
-        return null;
-    }
 
-                                                                            
-                                                                           
-                                                                           
-                                                                            
-                                                               
-    public static boolean isNonOpaque(Class<?> clazz) {
-        int depth = 0;
-        for (Class<?> c = clazz; c != null && c != Object.class && depth < 24; c = c.getSuperclass(), depth++) {
-            String obf = SUPER_BY_CLASS.get(c.getName().replace('.', '/'));
-            if (obf != null && resolvesNonOpaque(obf)) return true;
-        }
-        return false;
-    }
 
-                                                                           
-                                                                         
-                                                                          
-                                               
-    public static boolean isNonCubeRender(Class<?> clazz) {
-        int depth = 0;
-        for (Class<?> c = clazz; c != null && c != Object.class && depth < 24; c = c.getSuperclass(), depth++) {
-            String obf = SUPER_BY_CLASS.get(c.getName().replace('.', '/'));
-            if (obf != null) {
-                int d2 = 0;
-                for (String cur = obf; cur != null && d2 < 10; cur = OBF_PARENT.get(cur), d2++) {
-                    if (NON_CUBE_RENDER_OBF.contains(cur)) return true;
+
+    private static final java.util.concurrent.atomic.AtomicLong SHAPE_REVISION =
+                    new java.util.concurrent.atomic.AtomicLong();
+    private record ShapeInfo(long revision,String tag,boolean nonOpaque,boolean nonCube){}
+    private static final ClassValue<ShapeInfo> SHAPE_INFO=new ClassValue<>(){
+        @Override protected ShapeInfo computeValue(Class<?> clazz) {
+            long revision=SHAPE_REVISION.get();
+            String tag=null;boolean nonOpaque=false,nonCube=false;
+            int depth=0;
+            for (Class<?> c=clazz;c!=null&&c!=Object.class&&depth<24;c=c.getSuperclass(),depth++){
+                String obf=SUPER_BY_CLASS.get(c.getName().replace('.', '/'));
+                if(obf==null)continue;
+                if(tag==null)tag=resolveObf(obf);
+                if(!nonOpaque)nonOpaque=resolvesNonOpaque(obf);
+                if(!nonCube){
+                    int d2=0;
+                    for(String cur=obf;cur!=null&&d2<10;cur=OBF_PARENT.get(cur),d2++){
+                        if(NON_CUBE_RENDER_OBF.contains(cur)){nonCube=true;break;}
+                    }
                 }
             }
+            return new ShapeInfo(revision,tag,nonOpaque,nonCube);
         }
-        return false;
+    };
+    private static ShapeInfo shapeInfo(Class<?> clazz){
+        if(clazz==null)return new ShapeInfo(SHAPE_REVISION.get(),null,false,false);
+        for(;;){
+            ShapeInfo value=SHAPE_INFO.get(clazz);
+            if(value.revision==SHAPE_REVISION.get())return value;
+            SHAPE_INFO.remove(clazz);
+        }
     }
+    public static String shapeOf(Class<?> clazz){return shapeInfo(clazz).tag;}
+    public static boolean isNonOpaque(Class<?> clazz){return shapeInfo(clazz).nonOpaque;}
+    public static boolean isNonCubeRender(Class<?> clazz){return shapeInfo(clazz).nonCube;}
 
-                                                                        
-                                
+
+
     private static boolean resolvesNonOpaque(String obf) {
         int depth = 0;
         for (String cur = obf; cur != null && depth < 10; cur = OBF_PARENT.get(cur), depth++) {
@@ -195,7 +195,7 @@ public final class LegacyShapeRegistry {
         return false;
     }
 
-                                                                          
+
     private static String resolveObf(String obf) {
         int depth = 0;
         for (String cur = obf; cur != null && depth < 8; cur = OBF_PARENT.get(cur), depth++) {
@@ -205,24 +205,38 @@ public final class LegacyShapeRegistry {
         return null;
     }
 
-                                                   
+
     public static int recorded() {
         return SUPER_BY_CLASS.size();
     }
 
-                                                                                 
-                                                                          
-                                                                             
-                                                                        
-                                                                           
-                                                                             
-                                                                      
+
+
+
+
+
+
+
 
     private static final java.util.Map<Integer, Object> CUSTOM_MODELS =
                     new java.util.HashMap<Integer, Object>();
 
+    private static final java.util.Map<Integer, Boolean> CUSTOM_MODEL_ITEM_3D =
+                    new java.util.HashMap<Integer, Boolean>();
+
     public static void noteCustomModel(int id, Object mod) {
-        if (id > 0 && mod != null) CUSTOM_MODELS.put(Integer.valueOf(id), mod);
+        noteCustomModel(id,mod,true);
+    }
+    public static void noteCustomModel(int id, Object mod, boolean full3D) {
+        if (id > 0 && mod != null) {
+            CUSTOM_MODELS.put(Integer.valueOf(id), mod);
+            CUSTOM_MODEL_ITEM_3D.put(Integer.valueOf(id),full3D);
+        }
+    }
+
+
+    public static boolean customModelItem3D(int id) {
+        return CUSTOM_MODEL_ITEM_3D.getOrDefault(Integer.valueOf(id),Boolean.TRUE);
     }
 
     public static Object customModelMod(int id) {

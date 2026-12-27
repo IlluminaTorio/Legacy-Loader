@@ -8,9 +8,9 @@ import java.security.MessageDigest;
 import com.mojang.nbt.tags.*;
 import net.minecraft.src.ItemStack;
 
-                                                                         
-                                                                         
-                                                               
+
+
+
 public final class LegacyWashingCompat {
  private static final String SELF="com/legacybridge/LegacyWashingCompat",STACK="Lnet/minecraft/src/ItemStack;",TAG="Lcom/mojang/nbt/tags/CompoundTag;";
  private static final String NATIVE="llNativeStack",POWER="LLWashingPower",RECIPE="LLWashingRecipe";
@@ -99,7 +99,7 @@ public final class LegacyWashingCompat {
   if(recipe==null||stack==null||stack.stackSize!=1)return false;
   var nativeStack=nativeOf(stack);var a=nativeOf(from(recipe));var b=nativeOf(to(recipe));
   return nativeStack!=null&&a!=null&&b!=null&&nativeStack.getItem()==a.getItem()&&a.getItem()==b.getItem()
-      &&nativeStack.getItem() instanceof net.minecraft.core.item.ItemArmor;                                        
+      &&nativeStack.getItem() instanceof net.minecraft.core.item.ItemArmor;
  }
  private static void clear(Object tile,Layout l)throws ReflectiveOperationException{l.current.set(tile,null);l.progress.setInt(tile,0);l.time.setInt(tile,0);}
  private static net.minecraft.src.IInventory inventory(Object tile){return (net.minecraft.src.IInventory)tile;}
@@ -144,9 +144,9 @@ public final class LegacyWashingCompat {
    }
   }catch(ReflectiveOperationException e){Logger.warn("[Washing] menu click rejected "+e);return null;}
  }
-                                                                          
-                                                                                
-                                                                                    
+
+
+
  public static void closeGui(Object gui){
   try{
    var container=(net.minecraft.src.Container)gui.getClass().getField("inventorySlots").get(gui);
@@ -159,7 +159,7 @@ public final class LegacyWashingCompat {
   var held=view.getCarried();var core=nativeOf(held);if(core==null)return;
   var inventory=view.core();
   try{inventory.insertItem(core,false);}finally{
-                                                                             
+
    view.setCarried(core.stackSize>0?ItemStack.of(core):null);
   }
   if(core.stackSize<=0)return;
@@ -183,7 +183,7 @@ public final class LegacyWashingCompat {
   synchronized(obj){try{
     var l=LAYOUT.get(obj.getClass());var inv=inventory(obj);Object recipe=l.current.get(obj);
     if(recipe!=null&&!valid(recipe,inv.getStackInSlot(0))){clear(obj,l);tile.setChanged();}
-    else if(recipe!=null&&inv.getStackInSlot(2)!=null)return;                                                           
+    else if(recipe!=null&&inv.getStackInSlot(2)!=null)return;
     int oldP=l.power.getInt(obj),oldT=l.progress.getInt(obj);Object old=l.current.get(obj);
     l.tick.invoke(obj);
     recipe=l.current.get(obj);if(recipe!=null&&!valid(recipe,inv.getStackInSlot(0)))clear(obj,l);
@@ -200,7 +200,7 @@ public final class LegacyWashingCompat {
      if(core!=null&&core.getItem()!=null&&core.stackSize>0){
       if(core.stackSize<=127)row.putByte("Count",(byte)core.stackSize);
       if(ownItem(core.getItem()))row.putShort("id",(short)originalRawId(stack.itemID));
-                                                                                             
+
       row.putCompound(NATIVE,core.writeToNBT(new CompoundTag()));
      }
     }
@@ -211,8 +211,8 @@ public final class LegacyWashingCompat {
     var l=LAYOUT.get(obj.getClass());var copy=tag.clone();var items=copy.getList("Items");
     for(int i=0;i<items.tagCount();i++)if(items.tagAt(i) instanceof CompoundTag row&&row.getTagOrDefault("Count",null) instanceof ByteTag){
       row.putShort("Count",(short)row.getByte("Count"));
-                                                                     
-                                                                   
+
+
       row.putShort("id",(short)llRawId(row.getShort("id")));
     }
     l.read.invoke(obj,copy);var inv=inventory(obj);

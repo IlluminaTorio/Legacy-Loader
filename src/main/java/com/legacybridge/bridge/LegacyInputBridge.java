@@ -12,37 +12,37 @@ import java.util.Set;
 import com.legacybridge.BridgeRuntime;
 import com.legacybridge.Logger;
 
-   
-                                                                            
-                                                    
-  
-                                                                
-                                                                            
-                                                                            
-                                                                         
-                                                                        
-                                                                          
-                                                                          
-                                           
-  
-                     
-                                                                     
-                                                                          
-                                                                           
-                                                                  
-                                                                           
-                                                                          
-                                                                           
-                                                                
-                                                                              
-                                                                 
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyInputBridge {
 
     private LegacyInputBridge() {
     }
 
-                                              
+
     public static final class KeyReg {
         public final Object mod;
         public final net.minecraft.src.KeyBinding binding;
@@ -60,7 +60,7 @@ public final class LegacyInputBridge {
     private static Method lwjglIsKeyDown;
     private static boolean lwjglBroken;
 
-                                                                            
+
     private static final String[][] KEY_MAP = {
                     {"keyBindForward", "KEY_FORWARD"},
                     {"keyBindLeft", "KEY_LEFT"},
@@ -74,7 +74,7 @@ public final class LegacyInputBridge {
                     {"keyBindSneak", "KEY_SNEAK"},
     };
 
-                                                                           
+
     private static Field[] shimFields;
     private static Object[] realKeys;
     private static Method realIsPressed;
@@ -82,13 +82,14 @@ public final class LegacyInputBridge {
     private static boolean broken;
     private static boolean jumpSeenLogged;
 
-                                             
+
     private static final Map<String, Boolean> logged = new HashMap<String, Boolean>();
 
-                                                                     
+
     public static void tick() {
         if(net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()!=net.fabricmc.api.EnvType.CLIENT)return;
         pollCustomKeys();
+        com.legacybridge.client.LegacyStationKeys.tick();
         try {
             net.minecraft.src.GameSettings gs = MinecraftFieldBridge.gameSettings(null);
             if (gs == null) return;
@@ -104,7 +105,7 @@ public final class LegacyInputBridge {
                 } catch (Throwable t) {
                     once("ispressed-fail", "[input] KeyBinding.isPressed failed: " + t);
                 }
-                                                                             
+
                 if (realKb instanceof net.minecraft.client.option.KeyBinding nativeKey) {
                     var device=nativeKey.getInputDevice();
                     if (device==net.minecraft.client.input.InputDevice.keyboard) kbCode(shimKb,nativeKey.getKeyCode());
@@ -121,8 +122,8 @@ public final class LegacyInputBridge {
                 net.minecraft.src.KeyBinding kb = (net.minecraft.src.KeyBinding) shimKb;
                 if ((held && !kb.pressed) || (pressEvent && !held)) kb.pressEvents++;
                 kb.pressed = held;
-                                                                               
-                                                                           
+
+
                 if (held && KEY_MAP[i][0].equals("keyBindJump") && !jumpSeenLogged) {
                         jumpSeenLogged = true;
                         Logger.info("[input] jump key seen by bridge (live sync active)");
@@ -135,7 +136,7 @@ public final class LegacyInputBridge {
 
     private static void kbCode(Object shim,int code) { ((net.minecraft.src.KeyBinding)shim).keyCode=code; }
 
-                                                                              
+
     private static boolean resolve() {
         try {
             Class<?> kbClass = Class.forName("net.minecraft.client.option.KeyBinding");
@@ -178,10 +179,10 @@ public final class LegacyInputBridge {
         }
     }
 
-                                                                                
 
-                                                                          
-                                                                          
+
+
+
     public static void unregister(ClassLoader loader, String name) {
         synchronized (keyRegs) {
             keyRegs.removeIf(k -> k.mod.getClass().getClassLoader() == loader && name.equals(k.mod.getClass().getName()));
@@ -201,7 +202,7 @@ public final class LegacyInputBridge {
                         + ", repeat=" + allowRepeat + ")");
     }
 
-                                                                              
+
     private static void pollCustomKeys() {
         if (keyRegs.isEmpty()) return;
         Object[] regs;
@@ -235,11 +236,11 @@ public final class LegacyInputBridge {
         }
     }
 
-                                                                         
+
     private static final Set<String> keyEventAbsent = new HashSet<String>();
     private static final Map<String, Method> keyEventCache = new HashMap<String, Method>();
 
-                                                                               
+
     private static void dispatchKeyEvent(KeyReg r) {
         Class<?> c = r.mod.getClass();
         Method m = keyEventCache.get(c.getName());
@@ -284,7 +285,7 @@ public final class LegacyInputBridge {
                     args[i] = currentPlayer();
                 }
             }
-            if (bi < 0) return;                                            
+            if (bi < 0) return;
             m.invoke(r.mod, args);
         } catch (Throwable t) {
             once("keyevent-" + c.getName(), "[input] key event dispatch failed on " + c.getName() + ": " + t);
@@ -301,9 +302,9 @@ public final class LegacyInputBridge {
         }
     }
 
-                                                                             
 
-                                                                             
+
+
     private static final ClassValue<List<Method>> armorTickCache=new ClassValue<>() {
         @Override protected List<Method> computeValue(Class<?> type){
             List<Method> found=new ArrayList<>();
@@ -323,8 +324,8 @@ public final class LegacyInputBridge {
     };
     private static int armorTickCalls;
 
-                                                                          
-                                                                               
+
+
     public static void armorTick(net.minecraft.core.entity.player.Player player) {
         if(player==null||player.world==null||!player.isAlive()||BridgeRuntime.REGISTERED_MODS.isEmpty())return;
         if(player.world.isClientSide){
@@ -359,14 +360,14 @@ public final class LegacyInputBridge {
                     }catch(ReflectiveOperationException|RuntimeException|LinkageError failure){
                         once("armortick-"+item.getClass().getName(),"[armor-tick] "+item.getClass().getName()+" threw: "+failure);
                     }finally{if(legacyView!=null)legacyView.syncToBacking();}
-                                                                                    
+
                     break;
                 }
             }
         } catch(Throwable failure){once("armortick-fail","[armor-tick] dispatch failed: "+failure);}
     }
 
-                                                                           
+
     public static void armorTick() {
         if(net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()!=net.fabricmc.api.EnvType.CLIENT)return;
         try{

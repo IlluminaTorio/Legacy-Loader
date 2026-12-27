@@ -1,6 +1,6 @@
 import de.matthiasmann.twl.Widget;
 
-                                                                          
+
 public class WidgetBoolean extends Widget {
 
     public WidgetBoolean(SettingBoolean setting, String label) { this(setting, label, "On", "Off"); }

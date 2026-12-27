@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-                                                                                                      
+
 @Mixin(ScreenOptions.class)
 public abstract class GuiApiOptionsMixin {
     @Inject(method = "init", at = @At("TAIL"), remap = false)

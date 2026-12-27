@@ -16,17 +16,17 @@ import net.minecraft.core.enums.MobCategory;
 import net.minecraft.core.world.World;
 import net.minecraft.src.BiomeGenBase;
 
-                                                                              
-                                                                       
-                                                                          
+
+
+
 public final class LegacyAetherSpawn {
     private static final String NOTIFY_CQ_SHA = "c869d76edfd11a404afe90c37f8e73865237b75100fd3ed3ab086ae5f50f213a";
     private static final String NO_NOTIFY_CQ_SHA = "b2557478fc6b1e518f41df8f75bb98d4f110265f1b9866b570a2090c9cdbefc1";
     private static final Map<Class<?>, Integer> patchKinds = new WeakHashMap<>();
     private static final Map<World,Integer> chunkCapDenials = new WeakHashMap<>();
     private static final Map<World,Map<String,Integer>> naturalCounts = new WeakHashMap<>();
-                                                                            
-                                                                              
+
+
     public static synchronized Map<String,Integer> snapshotNaturalCounts(World world) {
         return Map.copyOf(naturalCounts.getOrDefault(world,Map.of()));
     }
@@ -37,12 +37,12 @@ public final class LegacyAetherSpawn {
 
     private static BiomeGenBase biome(World world) {
         var manager = LegacyAetherDimension.originalBiomes(world);
-                                                                                           
-                                                                                      
+
+
         return manager == null ? null : manager.getBiomeGenAt(0, 0);
     }
 
-                                                                                       
+
     public static List<SpawnListEntry> spawnList(World world, MobCategory category) {
         if (!LegacyAetherDimension.isAether(world.getDimension())) return null;
         BiomeGenBase biome = biome(world);
@@ -53,14 +53,14 @@ public final class LegacyAetherSpawn {
             case WATER_CREATURE -> biome.spawnableWaterCreatureList;
             case AMBIENT -> List.of();
         };
-                                                                                        
-                                                                                
+
+
         List<SpawnListEntry> out = new ArrayList<>();
         if(source != null) for(Object raw : source) {
             if (!(raw instanceof SpawnListEntry entry) || entry.spawnFrequency <= 0 ||
                     entry.entityClass == null || !Mob.class.isAssignableFrom(entry.entityClass)) continue;
-                                                                                      
-                                                                                        
+
+
             if (EntityDispatcher.getInstance().entryForClass(entry.entityClass) != null) out.add(entry);
         }
         return out;
@@ -72,8 +72,8 @@ public final class LegacyAetherSpawn {
         if (cached != null) return cached;
         int kind = 0;
         try {
-                                                                                    
-                                                                                          
+
+
             var source = type.getProtectionDomain().getCodeSource();
             File loaded = source == null ? null : new File(source.getLocation().toURI()).getCanonicalFile();
             if (loaded != null) for (LegacyModContainer c : LegacyModManager.loaded()) {
@@ -106,9 +106,9 @@ public final class LegacyAetherSpawn {
         if(source!=null)for(var entry:source)if(entry.entityClass.isInstance(entity))return true;
         return false;
     }
-                                                                           
-                                                                               
-                                                                                 
+
+
+
     public static int categoryCount(World world,Class<?> nativeBase){
         if(!optionalSpawnPatch(world))return world.countEntities(nativeBase);
         for(MobCategory category:MobCategory.values())if(category.getBaseClass()==nativeBase){
@@ -118,10 +118,10 @@ public final class LegacyAetherSpawn {
         }
         return world.countEntities(nativeBase);
     }
-                                                                           
-                                                                           
-                                                                            
-                                                           
+
+
+
+
     public static int chunkBudget(Mob candidate,int originalMax){
         if(candidate==null||candidate.world==null||!optionalSpawnPatch(candidate.world))return originalMax;
         World world=candidate.world;
@@ -137,8 +137,8 @@ public final class LegacyAetherSpawn {
     }
     public static synchronized int snapshotChunkCapDenials(World world){return chunkCapDenials.getOrDefault(world,0);}
 
-                                                                                               
-                                                                                   
+
+
     public static void afterNativeNaturalSpawn(World world, Entity entity) {
         if (!LegacyAetherDimension.isAether(world.getDimension())) return;
         rememberNatural(world,entity);

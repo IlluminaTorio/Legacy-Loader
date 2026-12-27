@@ -7,9 +7,9 @@ import java.security.MessageDigest;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.item.ItemStack;
 
-                                                                            
-                                                                        
-                                                     
+
+
+
 public final class LegacyCeilingStairsCompat {
     private static final String MOD="kaevator_upstairs";
     private static final String LEGACY="BlockUpStairs_Kaevator";
@@ -63,8 +63,8 @@ public final class LegacyCeilingStairsCompat {
         }
         return false;
     }
-                                                                            
-                                                                         
+
+
     public static boolean unsupportedSawTarget(Object shim,net.minecraft.core.world.World world,net.minecraft.core.world.pos.TilePosc pos){
         if(!originalSaw(shim)||world==null||pos==null)return false;
         int id=com.legacybridge.bridge.LegacyEngineBridge.getBlockId(world,pos.x(),pos.y(),pos.z());

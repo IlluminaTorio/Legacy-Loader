@@ -39,4 +39,13 @@ public final class ForgeHooksClient {
 
     public static void onTextureLoad(String texture) {
     }
+
+    public static String getTexture(String fallback,Object object) {
+        if(object instanceof ITextureProvider provider && provider.getTextureFile()!=null) return provider.getTextureFile();
+        return fallback;
+    }
+    public static void overrideTexture(Object object) {
+        String path=getTexture(null,object);
+        if(path!=null)MinecraftForgeClient.bindTexture(path);
+    }
 }

@@ -1,15 +1,15 @@
 package net.minecraft.src;
 
-   
-                                                                     
-                               
-   
+
+
+
+
 public final class SAPI {
 
     private SAPI() {
     }
 
-                                                                                
+
     public static void drop(net.minecraft.core.world.World world, Loc loc, net.minecraft.src.ItemStack stack) {
         if (world == null || stack == null || loc == null) return;
         try {
@@ -22,13 +22,13 @@ public final class SAPI {
         }
     }
 
-                                                             
+
     public static void interceptAdd(Object interceptor) {
-                                                                             
+
     }
 
-                                             
+
     public static void reachAdd(Object reach) {
-                                                                
+
     }
 }

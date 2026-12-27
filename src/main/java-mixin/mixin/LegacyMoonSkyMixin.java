@@ -3,15 +3,16 @@ import com.legacybridge.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.RenderGlobal;
 import net.minecraft.client.render.TextureManager;
-import net.minecraft.client.render.renderer.GLRenderer;
 import net.minecraft.client.render.texture.Texture;
 import net.minecraft.client.render.texture.TextureBuffered;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
-                                                                          
-                                                                               
+import org.spongepowered.asm.mixin.injection.ModifyArgs;
+import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
+
+
 @Mixin(RenderGlobal.class)
 public abstract class LegacyMoonSkyMixin {
  @Unique private static TextureBuffered lb$moonEarth;
@@ -32,6 +33,6 @@ public abstract class LegacyMoonSkyMixin {
   }
   return manager.loadTexture(path);
  }
- @Redirect(method="renderSky",at=@At(value="INVOKE",target="Lnet/minecraft/client/render/renderer/GLRenderer;setColor3f(FFF)V",ordinal=0),require=1)
- private void lb$moonBlackSky(float r,float g,float b){if(lb$isMoon())GLRenderer.setColor3f(0,0,0);else GLRenderer.setColor3f(r,g,b);}
+ @ModifyArgs(method="renderSky",at=@At(value="INVOKE",target="Lnet/minecraft/client/render/renderer/GLRenderer;setColor3f(FFF)V",ordinal=0),require=1)
+ private void lb$moonBlackSky(Args args){if(lb$isMoon()){args.set(0,0f);args.set(1,0f);args.set(2,0f);}}
 }

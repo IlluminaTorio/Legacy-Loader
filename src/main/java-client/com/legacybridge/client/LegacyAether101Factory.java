@@ -7,8 +7,8 @@ import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.player.Session;
 import net.minecraft.core.world.World;
 
-                                                                             
-                                                                             
+
+
 public final class LegacyAether101Factory {
     private LegacyAether101Factory(){}
     public static Player create(Minecraft mc,World world){

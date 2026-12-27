@@ -20,8 +20,8 @@ import net.minecraft.src.BiomeGenBase;
 import net.minecraft.src.IChunkProvider;
 import net.minecraft.src.WorldChunkManager;
 
-                                                                                      
-                                                                                     
+
+
 public final class LegacyPagamosDimension {
     public static final int ID=106;
     private static volatile Dimension dimension;
@@ -63,8 +63,8 @@ public final class LegacyPagamosDimension {
             return (WorldChunkManager)original("WorldChunkManagerIce").getConstructor(BiomeGenBase.class,double.class,double.class).newInstance(b,1d,0d);
         }catch(ReflectiveOperationException e){throw new IllegalStateException("Pagamos source biome missing",e);}});
     }
-                                                                           
-                                                                                  
+
+
     public static java.util.List<net.minecraft.core.entity.SpawnListEntry> spawnList(World world,net.minecraft.core.enums.MobCategory category){
         WorldChunkManager manager=originalBiomes(world);if(manager==null)return null;
         BiomeGenBase biome=manager.getBiomeGenAt(0,0);if(biome==null)return java.util.List.of();
@@ -99,8 +99,8 @@ public final class LegacyPagamosDimension {
         Generator(World w,Provider source){super(w,source::decorate);this.source=source;}
         @Override protected ChunkGeneratorResult doBlockGeneration(Chunk c){return source.generate(c);}
     }
-                                                                           
-                                                                            
+
+
     private static TilePos nearest(World w,Entity e,int radius){
         int ox=(int)Math.floor(e.x),oz=(int)Math.floor(e.z);TilePos query=new TilePos(0,0,0);TilePos best=null;double distance=Double.MAX_VALUE;
         for(int x=ox-radius;x<=ox+radius;x++)for(int z=oz-radius;z<=oz+radius;z++){
@@ -114,7 +114,7 @@ public final class LegacyPagamosDimension {
     public static boolean teleport(World w,Entity e,Dimension old,Dimension target){
         if(!active()||(old!=dimension&&target!=dimension))return false;
         BridgeRuntime.pushOwner(owner);try{
-                                                                                        
+
             w.getChunkFromChunkCoords(Math.floorDiv((int)Math.floor(e.x),16),Math.floorDiv((int)Math.floor(e.z),16));
             TilePos p=nearest(w,e,128);
             if(p==null){Object t=original("TeleporterIce").getConstructor().newInstance();Method create=t.getClass().getMethod("func_4108_c",World.class,Entity.class);create.invoke(t,w,e);p=nearest(w,e,32);}

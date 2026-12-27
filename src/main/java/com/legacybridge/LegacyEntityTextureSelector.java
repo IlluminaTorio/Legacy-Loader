@@ -4,13 +4,13 @@ import java.lang.reflect.Method;
 import java.util.*;
 import net.minecraft.core.entity.Mob;
 
-   
-                                                                          
-                                                                           
-                                                                          
-                                                                      
-                                                                        
-   
+
+
+
+
+
+
+
 public final class LegacyEntityTextureSelector {
     private record Callback(Method method,boolean verifyOwned){}
     private static final Map<Class<?>,List<Callback>> CALLBACKS=new java.util.concurrent.ConcurrentHashMap<>();

@@ -8,8 +8,8 @@ import net.minecraft.core.block.BlockLogic;
 import net.minecraft.core.util.helper.Side;
 import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
-                                                                            
-                                                                          
+
+
 public class LegacyBlockModelWallPlane<T extends BlockLogic> extends BlockModelStandard<T> {
  private final String sprite;
  public LegacyBlockModelWallPlane(Block<T> b,String sprite){super(b);this.sprite=sprite;}

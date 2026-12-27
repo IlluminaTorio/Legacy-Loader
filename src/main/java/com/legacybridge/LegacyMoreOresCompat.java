@@ -1,9 +1,9 @@
 package com.legacybridge;
 import org.objectweb.asm.*;import org.objectweb.asm.tree.*;import java.util.*;import java.security.MessageDigest;
-                                                                        
-                                                                  
+
+
 public final class LegacyMoreOresCompat{
-                                                                  
+
  public interface BankOne {}
  private static final String[] BANK1_ITEMS={"nang","urag","ameg","tinn","copn","rubg","emeg","citg","semg","nemg","aqug","onyg","jadg","grad","sapg","cing"};
  public static net.minecraft.core.item.ItemStack[] bankOneDrops(Object block,int meta){
@@ -19,10 +19,10 @@ public final class LegacyMoreOresCompat{
   }catch(ReflectiveOperationException|LinkageError ignored){}
   return null;
  }
-                                                                  
-                                                                            
-                                                                          
-                                                                             
+
+
+
+
  static void restoreStockArt(java.util.Map<String,java.awt.image.BufferedImage> items,
                              java.util.Map<String,java.awt.image.BufferedImage> blocks){
   for(var container:LegacyModManager.loaded()){
@@ -88,9 +88,9 @@ public final class LegacyMoreOresCompat{
    Logger.info("[MoreOres] scoped original volatile terminal action to authoritative world "+name);
    return w.toByteArray();
   }
-                                                                         
-                                                                          
-                                                                            
+
+
+
   if(name.equals("mod_MoreOres")&&hash.equals("5509c958072ca54fcac839ef29fef2f5131c4652736f234fb7abbc1e1afdef2b")){
    var c=new ClassNode();r.accept(c,0);int n=0,scarlet=0,onyx=0,lava=0;
    for(var m:c.methods)if(m.name.equals("OnTickInGame")&&m.desc.equals("(Lnet/minecraft/client/Minecraft;)Z"))
@@ -109,10 +109,10 @@ public final class LegacyMoreOresCompat{
    Logger.info("[MoreOres] moved 11 original crown and silver/titanium client operations to per-player native hooks");
    return w.toByteArray();
   }
-                                                                        
-                                                                            
-                                                                            
-                                                          
+
+
+
+
   if(name.equals("BlockNewOres")&&hash.equals("38ebbdb63ce63609444c6de2bd645eab6eb3830dacf0ba5ee05139888d91169e")){
    var c=new ClassNode();r.accept(c,0);
    c.interfaces.add("com/legacybridge/LegacyMoreOresCompat$BankOne");

@@ -5,9 +5,9 @@ import net.minecraft.core.world.World;import net.minecraft.core.world.pos.TilePo
 import net.minecraft.src.ItemStack;import net.minecraft.src.TileEntity;import net.minecraft.src.Container;
 import org.objectweb.asm.*;import org.objectweb.asm.tree.*;
 
-                                                                                 
-                                                                               
-                                                                                 
+
+
+
 public final class LegacyChestWebCompat {
  private static final String SELF="com/legacybridge/LegacyChestWebCompat",W="Lnet/minecraft/core/world/World;",P="Lnet/minecraft/core/entity/player/Player;",S="Lnet/minecraft/src/ItemStack;",T="Lnet/minecraft/src/TileEntity;";
  private static final String EXT="llNativeStack",FILE="ChestWeb.dat";
@@ -39,9 +39,9 @@ public final class LegacyChestWebCompat {
     }else if(n.equals("mod_ChestWeb")){
      if(Set.of("saveNBT","loadNBT").contains(m.name)&&m.desc.equals("("+W+")V")){replace(m,m.name.equals("saveNBT")?"saveWorld":"loadWorld",m.desc,false);count++;}
      else if(m.name.equals("GetWorldSaveLocation")&&m.desc.equals("("+W+")Ljava/io/File;")){m.instructions.clear();m.tryCatchBlocks.clear();if(m.localVariables!=null)m.localVariables.clear();m.instructions.add(new VarInsnNode(Opcodes.ALOAD,0));m.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC,"com/legacybridge/LegacyBackpackCompat","worldDirectory",m.desc,false));m.instructions.add(new InsnNode(Opcodes.ARETURN));count++;}
-                                                                                
-                                                                                
-                                                                 
+
+
+
      else if(m.name.equals("OnTickInGame")&&m.desc.equals("(Lnet/minecraft/client/Minecraft;)Z")){m.instructions.clear();m.tryCatchBlocks.clear();if(m.localVariables!=null)m.localVariables.clear();m.instructions.add(new InsnNode(Opcodes.ICONST_1));m.instructions.add(new InsnNode(Opcodes.IRETURN));count++;}
     }else if(n.equals("bChestWeb")&&m.name.equals("blockActivated")&&m.desc.equals("("+W+"III"+P+")Z")){replace(m,"open",m.desc,false);count++;}
    }
@@ -64,19 +64,19 @@ public final class LegacyChestWebCompat {
  private static final Map<World,State> WORLDS=new WeakHashMap<>();
  private static final Map<World,String> FAILURES=new WeakHashMap<>();
  private static boolean auth(World w){return w!=null&&!w.isClientSide;}
- private static boolean tileValid(TileEntity t){return t!=null&&"teChestWeb".equals(t.getClass().getName())&&auth(t.worldObj)&&t.tilePos!=null&&t.worldObj.getTileEntity(t.tilePos)==t;}
+ private static boolean tileValid(TileEntity t){return t!=null&&"teChestWeb".equals(t.getClass().getName())&&auth(t.worldObj)&&!LegacyWorldLifecycle.isClosed(t.worldObj)&&t.tilePos!=null&&t.worldObj.getTileEntity(t.tilePos)==t;}
  private static boolean valid(ItemStack stack){if(stack==null)return false;var s=stack.toCore();return s!=null&&s.getItem()!=null&&s.stackSize>0&&s.stackSize<=Math.min(64,s.getMaxStackSize());}
  private static boolean oldSafe(ItemStack stack){try{if(!valid(stack))return false;var a=stack.toCore();var b=new ItemStack(stack.itemID,stack.stackSize,stack.getItemDamage()).toCore();return b!=null&&a.getItem()==b.getItem()&&a.getMetadata()==b.getMetadata()&&a.stackSize==b.stackSize&&a.getData().getValues().isEmpty();}catch(RuntimeException e){return false;}}
  private static State state(World w)throws Exception{
-  if(!auth(w))throw new IOException("not local authoritative world");
+  if(!auth(w)||LegacyWorldLifecycle.isClosed(w))throw new IOException("not live local authoritative world");
   var existing=WORLDS.get(w);if(existing!=null){if(PATHS.get(existing.path)!=existing)throw new IOException("retired world generation");return existing;}
   File dir=LegacyBackpackCompat.worldDirectory(w);if(dir==null)throw new IOException("no persistent world directory");
   Path path=dir.toPath().toRealPath().resolve(FILE);if(Files.isSymbolicLink(path))throw new IOException("symbolic link refused");
   var previous=PATHS.get(path);if(previous!=null){
    var ref=previous.dimensions.get(w.dimension);var old=ref==null?null:ref.get();
-   if(ref==null||old==w){previous.dimensions.put(w.dimension,new WeakReference<>(w));WORLDS.put(w,previous);return previous;}
-                                                                            
-                                                                 
+   if(!previous.dimensions.isEmpty()&&(ref==null||old==w)){previous.dimensions.put(w.dimension,new WeakReference<>(w));WORLDS.put(w,previous);return previous;}
+
+
    save(previous);
   }
   CompoundTag template=new CompoundTag();var items=new ItemStack[27];
@@ -103,6 +103,17 @@ public final class LegacyChestWebCompat {
   root.putList("Items",list);Path tmp=Files.createTempFile(state.path.getParent(),"ChestWeb-",".tmp");
   try{try(OutputStream out=Files.newOutputStream(tmp)){NbtIo.writeCompressed(root,out);}Files.move(tmp,state.path,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}finally{Files.deleteIfExists(tmp);}
  }
+ public static synchronized void releaseWorld(World world){
+  var state=WORLDS.remove(world);FAILURES.remove(world);
+  if(state==null||PATHS.get(state.path)!=state)return;
+  var ref=state.dimensions.get(world.dimension);
+  if(ref==null||ref.get()!=world)return;
+  state.dimensions.remove(world.dimension);
+  state.dimensions.values().removeIf(r->r.get()==null);
+  if(!state.dimensions.isEmpty())return;
+  try{save(state);PATHS.remove(state.path,state);}
+  catch(Exception e){Logger.warn("[ChestWeb] world close retained unsaved data: "+e);}
+ }
  private static State bound(TileEntity tile){if(!tileValid(tile))return null;try{var value=state(tile.worldObj);FAILURES.remove(tile.worldObj);return value;}catch(Exception e){String msg=e.toString();if(!Objects.equals(FAILURES.put(tile.worldObj,msg),msg))Logger.warn("[ChestWeb] native shared data refused; original file retained: "+e);return null;}}
  public static synchronized ItemStack get(TileEntity t,int slot){var state=bound(t);return state==null||slot<0||slot>=27?null:state.items[slot];}
  public static synchronized void set(TileEntity t,int slot,ItemStack item){var state=bound(t);if(state==null||slot<0||slot>=27||item!=null&&!valid(item))return;state.items[slot]=item;changed(t);}
@@ -111,9 +122,9 @@ public final class LegacyChestWebCompat {
  }
  public static synchronized void touch(TileEntity t){bound(t);}
  public static synchronized void changed(TileEntity t){var s=bound(t);if(s==null)return;t.setChanged();try{save(s);}catch(Exception e){Logger.warn("[ChestWeb] live data retained, save failed: "+e);}}
- public static synchronized void flushTile(TileEntity t){if(t==null||!auth(t.worldObj))return;var s=WORLDS.get(t.worldObj);if(s!=null)try{save(s);}catch(Exception e){Logger.warn("[ChestWeb] flush retained: "+e);}}
- public static synchronized void loadWorld(World w){if(!auth(w))return;try{state(w);}catch(Exception e){Logger.warn("[ChestWeb] original file retained: "+e);}}
- public static synchronized void saveWorld(World w){if(!auth(w))return;try{save(state(w));}catch(Exception e){Logger.warn("[ChestWeb] save retained: "+e);}}
+ public static synchronized void flushTile(TileEntity t){if(t==null||!auth(t.worldObj)||LegacyWorldLifecycle.isClosed(t.worldObj))return;var s=WORLDS.get(t.worldObj);if(s!=null)try{save(s);}catch(Exception e){Logger.warn("[ChestWeb] flush retained: "+e);}}
+ public static synchronized void loadWorld(World w){if(!auth(w)||LegacyWorldLifecycle.isClosed(w))return;try{state(w);}catch(Exception e){Logger.warn("[ChestWeb] original file retained: "+e);}}
+ public static synchronized void saveWorld(World w){if(!auth(w)||LegacyWorldLifecycle.isClosed(w))return;try{save(state(w));}catch(Exception e){Logger.warn("[ChestWeb] save retained: "+e);}}
  public static synchronized boolean usable(TileEntity t,Player p){return p!=null&&t!=null&&p.world==t.worldObj&&bound(t)!=null&&p.distanceToSqr(t.tilePos.x()+.5,t.tilePos.y()+.5,t.tilePos.z()+.5)<=64;}
  public static boolean open(World w,int x,int y,int z,Player p){if(!auth(w)||p==null||p.world!=w||net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()!=net.fabricmc.api.EnvType.CLIENT||LegacyClientHooks.currentPlayer()!=p)return false;
   try{if(!(w.getTileEntity(new TilePos(x,y,z)) instanceof TileEntity t)||!tileValid(t)||bound(t)==null)return false;

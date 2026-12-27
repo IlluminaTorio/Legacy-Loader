@@ -2,25 +2,25 @@ package com.legacybridge;
 
 import java.util.Map;
 
-   
-                                                    
-  
-                                                                           
-                                                             
-                                                                            
-                                                                          
-                                       
-  
-                                                                       
-                                                                       
-                                                                           
-                                                                            
-  
-                                                                       
-                                                                         
-                                                                          
-                                                  
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyWatchdog {
 
     private static final long WATCHDOG_MS = 20_000;
@@ -34,8 +34,8 @@ public final class LegacyWatchdog {
 
     private LegacyWatchdog() {}
 
-                                                                 
-                                                                     
+
+
     public static void armWorldLoad() {
         armedAtMs = System.currentTimeMillis();
         beatSinceArm = false;
@@ -53,7 +53,7 @@ public final class LegacyWatchdog {
                         + WATCHDOG_MS / 1000 + "s)");
     }
 
-                                                            
+
     public static void beat() {
         lastBeatMs = System.currentTimeMillis();
         if (!beatSinceArm && armedAtMs != 0L) {
@@ -63,22 +63,22 @@ public final class LegacyWatchdog {
         }
     }
 
-                                                                             
-      
-                                                                          
-                                                                             
-                                                                            
-                                                                          
-                                                                             
-                                                                         
-                                                                          
+
+
+
+
+
+
+
+
+
 
     private static volatile long lastFrameMs = System.currentTimeMillis();
     private static volatile boolean frameWatchArmed;
     private static volatile long lastFrameDumpMs;
     private static final long FRAME_SILENCE_MS = 15_000;
 
-                                                                          
+
     public static void frameBeat() {
         lastFrameMs = System.currentTimeMillis();
         frameWatchArmed = true;
@@ -92,11 +92,11 @@ public final class LegacyWatchdog {
                 return;
             }
             long now = System.currentTimeMillis();
-            if (armedAtMs == 0L) continue;                                        
+            if (armedAtMs == 0L) continue;
             long silence = now - lastBeatMs;
             boolean stale = (!beatSinceArm && now - armedAtMs > WATCHDOG_MS + 5000)
                             || (beatSinceArm && silence > WATCHDOG_MS);
-                                                                                
+
             if (!stale && frameWatchArmed && beatSinceArm) {
                 long frameSilence = now - lastFrameMs;
                 if (frameSilence > FRAME_SILENCE_MS

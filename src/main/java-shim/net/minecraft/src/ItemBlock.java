@@ -2,28 +2,28 @@ package net.minecraft.src;
 
 import com.legacybridge.LegacyCompat;
 
-   
-                                                                         
-                                                                         
-                                                                           
-                                                                        
-                                                       
-  
-                                                                             
-                                                                              
-                                                             
-  
-                                                                         
-                                                                             
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class ItemBlock extends Item {
         public final int blockLegacyId;
 
-                                                                   
+
         public ItemBlock(int blockIdMinus256) {
                 super(blockIdMinus256);
                 this.blockLegacyId = blockIdMinus256 + 256;
-                                                                                   
+
                 try {
                         Block b = blockLegacyId >= 0 && blockLegacyId < Block.blocksList.length
                                         ? Block.blocksList[blockLegacyId] : null;
@@ -39,7 +39,13 @@ public class ItemBlock extends Item {
                 }
         }
 
-                                                           
+
+        ItemBlock(int shifted, net.minecraft.core.item.Item nativeItem, int slot, int previousHighest) {
+                super(shifted,nativeItem,slot,previousHighest);
+                this.blockLegacyId=shifted;
+        }
+
+
         public ItemBlock(int legacyId, int blockId) {
                 this(legacyId - 256);
         }
@@ -58,39 +64,39 @@ public class ItemBlock extends Item {
                 return key == null ? super.getLanguageKey(stack) : key;
         }
 
-                                                                                   
+
         public int getMetadata(int damage) {
                 return damage;
         }
 
-                                                                            
-                                                                             
-                                                                           
-                                                                      
+
+
+
+
         public boolean onItemUse(ItemStack stack, net.minecraft.core.entity.player.Player player,
                                  net.minecraft.core.world.World world, int x, int y, int z, int side) {
                 return placeLegacy(stack, player, world, x, y, z, side);
         }
 
-                                                                                    
+
         public boolean onItemUse(ItemStack stack, net.minecraft.core.entity.player.Player player,
                                  net.minecraft.core.world.World world, int x, int y, int z, int side,
                                  float hx, float hy) {
                 return onItemUse(stack, player, world, x, y, z, side);
         }
 
-                                                                      
-                                                                             
-                                                                  
-                                                                          
-                                                                          
-                                                                         
-                                                                      
+
+
+
+
+
+
+
         protected boolean placeLegacy(ItemStack stack, net.minecraft.core.entity.player.Player player,
                                       net.minecraft.core.world.World world, int x, int y, int z, int side) {
                 if (this.blockLegacyId <= 0 || stack == null || stack.stackSize <= 0) return false;
-                                                                            
-                                                                            
+
+
                 Object originalHandle = com.legacybridge.LegacyContentRegistry.nativeBlockForOriginalItem(this);
                 Object handle = originalHandle != null ? originalHandle
                                 : com.legacybridge.LegacyIdMap.blockHandleById(this.blockLegacyId);
@@ -105,20 +111,20 @@ public class ItemBlock extends Item {
                         else if (s == net.minecraft.core.util.helper.Side.WEST) px -= 1;
                         else if (s == net.minecraft.core.util.helper.Side.EAST) px += 1;
                         int meta = stack.getItemDamage();
-                                                                                   
-                                                                             
-                                                                                    
+
+
+
                         if (originalHandle != null) meta = getPlacedBlockMetadata(meta);
                         if (meta < 0 || meta > 15) return false;
                         net.minecraft.core.world.pos.TilePos pos =
                                         new net.minecraft.core.world.pos.TilePos(px, py, pz);
                         net.minecraft.core.block.Block selfBlock = (net.minecraft.core.block.Block) handle;
-                                                                                                   
+
                         if (!net.minecraft.core.item.IPlaceable.canPlaceBlockDirectlyAtPosition(selfBlock, world, pos, s)) return false;
-                                                                    
+
                         net.minecraft.core.block.Block pbloc = world.getBlockType(pos);
                         int pdata = world.getBlockData(pos);
-                                                                               
+
                         if (!world.setBlockTypeDataRaw(pos, selfBlock, meta)) {
                                 return false;
                         }
@@ -129,14 +135,14 @@ public class ItemBlock extends Item {
                                 }
                         }
                         com.legacybridge.bridge.LegacyBuildCraftCompat.realizePlacedEngine(world,pos,selfBlock);
-                                                                 
-                                                                      
-                                                                                 
-                                                                            
-                                                                             
-                                                                        
-                                                                           
-                                                                             
+
+
+
+
+
+
+
+
                         if (player == null) {
                                 selfBlock.onPlacedOnSide(world, pos, s, 0.5, 0.5);
                                 selfBlock.onPlacedByWorld(world, pos);
@@ -183,8 +189,8 @@ public class ItemBlock extends Item {
                                                 net.minecraft.core.enums.EnumBlockSoundEffectType.PLACE);
                         } catch (Throwable ignored) {
                         }
-                                                                                              
-                                                                                          
+
+
                         stack.stackSize--;
                         return true;
                 } catch (Throwable t) {

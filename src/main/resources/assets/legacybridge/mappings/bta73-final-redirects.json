@@ -399,7 +399,23 @@
   },
   "beforeDestroyBlock\t(Lnet/minecraft/core/world/World;Lnet/minecraft/core/item/ItemStack;IIIILnet/minecraft/core/util/helper/Side;Lnet/minecraft/core/entity/player/Player;)Z": {
    "desc": "(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/world/World;Lnet/minecraft/core/entity/player/Player;Lnet/minecraft/core/block/Block;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;)Z",
+   "map": [1, 0, 3, 4, 4, 4, 5, 2],
    "to": "beforeBlockDestroyed"
+  },
+  "onBlockDestroyed\t(Lnet/minecraft/core/world/World;Lnet/minecraft/core/item/ItemStack;IIIILnet/minecraft/core/util/helper/Side;Lnet/minecraft/core/entity/Mob;)Z": {
+   "desc": "(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/world/World;Lnet/minecraft/core/entity/Mob;Lnet/minecraft/core/block/Block;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;)Z",
+   "map": [1, 0, 3, 4, 4, 4, 5, 2],
+   "to": "onBlockDestroyed"
+  },
+  "canHarvestBlock\t(Lnet/minecraft/core/entity/Mob;Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/block/Block;)Z": {
+   "desc": "(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/entity/Mob;Lnet/minecraft/core/block/Block;)Z",
+   "map": [1, 0, 2],
+   "to": "canHarvestBlock"
+  },
+  "getDamageVsEntity\t(Lnet/minecraft/core/entity/Entity;Lnet/minecraft/core/item/ItemStack;)I": {
+   "desc": "(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/entity/Entity;)I",
+   "map": [1, 0],
+   "to": "getDamageVsEntity"
   },
   "onUseItem\t(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/world/World;Lnet/minecraft/core/entity/player/Player;)Lnet/minecraft/core/item/ItemStack;": {
    "desc": "(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/world/World;Lnet/minecraft/core/entity/player/Player;)Lnet/minecraft/core/item/ItemStack;",

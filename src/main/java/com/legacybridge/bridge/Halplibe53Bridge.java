@@ -8,32 +8,32 @@ import net.minecraft.core.block.entity.TileEntityDispatcher;
 import net.minecraft.core.util.collection.NamespaceID;
 import turniplabs.halplibe.helper.BlockBuilder;
 
-   
-                                                                            
-  
-                                                                            
-                                                                             
-                                                                       
-                                                                      
-                                                                      
-                                                                 
-   
+
+
+
+
+
+
+
+
+
+
 public final class Halplibe53Bridge {
 
     private Halplibe53Bridge() {
     }
 
-                                                                          
-                                                                              
+
+
     public static void oreMapPut(net.minecraft.core.world.generate.feature.WorldFeatureOre$OreMap m, int key, int value) {
-        m.put(key, value);                                                    
+        m.put(key, value);
     }
 
-                                                                         
-                                                                         
-                                                                          
-                                                                               
-                                                
+
+
+
+
+
     public static boolean canPlaceOnSurfaceOfBlock73(net.minecraft.core.world.World w, int x, int y, int z) {
         try {
             int id = w.getBlockId(x, y, z);
@@ -50,26 +50,26 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                        
-                                                                         
-                                              
+
+
+
     public static int worldTypeMinY(net.minecraft.core.world.World world) {
         return world.getWorldType().getMinY((net.minecraft.core.world.WorldSource) world);
     }
 
-                                                                  
+
     public static int worldTypeMaxY(net.minecraft.core.world.World world) {
         return world.getWorldType().getMaxY((net.minecraft.core.world.WorldSource) world);
     }
 
-                                                                    
+
     public static int worldTypeYRange(net.minecraft.core.world.World world) {
         return world.getWorldType().getYRange(world);
     }
 
-                                                                          
-                                                                          
-                                                    
+
+
+
     public static net.minecraft.core.block.Fluid fluidFor(net.minecraft.core.block.material.Material material) {
         try {
             if (material == net.minecraft.core.block.material.Materials.LAVA) {
@@ -85,13 +85,13 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                           
-                                                                      
+
+
     public static BlockBuilder setBlockBuilderNoop(BlockBuilder b) {
         return b;
     }
 
-                                                                
+
     public static BlockBuilder blockBuilderTickOnLoad(BlockBuilder b) {
         try {
             b.setTicking(true);
@@ -101,14 +101,14 @@ public final class Halplibe53Bridge {
         return b;
     }
 
-                                                                
-                                                                         
-                                                                             
-                                                                    
-                                                                             
-                                                                           
-                                                                         
-                                  
+
+
+
+
+
+
+
+
     public static void createEntity(final Class<?> entityClass, NamespaceID nsid, String name) {
         try {
             Class<?> factoryClass = Class.forName("net.minecraft.core.entity.factories.EntityFactory");
@@ -119,11 +119,10 @@ public final class Halplibe53Bridge {
                                 if (!method.getName().equals("createEntity")) {
                                     if (method.getName().equals("toString")) return "LegacyBridge73EntityFactory";
                                     if (method.getName().equals("hashCode")) return Integer.hashCode(System.identityHashCode(proxy));
-                                    if (method.getName().equals("equals")) return proxy == args[0];
+                                    if (method.getName().equals("equals")) return args != null && args.length == 1 && proxy == args[0];
                                     return null;
                                 }
-                                return entityClass.getConstructor(net.minecraft.core.world.World.class)
-                                                .newInstance(args[0]);
+                                return com.legacybridge.LegacyEntityFactory.constructRegistered(entityClass,args!=null&&args.length==1?(net.minecraft.core.world.World)args[0]:null,false,nsid.toString());
                             });
             Class<?> dispatcherClass = Class.forName("net.minecraft.core.entity.EntityDispatcher");
             Object dispatcher = dispatcherClass.getMethod("getInstance").invoke(null);
@@ -139,29 +138,29 @@ public final class Halplibe53Bridge {
             }
             if (done) {
                 com.legacybridge.Logger.info("[bta73] entity registered: " + nsid + " -> " + entityClass.getName());
-                                                                           
-                                                
+
+
                 try {
                     com.legacybridge.bridge.LegacyEntityBridge.noteLegacyEntityClass(entityClass);
                 } catch (Throwable ignored) {
                 }
-                                                                           
-                                                                            
-                                                                              
-                                                                            
-                                                                            
-                                                                         
+
+
+
+
+
+
                 try {
-                                                                               
-                                                                            
-                                                                            
-                                                                           
-                                                                            
-                                                                           
-                                                                           
-                                                                            
-                                                                             
-                                                                             
+
+
+
+
+
+
+
+
+
+
                     com.legacybridge.bridge.LegacyBTA73Bridge.noteEntityTex73(entityClass,
                             "/assets/" + nsid.namespace() + "/textures/entity/" + nsid.value() + "/");
                 } catch (Throwable ignored) {
@@ -175,8 +174,8 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                         
-                                                                             
+
+
     private static Object invokeMaybeInstance(Class<?> helper, Method m, Object... args) throws Exception {
         if (java.lang.reflect.Modifier.isStatic(m.getModifiers())) {
             return m.invoke(null, args);
@@ -185,9 +184,9 @@ public final class Halplibe53Bridge {
         return m.invoke(instance, args);
     }
 
-                                                                         
-                                                                          
-                                                                  
+
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static net.minecraft.client.render.block.model.BlockModelStandard setTexDropInt(
                     net.minecraft.client.render.block.model.BlockModelStandard model, int layer,
@@ -202,20 +201,20 @@ public final class Halplibe53Bridge {
         return model.setTex(tex, sides);
     }
 
-                                                                                    
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static net.minecraft.client.render.block.model.BlockModelStandard setAllTexturesDropInt(
                     net.minecraft.client.render.block.model.BlockModelStandard model, int layer, String tex) {
         return model.setAllTextures(tex);
     }
 
-                                                                               
-                                                                              
-                                                                             
-                                                                              
-                                                                             
-                                                                           
-                                                   
+
+
+
+
+
+
+
     @SuppressWarnings("unchecked")
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static net.minecraft.client.render.block.model.BlockModel setTexDropIntTorch(
@@ -231,11 +230,11 @@ public final class Halplibe53Bridge {
         return model;
     }
 
-                                                                            
-                                                                        
-                                                                       
-                                                                          
-                                                   
+
+
+
+
+
     public static turniplabs.halplibe.helper.recipeBuilders.RecipeBuilderFurnace recipeSetInput(
                     turniplabs.halplibe.helper.recipeBuilders.RecipeBuilderFurnace builder,
                     net.minecraft.core.item.IItemConvertible ingredient) {
@@ -243,16 +242,16 @@ public final class Halplibe53Bridge {
         return builder;
     }
 
-                                                                         
-                                                                             
+
+
     @SuppressWarnings("unchecked")
     public static turniplabs.halplibe.helper.recipeBuilders.RecipeBuilderFurnace recipeSetInput(
                     turniplabs.halplibe.helper.recipeBuilders.RecipeBuilderBlastFurnace builder,
                     net.minecraft.core.item.IItemConvertible ingredient) {
         builder.setInput(ingredient);
-                                                                        
-                                                                           
-                                                                   
+
+
+
         return null;
     }
 
@@ -286,10 +285,10 @@ public final class Halplibe53Bridge {
         return builder;
     }
 
-                                                                      
-                                                                        
-                                                                        
-                                   
+
+
+
+
     public static void recipeCreateAny(Object builder, String name,
                     net.minecraft.core.item.ItemStack output) {
         if (builder == null) return;
@@ -309,24 +308,30 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                            
-                                                                       
-                                                                 
+
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static net.minecraft.client.render.item.model.ItemModelStandard itemModelIdentity(
                     net.minecraft.client.render.item.model.ItemModelStandard m) {
         return m;
     }
 
-                                                                                 
+
+
+
     public static net.minecraft.core.enums.IArmorShape armorShapeFor(int legacyShape) {
-        net.minecraft.core.enums.HumanArmorShape[] vals = net.minecraft.core.enums.HumanArmorShape.values();
-        return vals[legacyShape & 3];
+        return switch(legacyShape&3){
+            case 0 -> net.minecraft.core.enums.HumanArmorShape.BOOTS;
+            case 1 -> net.minecraft.core.enums.HumanArmorShape.LEGS;
+            case 2 -> net.minecraft.core.enums.HumanArmorShape.CHEST;
+            default -> net.minecraft.core.enums.HumanArmorShape.HEAD;
+        };
     }
 
-                                                                         
-                                                                            
-                                                                    
+
+
+
     public static net.minecraft.core.item.ItemStack armorItemInSlot(
                     net.minecraft.core.player.inventory.container.ContainerInventory inv, int legacySlot) {
         try {
@@ -336,20 +341,20 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                                  
-                                                                                      
+
+
     public static net.minecraft.core.block.Block blockIdentity(net.minecraft.core.block.Block b) {
         return b;
     }
 
-                                                                            
-                                                                            
-                                                                             
-                                                                          
-                                                                          
-                                                                             
-                                                                            
-                                           
+
+
+
+
+
+
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static void armorModelNoop(Object self, net.minecraft.client.render.model.ModelBase m) {
     }
@@ -371,8 +376,8 @@ public final class Halplibe53Bridge {
         }
         com.legacybridge.Logger.warn("[bta73] trommel recipe " + modid + ":" + name
                         + " not found - modification skipped");
-                                                                             
-                                                                           
+
+
         if (hasTrommelRecipe(recipes.TROMMEL, "sand")) return new LbNoopTrommelModifier("sand");
         java.util.List<String> anchors = new java.util.ArrayList<String>(recipes.TROMMEL.keySet());
         java.util.Collections.sort(anchors);
@@ -440,9 +445,9 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                             
-                                                                            
-                                                                    
+
+
+
     private static final class LbNoopTrommelModifier
                     extends turniplabs.halplibe.helper.recipeBuilders.modifiers.TrommelModifier {
         private LbNoopTrommelModifier(String anchor) {
@@ -533,8 +538,8 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                           
-                                                                        
+
+
     public static void createTileEntity2(Class<? extends net.minecraft.core.block.entity.TileEntity> teClass,
                     NamespaceID nsid) {
         try {
@@ -545,20 +550,20 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                                  
+
     public static void createTileEntity3(Class<? extends net.minecraft.core.block.entity.TileEntity> teClass,
                     NamespaceID nsid, String name) {
         createTileEntity2(teClass, nsid);
     }
 
-                                                                                
-      
-                                                                       
-                                                                            
-                                                                            
-                                                                             
-                                                                          
-                                            
+
+
+
+
+
+
+
+
 
     private static final java.util.List<Object[]> deferredModelRegs =
                     new java.util.concurrent.CopyOnWriteArrayList<Object[]>();
@@ -571,6 +576,9 @@ public final class Halplibe53Bridge {
         deferredModelRegs.add(new Object[] {"blockcolor", block, supplier});
     }
 
+    public static void setBlockItemModel(net.minecraft.core.block.Block<?> block,java.util.function.Supplier<?> supplier){
+        deferredModelRegs.add(new Object[]{"item",block,supplier});
+    }
     public static void setItemModel(net.minecraft.core.item.Item item, java.util.function.Supplier<?> supplier) {
         deferredModelRegs.add(new Object[] {"item", item, supplier});
     }
@@ -583,12 +591,12 @@ public final class Halplibe53Bridge {
         deferredModelRegs.add(new Object[] {"tileentity", teClass, rendererSupplier});
     }
 
-                                                                     
-                                                                           
-                                                                          
-                                                                           
-                                                                           
-                                             
+
+
+
+
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static void flushDeferredModels(String kind, Object dispatcher) {
         if (dispatcher == null) return;
@@ -597,6 +605,7 @@ public final class Halplibe53Bridge {
             try {
                 if (!kind.equals(d[0])) continue;
                 Object target = d[1];
+                if("item".equals(kind)&&target instanceof net.minecraft.core.block.Block<?> block){target=block.asItem();if(target==null)continue;}
                 if ("block".equals(kind)
                         && com.legacybridge.client.LegacyBlockModelReplay.alreadyInstalled(dispatcher, target)) continue;
                 java.util.function.Supplier<?> s = (java.util.function.Supplier<?>) d[2];
@@ -625,10 +634,10 @@ public final class Halplibe53Bridge {
                 t.printStackTrace();
             }
         }
-                                                                              
-                                                                               
-                                                                            
-                                   
+
+
+
+
         if ("block".equals(kind)) {
             try {
                 java.lang.reflect.Field df = null;
@@ -651,30 +660,30 @@ public final class Halplibe53Bridge {
                 }
             } catch (Throwable ignored) {
             }
-                                                                            
-                                                                           
-                                                                        
-                                                                           
-                                                                             
-                                                                                
-                                                                              
-                                                                        
-                                                                              
-                                                                        
+
+
+
+
+
+
+
+
+
+
         }
         if ("item".equals(kind)) {
             upgradeBrokenItemBlockModels(dispatcher);
         }
     }
 
-                                                                            
-                                                                               
-                                                                                
-                                                                               
-                                                                               
-                                                                          
-                                                                            
-                                                                            
+
+
+
+
+
+
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     private static void upgradeBrokenItemBlockModels(Object itemDisp) {
         try {
@@ -717,7 +726,7 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                      
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     private static boolean itemHasAssignedIcon(Object model) {
         try {
@@ -726,12 +735,12 @@ public final class Halplibe53Bridge {
                             .getField("ITEM_TEXTURE_UNASSIGNED").get(null);
             return icon != null && !icon.equals(unassigned);
         } catch (Throwable t) {
-            return true;                                
+            return true;
         }
     }
 
-                                                                        
-                                                       
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     private static void repairSlabParent(Object block, Object model, Object dispatcher) {
         try {
@@ -765,7 +774,7 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                               
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static void replayDeferredModels() {
         try {
@@ -790,8 +799,8 @@ public final class Halplibe53Bridge {
         } catch (Throwable ignored) { }
     }
 
-                                                                       
-                                                
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static void initializeAllFiles(String namespace,
                     net.minecraft.client.render.texture.stitcher.AtlasStitcher stitcher, int flags) {
@@ -811,15 +820,15 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                         
-                                                                       
-                                                                          
-                                                                         
 
-                                                                        
-                                                                          
-                                                                       
-                           
+
+
+
+
+
+
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static void lightmapSet1i73(Object receiver, int coord) {
         try {
@@ -828,41 +837,54 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                                
-                                                                        
-                                                                       
-                                                                             
+
+
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static boolean lightmapEnabled73() {
         return true;
     }
 
-                                                                    
-                                               
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static void lightmapSetCoord73(int coord) {
+        byte index=coord==-1?(byte)-1:net.minecraft.core.util.helper.LightIndexHelper.lightIndex2i((coord>>>20)&15,(coord>>>4)&15);
         try {
-            net.minecraft.client.render.renderer.GLRenderer.setLightmapCoord1i(coord);
+            net.minecraft.client.render.renderer.GLRenderer.setLightmapCoord1i(index);
+            com.legacybridge.gl.LegacyGL11.noteEntityLight(index);
         } catch (Throwable ignored) {
         }
     }
 
-                                       
+    @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
+    public static void lightmapSetIndex73(int index){
+        net.minecraft.client.render.renderer.GLRenderer.setLightmapCoord1i(index);
+    }
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static int lightmapMax73(int a, int b) {
-        return Math.max(a, b);
+        return (Math.max(a>>16,b>>16)<<16)|Math.max(a&65535,b&65535);
     }
 
-                                                                         
-                                                                   
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static int lightmapCoord73(int i, int j) {
-        int l = Math.max(i, 4);
-        return (l << 20) + (l << 4) + (j << 16) + (j << 4);
+        return (i<<20)|(j<<4);
     }
 
-                                                                   
-                                                    
+    @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
+    public static int entityLightmapCoord73(net.minecraft.core.entity.Entity entity,float tick){
+        if(entity.world==null)return -1;
+        byte light=entity.getLightIndex(tick);
+        return lightmapCoord73(net.minecraft.core.util.helper.LightIndexHelper.skyLightFromIndex(light),net.minecraft.core.util.helper.LightIndexHelper.blockLightFromIndex(light));
+    }
+
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static int blockWorldColor73(Object target, net.minecraft.core.world.WorldSource src,
                     int x, int y, int z) {
@@ -875,8 +897,8 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                          
-                                                           
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static Object colorDispatch73(Object dispatcher, Object block) {
         try {
@@ -891,8 +913,8 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                            
-                                                                       
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static boolean shouldSideBeRendered73(Object target, net.minecraft.core.world.WorldSource src,
                     org.joml.primitives.AABBd aabb, int x, int y, int z, int sideId) {
@@ -908,8 +930,8 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                            
-                                                                    
+
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static void legacySetupRotations73(Object renderer, net.minecraft.core.entity.Mob mob,
                     float yaw, float pitch, float extra) {
@@ -926,8 +948,8 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                           
-                                                            
+
+
     public static void neighborChanged73(Object target, net.minecraft.core.world.World w,
                     int x, int y, int z, int legacyId) {
         try {
@@ -940,8 +962,8 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                            
-                                           
+
+
     public static boolean isBuried73(Object target, net.minecraft.core.world.World w,
                     int x, int y, int z) {
         try {
@@ -957,16 +979,16 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                              
-                                                                   
+
+
     public static boolean useBucketCompat73(Object bucket, net.minecraft.core.entity.player.Player player,
                     net.minecraft.core.item.ItemStack stack) {
         return false;
     }
 
-                                                                     
-                                                                        
-                                                                
+
+
+
     public static void fallingClickNoop73(Object target, net.minecraft.core.world.World world,
                     int x, int y, int z, net.minecraft.core.util.helper.Side side,
                     net.minecraft.core.entity.player.Player player, double d1, double d2) {
@@ -978,13 +1000,13 @@ public final class Halplibe53Bridge {
         return false;
     }
 
-                                                                                 
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static String debugString73(Object mc) {
         return "";
     }
 
-                                                                 
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static String worldName73(Object mc) {
         try {
@@ -1006,7 +1028,7 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                            
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static String positionLine73(Object mc) {
         try {
@@ -1022,7 +1044,7 @@ public final class Halplibe53Bridge {
         }
     }
 
-                                                                          
+
     @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
     public static boolean gameSettingsFlag73(Object mc) {
         try {

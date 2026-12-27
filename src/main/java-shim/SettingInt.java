@@ -1,4 +1,4 @@
-                                                                           
+
 public class SettingInt extends Setting<Integer> {
     public int min, max, step;
 
@@ -9,7 +9,7 @@ public class SettingInt extends Setting<Integer> {
         min = Math.min(lo, hi);
         max = Math.max(lo, hi);
         step = Math.max(increment, 0);
-                                                                               
+
         initialize(name, value);
     }
 

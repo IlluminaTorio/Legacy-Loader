@@ -3,9 +3,9 @@ import java.security.MessageDigest;
 import java.util.HexFormat;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                            
-                                                                                  
-                                                                         
+
+
+
 public final class LegacyAppleTreeCompat {
  private LegacyAppleTreeCompat(){}
  public static boolean matches(byte[] bytes){
@@ -35,8 +35,8 @@ public final class LegacyAppleTreeCompat {
   return index==21&&original(ns,shim,"BlockAppleWood","AppleWood","919e40672e91a72564580fa12ef9981ed546dd8877f69f2a0d84b1ee766e5411")||(index==63||index==79)&&originalSapling(ns,shim);
  }
  public static boolean forestBiome(net.minecraft.src.BiomeGenBase biome){
-                                                                         
-                                                                        
+
+
   return biome!=null&&(biome==net.minecraft.src.BiomeGenBase.forest||biome==net.minecraft.src.BiomeGenBase.rainforest||biome instanceof net.minecraft.src.BiomeGenForest||biome instanceof net.minecraft.src.BiomeGenRainforest);
  }
  public static byte[] remapMapped(byte[] b){

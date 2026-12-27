@@ -1,4 +1,4 @@
-                                                                                           
+
 public class SettingMulti extends Setting<Integer> {
     public String[] labels;
 

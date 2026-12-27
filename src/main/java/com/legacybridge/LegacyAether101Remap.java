@@ -3,9 +3,9 @@ package com.legacybridge;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                            
-                                                                           
-                                                                              
+
+
+
 public final class LegacyAether101Remap implements Opcodes {
     private static final String P="net/minecraft/core/entity/player/Player", LOCAL="net/minecraft/client/entity/player/PlayerLocal";
     private static final String INV="net/minecraft/src/InventoryPlayer", I="L"+INV+";", STACK="net/minecraft/src/ItemStack";
@@ -23,8 +23,8 @@ public final class LegacyAether101Remap implements Opcodes {
         ClassWriter w=new ClassWriter(r,ClassWriter.COMPUTE_MAXS);n.accept(w);return w.toByteArray();
     }
     private static void inventory(ClassNode n){
-                                                                                 
-                                                                                 
+
+
         for(MethodNode m:n.methods)for(AbstractInsnNode i:m.instructions.toArray()){
             if(i.getOpcode()!=POP2)continue;
             AbstractInsnNode prev=prev(i), len=prev(prev);
@@ -63,11 +63,11 @@ public final class LegacyAether101Remap implements Opcodes {
             if(i instanceof FieldInsnNode f&&f.getOpcode()==PUTFIELD&&f.name.equals("containerMenu")&&f.desc.equals(MENU))
                 m.instructions.set(i,new MethodInsnNode(INVOKESTATIC,"com/legacybridge/LegacyPlayerBases","setLegacyMenu","(L"+P+";Ljava/lang/Object;)V",false));
             if(m.name.equals("isInWater")&&i instanceof MethodInsnNode call&&call.owner.equals(OLD)&&call.name.equals("isInWater")&&call.desc.equals("()Z")){
-                call.owner=LOCAL;call.setOpcode(INVOKESPECIAL);                                                 
+                call.owner=LOCAL;call.setOpcode(INVOKESPECIAL);
             }
         }
-                                                                               
-                                                                                
+
+
         for(String action:new String[]{"read","write"}) {
             String name=action.equals("read")?"readAdditionalSaveData":"addAdditionalSaveData";
             MethodNode m=method(n,name,"("+TAG+")V");if(m==null)throw new IllegalStateException("Absent old "+name);
@@ -76,8 +76,8 @@ public final class LegacyAether101Remap implements Opcodes {
             m.instructions.add(new VarInsnNode(ALOAD,0));m.instructions.add(new VarInsnNode(ALOAD,1));
             m.instructions.add(new MethodInsnNode(INVOKESTATIC,STATE,action,"(L"+P+";"+TAG+")V",false));m.instructions.add(new InsnNode(RETURN));
         }
-                                                                                
-                                                                                  
+
+
         MethodNode remove=method(n,"remove","()V");if(remove!=null){
             erase(remove);remove.instructions.add(new VarInsnNode(ALOAD,0));remove.instructions.add(new MethodInsnNode(INVOKESPECIAL,LOCAL,"remove","()V",false));remove.instructions.add(new InsnNode(RETURN));
         }
@@ -89,8 +89,8 @@ public final class LegacyAether101Remap implements Opcodes {
             MethodNode max=new MethodNode(ACC_PUBLIC,"getMaxHealth","()I",null,null);max.instructions.add(new IntInsnNode(BIPUSH,20));max.instructions.add(new VarInsnNode(ALOAD,0));
             max.instructions.add(new FieldInsnNode(GETFIELD,OLD,"maxHealth","I"));max.instructions.add(new MethodInsnNode(INVOKESTATIC,"java/lang/Math","max","(II)I",false));max.instructions.add(new InsnNode(IRETURN));n.methods.add(max);
         }
-                                                                                
-                                                                             
+
+
         MethodNode strength=new MethodNode(ACC_PUBLIC,"getCurrentPlayerStrVsBlock","(Lnet/minecraft/core/block/Block;)F",null,null);
         strength.instructions.add(new VarInsnNode(ALOAD,0));strength.instructions.add(new VarInsnNode(ALOAD,1));
         strength.instructions.add(new VarInsnNode(ALOAD,0));strength.instructions.add(new VarInsnNode(ALOAD,1));
@@ -113,14 +113,14 @@ public final class LegacyAether101Remap implements Opcodes {
             if(!(insn instanceof TypeInsnNode test)||test.getOpcode()!=INSTANCEOF||!test.desc.equals(OLD))continue;
             AbstractInsnNode next=test.getNext();while(next!=null&&next.getOpcode()<0)next=next.getNext();
             if(!(next instanceof JumpInsnNode done)||done.getOpcode()!=IFNE)continue;
-                                                                           
-                                                                             
+
+
             boolean legacyReplacement=false;
             for(AbstractInsnNode i=done.getNext();i!=null&&i!=done.label;i=i.getNext())
                 if(i instanceof TypeInsnNode alloc&&alloc.getOpcode()==NEW&&alloc.desc.equals(OLD))legacyReplacement=true;
             if(!legacyReplacement)continue;
-                                                                             
-                                                                            
+
+
             MethodNode renderer=method(n,"AddRenderer","(Ljava/util/Map;)V");
             if(renderer!=null)for(AbstractInsnNode render:renderer.instructions.toArray())
                 if(render instanceof LdcInsnNode constant&&constant.cst.equals(Type.getObjectType(P))&&render.getNext()!=null)constant.cst=Type.getObjectType(OLD);

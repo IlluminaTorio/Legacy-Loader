@@ -13,6 +13,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LegacyAetherPortalHandlerMixin{
     @Inject(method="teleportEntity",at=@At("HEAD"),cancellable=true)
     private void aetherPortal(World w,Entity e,DyeColor color,Dimension old,Dimension target,CallbackInfo ci){
-        if(com.legacybridge.LegacyLabyrinthDimension.teleport(w,e,old,target)||com.legacybridge.LegacyNamekDimension.teleport(w,e,old,target)||LegacyAetherDimension.teleport(w,e,old,target)||com.legacybridge.LegacyBiosphereDimension.teleport(w,e,old,target)||com.legacybridge.LegacyFlatLandDimension.teleport(w,e,old,target)||com.legacybridge.LegacyPagamosDimension.teleport(w,e,old,target)||com.legacybridge.LegacyMoonDimension.teleport(w,e,old,target))ci.cancel();
+        if(com.legacybridge.LegacyMangoTwilightDimension.teleport(w,e,old,target)||com.legacybridge.LegacyLabyrinthDimension.teleport(w,e,old,target)||com.legacybridge.LegacyNamekDimension.teleport(w,e,old,target)||LegacyAetherDimension.teleport(w,e,old,target)||com.legacybridge.LegacyBiosphereDimension.teleport(w,e,old,target)||com.legacybridge.LegacyFlatLandDimension.teleport(w,e,old,target)||com.legacybridge.LegacyPagamosDimension.teleport(w,e,old,target)||com.legacybridge.LegacyMoonDimension.teleport(w,e,old,target))ci.cancel();
     }
 }

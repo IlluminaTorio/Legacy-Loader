@@ -7,9 +7,9 @@ import java.util.HashMap;
 import net.minecraft.client.render.texture.Texture;
 import net.minecraft.client.render.texture.TextureBuffered;
 
-                                                                        
-                                                                              
-                                                                     
+
+
+
 public final class LegacyDynamicTextures {
     private static final LinkedHashMap<BufferedImage,Entry> IMAGES=new LinkedHashMap<>(16,.75f,true);
     private static final HashMap<Integer,Entry> IDS=new HashMap<>();
@@ -25,8 +25,8 @@ public final class LegacyDynamicTextures {
         while(!IMAGES.isEmpty()&&(IMAGES.size()>=64||pixels+data.length>8_388_608)){
             var it=IMAGES.entrySet().iterator();Entry old=it.next().getValue();it.remove();IDS.remove(old.id);pixels-=old.rgba.length;old.texture.delete();
         }
-                                                                            
-                                                                               
+
+
         Entry e=new Entry(next++,new TextureBuffered(image,false,false,false),data);IMAGES.put(image,e);IDS.put(e.id,e);pixels+=data.length;return e.id;
     }
     public static synchronized Texture resolve(int id){Entry e=IDS.get(id);return e==null?null:e.texture;}

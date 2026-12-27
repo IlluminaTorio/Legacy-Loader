@@ -16,26 +16,26 @@ import java.util.Set;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-   
-                                                                     
-                                                                          
-                                                                         
-   
+
+
+
+
+
 public class LegacyClassLoader extends URLClassLoader {
 
-                                                                             
-                                                                              
-                                                                           
-                                                                                
+
+
+
+
     private static volatile LegacyClassLoader shared;
 
-                                                                      
+
     static void noteShared(LegacyClassLoader cl) { shared = cl; }
 
-                                                                          
+
     public static LegacyClassLoader sharedOrNull() { return shared; }
 
-                                                                               
+
     private static final String[] SHADOWED = {
             "com.legacybridge.",
             "net.minecraft.core.",
@@ -44,26 +44,29 @@ public class LegacyClassLoader extends URLClassLoader {
             "forge.",
     };
 
-       
-                                                                             
-                                                                         
-                                                                            
-                                                                         
-                                                                        
-                                                                
-       
+
+
+
+
+
+
+
+
     private static final java.util.Map<String, String> DEFAULT_PKG_ALIASES =
                     java.util.Collections.singletonMap("IItemTexture", "net.minecraft.src.IItemTexture");
 
     private final Set<String> jarClasses = new HashSet<String>();
-                                                                     
-                                                                     
-                                                                                                   
+
+
+
     private final Map<String, String[]> classEntries = new LinkedHashMap<String, String[]>();
     private final Map<String, LegacyResources> resources = new LinkedHashMap<>();
     private final Map<String, LegacyModContainer> owners = new java.util.concurrent.ConcurrentHashMap<>();
     private final Map<String,java.security.CodeSource> sources = new HashMap<>();
     private volatile boolean closed;
+    private final java.util.List<LegacyBabricFabricContainer> babricProviders=new java.util.ArrayList<>();
+
+    void noteBabricProvider(LegacyBabricFabricContainer provider) { babricProviders.add(provider); }
 
     void bind(LegacyModContainer c) {
         if (c.loadedJar != null) owners.putIfAbsent(c.loadedJar.getAbsolutePath(), c);
@@ -82,12 +85,12 @@ public class LegacyClassLoader extends URLClassLoader {
         this(new File[]{jar}, parent);
     }
 
-       
-                                                                                
-                                                                              
-                                                                                
-                                                                      
-       
+
+
+
+
+
+
     public LegacyClassLoader(File[] jars, ClassLoader parent) throws IOException {
         this(jars, null, parent);
     }
@@ -103,22 +106,26 @@ public class LegacyClassLoader extends URLClassLoader {
 
     @Override public void close() throws IOException {
         closed = true;
+        com.legacybridge.bridge.LegacyBabricEntrypoints.clear(this);
         INSTANCES.remove(this);
         if (shared == this) shared = null;
         owners.clear();
+        com.legacybridge.bridge.LegacyStationContent.release(this);
+        for(var provider:babricProviders) LegacyModMenuBridge.removeBabric(provider);
+        babricProviders.clear();
         super.close();
     }
 
-                                                                           
-                                                                        
-                                                                             
-                                                                          
-                                                                         
+
+
+
+
+
     private static final java.util.Set<LegacyClassLoader> INSTANCES =
                     java.util.Collections.synchronizedSet(
                                     new java.util.HashSet<LegacyClassLoader>());
 
-                                                                            
+
     public static java.util.List<Class<?>> allLoadedClasses() {
         java.util.List<Class<?>> out = new java.util.ArrayList<Class<?>>();
         synchronized (INSTANCES) {
@@ -146,6 +153,10 @@ public class LegacyClassLoader extends URLClassLoader {
         resources.put(jar.getAbsolutePath(), index);
         sources.put(jar.getAbsolutePath(), new java.security.CodeSource(jar.toURI().toURL(),
                 (java.security.cert.Certificate[]) null));
+        String archivePath = jar.getAbsolutePath();
+
+
+        Map<String, String> local = new LinkedHashMap<>();
         ZipFile zf = LegacyArchiveLayout.open(jar);
         try {
             Enumeration<? extends ZipEntry> en = zf.entries();
@@ -158,33 +169,59 @@ public class LegacyClassLoader extends URLClassLoader {
                 if (!n.endsWith(".class")) continue;
                 String entryPath = e.getName();
                 String clsPath = n.substring(0, n.length() - 6);
-                                                                               
-                if (root.length() > 0 && clsPath.startsWith(root)) {
+
+                boolean inRoot = !root.isEmpty() && clsPath.startsWith(root);
+                if (inRoot) {
                     clsPath = clsPath.substring(root.length());
                 }
-                                                                                   
-                                                                                 
-                                                                                
-                                                                                    
-                                                                                 
-                                                                                 
-                                                                                   
+
+
+
+
+
+
+
                 String cls = clsPath.replace('/', '.');
-                jarClasses.add(cls);
-                if (!classEntries.containsKey(cls)) {
-                    classEntries.put(cls, new String[]{jar.getAbsolutePath(), entryPath});
+                String previous = local.putIfAbsent(cls, entryPath);
+                if (previous != null && inRoot && !LegacyArchiveLayout.normalize(previous).startsWith(root)) {
+                    local.put(cls, entryPath);
                 }
             }
         } finally {
             zf.close();
         }
+        local.forEach((cls, entry) -> {
+            jarClasses.add(cls);
+            classEntries.putIfAbsent(cls, new String[]{archivePath, entry});
+        });
     }
 
-                                                                            
-                                                                              
-                                                                            
-                                                                         
-                                                                              
+
+
+    void selectVerifiedOverlay(String className,File jar,String root)throws IOException{
+        synchronized(definedClasses){
+            if(definedClasses.containsKey(className))throw new IOException("overlay selected after class definition: "+className);
+            String archive=jar.getAbsolutePath();
+            if(!resources.containsKey(archive))throw new IOException("unindexed verified overlay archive "+jar);
+            String path=className.replace('.','/')+".class",selected=null;
+            try(ZipFile zip=LegacyArchiveLayout.open(jar)){
+                for(var entries=zip.entries();entries.hasMoreElements();){
+                    ZipEntry e=entries.nextElement();String name=LegacyArchiveLayout.normalize(e.getName());
+                    if(e.isDirectory()||LegacyArchiveLayout.ignored(name))continue;
+                    if(name.equals(path)||root!=null&&!root.isEmpty()&&name.equals(root+path))selected=e.getName();
+                }
+            }
+            if(selected==null)throw new IOException("verified overlay class absent "+className);
+            classEntries.put(className,new String[]{archive,selected});
+            Logger.info("[legacy-overlay] exact verified "+className+" from "+jar.getName());
+        }
+    }
+
+
+
+
+
+
     public String jarOfClass(String name) {
         String[] e = classEntries.get(name);
         return e == null ? null : e[0];
@@ -224,8 +261,8 @@ public class LegacyClassLoader extends URLClassLoader {
         return super.findClass(name);
     }
 
-                                                                              
-                                                                             
+
+
     public Class<?> defineProbeClass(String name, byte[] bytes) {
         Class<?> existing;
         synchronized (definedClasses) {
@@ -253,13 +290,13 @@ public class LegacyClassLoader extends URLClassLoader {
         synchronized (getClassLoadingLock(name)) {
             Class<?> c = findLoadedClass(name);
             if (c == null) {
-                                                                            
-                                                                            
-                                                                             
-                                                                           
-                                                                             
-                                                                           
-                                                                              
+
+
+
+
+
+
+
                 if (isShadowed(name)) {
                     try {
                         c = getParent().loadClass(name);
@@ -274,9 +311,9 @@ public class LegacyClassLoader extends URLClassLoader {
                     }
                 }
                 if (c == null) {
-                                                                             
-                                                                               
-                                                             
+
+
+
                     String alias = DEFAULT_PKG_ALIASES.get(name);
                     if (alias != null) {
                         c = loadClass(alias, resolve);
@@ -288,7 +325,7 @@ public class LegacyClassLoader extends URLClassLoader {
                     }
                 }
                 if (c == null) {
-                    c = findClass(name);                   
+                    c = findClass(name);
                 }
             }
             if (resolve) {
@@ -298,7 +335,7 @@ public class LegacyClassLoader extends URLClassLoader {
         }
     }
 
-                                                                            
+
     URL resourceFrom(File source, String name) {
         if (closed || source == null) return null;
         LegacyResources index = resources.get(source.getAbsolutePath());
@@ -332,10 +369,26 @@ public class LegacyClassLoader extends URLClassLoader {
         String path = LegacyResources.normalize(name);
         if (path == null || closed) return java.util.Collections.emptyEnumeration();
         var urls = new ArrayList<URL>();
+        LegacyResources preferred = preferredResources();
+        if (preferred != null) {
+            URL url = preferred.lookup(path);
+            if (url != null) urls.add(url);
+        }
         for (LegacyResources index : resources.values()) {
+            if (index == preferred) continue;
             URL url = index.lookup(path);
             if (url != null) urls.add(url);
         }
+        return java.util.Collections.enumeration(urls);
+    }
+
+    @Override public Enumeration<URL> getResources(String name) throws IOException {
+        String path = LegacyResources.normalize(name);
+        if (path == null || closed) return java.util.Collections.emptyEnumeration();
+
+
+        var urls = java.util.Collections.list(findResources(name));
+        urls.addAll(java.util.Collections.list(getParent().getResources(path)));
         return java.util.Collections.enumeration(urls);
     }
 

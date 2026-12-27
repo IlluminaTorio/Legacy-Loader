@@ -17,8 +17,8 @@ public abstract class LegacyAlchemyMovementMixin {
         if ((Object)this instanceof Player p && LegacyAlchemyArmorCompat.climb(p)) ci.cancel();
     }
 
-                                                                        
-                                                                      
+
+
     @ModifyConstant(method="moveEntityWithHeading", constant={
         @Constant(doubleValue=0.8D, ordinal=0), @Constant(doubleValue=0.8D, ordinal=2)
     }, require=2)

@@ -2,23 +2,23 @@ package com.legacybridge.bridge;
 
 import java.lang.reflect.Field;
 
-   
-                                                                           
-                                                                          
-                                                                            
-                                                                           
-   
+
+
+
+
+
+
 public final class Legacy73Compat {
 
     private Legacy73Compat() {
     }
 
-                                                                         
-                                                            
-                                                                          
-                                                                             
-                                                                             
-                                                         
+
+
+
+
+
+
     public static float getBlockBrightness(Object modelReceiver,
                     net.minecraft.core.world.WorldSource source, int x, int y, int z) {
         try {
@@ -38,19 +38,19 @@ public final class Legacy73Compat {
         return 1.0f;
     }
 
-                                                                        
-                                                                       
-                                                                         
-                                                                        
-                                          
+
+
+
+
+
     public static boolean isLightmapEnabled() {
         return false;
     }
 
-                                                                           
-                                                                          
-                                                                           
-                                                                   
+
+
+
+
     public static net.minecraft.core.util.phys.AABB getBlockBoundsFromState(
                     Object blockReceiver, net.minecraft.core.world.WorldSource source, int x, int y, int z) {
         try {
@@ -66,8 +66,8 @@ public final class Legacy73Compat {
         return net.minecraft.core.util.phys.AABB.getPermanentBB(0, 0, 0, 1, 1, 1);
     }
 
-                                                                         
-                                                                   
+
+
     public static net.minecraft.core.block.Block blockFromId(int id) {
         try {
             if (id <= 0 || id >= net.minecraft.core.block.Blocks.blocksList.length) return null;
@@ -77,24 +77,24 @@ public final class Legacy73Compat {
         }
     }
 
-                                                                       
-                                              
+
+
     public static boolean isLightmapEnabledS() {
         return isLightmapEnabled();
     }
 
-                                                                              
-                                                                           
-                                                                       
-                                                                           
-                                                                  
-                                                                         
-                                                                          
-                                                                         
-                                                                    
-                                                                            
-                                                                          
-                                                                        
+
+
+
+
+
+
+
+
+
+
+
+
 
     public static void tessSetColorOpaqueF(Object tessellator, float r, float g, float b) {
         try {
@@ -125,33 +125,33 @@ public final class Legacy73Compat {
         }
     }
 
-                                                                               
-                                                         
-                                                                            
-                                                           
-                                                                        
-                                                                           
-                                                                            
-                                                                           
-                                                                           
-                        
 
-                                                                      
-                                                 
+
+
+
+
+
+
+
+
+
+
+
+
     private static int flowerGenDepth;
 
     public static void enterFlowerGen() { flowerGenDepth++; }
 
     public static void exitFlowerGen() { if (flowerGenDepth > 0) flowerGenDepth--; }
 
-                                                                      
-                                                                       
-                                         
+
+
+
     public static void resetFlowerGen() { flowerGenDepth = 0; }
 
-                                                                     
-                                                                         
-                                       
+
+
+
     public static net.minecraft.core.block.Block blockOrAir(int id) {
         net.minecraft.core.block.Block b = blockFromId(id);
         if (b != null) return b;
@@ -162,17 +162,17 @@ public final class Legacy73Compat {
         }
     }
 
-                                                                         
-                               
-                                                                          
-                                                                           
-                                         
-                                                                           
-                                                                        
-                                                                        
-                                                                         
-                                                                        
-                                           
+
+
+
+
+
+
+
+
+
+
+
     public static boolean flowerCanStay(Object logic, net.minecraft.core.world.World w,
                     net.minecraft.core.world.pos.TilePosc pos) {
         try {
@@ -184,7 +184,7 @@ public final class Legacy73Compat {
             Object r = m == null ? null : m.invoke(logic, below);
             return !(r instanceof Boolean) || (Boolean) r;
         } catch (Throwable t) {
-            return true;                                                
+            return true;
         }
     }
 
@@ -204,14 +204,14 @@ public final class Legacy73Compat {
         return m;
     }
 
-                                                                               
-                                                                      
-                                                                        
-                                                                     
-                                                                       
-                                                                   
-                                                                        
-                                                                         
+
+
+
+
+
+
+
+
 
     public static void renderTopFace(Object receiver, Object tess, Object bounds,
                     double x, double y, double z, Object tex) {
@@ -260,7 +260,7 @@ public final class Legacy73Compat {
         }
     }
 
-                                                              
+
     private static org.joml.primitives.AABBdc toAabbdc(Object aabb) {
         if (aabb == null) return null;
         if (aabb instanceof org.joml.primitives.AABBdc) return (org.joml.primitives.AABBdc) aabb;
@@ -278,19 +278,30 @@ public final class Legacy73Compat {
         }
     }
 
-                                                                           
-                                                                             
+
     public static int getLightmapCoord(Object blockReceiver,
                     net.minecraft.core.world.WorldSource source, int x, int y, int z) {
-        return 0;
+        net.minecraft.core.world.pos.TilePosc pos = new net.minecraft.core.world.pos.TilePos(x, y, z);
+        byte index = blockReceiver instanceof net.minecraft.core.block.Block<?> b
+                        ? b.getLightIndex(source, pos) : source.getLightIndex(pos, 0);
+        return (net.minecraft.core.util.helper.LightIndexHelper.skyLightFromIndex(index) << 20)
+                        | (net.minecraft.core.util.helper.LightIndexHelper.blockLightFromIndex(index) << 4);
+    }
+
+
+    @net.fabricmc.api.Environment(net.fabricmc.api.EnvType.CLIENT)
+    public static void tessSetLightmapCoord(Object tessellator, int coord) {
+        int index = coord == -1 ? -1 : net.minecraft.core.util.helper.LightIndexHelper.lightIndex2i(
+                        (coord >>> 20) & 15, (coord >>> 4) & 15) & 255;
+        ((net.minecraft.client.render.tessellator.TessellatorLightmap) tessellator).setLightmapCoord1i(index);
     }
 
     private static Object sharedRenderBlocks;
     private static boolean renderBlocksResolved;
 
-                                                                             
-                                                                      
-    private static Object sharedRenderBlocks() {
+
+
+    static Object sharedRenderBlocks() {
         if (renderBlocksResolved) return sharedRenderBlocks;
         renderBlocksResolved = true;
         try {
@@ -310,12 +321,12 @@ public final class Legacy73Compat {
         return null;
     }
 
-                                                                              
-                                                                            
-                                                                       
-                                                                             
-                                                                     
-                                                       
+
+
+
+
+
+
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static void createEntity(Class entityClass,
                     net.minecraft.core.util.collection.NamespaceID id, String legacyGuidebookKey) {
@@ -323,20 +334,19 @@ public final class Legacy73Compat {
             Object dispatcher = Class.forName("net.minecraft.core.entity.EntityDispatcher")
                             .getMethod("getInstance").invoke(null);
             Class<?> factoryCls = Class.forName("net.minecraft.core.entity.factories.EntityFactory");
-                                                                           
-                                                                     
+
+
             Object factory = java.lang.reflect.Proxy.newProxyInstance(
                             Legacy73Compat.class.getClassLoader(),
                             new Class<?>[]{factoryCls},
                             (proxy, method, args) -> {
                                 if ("createEntity".equals(method.getName())) {
                                     Object world = args != null && args.length > 0 ? args[0] : null;
-                                    return entityClass.getConstructor(
-                                                    net.minecraft.core.world.World.class).newInstance(world);
+                                    return com.legacybridge.LegacyEntityFactory.constructRegistered(entityClass,(net.minecraft.core.world.World)world,false,id.toString());
                                 }
                                 if ("toString".equals(method.getName())) return "Legacy73CompatEntityFactory";
                                 if ("hashCode".equals(method.getName())) return System.identityHashCode(proxy);
-                                if ("equals".equals(method.getName())) return proxy == args[0];
+                                if ("equals".equals(method.getName())) return args != null && args.length == 1 && proxy == args[0];
                                 return null;
                             });
             dispatcher.getClass()
@@ -349,14 +359,53 @@ public final class Legacy73Compat {
         }
     }
 
-                                                                           
-                                                                         
-                                                                             
-                                                                              
-                                   
-                                                            
-                                                                            
-                                                                               
+    public static net.minecraft.core.util.phys.Vec3 currentLookAngle(net.minecraft.core.entity.Mob mob) {
+        org.joml.Vector3dc v=mob.getViewVector(1.0F);
+        return v==null?null:net.minecraft.core.util.phys.Vec3.getPermanentVec3(v.x(),v.y(),v.z());
+    }
+    public static net.minecraft.core.data.registry.recipe.RecipeSymbol bucketRecipeSymbol(String state) {
+        var nativeState=switch(state) {
+            case "water" -> net.minecraft.core.item.ItemBucket.STATE_WATER;
+            case "lava" -> net.minecraft.core.item.ItemBucket.STATE_LAVA;
+            case "milk" -> net.minecraft.core.item.ItemBucket.STATE_MILK;
+            case "empty" -> net.minecraft.core.item.ItemBucket.STATE_EMPTY;
+            default -> throw new IllegalArgumentException("Unmapped legacy bucket state: "+state);
+        };
+        return new com.legacybridge.LegacyBucketRecipeSymbol(' ',nativeState);
+    }
+
+
+
+
+    @SuppressWarnings({"rawtypes","unchecked"})
+    public static void createEntity(Class entityClass,
+                    net.minecraft.core.util.collection.NamespaceID id, String guidebookKey,
+                    String legacyName, int legacyId) {
+        createEntity(entityClass,id,guidebookKey);
+        try {
+            var dispatcher=net.minecraft.core.entity.EntityDispatcher.getInstance();
+            if(dispatcher.entryForClass(entityClass)==null)return;
+            Class<?> numeric=net.minecraft.core.entity.EntityDispatcher.Legacy.getClassFromID(legacyId);
+            Class<?> named=net.minecraft.core.entity.EntityDispatcher.Legacy.getClassFromEncodeID(legacyName);
+            if((numeric!=null&&numeric!=entityClass)||(named!=null&&named!=entityClass)) {
+                com.legacybridge.Logger.warn("[bta73-compat] legacy entity alias collision: "+legacyName+"/"+legacyId+" for "+id);
+                return;
+            }
+            if(numeric!=entityClass||named!=entityClass)
+                net.minecraft.core.entity.EntityDispatcher.Legacy.addMapping(entityClass,legacyName,legacyId);
+        } catch(Throwable t) {
+            com.legacybridge.Logger.warn("[bta73-compat] createEntity legacy alias "+legacyName+"/"+legacyId+" failed: "+t);
+        }
+    }
+
+
+
+
+
+
+
+
+
     public static org.joml.primitives.AABBdc wrapAABB(net.minecraft.core.util.phys.AABB r) {
         if (r == null) return null;
         try {
@@ -369,13 +418,13 @@ public final class Legacy73Compat {
         }
     }
 
-                                                                              
-                                                                              
-                                                                         
-                                                                        
-                                                                           
-                                                                        
-                                                              
+
+
+
+
+
+
+
     public static volatile int SETBLOCK73_CALLS = 0;
     public static volatile int LAST_SETBLOCK73_ID = -1;
     public static volatile int LAST_SETBLOCK73_X = Integer.MIN_VALUE;
@@ -390,7 +439,7 @@ public final class Legacy73Compat {
         return false;
     }
 
-                                                 
+
     public static boolean setBlockAndMeta73(Object world, int x, int y, int z, int id, int meta) {
         if (world instanceof net.minecraft.core.world.World) {
             return LegacyEngineBridge.setBlockAndMetadata((net.minecraft.core.world.World) world, x, y, z, id, meta);
@@ -398,7 +447,7 @@ public final class Legacy73Compat {
         return false;
     }
 
-                                             
+
     public static boolean setBlockMeta73(Object world, int x, int y, int z, int meta) {
         if (world instanceof net.minecraft.core.world.World) {
             return LegacyWorldBridge.setBlockMetadata((net.minecraft.core.world.World) world, x, y, z, meta);
@@ -406,24 +455,24 @@ public final class Legacy73Compat {
         return false;
     }
 
-                                                       
+
     public static void setBlockMetaNotify73(Object world, int x, int y, int z, int meta) {
         if (world instanceof net.minecraft.core.world.World) {
             LegacyWorldBridge.setBlockMetadata((net.minecraft.core.world.World) world, x, y, z, meta);
         }
     }
 
-                                                                         
-                                                                              
-                                                                            
-                                                                        
-                                                                            
-                                                                           
-                                                        
-                                                                       
-                                                                         
-                                                                         
-                              
+
+
+
+
+
+
+
+
+
+
+
     private static Object waterTagCache;
     private static java.lang.reflect.Method hasTagMethod;
     private static boolean dripleafReflectReady;
@@ -455,13 +504,13 @@ public final class Legacy73Compat {
 
     public static boolean dripleafBigCanPlaceAt(Object logic,
                     net.minecraft.core.world.World w, int x, int y, int z) {
-                                                                           
+
         try {
             if (w.getBlockId(x, y, z) == 0
                             && isWaterSourceBelow(w, x, y, z)) return true;
         } catch (Throwable ignored) {
         }
-                                                              
+
         try {
             if (w.getBlockId(x, y, z) != 0) return false;
             int below = w.getBlockId(x, y - 1, z);
@@ -472,7 +521,7 @@ public final class Legacy73Compat {
                             || b == net.minecraft.core.block.Blocks.PATH_DIRT
                             || b == net.minecraft.core.block.Blocks.MUD
                             || b == net.minecraft.core.block.Blocks.PERMAFROST) return true;
-                                                                           
+
             String key = String.valueOf(b.getKey());
             if (key.contains("dirt_rooted") || key.contains(":moss")) return true;
             return false;

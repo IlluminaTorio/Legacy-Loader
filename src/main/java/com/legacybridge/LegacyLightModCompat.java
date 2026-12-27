@@ -1,8 +1,8 @@
 package com.legacybridge;
 import java.nio.file.Files;import java.security.MessageDigest;import java.util.HexFormat;import java.util.IdentityHashMap;import java.util.Map;import java.util.zip.ZipFile;
 import org.objectweb.asm.*;import org.objectweb.asm.tree.*;import net.minecraft.core.enums.MobCategory;
-                                                                            
-                                                                
+
+
 public final class LegacyLightModCompat {
  private static final String ORIGINAL="5b137a4b06ba8083a721f2a104985243a8216a527e9edbbb9d60d0f18c9696d3",MOD_HASH="aaaf094cfb06c93324c9e74e5ffd1a2946e43a8b1de6ecd34093a39b93ee9d9b";
  private static final Map<String,String> CLASSES=Map.of("mod_LightMod",MOD_HASH,"BlockGlowLight","121eaf04e7d3caf1038765d968129708886285b612a57df85ff80a96c108e8e7","EntityLightman","63b66e8b5cc4d7ac17fdcff3ac673a5e90ffbfd84f526d4c39cc98c151257753");

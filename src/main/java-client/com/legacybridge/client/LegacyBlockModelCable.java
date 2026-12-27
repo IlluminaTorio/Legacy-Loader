@@ -17,22 +17,22 @@ import org.jetbrains.annotations.NotNull;
 import org.joml.primitives.AABBd;
 import org.joml.primitives.AABBdc;
 
-   
-                                                                              
-                                                                         
-                                                                      
-                                                                           
-                                        
-  
-                                                                            
-                                                                             
-                                                                     
-                                                                          
-                                      
-  
-                                                                        
-                                                             
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class LegacyBlockModelCable<T extends BlockLogic> extends BlockModelStandard<T> {
 
     private static final int[][] DIRS = {
@@ -84,11 +84,11 @@ public class LegacyBlockModelCable<T extends BlockLogic> extends BlockModelStand
             if (nb == null) return false;
             if(originalIc2){Object own=source.getTileEntity(pos),other=source.getTileEntity(n);if(!cableTile.isInstance(own)||other==null)return false;
                 if(cableTile.isInstance(other))return Boolean.TRUE.equals(originalCanInteract.invoke(own,other));
-                                                                                                            
+
                 return sink.isInstance(other)||sourceType.isInstance(other)||conductor.isInstance(other);
             }
-            if (nb.id() == this.block.id()) return true;                    
-                                                                                
+            if (nb.id() == this.block.id()) return true;
+
             return source.getTileEntity(n) != null;
         } catch (Throwable t) {
             return false;
@@ -99,23 +99,25 @@ public class LegacyBlockModelCable<T extends BlockLogic> extends BlockModelStand
     public boolean render(@NotNull TessellatorGeneral tessellator, @NotNull WorldSource source,
                           @NotNull TilePosc pos) {
         int meta = source.getBlockData(pos);
+        var exact=com.legacybridge.LegacyIc2CableCompat.shape(shimBlock,source,pos);
+        if(exact!=null){boolean any=false;for(var box:exact.boxes())any|=renderBox(tessellator,source,pos,box,meta);return any;}
         float f = thickness(meta);
         float fi = (1.0f - f) / 2.0f;
         boolean any = false;
-                      
+
         any |= renderBox(tessellator, source, pos,
                 new AABBd(fi, fi, fi, fi + f, fi + f, fi + f), meta);
-                                                                                 
+
         for (int i = 0; i < DIRS.length; i++) {
             if (!connects(source, pos, DIRS[i])) continue;
             AABBd arm;
             switch (i) {
-                case 0:  arm = new AABBd(fi + f, fi, fi, 1.0, fi + f, fi + f); break;      
-                case 1:  arm = new AABBd(0.0, fi, fi, fi, fi + f, fi + f); break;         
-                case 2:  arm = new AABBd(fi, fi + f, fi, fi + f, 1.0, fi + f); break;      
-                case 3:  arm = new AABBd(fi, 0.0, fi, fi + f, fi, fi + f); break;         
-                case 4:  arm = new AABBd(fi, fi, fi + f, fi + f, fi + f, 1.0); break;      
-                default: arm = new AABBd(fi, fi, 0.0, fi + f, fi + f, fi); break;         
+                case 0:  arm = new AABBd(fi + f, fi, fi, 1.0, fi + f, fi + f); break;
+                case 1:  arm = new AABBd(0.0, fi, fi, fi, fi + f, fi + f); break;
+                case 2:  arm = new AABBd(fi, fi + f, fi, fi + f, 1.0, fi + f); break;
+                case 3:  arm = new AABBd(fi, 0.0, fi, fi + f, fi, fi + f); break;
+                case 4:  arm = new AABBd(fi, fi, fi + f, fi + f, fi + f, 1.0); break;
+                default: arm = new AABBd(fi, fi, 0.0, fi + f, fi + f, fi); break;
             }
             any |= renderBox(tessellator, source, pos, arm, meta);
         }
@@ -130,8 +132,8 @@ public class LegacyBlockModelCable<T extends BlockLogic> extends BlockModelStand
             return false;
         }
     }
-                                                                           
-                                                        
+
+
     @Override
     public IconCoordinate getBlockTextureFromSideAndMetadata(@NotNull Side side, int data) {
         IconCoordinate c = null;
@@ -161,7 +163,7 @@ public class LegacyBlockModelCable<T extends BlockLogic> extends BlockModelStand
         return true;
     }
 
-                                                                             
+
     @NotNull
     @Override
     public AABBdc getBlockBoundsForItemRender() {

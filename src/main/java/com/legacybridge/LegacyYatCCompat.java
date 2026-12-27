@@ -10,7 +10,7 @@ import net.minecraft.src.IInventory;
 import net.minecraft.src.KeyBinding;
 import com.mojang.nbt.tags.*;
 
-                                                                                                                
+
 public final class LegacyYatCCompat {
  private static final String SELF="com/legacybridge/LegacyYatCCompat";
  private static final Map<String,String> HASHES=Map.of(
@@ -69,9 +69,9 @@ public final class LegacyYatCCompat {
  public static boolean hasExploded(Player p){return active(p)&&state(p).exploded;}
  public static boolean powered(Player p){return active(p)&&state(p).powered;}
  public static void lightning(Player p){if(active(p))state(p).powered=true;}
- public static void key(Player p,Object m){                                                             }
+ public static void key(Player p,Object m){ }
  public static void snapBuilder(Entity e){if(e!=null&&e.getClass().getName().equals("EntityBuilderYAtC")){e.setPos(e.x+.5,e.y+1,e.z+.5);e.xd=e.yd=e.zd=0;e.fallDistance=0;}}
-                                                                                                                                 
+
  public static boolean builderDoor(net.minecraft.core.world.World w,int x,int y,int z,int id,int meta){
   if(id!=64)return com.legacybridge.bridge.LegacyEngineBridge.setBlockAndMetadataWithNotify(w,x,y,z,id,meta);
   var bottom=net.minecraft.core.block.Blocks.DOOR_PLANKS_OAK_BOTTOM;var top=net.minecraft.core.block.Blocks.DOOR_PLANKS_OAK_TOP;

@@ -3,8 +3,8 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
-                                                                          
-                                                                                 
+
+
 public final class LegacyDwarfCraftCompat {
  private static final String SOURCE="e0bcd8e1fe57defaa0e7d11fdd90296f667d503674c3d5be014f7541acb52a03";
  private LegacyDwarfCraftCompat(){}

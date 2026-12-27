@@ -2,16 +2,16 @@ package net.minecraft.src;
 
 import java.util.List;
 
-   
-                                                                  
-                                                                         
-                                                                        
-                                             
-   
+
+
+
+
+
+
 public class GuiContainer extends GuiScreen {
-                                                                     
-                                                                                   
-                                                                              
+
+
+
         public Container inventorySlots;
 
         protected int xSize = 176;
@@ -20,14 +20,45 @@ public class GuiContainer extends GuiScreen {
         protected int guiTop;
         private boolean dbgSize;
 
-                                                                                 
-                                                                              
-                                                                     
-                                    public int a;
-                                    public int i;
-                                             public Object j;
-                                                                       public Object l;
-                                                                                         
+
+        private int lb$dragButton=-1, lb$lastDragX,lb$lastDragY;
+        private ItemStack lb$dragStack;
+        private Container lb$dragContainer;
+        private final java.util.LinkedHashSet<Integer> lb$dragSlots=new java.util.LinkedHashSet<>();
+        private void lb$resetDrag(){lb$dragButton=-1;lb$dragStack=null;lb$dragContainer=null;lb$dragSlots.clear();}
+        public void lb$trackDrag(int x,int y){
+                if(lb$dragButton<0)return;
+                var c=container();var view=c==null?null:c.containerPlayerView();
+                if(c!=lb$dragContainer||view==null||view.getCarried()!=lb$dragStack){lb$resetDrag();return;}
+                int dx=x-lb$lastDragX,dy=y-lb$lastDragY;
+
+
+                int steps=Math.max(1,Math.min(4096,Math.max(Math.abs(dx),Math.abs(dy))));
+                for(int step=0;step<=steps&&lb$dragSlots.size()<lb$dragStack.stackSize;step++){
+                        int sx=lb$lastDragX+(int)Math.round((double)dx*step/steps)-guiLeft;
+                        int sy=lb$lastDragY+(int)Math.round((double)dy*step/steps)-guiTop;
+                        for(int i=0;i<c.slots.size();i++)if(hit(c.slots.get(i),sx,sy)&&c.lb$canDistribute(i,lb$dragStack)){lb$dragSlots.add(i);break;}
+                }
+                lb$lastDragX=x;lb$lastDragY=y;
+        }
+        private boolean lb$startDrag(Container c,int slot,int x,int y,int button,boolean shift){
+                if(shift||button<0||button>1||!getClass().getName().equals("GuiInventoryMoreSlots"))return false;
+                var p=com.legacybridge.LegacyClientHooks.currentPlayer();
+                if(p==null||p.world==null||p.world.isClientSide)return false;
+                var view=c.containerPlayerView();var held=view==null?null:view.getCarried();
+                if(held==null||held.stackSize<=1||!c.lb$canDistribute(slot,held))return false;
+                lb$resetDrag();lb$dragStack=held;lb$dragContainer=c;lb$dragButton=button;
+                lb$lastDragX=x;lb$lastDragY=y;lb$dragSlots.add(slot);return true;
+        }
+
+
+
+
+          public int a;
+          public int i;
+          public Object j;
+          public Object l;
+
         public net.minecraft.src.RenderItem itemRenderer;
 
         public GuiContainer() {
@@ -37,7 +68,7 @@ public class GuiContainer extends GuiScreen {
                 this.inventorySlots = container;
         }
 
-                                          
+
         public Container container() {
                 return inventorySlots instanceof Container ? (Container) inventorySlots : null;
         }
@@ -51,10 +82,18 @@ public class GuiContainer extends GuiScreen {
         }
 
         @Override
+        void setWorldAndResolutionHook() {
+                this.guiLeft=(this.width-this.xSize)/2;
+                this.guiTop=(this.height-this.ySize)/2;
+                this.a=xSize;
+                this.i=ySize;
+        }
+
+        @Override
         public void drawScreen(int mouseX, int mouseY, float partialTick) {
                 drawDefaultBackground();
-                                                                                  
-                                                                                 
+
+
                 this.a = xSize;
                 this.i = ySize;
                 this.j = inventorySlots;
@@ -72,14 +111,14 @@ public class GuiContainer extends GuiScreen {
                         }
                 } catch (Throwable ignored) {
                 }
-                                                                               
-                                                                             
+
+
                 int beforeWidth=xSize,beforeHeight=ySize;
-                drawGuiContainerBackgroundLayer(partialTick);
-                                                                         
-                                                                          
-                                                                       
-                                                                             
+                ll$futureBackgroundLayer(partialTick,mouseX,mouseY);
+
+
+
+
                 if(xSize==beforeWidth&&this.a!=beforeWidth)xSize=this.a;
                 if(ySize==beforeHeight&&this.i!=beforeHeight)ySize=this.i;
                 this.guiLeft = (this.width - this.xSize) / 2;
@@ -88,11 +127,11 @@ public class GuiContainer extends GuiScreen {
                 this.i = ySize;
                 int left = guiLeft, top = guiTop;
 
-                                                                                   
-                                                                                  
+
+
                 super.drawScreen(mouseX, mouseY, partialTick);
 
-                                                                  
+
                 Container cont = container();
                 if (cont != null) {
                         Slot hoveredSlot = null;
@@ -123,11 +162,11 @@ public class GuiContainer extends GuiScreen {
                         }
                 }
 
-                                                                               
-                                                                            
-                                                                          
-                                                                               
-                                                                         
+
+
+
+
+
                 com.legacybridge.gl.LegacyGL11.glPushMatrix();
                 com.legacybridge.gl.LegacyGL11.glTranslatef(guiLeft, guiTop, 0.0f);
                 com.legacybridge.LegacyGuiBridge.setGuiOrigin(guiLeft, guiTop);
@@ -143,8 +182,8 @@ public class GuiContainer extends GuiScreen {
                         com.legacybridge.gl.LegacyGL11.glPopMatrix();
                 }
 
-                                                                              
-                                                                                 
+
+
                 try {
                         net.minecraft.src.InventoryPlayer view = container() != null
                                         ? container().containerPlayerView() : null;
@@ -165,20 +204,26 @@ public class GuiContainer extends GuiScreen {
                 }
         }
 
-                                                                              
+
         protected void drawGuiContainerBackgroundLayer(float partialTick) {
+        }
+
+
+
+        protected void ll$futureBackgroundLayer(float partialTick,int mouseX,int mouseY) {
+                drawGuiContainerBackgroundLayer(partialTick);
         }
 
         protected void drawGuiContainerForegroundLayer() {
         }
 
-                                                                   
 
-                                                                           
+
+
         protected void a(float partialTick) {
         }
 
-                                                                         
+
         public void k() {
         }
 
@@ -195,28 +240,40 @@ public class GuiContainer extends GuiScreen {
                         Slot slot = c.slots.get(i);
                         if (hit(slot, sx, sy)) {
                                 boolean shift = com.legacybridge.LegacyClientHooks.isShiftDown();
-                                c.slotClick(i, button, shift, p);
+                                if(!lb$startDrag(c,i,x,y,button,shift))c.slotClick(i, button, shift, p);
                                 return;
                         }
                 }
                 if(sx>=0&&sx<xSize&&sy>=0&&sy<ySize)return;
-                                                                               
+
                 if(button==0||button==1)c.slotClick(-999,button,false,p);
         }
 
         @Override
         public void mouseMovedOrUp(int x, int y, int which) {
                 super.mouseMovedOrUp(x, y, which);
+                if(which!=lb$dragButton||which<0)return;
+                lb$trackDrag(x,y);
+                if(lb$dragButton<0)return;
+                try{
+                        var c=container();var p=com.legacybridge.LegacyClientHooks.currentPlayer();
+                        if(p!=null&&c==lb$dragContainer&&!lb$dragSlots.isEmpty()){
+                                if(lb$dragSlots.size()==1)c.slotClick(lb$dragSlots.iterator().next(),which,false,p);
+                                else c.lb$distribute(lb$dragSlots,which,p);
+                        }
+                }finally{lb$resetDrag();}
         }
 
         private boolean hit(Slot slot, int x, int y) {
                 int minX = slot.xDisplayPosition;
                 int minY = slot.yDisplayPosition;
-                return x >= minX && x < minX + 16 && y >= minY && y < minY + 16;
+
+                return x >= minX - 1 && x < minX + 17 && y >= minY - 1 && y < minY + 17;
         }
 
         @Override
         public void onGuiClosed() {
+                lb$resetDrag();
                 Container c = container();
                 if (c == null) return;
                 var view=c.containerPlayerView();

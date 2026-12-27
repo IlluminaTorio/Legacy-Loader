@@ -3,9 +3,9 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 import java.util.*;
 import java.security.MessageDigest;
-                                                                                
-                                                                                    
-                                                                                      
+
+
+
 public final class LegacyMowerCompat{
  private static final Set<String> HASHES=Set.of("fc8842fd82d2a7f3d16b860ff5b140ccef237d218b5116bd4d8feb0c807b10a3","fbac33b81de0b90d4a08839a718695ac9f1ad26497f91d6da443199b2b9dc44e","08514f8962702d4736a074b1f468672b2fe8db60b08833971023b8383de95f0f");
  public static byte[] remapOriginal(byte[] b){

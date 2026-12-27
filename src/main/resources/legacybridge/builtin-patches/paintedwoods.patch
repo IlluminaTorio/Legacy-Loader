@@ -1,0 +1,163 @@
+# Silver Phoenix Painted Woods 1.7.3. Exact source metadata0=white,15=black; original BTA painted-plank template.
+[meta]
+id = "paintedwoods"
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 0
+description = "Wooden planks, stained white."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 1
+description = "Wooden planks, stained orange."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 2
+description = "Wooden planks, stained magenta."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 3
+description = "Wooden planks, stained light blue."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 4
+description = "Wooden planks, stained yellow."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 5
+description = "Wooden planks, stained lime."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 6
+description = "Wooden planks, stained pink."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 7
+description = "Wooden planks, stained gray."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 8
+description = "Wooden planks, stained light gray."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 9
+description = "Wooden planks, stained cyan."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 10
+description = "Wooden planks, stained purple."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 11
+description = "Wooden planks, stained blue."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 12
+description = "Wooden planks, stained brown."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 13
+description = "Wooden planks, stained green."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 14
+description = "Wooden planks, stained red."
+
+[[blocks]]
+legacyName = "SPPaintedWood"
+matchMeta = 15
+description = "Wooden planks, stained black."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 0
+description = "Wooden planks, stained white."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 1
+description = "Wooden planks, stained orange."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 2
+description = "Wooden planks, stained magenta."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 3
+description = "Wooden planks, stained light blue."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 4
+description = "Wooden planks, stained yellow."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 5
+description = "Wooden planks, stained lime."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 6
+description = "Wooden planks, stained pink."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 7
+description = "Wooden planks, stained gray."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 8
+description = "Wooden planks, stained light gray."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 9
+description = "Wooden planks, stained cyan."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 10
+description = "Wooden planks, stained purple."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 11
+description = "Wooden planks, stained blue."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 12
+description = "Wooden planks, stained brown."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 13
+description = "Wooden planks, stained green."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 14
+description = "Wooden planks, stained red."
+
+[[items]]
+legacyName = "SPPaintedWoodItem"
+matchMeta = 15
+description = "Wooden planks, stained black."

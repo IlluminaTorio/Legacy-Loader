@@ -3,61 +3,61 @@ package com.legacybridge;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
-   
-                                                                         
-                                                                             
-  
-                               
-  
-                                                                            
-                                                                            
-                                                                             
-                                                                             
-                                                                         
-                                                   
-  
-                                                                          
-                                                                             
-                                                                                
-                                                                           
-                                                                               
-                                                                        
-                                                                          
-                                                                              
-                                                                        
-  
-                                                                           
-                                                            
-  
-                                                                           
-                                                                             
-                                                                          
-                                                                     
-  
-                                                                     
-                                                                        
-                                          
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyWorldGen {
-    private static final Map<Object,Set<Long>> DECORATED_OVERWORLD=java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
-    private static final Map<Object,Set<Long>> DECORATED_NETHER=java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+    private static final Set<Object> DECORATED_OVERWORLD = java.util.Collections.synchronizedSet(
+            java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
+    private static final Set<Object> DECORATED_NETHER = java.util.Collections.synchronizedSet(
+            java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
 
-                                                                                             
+
     private record GeneratorKey(Class<?> type,boolean nether){}
     private static final Map<GeneratorKey, java.lang.invoke.MethodHandle> GEN_METHODS = new HashMap<>();
 
-                                                                                   
+
     private static final java.util.concurrent.atomic.AtomicInteger genChunks =
                     new java.util.concurrent.atomic.AtomicInteger();
 
-                                                                            
-                                    
+
+
     private static final java.util.concurrent.atomic.AtomicInteger rngMinX =
                     new java.util.concurrent.atomic.AtomicInteger(Integer.MAX_VALUE);
     private static final java.util.concurrent.atomic.AtomicInteger rngMaxX =
@@ -67,7 +67,7 @@ public final class LegacyWorldGen {
     private static final java.util.concurrent.atomic.AtomicInteger rngMaxZ =
                     new java.util.concurrent.atomic.AtomicInteger(Integer.MIN_VALUE);
 
-                                                                     
+
     private static final ThreadLocal<String> GENERATOR_OWNER = new ThreadLocal<String>();
     private static final Map<Class<?>,String> GENERATOR_NAMES = new java.util.concurrent.ConcurrentHashMap<Class<?>,String>();
     public static int resolveOreBlockId(int id) {
@@ -83,16 +83,16 @@ public final class LegacyWorldGen {
         }
     };
 
-                                                                             
-                                                                        
-                                                
+
+
+
     public static boolean isDecorating() {
         return DECOR_DEPTH.get().intValue() > 0;
     }
 
     private LegacyWorldGen() {}
 
-                                                                             
+
 
     public static void onDecorateOverworld(Object chunk) {
         decorate(chunk, false);
@@ -103,45 +103,50 @@ public final class LegacyWorldGen {
     }
 
     private static void decorate(Object chunk, boolean nether) {
-                                                                               
-        if (DECOR_DEPTH.get().intValue() > 0) return;
+
+        if (BridgeRuntime.REGISTERED_MODS.isEmpty() || DECOR_DEPTH.get().intValue() > 0) return;
         try {
             Object world = worldOf(chunk);
             if (world == null) return;
             long key = coordsKey(chunk, world);
-            Set<Long> seen = (nether?DECORATED_NETHER:DECORATED_OVERWORLD).computeIfAbsent(world,k->ConcurrentHashMap.newKeySet());
-            if (!seen.add(key)) return;
+
+
+
+            Set<Object> seen = nether ? DECORATED_NETHER : DECORATED_OVERWORLD;
+            if (!seen.add(chunk)) return;
             long cx = (key >> 32);
             long cz = (key & 0xFFFFFFFFL);
             Random rand = new Random(key ^ seedOf(world));
             DECOR_DEPTH.set(Integer.valueOf(1));
             long started = System.currentTimeMillis();
             int modCount = 0;
-                                                                                 
-                                                                             
-                                                                            
-                                                                     
-                                                                            
-                                                                              
-                                                                            
-                                                                              
-                                                                            
-                                                                            
-                                                                            
+
+
+
+
+
+
+
+
+
+
+
             boolean prevFinding = setFindingSpawnPoint(world, true);
             try {
+                cpw.mods.fml.common.FMLCommonHandler.instance().generateWorld(rand,(int)cx,(int)cz,world);
                 for (Object mod : BridgeRuntime.REGISTERED_MODS) {
                     if (mod == null) continue;
                     try {
                         java.lang.invoke.MethodHandle m = genMethodOf(mod, nether);
                         if (m == null) continue;
+                        if(!LegacyMangoWorldSettingsCompat.enabled((net.minecraft.core.world.World)world,mod,nether))continue;
                         modCount++;
-                                                                          
-                                                                            
-                                                                         
-                                                                           
-                                                                           
-                                                                                
+
+
+
+
+
+
                         int bx = ((int) cx) << 4;
                         int bz = ((int) cz) << 4;
                         String previousOwner = GENERATOR_OWNER.get();
@@ -164,9 +169,9 @@ public final class LegacyWorldGen {
                 DECOR_DEPTH.set(Integer.valueOf(0));
             }
             long took = System.currentTimeMillis() - started;
-                                                                           
-                                                                    
-                                                                          
+
+
+
             int chunkNo = genChunks.incrementAndGet();
             int icx = (int) cx, icz = (int) cz;
             int cur = rngMinX.get();
@@ -178,7 +183,9 @@ public final class LegacyWorldGen {
             cur = rngMaxZ.get();
             while (icz > cur && !rngMaxZ.compareAndSet(cur, icz)) cur = rngMaxZ.get();
             boolean verbose = Boolean.getBoolean("legacybridge.probe10");
-            if (chunkNo == 1 || (chunkNo % 200) == 0 || (verbose && chunkNo <= 90)) {
+            if ((chunkNo == 1 || (chunkNo % 200) == 0 || (verbose && chunkNo <= 90))
+                    && (verbose || Boolean.getBoolean("legacybridge.probe14")
+                        || Boolean.getBoolean("legacybridge.worldgenDiagnostics") || Logger.debugEnabled())) {
                 Logger.info("[worldgen] decorated chunk (" + icx + "," + icz + ") nether=" + nether
                                 + " mods=" + modCount + " took=" + took + "ms (chunk #"
                                 + chunkNo + "; range so far x=" + rngMinX.get() + ".." + rngMaxX.get()
@@ -195,7 +202,7 @@ public final class LegacyWorldGen {
         }
     }
 
-                                                                         
+
     private static java.lang.invoke.MethodHandle genMethodOf(Object mod, boolean nether) {
         GeneratorKey key=new GeneratorKey(mod.getClass(),nether);
         synchronized(GEN_METHODS){
@@ -213,13 +220,13 @@ public final class LegacyWorldGen {
         }
     }
 
-                                                                             
-                                                                             
-                                                                              
-                                                                               
-                                                                            
 
-                                                                                 
+
+
+
+
+
+
     public static int guardedGetBlockId(net.minecraft.core.world.World w, int x, int y, int z) {
         if (DECOR_DEPTH.get().intValue() > 0 && !loaded(w, x, y, z)) {
             return 0;
@@ -233,16 +240,16 @@ public final class LegacyWorldGen {
         }
     }
 
-                                                                         
-                                                                           
-                                                                            
-                                                                             
-                                                                          
-                                                                            
-                                   
+
+
+
+
+
+
+
     public static boolean guardedSetBlock(net.minecraft.core.world.World w, int x, int y, int z, int legacyId) {
         if (DECOR_DEPTH.get().intValue() > 0 && !loaded(w, x, y, z)) {
-            return false;                                                           
+            return false;
         }
         try {
             return w.setBlockRaw(x, y, z, legacyId);
@@ -251,12 +258,12 @@ public final class LegacyWorldGen {
         }
     }
 
-                                                                         
-                                                                                
-                                                                           
-                                                                            
-                                                                             
-                                                            
+
+
+
+
+
+
     public static boolean guardedSetBlockAndMetadata(net.minecraft.core.world.World w,
                                                      int x, int y, int z, int legacyId, int meta) {
         int btaId = LegacyIdMap.blockBta(legacyId);
@@ -271,7 +278,7 @@ public final class LegacyWorldGen {
         }
     }
 
-                                                                     
+
     public static boolean guardedNormalCube(net.minecraft.core.world.World w, int x, int y, int z) {
         if (DECOR_DEPTH.get().intValue() > 0 && !loaded(w, x, y, z)) {
             return false;
@@ -289,17 +296,17 @@ public final class LegacyWorldGen {
         try {
             return w.isBlockLoaded(x, y, z);
         } catch (Throwable t) {
-            return true;                                                
+            return true;
         }
     }
 
-                                                                            
 
-                                                                          
-                                                                            
-                                                                              
-                                                                          
-                                                               
+
+
+
+
+
+
     private static final java.util.Map<Class<?>, Field> FSP_FIELDS =
                     new java.util.concurrent.ConcurrentHashMap<Class<?>, Field>();
 
@@ -328,6 +335,8 @@ public final class LegacyWorldGen {
     }
 
     private static Object worldOf(Object chunk) throws Exception {
+        if (chunk.getClass() == net.minecraft.core.world.chunk.Chunk.class)
+            return ((net.minecraft.core.world.chunk.Chunk) chunk).world;
         for (Field f : chunk.getClass().getFields()) {
             if (f.getType().getSimpleName().equals("World")) {
                 return f.get(chunk);
@@ -336,42 +345,63 @@ public final class LegacyWorldGen {
         return null;
     }
 
-    private static long seedOf(Object world) throws Exception {
-        for (Field f : world.getClass().getFields()) {
-            if (f.getType() == long.class && f.getName().toLowerCase().contains("seed")) {
-                return f.getLong(world);
+    private record SeedAccess(Field field, Method getter) {}
+    private static final ClassValue<SeedAccess> SEED_ACCESS = new ClassValue<>() {
+        @Override protected SeedAccess computeValue(Class<?> type) {
+            for (Field f : type.getFields()) {
+                if (f.getType() == long.class && f.getName().toLowerCase().contains("seed"))
+                    return new SeedAccess(f, null);
+            }
+            try {
+                return new SeedAccess(null, type.getMethod("getRandomSeed"));
+            } catch (Throwable ignored) {
+                return new SeedAccess(null, null);
             }
         }
-                                                                          
-                                                                           
+    };
+
+    private static long seedOf(Object world) throws Exception {
+        SeedAccess access = SEED_ACCESS.get(world.getClass());
+        if (access.field() != null) return access.field().getLong(world);
+        Method getter = access.getter();
+        if (getter == null) return 0L;
         try {
-            Method m = world.getClass().getMethod("getRandomSeed");
-            return ((Number) m.invoke(world)).longValue();
+            if (getter.getDeclaringClass() == net.minecraft.core.world.World.class)
+                return ((net.minecraft.core.world.World) world).getRandomSeed();
+            return ((Number) getter.invoke(world)).longValue();
         } catch (Throwable ignored) {
+            return 0L;
         }
-        return 0L;
     }
 
     private static String coordStrategy;
 
-       
-                                                                              
-                                                                               
-                                                                         
-                                                       
-                                                                    
-                                       
-                                                            
-       
+
+
+
+
+
+
+
+
+
     private static long coordsKey(Object chunk, Object world) {
+        if (chunk.getClass() == net.minecraft.core.world.chunk.Chunk.class) {
+            var pos = ((net.minecraft.core.world.chunk.Chunk) chunk).pos;
+            int nativeX = pos.x(), nativeZ = pos.z();
+            if (nativeX != 0 || nativeZ != 0) {
+                noteStrategy("pos field pos -> net.minecraft.core.world.pos.ChunkPos");
+                return ((long) nativeX << 32) | (nativeZ & 0xFFFFFFFFL);
+            }
+        }
         int x = 0, z = 0;
         boolean found = false;
-                                                                              
-                                                                              
-                                                                           
-                                                                                
-                                                                              
-                                                                               
+
+
+
+
+
+
         try {
             Field posField = null;
             for (Field f : chunk.getClass().getFields()) {
@@ -394,7 +424,7 @@ public final class LegacyWorldGen {
             }
         } catch (Throwable ignored) {
         }
-                                                                          
+
         try {
             for (Field f : chunk.getClass().getFields()) {
                 if (f.getType() != int.class) continue;
@@ -424,7 +454,7 @@ public final class LegacyWorldGen {
         return ((long) x << 32) | (z & 0xFFFFFFFFL);
     }
 
-                                                                           
+
     private static int intAt(Object target, String[] fields, String[] methods) {
         for (String fn : fields) {
             try {

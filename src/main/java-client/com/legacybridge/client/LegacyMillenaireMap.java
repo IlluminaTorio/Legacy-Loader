@@ -5,10 +5,10 @@ import net.minecraft.client.render.renderer.GLRenderer;
 import net.minecraft.client.render.renderer.Shaders;
 import net.minecraft.client.render.renderer.State;
 
-                                                                             
-                                                                           
-                                                                        
-                                                                            
+
+
+
+
 public final class LegacyMillenaireMap {
     private LegacyMillenaireMap(){}
     private static final class Buffer {
@@ -45,7 +45,7 @@ public final class LegacyMillenaireMap {
                     int x=b.values[i],y=b.values[i+1],c=b.values[i+2];
                     float a=((c>>>24)&255)/255f,r=((c>>>16)&255)/255f,g=((c>>>8)&255)/255f,blue=(c&255)/255f;
                     t.setColor4f(r,g,blue,a);
-                                                                 
+
                     t.addVertex(x+1,y,0);t.addVertex(x,y,0);
                     t.addVertex(x,y+1,0);t.addVertex(x+1,y+1,0);
                 }

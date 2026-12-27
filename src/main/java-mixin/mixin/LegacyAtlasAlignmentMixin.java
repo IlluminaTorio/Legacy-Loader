@@ -3,7 +3,6 @@ package com.legacybridge.mixin;
 import java.awt.image.BufferedImage;
 import com.legacybridge.BridgeRuntime;
 import net.minecraft.client.option.GameSettings;
-import net.minecraft.client.render.texture.Texture;
 import net.minecraft.client.render.texture.stitcher.AtlasStitcher;
 import net.minecraft.client.render.texture.stitcher.IconCoordinate;
 import net.minecraft.client.render.texture.stitcher.TextureRegistry;
@@ -12,6 +11,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.ModifyArgs;
+import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -44,8 +45,11 @@ public abstract class LegacyAtlasAlignmentMixin {
         return legacybridge$align(coordinate.height);
     }
 
-    @Redirect(method="init",at=@At(value="INVOKE",target="Lnet/minecraft/client/render/texture/Texture;setupTexture(Ljava/awt/image/BufferedImage;ZZZ)V"),require=1)
-    private void legacybridge$extrudePadding(Texture texture, BufferedImage image, boolean blur, boolean clamp, boolean mipmap) {
+
+    @ModifyArgs(method="init",at=@At(value="INVOKE",target="Lnet/minecraft/client/render/texture/Texture;setupTexture(Ljava/awt/image/BufferedImage;ZZZ)V"),require=1)
+    private void legacybridge$extrudePadding(Args args) {
+        BufferedImage image=args.get(0);
+        boolean mipmap=args.get(3);
         if (legacybridge$alignment > 1 && mipmap) {
             AtlasStitcher atlas = (AtlasStitcher)(Object)this;
             for (IconCoordinate c : atlas.iconMap.values()) {
@@ -63,6 +67,5 @@ public abstract class LegacyAtlasAlignmentMixin {
                 }
             }
         }
-        texture.setupTexture(image,blur,clamp,mipmap);
     }
 }

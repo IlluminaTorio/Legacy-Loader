@@ -17,18 +17,19 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
-   
-                                                                                
-                                                                          
-                                                                        
-   
+
+
+
+
+
 @Mixin(HudComponentHealthBar.class)
 public abstract class LegacyMoreHealthHudMixin {
     @Unique private static int lb$hearts() {
-        if (!LegacyMoreHealthCompat.enabled()) return 10;
         Minecraft mc = Minecraft.getMinecraft();
         if (mc == null || mc.thePlayer == null) return 10;
-                                                              
+        if (!LegacyMoreHealthCompat.enabled()
+                && !com.legacybridge.bridge.Legacy73HudSkin.hasProvider(mc.thePlayer)) return 10;
+
         return Math.max(1, Math.min(20, (mc.thePlayer.getMaxHealth() + 1) / 2));
     }
 
@@ -57,9 +58,9 @@ public abstract class LegacyMoreHealthHudMixin {
         boolean vertical=lb$vertical(), flipped=lb$flipped();
         int ox=layout.getComponentX(self,width),oy=layout.getComponentY(self,height);
         int x=args.get(0), y=args.get(1);
-                                                                       
-                                                                          
-                                                                         
+
+
+
         boolean reverse=vertical ? !flipped : flipped;
         int offset=vertical ? y-oy : x-ox;
         int index=reverse ? 9-offset/8 : offset/8;

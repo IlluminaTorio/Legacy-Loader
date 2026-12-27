@@ -1,7 +1,7 @@
 import de.matthiasmann.twl.Widget;
 import java.util.ArrayList;
 
-                                                                                                 
+
 public class ModSettingScreen {
     public final String title;
     public final ArrayList<Widget> widgets = new ArrayList<>();

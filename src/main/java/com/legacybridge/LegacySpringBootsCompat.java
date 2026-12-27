@@ -7,8 +7,8 @@ import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                              
-                                                                           
+
+
 public final class LegacySpringBootsCompat {
  private static final String HASH="85cb726e59d2320860b3ea8a2eae61471926317bf7bd7f016825f20413cbb900";
  private static boolean scanned,active;
@@ -26,7 +26,7 @@ public final class LegacySpringBootsCompat {
   }catch(Exception e){Logger.warn("[SpringBoots] exact source patch rejected "+e);return b;}
  }
  public static int boots(Player p){if(p==null||p.world==null||p.world.isClientSide)return 0;var s=p.inventory.armorItemInSlot(HumanArmorShape.BOOTS);if(s==null)return 0;var i=s.getItem();if(i==VanillaItems.byLegacyId(313))return 313;if(i==VanillaItems.byLegacyId(317))return 317;return 0;}
-                                                                     
+
  public static boolean noFall(Player p){
   if(boots(p)!=313)return false;if(!scanned){scanned=true;for(var c:LegacyModManager.loaded())for(var m:c.baseMods)if(m.getClass().getName().equals("mod_SpringBoots"))try(var z=new java.util.zip.ZipFile(c.jar)){
    var entry=z.getEntry("mod_SpringBoots.class");if(entry!=null&&HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(LegacyArchiveLayout.readClass(z,entry))).equals(HASH))active=true;

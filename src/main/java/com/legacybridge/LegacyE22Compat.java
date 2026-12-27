@@ -6,8 +6,8 @@ import net.minecraft.core.entity.player.Player;
 import net.minecraft.src.InventoryPlayer;
 import net.minecraft.src.ItemStack;
 
-                                                                        
-                                                                             
+
+
 public final class LegacyE22Compat {
     private LegacyE22Compat() {}
     public static boolean workbenchDrop(Player player){
@@ -18,8 +18,8 @@ public final class LegacyE22Compat {
             var legacy=net.minecraft.src.ItemStack.of(stack).getItem();return legacy instanceof net.minecraft.src.ItemAxe||legacy!=null&&legacy.getClass().getName().equals("E22_ItemHatchet");
         }catch(ReflectiveOperationException|LinkageError failure){return true;}
     }
-                                                                        
-                                                                             
+
+
     public static Object liveGrenade(Player player,int slot,net.minecraft.src.ItemStack stack){
         if(!active()||player==null||stack==null||stack.getItem()==null||!stack.getItem().getClass().getName().equals("E22_ItemGrenadeLit"))return null;
         try{var type=Class.forName("E22_ItemGrenadeLit",false,LegacyClassLoader.sharedOrNull());var list=(java.util.List<?>)type.getField("liveGrenadeList").get(null);for(Object live:list){var c=live.getClass();var owner=c.getField("player");var index=c.getField("slot");var stored=c.getField("stack");owner.setAccessible(true);index.setAccessible(true);stored.setAccessible(true);
@@ -32,13 +32,19 @@ public final class LegacyE22Compat {
         var item=net.minecraft.src.ItemStack.of(stack).getItem();return item!=null&&item.getClass().getName().equals("RC_ItemSpear")&&BridgeRuntime.ownerOfClass("RC_ItemSpear")==BridgeRuntime.ownerOfClass("mod_Rangecraft");
     }
     public static int spearDamage(Player p,net.minecraft.core.item.ItemStack stack,net.minecraft.core.entity.Entity target){
-        if(!spear(stack))return stack.getDamageVsEntity(target);
+        return !spear(stack)?stack.getDamageVsEntity(target):spearDamage(p,stack,target,0);
+    }
+    public static int spearDamage(Player p,net.minecraft.core.item.ItemStack stack,net.minecraft.core.entity.Entity target,int normal){
+        if(!spear(stack)||normal<0)return normal;
         double range=p.distanceTo(target);
         double reach=Math.max(p.getGamemode().getEntityReachDistance(),3.5);
-                                                                        
-                                                                   
+
+
         if(range>reach+Math.max(target.bbWidth,.5f)+.5)return 0;
-        try{Object item=net.minecraft.src.ItemStack.of(stack).getItem();return ((Number)item.getClass().getMethod("getDamageVsEntityWithRange",net.minecraft.core.entity.Entity.class,double.class).invoke(item,target,range)).intValue();}
+        try{Object item=net.minecraft.src.ItemStack.of(stack).getItem();int original=((Number)item.getClass().getMethod("getDamageVsEntityWithRange",net.minecraft.core.entity.Entity.class,double.class).invoke(item,target,range)).intValue();
+
+
+            return (int)Math.min(Integer.MAX_VALUE,(long)normal+original);}
         catch(ReflectiveOperationException|RuntimeException|LinkageError failure){Logger.warn("[E22] original spear damage "+failure);return 0;}
     }
     public interface AttackAccess{boolean lb$e22Attack(net.minecraft.core.entity.Entity attacker,int damage,float power,boolean timeout);}
@@ -46,8 +52,8 @@ public final class LegacyE22Compat {
         return mob instanceof AttackAccess access&&access.lb$e22Attack(attacker,damage,power,timeout);
     }
     public interface Access { InventoryPlayer lb$e22Inventory(); void lb$e22Inventory(InventoryPlayer inventory); net.minecraft.src.Container lb$e22Container(); void lb$e22Container(net.minecraft.src.Container container); }
-                                                                           
-                                                                                
+
+
     public static net.minecraft.core.item.Item nativeStock(net.minecraft.src.Item shim){
         if(shim==null||!active())return null;
         int id=shim.legacyId;
@@ -80,8 +86,8 @@ public final class LegacyE22Compat {
     }
     public static void closeGrillScreen(Player player){
         if(player==null)return;
-                                                                        
-                                                                              
+
+
         LegacyGuiBridge.displayGuiScreen(null);
         player.containerMenu=player.inventoryMenu;
     }
@@ -106,10 +112,10 @@ public final class LegacyE22Compat {
         finally{BridgeRuntime.popOwner();}
     }
     public static void tick(Player p){
-                                                                         
-                                                                        
-                                                                           
-                                                         
+
+
+
+
         initializeOnPickup(p);
         if(!active()||!(p instanceof Access a)||a.lb$e22Container()==null)return;
         try{a.lb$e22Container().getClass().getMethod("onUpdate",Player.class).invoke(a.lb$e22Container(),p);}
@@ -126,7 +132,7 @@ public final class LegacyE22Compat {
         if(owner==null||owner.baseMods.stream().noneMatch(o->o.getClass().getName().equals("mod_ExpandInv")))return;
         try{container(p);}catch(RuntimeException|LinkageError failure){if(!reportedInit){reportedInit=true;Logger.warn("[E22] original inventory first use: "+failure);}}
     }
-                                                                                     
+
     public static void onPickup(Player p,net.minecraft.core.item.ItemStack incoming){
         initializeOnPickup(p);
         if(p==null||p.world==null||p.world.isClientSide||!active()||!(p instanceof Access a)||a.lb$e22Container()==null||incoming==null||incoming.stackSize<=0)return;

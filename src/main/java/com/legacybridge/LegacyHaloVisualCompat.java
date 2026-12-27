@@ -6,9 +6,9 @@ import java.util.HexFormat;
 import java.security.MessageDigest;
 import java.util.zip.ZipFile;
 
-                                                                       
-                                                                          
-                             
+
+
+
 final class LegacyHaloVisualCompat {
  private static final java.util.Map<java.io.File,Boolean> ARMOR_SOURCE=new java.util.concurrent.ConcurrentHashMap<>();
  static boolean spartanArchive(LegacyModContainer owner){
@@ -40,8 +40,8 @@ final class LegacyHaloVisualCompat {
     render.instructions.add(new InsnNode(Opcodes.POP));render.instructions.add(new InsnNode(Opcodes.RETURN));
     n.methods.add(render);
    }else if(name.equals("RenderFragGran")&&h.equals("fc54b8fccfc7221c9e648a3144b83ded22681b68c0e137d2ddf05d12d5f53361")){
-                                                                         
-                                                                      
+
+
     int count=0;for(MethodNode m:n.methods)if(m.name.equals("a")&&m.desc.equals("(Lsn;DDDFF)V"))
      for(AbstractInsnNode i:m.instructions)if(i instanceof LdcInsnNode x&&Float.valueOf(256f).equals(x.cst)){x.cst=1f;count++;}
     if(count!=4)throw new IllegalStateException("Halo original sprite UV count "+count);

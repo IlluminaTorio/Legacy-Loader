@@ -15,10 +15,10 @@ import java.util.List;
 import java.util.Map;
 import javax.imageio.ImageIO;
 
-                                                                     
-                                                                            
-                                                                        
-                                                         
+
+
+
+
 public final class AdvizeGateModels {
     private static final String ORIGINAL_SHA="58aed602cf3f6095630a3acc56836c3fd36bc4c6208b39e7b72ce90c7f64c773";
     private static final String[] FACES={"down","up","north","south","west","east"};
@@ -63,16 +63,16 @@ public final class AdvizeGateModels {
     static List<float[]> inventory(){
         return List.of(box(6,0,0,10,16,4),box(6,0,12,10,16,16),box(7,2,-2,9,14,18));
     }
-                                                                                 
+
     public static int state(int west,int east,int north,int south){return west+3*east+9*north+27*south;}
     static List<float[]> world(int state){
         int west=state%3,east=state/3%3,north=state/9%3,south=state/27%3;
         boolean fw=west==1,fe=east==1,fn=north==1,fs=south==1;
         boolean gw=west==2,ge=east==2,gn=north==2,gs=south==2;
         boolean railsX=fw||fe,railsZ=fn||fs;
-        if(!railsX&&!railsZ)railsX=true;                                   
+        if(!railsX&&!railsZ)railsX=true;
         List<float[]> result=new ArrayList<>();
-        result.add(box(6,0,6,10,16,10));               
+        result.add(box(6,0,6,10,16,10));
         float left=fw?-8:7,right=fe?24:9,front=fn?-8:7,back=fs?24:9;
         if(railsX)result.add(box(left,12,7,right,15,9));
         if(railsZ)result.add(box(7,12,front,9,15,back));
@@ -83,9 +83,9 @@ public final class AdvizeGateModels {
         return result;
     }
     private static JsonArray array(float... nums){JsonArray a=new JsonArray();for(float n:nums)a.add(n);return a;}
-                                                                              
-                                                                             
-                                                                          
+
+
+
     static float[] uv(float[] b,int side){
         float x0=b[0],y0=b[1],z0=b[2],x1=b[3],y1=b[4],z1=b[5];
         if(x0<0||x1>16){x0=0;x1=16;}

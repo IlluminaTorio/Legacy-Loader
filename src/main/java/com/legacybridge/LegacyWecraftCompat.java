@@ -3,7 +3,7 @@ import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                              
+
 public final class LegacyWecraftCompat {
  public static boolean block(String mod,Object shim){return "wecraft".equals(mod)&&shim!=null&&java.util.Set.of("BlockWtConveyorBelt","BlockWtDrillHead","BlockWtDrill","BlockWtGitter","BlockWtGrill","BlockWtSensorArrow","BlockWtSensorFire","BlockWtSensorTime","BlockWtWaterMaker").contains(shim.getClass().getName());}
  public static boolean hidden(LegacyContentRegistry.PendingBlock p){return p!=null&&block(p.modId,p.shimBlock)&&p.shimBlock.getClass().getName().equals("BlockWtDrillHead");}
@@ -22,9 +22,9 @@ public final class LegacyWecraftCompat {
  }
  public static boolean nonCube(Object block){return block!=null&&java.util.Set.of("BlockWtConveyorBelt","BlockWtDrillHead","BlockWtGitter").contains(block.getClass().getName());}
  public static boolean sensor(Object block){if(block==null)return false;String n=block.getClass().getName();return n.equals("BlockWtSensorFire")||n.equals("BlockWtSensorTime");}
-                                                                       
-                                                                        
-                                                                               
+
+
+
  public static boolean burnerNeighbor(Object logic,World world,net.minecraft.core.world.pos.TilePosc pos){
   if(logic==null||!logic.getClass().getName().equals("BlockWtGrill")||world.isClientSide)return false;
   boolean powered=world.hasNeighborSignal(pos),previous=(world.getBlockData(pos)&1)!=0;
@@ -38,8 +38,8 @@ public final class LegacyWecraftCompat {
   }
   return false;
  }
-                                                                              
-                                                                              
+
+
  public static void drillDrop(net.minecraft.src.Block legacy,World world,int x,int outputY,int z,int meta,int minedY){
   var mined=new TilePos(x,minedY,z);var output=new TilePos(x,outputY,z);var actual=world.getBlockType(mined);
   if(actual==null)return;
@@ -53,7 +53,7 @@ public final class LegacyWecraftCompat {
   try{if(!"82d851f788d1c1cf5058f00d50ad8a8b0afdc8d61f2fcb9d7aa6d8c6a591921e".equals(java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(data))))return data;}catch(Exception e){return data;}
   ClassNode c=new ClassNode();reader.accept(c,0);
   for(MethodNode m:c.methods)if(m.name.equals("b")&&m.desc.equals("(Lfd;IIILjava/util/Random;)V"))for(AbstractInsnNode i:m.instructions.toArray())if(i instanceof MethodInsnNode call&&call.owner.equals("uu")&&call.name.equals("g")&&call.desc.equals("(Lfd;IIII)V")){
-                                                                
+
    m.instructions.insertBefore(i,new VarInsnNode(Opcodes.ILOAD,6));m.instructions.set(i,new MethodInsnNode(Opcodes.INVOKESTATIC,"com/legacybridge/LegacyWecraftCompat","drillDrop","(Luu;Lfd;IIIII)V",false));
   }
   ClassWriter writer=new ClassWriter(ClassWriter.COMPUTE_MAXS);c.accept(writer);return writer.toByteArray();

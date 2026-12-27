@@ -4,9 +4,9 @@ import java.io.*;
 import java.util.zip.ZipFile;
 import java.security.MessageDigest;
 import javax.imageio.ImageIO;
-                                                                          
-                                                                       
-                                                                        
+
+
+
 public final class LegacyToolsNStuffCompat {
  private static final String SHA="0e65ecdcfbfadca07f10abfbfa67c066b1c9fefa542b6cb967df8702417158ae";
  private static final String BODY="ffd24fccd8cc69a50b61acfbce0701507d10ce3eb4a3ecce947d54d7b366eb1e";
@@ -56,8 +56,8 @@ public final class LegacyToolsNStuffCompat {
    }
    if(changed!=1)return bytes;
   }else{
-                                                                        
-                                                                
+
+
    for(var m:c.methods)if(m.name.equals("a")&&m.desc.equals("(ILjava/util/Random;)I"))for(var i:m.instructions.toArray())if(i instanceof org.objectweb.asm.tree.FieldInsnNode f){
     if(f.getOpcode()==org.objectweb.asm.Opcodes.GETSTATIC&&f.owner.equals("mod_Ore")&&f.name.equals("emeraldOre")&&f.desc.equals("Luu;")){f.name="emerald";f.desc="Lgm;";changed++;}
     if(f.getOpcode()==org.objectweb.asm.Opcodes.GETFIELD&&f.name.equals("bn")&&f.desc.equals("I")){f.owner="gm";f.name="bf";changed++;}

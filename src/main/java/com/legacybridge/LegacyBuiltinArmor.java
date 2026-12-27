@@ -7,9 +7,9 @@ import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.util.helper.DamageType;
 
-                                                                         
-                                                                          
-                                                              
+
+
+
 public final class LegacyBuiltinArmor {
     private LegacyBuiltinArmor(){}
     public record Profile(String owner,String originalClass,String originalName,float combat,float blast,float fire,float fall,String mode,int originalDurability){
@@ -48,10 +48,10 @@ public final class LegacyBuiltinArmor {
         Profile p=PROFILES.get(key(owner,shim.itemName));
         if(p==null&&shim.itemName.startsWith("item."))p=PROFILES.get(key(owner,shim.itemName.substring(5)));
         if(p==null||!item.getClass().getName().equals(p.originalClass))return null;
-                                                                         
-                                                                              
-                                                                             
-                                                                             
+
+
+
+
         var patch=LegacyConfigManager.builtinArmorFor(owner,p.originalClass,p.originalName,
                 shim.itemName,shim.itemName.startsWith("item.")?shim.itemName.substring(5):shim.itemName);
         if(patch==null)return p;
@@ -80,9 +80,9 @@ public final class LegacyBuiltinArmor {
         float frac=profile.mode.equals("zanite")?(float)d/max:(float)(max-d)/max;
         return v*Math.max(.05f,Math.min(1,frac));
     }
-                                                                       
-                                                                      
-                                                                    
+
+
+
     public static boolean handleChargeDamage(Player p,int nativeDamage,int rawDamage){
         boolean special=false,quantumChest=false;
         for(int i=0;i<p.inventory.armorInventory.length;i++){

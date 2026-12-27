@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
-                                                                          
-                                                                              
+
+
 @Mixin(value=BlockLogicDispenser.class,remap=false)
 public abstract class LegacyDispenserMixin {
  @Inject(method="dispenseItem",at=@At(value="INVOKE",target="Lnet/minecraft/core/item/ItemStack;getItem()Lnet/minecraft/core/item/Item;"),locals=LocalCapture.CAPTURE_FAILHARD,cancellable=true,require=1)

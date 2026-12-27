@@ -15,16 +15,16 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-                                                                                 
-                                                                            
+
+
 @Mixin(value=ScreenContainerAbstract.class,remap=false)
 public abstract class LegacyCraftingChoiceScreenMixin extends Screen {
     @Shadow public MenuAbstract inventorySlots;
     @Shadow public int xSize;
     @Shadow public int ySize;
     @Unique private ContainerCrafting legacybridge$grid(){
-                                                                        
-                                                           
+
+
         if(mc.currentWorld==null||mc.currentWorld.isClientSide)return null;
         if(inventorySlots instanceof MenuCrafting m)return m.craftSlots;
         if(inventorySlots instanceof MenuInventory m)return m.craftSlots;

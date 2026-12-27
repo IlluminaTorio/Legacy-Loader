@@ -5,9 +5,9 @@ import org.objectweb.asm.tree.*;
 import java.util.HexFormat;
 import java.security.MessageDigest;
 
-                                                                        
-                                                                           
-                                                         
+
+
+
 public final class LegacyMedievalCompat {
     private LegacyMedievalCompat() {}
     public static byte[] remapOriginal(byte[] b) {

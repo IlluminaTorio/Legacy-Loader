@@ -6,7 +6,7 @@ import java.util.zip.ZipFile;
 import org.objectweb.asm.*;
 import org.objectweb.asm.commons.*;
 
-                                                                                            
+
 final class LegacyPlayerModelArchive {
     private static String hash(ZipFile z,String n) throws Exception {
         var it=z.entries();

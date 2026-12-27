@@ -8,13 +8,15 @@ import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
 import net.minecraft.core.util.helper.Side;
 import net.minecraft.src.IBlockAccess;
-                                                                              
-                                                                               
-                                                                            
+
+
+
 public final class LegacyBlockModelMagicChest<T extends BlockLogic> extends BlockModelStandard<T> {
  private final net.minecraft.src.Block sourceBlock;
- public LegacyBlockModelMagicChest(Block<T> block,net.minecraft.src.Block legacy){super(block);sourceBlock=legacy;}
- private static IconCoordinate icon(int index){return TextureRegistry.getTexture("easychest:block/legacy_render_tile_"+index);}
+ private final String namespace;
+ public LegacyBlockModelMagicChest(Block<T> block,net.minecraft.src.Block legacy){this(block,legacy,"easychest");}
+ public LegacyBlockModelMagicChest(Block<T> block,net.minecraft.src.Block legacy,String namespace){super(block);sourceBlock=legacy;this.namespace=namespace;}
+ private IconCoordinate icon(int index){return TextureRegistry.getTexture(namespace+":block/legacy_render_tile_"+index);}
  public int sourceFace(WorldSource source,TilePosc pos,Side side){
   IBlockAccess access=new LegacyBlockAccessView(source);
   return sourceBlock.getBlockTexture(access,pos.x(),pos.y(),pos.z(),side.id);

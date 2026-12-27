@@ -1,10 +1,10 @@
 package net.minecraft.src;
 
-   
-                                                        
-   
+
+
+
 public class MapColor {
-                                         
+
         public static final MapColor[] mapColorArray = new MapColor[64];
 
         public final int colorValue;

@@ -4,7 +4,7 @@ import java.security.MessageDigest;
 import net.minecraft.core.item.material.ArmorMaterial;
 import net.minecraft.core.util.helper.DamageType;
 
-                                                                                                    
+
 public final class LegacySwatArmorCompat {
  private LegacySwatArmorCompat() {}
  private static final Map<LegacyModContainer,Boolean> SOURCE=new WeakHashMap<>();

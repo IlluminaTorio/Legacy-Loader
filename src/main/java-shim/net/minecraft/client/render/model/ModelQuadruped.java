@@ -1,16 +1,16 @@
 package net.minecraft.client.render.model;
 
-   
-                                                                   
-                                                                       
-  
-                                                  
-                                                          
-                                              
-  
-                                                                         
-                                                                          
-   
+
+
+
+
+
+
+
+
+
+
+
 public class ModelQuadruped extends ModelBase {
 
     public Cube head;
@@ -20,7 +20,7 @@ public class ModelQuadruped extends ModelBase {
     public Cube leg3;
     public Cube leg4;
 
-                                                                     
+
     public ModelQuadruped(int legThickness, float scale) {
         head = new Cube(0, 0);
         head.addBox(-4.0F, -4.0F, -8.0F, 8, 8, 8, scale);
@@ -62,12 +62,12 @@ public class ModelQuadruped extends ModelBase {
     @Override
     public void setupAnimation(float limbSwing, float limbSwingAmount, float ageInTicks,
                                float netHeadYaw, float headPitch, float scale) {
-                                                                           
-                                                                           
-                                                                          
-                                                     
-                                                             
-                                                                  
+
+
+
+
+
+
         head.rotateAngleY = netHeadYaw / (180.0F / (float) Math.PI);
         head.rotateAngleX = headPitch / (180.0F / (float) Math.PI);
         body.rotateAngleX = (float) Math.PI / 2.0F;

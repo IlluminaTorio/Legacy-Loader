@@ -1,6 +1,6 @@
 package com.legacybridge;
 
-                                                                                
+
 public final class LegacyDyedArmorCompat {
     private LegacyDyedArmorCompat() {}
     private static final java.util.Map<LegacyModContainer,Boolean> SOURCE=new java.util.WeakHashMap<>();

@@ -3,8 +3,8 @@ import java.lang.reflect.*;
 import java.util.*;
 import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.Mob;
-                                                                     
-                                                                         
+
+
 public final class LegacyMobDrops {
  private LegacyMobDrops(){}
  private static final ClassValue<Optional<Method>> CALLBACK=new ClassValue<>(){

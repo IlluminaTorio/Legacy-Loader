@@ -5,8 +5,8 @@ import java.util.IdentityHashMap;
 import java.util.zip.ZipFile;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                           
-                                                                                   
+
+
 public final class LegacyAdobeCompat {
  private static final String ADOBE_MOD="118142d75b48d8a9bb38caff878a6967377c40c5ccfab4c979e33efaae1ec7b3";
  private static final String GREY_MOD="dd6fee912dee8e29fb7f24d0492de18e1a751d93ab0078065480c25de5bb09fa";

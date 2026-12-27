@@ -49,53 +49,53 @@ import org.objectweb.asm.tree.TypeInsnNode;
 import org.objectweb.asm.tree.VarInsnNode;
 import org.objectweb.asm.tree.FrameNode;
 
-   
-                                                   
-  
-                                                                        
-                                               
-                                                                      
-                                                                          
-                                                               
-  
-                                                                          
-                
-                                                                      
-                                               
-                                                                         
-                                                                       
-                                                                  
-                                                                         
-                                                    
-  
-                                                                             
-                                                                        
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class MixinRemap73 {
 
-                                                                         
+
         static Map<String, Map<String, Map<String, String>>> sigDrift =
                         new HashMap<String, Map<String, Map<String, String>>>();
 
-                                                                    
+
         static Map<String, Map<String, String>> finalMethods =
                         new HashMap<String, Map<String, String>>();
 
-                                                                               
+
         static Map<String, Map<String, Map<String, String>>> finalRedirects =
                         new HashMap<String, Map<String, Map<String, String>>>();
 
-                                                                          
-                                                                  
-                                                                          
-                                                                              
+
+
+
+
         static Map<String, String> methodRenames = new HashMap<String, String>();
 
-                                                                    
-                                                                    
+
+
         static Map<String, String> fieldRenames = new HashMap<String, String>();
 
-                                                                        
+
         private static final Set<String> INJECT_ANNOS = new HashSet<String>();
         static {
                 INJECT_ANNOS.add("Lorg/spongepowered/asm/mixin/injection/Inject;");
@@ -114,13 +114,13 @@ public final class MixinRemap73 {
         private MixinRemap73() {
         }
 
-                                                                        
-                                                               
-                                                               
-                                                                          
-                                                                           
-                                                                                
-                                                                            
+
+
+
+
+
+
+
         public static List<String> mixinTargets(ClassNode cn) {
                 List<String> out = new ArrayList<String>();
                 for (AnnotationNode an : annos(cn.visibleAnnotations, cn.invisibleAnnotations)) {
@@ -142,9 +142,9 @@ public final class MixinRemap73 {
                 return out;
         }
 
-                                                                         
-                                                                         
-                                                                   
+
+
+
         private static List<AnnotationNode> annos(List<AnnotationNode> a, List<AnnotationNode> b) {
                 if (a == null || a.isEmpty()) return b == null ? java.util.Collections.<AnnotationNode>emptyList() : b;
                 if (b == null || b.isEmpty()) return a;
@@ -154,29 +154,29 @@ public final class MixinRemap73 {
                 return m;
         }
 
-                                                                             
-                                                   
-                                                                            
-                                                                             
-                                                                          
-                                                                     
-                                                                           
-                                                                         
-                                                                          
-                                           
+
+
+
+
+
+
+
+
+
+
         private static ClassWriter framesWriter() {
                 return new ClassWriter(ClassWriter.COMPUTE_FRAMES) {
                         @Override
                         protected String getCommonSuperClass(String a, String b) {
                                 if (a.equals(b)) return a;
-                                                                              
-                                                                             
-                                                                               
-                                                                             
-                                                                                 
-                                                                            
-                                                                            
-                                                
+
+
+
+
+
+
+
+
                                 try {
                                         java.util.Set<String> ca = typeClosureBytes(a);
                                         if (ca.contains(b)) return b;
@@ -184,11 +184,11 @@ public final class MixinRemap73 {
                                         if (cb.contains(a)) return a;
                                         for (String s : ca) {
                                                 if (!"java/lang/Object".equals(s) && cb.contains(s)) {
-                                                                                            
-                                                                                                
-                                                                                              
-                                                                                          
-                                                                             
+
+
+
+
+
                                                         if (!isInterfaceBytes(s)) return s;
                                                 }
                                         }
@@ -205,7 +205,7 @@ public final class MixinRemap73 {
                 List<String> targets = mixinTargets(cn);
                 if (targets.isEmpty()) return remappedBytes;
 
-                                                                       
+
                 Map<String, String> rev = new HashMap<String, String>();
                 for (Map.Entry<String, String> e : classRenames.entrySet()) {
                         rev.put(e.getValue(), e.getKey());
@@ -213,24 +213,26 @@ public final class MixinRemap73 {
 
                 boolean changed = false;
                 for (MethodNode mn : cn.methods) {
-                                                                                    
+                        if (adaptCoordinateWrapMethod(mn, targets, rev)) changed = true;
+                        if (adaptLegacyMobScaleInjection(cn, mn, targets)) changed = true;
+
                         List<AnnotationNode> ma = annos(mn.visibleAnnotations, mn.invisibleAnnotations);
                         if (!ma.isEmpty()) {
                                 for (AnnotationNode an : ma) {
                                         if (rewriteAnnotation(an, targets, rev)) changed = true;
                                 }
                         }
-                                                                                  
-                                                                                     
-                                                                             
-                                                                            
+
+
+
+
                         try {
                                 if (adaptWrapOperationDroppedArgs(cn, mn, rev)) changed = true;
                         } catch (Throwable t) {
                                 com.legacybridge.Logger.warn("[bta73] wrapop adaptation failed on "
                                                 + cn.name + "." + mn.name + ": " + t);
                         }
-                                                                   
+
                         String newDesc = adaptHandlerDescriptor(cn, mn, targets, rev);
                         if (newDesc != null) {
                                 if (adaptHandlerBody(mn, newDesc)) {
@@ -238,9 +240,9 @@ public final class MixinRemap73 {
                                         changed = true;
                                 }
                         }
-                                                                                  
-                                                                     
-                                                                                 
+
+
+
                         try {
                                 if (localizeDecoratorLocals(cn, mn, targets)) changed = true;
                         } catch (Throwable t) {
@@ -248,12 +250,12 @@ public final class MixinRemap73 {
                                                 + cn.name + "." + mn.name + ": " + t);
                         }
                 }
-                                                                                
-                                                                         
-                                                                               
-                                                                             
-                                                                         
-                                                                              
+
+
+
+
+
+
                 try {
                         if (wrapHandlersWithGuard(cn)) changed = true;
                 } catch (Throwable t) {
@@ -278,12 +280,12 @@ public final class MixinRemap73 {
                 return cw.toByteArray();
         }
 
-                                                                            
-                                                                             
-                                                                              
-                                                                         
-                                                                           
-                                       
+
+
+
+
+
+
         @SuppressWarnings("unchecked")
         private static boolean wrapHandlersWithGuard(ClassNode cn) {
                 boolean changed = false;
@@ -337,26 +339,26 @@ public final class MixinRemap73 {
                 return changed;
         }
 
-                                                        
+
         private static final String LOCAL_ANNO = "Lcom/llamalad7/mixinextras/sugar/Local;";
 
-                                                                         
-                                                                               
-                                                                          
-                                                                      
-                                                               
-                                                                           
-                                                                       
-          
-                                                                         
-                                  
-                                                    
-                                                    
-                                                                  
-                                                                           
-                                                                            
-                                                                             
-                                                                         
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         @SuppressWarnings("unchecked")
         private static boolean localizeDecoratorLocals(ClassNode cn, MethodNode mn, List<String> targets) {
                 boolean isDecorator = false;
@@ -374,7 +376,7 @@ public final class MixinRemap73 {
 
                 org.objectweb.asm.Type[] args = org.objectweb.asm.Type.getArgumentTypes(mn.desc);
                 int n = args.length;
-                                                    
+
                 List<List<AnnotationNode>> pannos = new ArrayList<List<AnnotationNode>>(n);
                 for (int i = 0; i < n; i++) {
                         List<AnnotationNode> l = new ArrayList<AnnotationNode>();
@@ -388,11 +390,11 @@ public final class MixinRemap73 {
                         }
                         pannos.add(l);
                 }
-                                                         
+
                 int firstLocal = n;
                 while (firstLocal > 0 && hasAnnoDesc(pannos.get(firstLocal - 1), LOCAL_ANNO)) firstLocal--;
-                if (firstLocal == n) return false;                                   
-                                                 
+                if (firstLocal == n) return false;
+
                 int chunkIdx = -1;
                 for (int i = 0; i < firstLocal; i++) {
                         if ("Lnet/minecraft/core/world/chunk/Chunk;".equals(args[i].toString())) {
@@ -400,7 +402,7 @@ public final class MixinRemap73 {
                         }
                 }
                 if (chunkIdx < 0) return false;
-                                                                             
+
                 int base = (mn.access & org.objectweb.asm.Opcodes.ACC_STATIC) != 0 ? 0 : 1;
                 int[] slots = new int[n];
                 int s = base;
@@ -408,19 +410,19 @@ public final class MixinRemap73 {
                         slots[i] = s;
                         s += args[i].getSize();
                 }
-                                                                                
-                                                                              
-                                      
+
+
+
                 org.objectweb.asm.tree.InsnList pre = new org.objectweb.asm.tree.InsnList();
                 for (int i = firstLocal; i < n; i++) {
                         String name = localSugarName(pannos.get(i));
                         String type = args[i].toString();
                         int slot = slots[i];
-                        if (args[i].getSize() != 1) return false;                                          
+                        if (args[i].getSize() != 1) return false;
                         if (("rand".equals(name) || "random".equals(name))
                                         && "Ljava/util/Random;".equals(type)) {
-                                                                                    
-                                                                                       
+
+
                                 pre.add(new org.objectweb.asm.tree.TypeInsnNode(
                                                 org.objectweb.asm.Opcodes.NEW, "java/util/Random"));
                                 pre.add(new org.objectweb.asm.tree.InsnNode(org.objectweb.asm.Opcodes.DUP));
@@ -458,17 +460,17 @@ public final class MixinRemap73 {
                                 pre.add(new org.objectweb.asm.tree.VarInsnNode(
                                                 org.objectweb.asm.Opcodes.ISTORE, slot));
                         } else {
-                                return false;                                                 
+                                return false;
                         }
                 }
-                                                                  
+
                 StringBuilder nb = new StringBuilder("(");
                 for (int i = 0; i < firstLocal; i++) nb.append(args[i].toString());
                 nb.append(')');
                 nb.append(org.objectweb.asm.Type.getReturnType(mn.desc).toString());
                 mn.desc = nb.toString();
-                                                                                  
-                                                                   
+
+
                 if (mn.visibleParameterAnnotations != null
                                 && mn.visibleParameterAnnotations.length > firstLocal) {
                         List<AnnotationNode>[] v = new List[firstLocal];
@@ -481,12 +483,12 @@ public final class MixinRemap73 {
                         for (int i = 0; i < firstLocal; i++) v[i] = mn.invisibleParameterAnnotations[i];
                         mn.invisibleParameterAnnotations = v;
                 }
-                                                                           
-                                                                           
+
+
                 mn.instructions.insert(pre);
                 if (mn.localVariables != null) {
-                                                                               
-                                                                               
+
+
                         mn.localVariables.clear();
                 }
                 com.legacybridge.Logger.info("[bta73] local-sugar: " + cn.name + "." + mn.name
@@ -495,12 +497,12 @@ public final class MixinRemap73 {
                 return true;
         }
 
-                                                                
+
         private static int chunkSlotOf(int[] slots, int chunkIdx) {
                 return slots[chunkIdx];
         }
 
-                                                        
+
         private static void appendChunkX(org.objectweb.asm.tree.InsnList pre, int chunkSlot) {
                 pre.add(new org.objectweb.asm.tree.VarInsnNode(org.objectweb.asm.Opcodes.ALOAD, chunkSlot));
                 pre.add(new org.objectweb.asm.tree.FieldInsnNode(org.objectweb.asm.Opcodes.GETFIELD,
@@ -510,7 +512,7 @@ public final class MixinRemap73 {
                                 "net/minecraft/core/world/pos/ChunkPos", "x", "I"));
         }
 
-                                                        
+
         private static void appendChunkZ(org.objectweb.asm.tree.InsnList pre, int chunkSlot) {
                 pre.add(new org.objectweb.asm.tree.VarInsnNode(org.objectweb.asm.Opcodes.ALOAD, chunkSlot));
                 pre.add(new org.objectweb.asm.tree.FieldInsnNode(org.objectweb.asm.Opcodes.GETFIELD,
@@ -520,7 +522,7 @@ public final class MixinRemap73 {
                                 "net/minecraft/core/world/pos/ChunkPos", "z", "I"));
         }
 
-                                                                      
+
         private static String localSugarName(List<AnnotationNode> annos) {
                 for (AnnotationNode an : annos) {
                         if (!LOCAL_ANNO.equals(an.desc) || an.values == null) continue;
@@ -536,7 +538,7 @@ public final class MixinRemap73 {
                 return "";
         }
 
-                                                                           
+
         private static boolean hasAnnoDesc(List<AnnotationNode> annos, String desc) {
                 for (AnnotationNode an : annos) {
                         if (desc.equals(an.desc)) return true;
@@ -544,7 +546,7 @@ public final class MixinRemap73 {
                 return false;
         }
 
-                                                                          
+
         @SuppressWarnings("unchecked")
         private static boolean rewriteAnnotation(AnnotationNode an, List<String> targets,
                         Map<String, String> rev) {
@@ -572,7 +574,7 @@ public final class MixinRemap73 {
                                 }
                         }
                 }
-                                                                  
+
                 if (an.values != null) {
                         for (int i = 0; i < an.values.size() - 1; i += 2) {
                                 String key = (String) an.values.get(i);
@@ -597,23 +599,23 @@ public final class MixinRemap73 {
                 return changed;
         }
 
-           
-                                           
-                                                                        
-                                                                                  
-                                                                         
-                                                       
-           
+
+
+
+
+
+
+
         private static String rewriteMethodSpec(String spec, List<String> targets,
                         Map<String, String> rev, boolean withOwner) {
                 try {
                         if (withOwner) {
-                                                                                   
-                                                                                   
-                                                                                     
-                                                                                   
-                                                                             
-                                                                                     
+
+
+
+
+
+
                                 if (spec.startsWith("L")) {
                                         int semi = spec.indexOf(';');
                                         if (semi > 2) {
@@ -624,33 +626,38 @@ public final class MixinRemap73 {
                                         }
                                         return null;
                                 }
-                                                                      
+
                                 int dot = spec.indexOf('.');
                                 int op = spec.indexOf('(');
                                 if (dot <= 0 || op <= dot) return null;
                                 String owner = spec.substring(0, dot);
-                                String rest = spec.substring(dot + 1);                 
+                                String rest = spec.substring(dot + 1);
                                 String r = rewriteNameDesc(rest, owner, rev);
                                 return r == null ? null : owner + "." + r;
                         }
                         int op = spec.indexOf('(');
                         if (op < 0) {
-                                                                                
-                                                                                
-                                                                                     
-                                                                                
-                                                                                
-                                                                                  
+
+
+
+
+
+
+                                if(OLD_PLACED_NAME.equals(spec)&&!targets.isEmpty()&&targets.stream().allMatch(MixinRemap73::nativePlacedTarget))return NEW_PLACED_NAME;
                                 String rn = methodRenames.get(spec);
-                                return rn != null ? rn : null;                                          
+                                return rn != null ? rn : null;
                         }
                         String name = spec.substring(0, op);
-                                                                                  
+
                         String descPart = spec.substring(op);
+                        if(OLD_PLACED_NAME.equals(name)&&OLD_PLACED_DESC.equals(descPart)&&!targets.isEmpty()&&targets.stream().allMatch(MixinRemap73::nativePlacedTarget))return NEW_PLACED_NAME+NEW_PLACED_DESC;
+                        if(OLD_COLLISION_NAME.equals(name)&&OLD_COLLISION_DESC.equals(descPart)
+                                        &&!targets.isEmpty()&&targets.stream().allMatch(MixinRemap73::nativeCollisionTarget))
+                                return NEW_COLLISION_NAME+NEW_COLLISION_DESC;
                         String desc = descPart.contains(")") && descPart.indexOf(')') == descPart.length() - 1
-                                        ? descPart : null;                        
+                                        ? descPart : null;
                         if (desc == null) {
-                                                   
+
                                 int cp = descPart.lastIndexOf(')');
                                 if (cp < 0) return null;
                                 desc = descPart.substring(0, cp + 1);
@@ -662,21 +669,21 @@ public final class MixinRemap73 {
                                 if (byName == null) continue;
                                 Map<String, String> dd = byName.get(name);
                                 if (dd == null) continue;
-                                                                                    
+
                                 String d80 = dd.get(descPart);
                                 if (d80 != null) return name + d80;
                                 d80 = dd.get(desc);
                                 if (d80 == null) continue;
-                                                                         
+
                                 String retSuffix = spec.substring(spec.lastIndexOf(')') + 1);
                                 return name + d80 + retSuffix;
                         }
-                                                                          
-                                                                               
-                                                                                     
-                                                                             
-                                                                           
-                                                                            
+
+
+
+
+
+
                         String rn = methodRenames.get(name);
                         if (rn != null) {
                                 for (String t : targets) {
@@ -700,13 +707,13 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                          
-                                                                        
-                                                                           
-                                                                         
-                                                                            
-                                                                
-                                                                   
+
+
+
+
+
+
+
         private static boolean adaptWrapOperationDroppedArgs(ClassNode cn, MethodNode mn,
                         Map<String, String> rev) {
                 AnnotationNode wrapAnno = null;
@@ -717,7 +724,7 @@ public final class MixinRemap73 {
                         }
                 }
                 if (wrapAnno == null || wrapAnno.values == null) return false;
-                                                                                  
+
                 String target = null;
                 for (int i = 0; i < wrapAnno.values.size() - 1; i += 2) {
                         if (!"at".equals(wrapAnno.values.get(i))) continue;
@@ -740,7 +747,7 @@ public final class MixinRemap73 {
                         }
                 }
                 if (target == null) return false;
-                                               
+
                 if (!target.startsWith("L")) return false;
                 int semi = target.indexOf(';');
                 if (semi < 0) return false;
@@ -753,7 +760,7 @@ public final class MixinRemap73 {
                 int cp = descPart.lastIndexOf(')');
                 if (cp < 0) return false;
                 String desc80Full = descPart.substring(0, cp + 1) + descPart.substring(cp + 1);
-                                                                    
+
                 String owner73 = sigDrift.containsKey(owner) ? owner
                                 : (rev.containsKey(owner) ? rev.get(owner) : owner);
                 Map<String, String> dd = sigDrift.get(owner73) == null ? null : sigDrift.get(owner73).get(name);
@@ -765,29 +772,29 @@ public final class MixinRemap73 {
                 if (desc73Full == null || desc73Full.equals(desc80Full)) return false;
                 Type[] a73 = Type.getArgumentTypes(desc73Full);
                 Type[] a80 = Type.getArgumentTypes(desc80Full);
-                                                     
+
                 List<Integer> dropped = new ArrayList<Integer>();
                 int i73 = 0, i80 = 0;
                 while (i73 < a73.length && i80 < a80.length) {
                         if (a73[i73].equals(a80[i80])) { i73++; i80++; continue; }
-                                                             
+
                         boolean skipped = false;
                         if (i73 + 1 < a73.length && a73[i73 + 1].equals(a80[i80])) {
                                 dropped.add(i73);
                                 i73++;
                                 skipped = true;
                         }
-                        if (!skipped) return false;                           
+                        if (!skipped) return false;
                 }
                 while (i73 < a73.length) { dropped.add(i73); i73++; }
                 if (dropped.isEmpty()) return false;
-                                                                 
+
                 Type[] hp = Type.getArgumentTypes(mn.desc);
                 if (hp.length < a73.length + 1) return false;
                 for (int i = 0; i < a73.length; i++) {
                         if (!hp[i].equals(a73[i])) return false;
                 }
-                                                                       
+
                 StringBuilder nb = new StringBuilder("(");
                 List<Integer> keptLeading = new ArrayList<Integer>();
                 for (int i = 0; i < a73.length; i++) {
@@ -798,7 +805,7 @@ public final class MixinRemap73 {
                 for (int i = a73.length; i < hp.length; i++) nb.append(hp[i].getDescriptor());
                 nb.append(")").append(Type.getReturnType(mn.desc).getDescriptor());
                 String newDesc = nb.toString();
-                                                              
+
                 boolean isStatic = (mn.access & Opcodes.ACC_STATIC) != 0;
                 Map<Integer, Integer> slotMap = new HashMap<Integer, Integer>();
                 int oldSlot = isStatic ? 0 : 1, newSlot = isStatic ? 0 : 1;
@@ -819,7 +826,7 @@ public final class MixinRemap73 {
                         oldSlot += hp[i].getSize();
                         newSlot += hp[i].getSize();
                 }
-                                  
+
                 for (AbstractInsnNode ins : mn.instructions.toArray()) {
                         if (ins instanceof VarInsnNode) {
                                 VarInsnNode vn = (VarInsnNode) ins;
@@ -829,37 +836,37 @@ public final class MixinRemap73 {
                         }
                 }
                 mn.maxLocals = Math.max(0, mn.maxLocals - droppedSize);
-                                                                                  
-                                                                          
-                                                                            
-                                                                              
-                                                                           
-                                             
+
+
+
+
+
+
                 List<AnnotationNode>[] vpa = shiftParamAnnos(mn.visibleParameterAnnotations, dropped);
                 List<AnnotationNode>[] ipa = shiftParamAnnos(mn.invisibleParameterAnnotations, dropped);
                 stripParamLayout(mn);
                 mn.visibleParameterAnnotations = vpa;
                 mn.invisibleParameterAnnotations = ipa;
-                                                                          
+
                 AbstractInsnNode[] arr = mn.instructions.toArray();
                 for (int idx = 0; idx < arr.length; idx++) {
                         if (!(arr[idx] instanceof MethodInsnNode)) continue;
                         MethodInsnNode mi = (MethodInsnNode) arr[idx];
                         if (mi.getOpcode() != Opcodes.INVOKEINTERFACE || !"call".equals(mi.name)) continue;
-                                                                
+
                         AbstractInsnNode a = arr[idx].getPrevious();
-                        java.util.List<int[]> blocks = new ArrayList<int[]>();                                        
+                        java.util.List<int[]> blocks = new ArrayList<int[]>();
                         AbstractInsnNode anew = null;
-                                                                                                
-                        AbstractInsnNode cur = arr[idx].getPrevious();                         
+
+                        AbstractInsnNode cur = arr[idx].getPrevious();
                         int foundBlocks = 0;
                         while (cur != null) {
                                 if (cur.getOpcode() == Opcodes.ANEWARRAY) { anew = cur; break; }
                                 if (cur.getOpcode() != Opcodes.AASTORE) return false;
-                                                                                                  
+
                                 AbstractInsnNode aastore = cur;
                                 AbstractInsnNode valEnd = aastore.getPrevious();
-                                                                         
+
                                 AbstractInsnNode p = valEnd;
                                 int guard = 0;
                                 while (p != null && guard++ < 8 && p.getOpcode() != Opcodes.DUP) {
@@ -867,8 +874,8 @@ public final class MixinRemap73 {
                                 }
                                 if (p == null) return false;
                                 AbstractInsnNode dup = p;
-                                                                                   
-                                                                                   
+
+
                                 AbstractInsnNode idxConst = dup.getNext();
                                 int arrayIndex = constValue(idxConst);
                                 if (arrayIndex < 0) return false;
@@ -877,7 +884,7 @@ public final class MixinRemap73 {
                                 cur = dup.getPrevious();
                         }
                         if (anew == null) return false;
-                                                                                   
+
                         java.util.Collections.reverse(blocks);
                         int removed = 0;
                         for (int[] b : blocks) {
@@ -892,7 +899,7 @@ public final class MixinRemap73 {
                                         }
                                         removed++;
                                 } else {
-                                                                                                          
+
                                         int shift = 0;
                                         for (Integer d : dropped) {
                                                 if (d.intValue() < ai) shift++;
@@ -904,13 +911,13 @@ public final class MixinRemap73 {
                                 }
                         }
                         if (removed > 0) {
-                                                             
+
                                 AbstractInsnNode cnt = anew.getPrevious();
                                 int cntVal = constValue(cnt);
                                 if (cntVal < 0) return false;
                                 setConstValue(mn, cnt, cntVal - removed);
                         }
-                        break;                                                      
+                        break;
                 }
                 mn.desc = newDesc;
                 com.legacybridge.Logger.info("[bta73] wrapop adapted " + cn.name + "." + mn.name
@@ -918,7 +925,7 @@ public final class MixinRemap73 {
                 return true;
         }
 
-                                                                                   
+
         private static List<AnnotationNode>[] shiftParamAnnos(List<AnnotationNode>[] annos, List<Integer> dropped) {
                 if (annos == null || annos.length == 0) return annos;
                 @SuppressWarnings("unchecked")
@@ -931,7 +938,7 @@ public final class MixinRemap73 {
                 return out;
         }
 
-                                                                                      
+
         private static int constValue(AbstractInsnNode n) {
                 if (n == null) return -1;
                 switch (n.getOpcode()) {
@@ -950,7 +957,7 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                           
+
         private static void setConstValue(MethodNode mn, AbstractInsnNode n, int val) {
                 AbstractInsnNode repl;
                 if (val >= 0 && val <= 5) {
@@ -969,26 +976,131 @@ public final class MixinRemap73 {
                 return -1;
         }
 
+        private static final String MOB_RENDER_OWNER="net/minecraft/client/render/entity/MobRenderer";
+        private static final String OLD_MOB_RENDER_ARGS="(Lnet/minecraft/client/render/tessellator/Tessellator;Lnet/minecraft/core/entity/Mob;DDDFF)V";
+        private static final String NEW_MOB_RENDER_ARGS="(Lnet/minecraft/client/render/tessellator/TessellatorGeneral;Lnet/minecraft/core/entity/Mob;DDDFF)V";
+        private static final String MOB_TRANSFORM_ARGS="(Lnet/minecraft/core/entity/Mob;DDDFF)V";
+        private static boolean adaptLegacyMobScaleInjection(ClassNode cn,MethodNode mn,List<String> targets){
+                if(targets.size()!=1||!MOB_RENDER_OWNER.equals(targets.get(0))||!engineDeclares(MOB_RENDER_OWNER,"render",NEW_MOB_RENDER_ARGS)||!engineDeclares(MOB_RENDER_OWNER,"preRenderTransform",MOB_TRANSFORM_ARGS))return false;
+                for(AnnotationNode inject:annos(mn.visibleAnnotations,mn.invisibleAnnotations)){
+                        if(!"Lorg/spongepowered/asm/mixin/injection/Inject;".equals(inject.desc)||inject.values==null)continue;
+                        int selectorIndex=-1;Object selector=null;AnnotationNode at=null;
+                        for(int i=0;i<inject.values.size()-1;i+=2){
+                                Object v=inject.values.get(i+1);
+                                if("method".equals(inject.values.get(i))){selectorIndex=i+1;selector=v;}
+                                else if("at".equals(inject.values.get(i))){if(v instanceof AnnotationNode n)at=n;else if(v instanceof List<?> list&&list.size()==1&&list.get(0) instanceof AnnotationNode n)at=n;}
+                        }
+                        String spec=selector instanceof String text?text:selector instanceof List<?> list&&list.size()==1&&list.get(0) instanceof String text?text:null;
+                        if(at==null||at.values==null||spec==null||!(spec.equals("render"+OLD_MOB_RENDER_ARGS)||spec.equals("render"+NEW_MOB_RENDER_ARGS)))continue;
+                        String atValue=null,target=null,shift=null;int ordinal=-1,targetIndex=-1;
+                        for(int j=0;j<at.values.size()-1;j+=2){Object value=at.values.get(j+1);switch(String.valueOf(at.values.get(j))){
+                                case "value":atValue=String.valueOf(value);break;
+                                case "target":target=String.valueOf(value);targetIndex=j+1;break;
+                                case "shift":if(value instanceof String[] e&&e.length==2)shift=e[1];break;
+                                case "ordinal":if(value instanceof Integer k)ordinal=k;break;
+                        }}
+                        if(!"INVOKE".equals(atValue)||!"AFTER".equals(shift)||ordinal>0||!"Lorg/lwjgl/opengl/GL11;glScalef(FFF)V".equals(target))continue;
+                        List<MethodInsnNode> scales=new ArrayList<>();boolean exactScaleOnly=true;
+                        for(MethodNode method:cn.methods)for(AbstractInsnNode insn:method.instructions.toArray())if(insn instanceof MethodInsnNode call&&(call.owner.equals("org/lwjgl/opengl/GL11")||call.owner.equals("com/legacybridge/gl/LegacyGL11"))){
+                                if(method==mn&&call.getOpcode()==Opcodes.INVOKESTATIC&&call.name.equals("glScalef")&&call.desc.equals("(FFF)V"))scales.add(call);else exactScaleOnly=false;
+                        }
+                        if(!exactScaleOnly||scales.isEmpty())continue;
+                        for(MethodInsnNode scale:scales){scale.owner="com/legacybridge/client/LegacyNativeRenderer73";scale.name="scaleMobModel";}
+                        cn.interfaces.remove("com/legacybridge/client/LegacyDirectRenderer73");
+                        at.values.set(targetIndex,"L"+MOB_RENDER_OWNER+";preRenderTransform"+MOB_TRANSFORM_ARGS);
+                        if(selector instanceof List<?>)inject.values.set(selectorIndex,new ArrayList<String>(List.of("render"+NEW_MOB_RENDER_ARGS)));else inject.values.set(selectorIndex,"render"+NEW_MOB_RENDER_ARGS);
+                        com.legacybridge.Logger.info("[bta73] adapted old MobRenderer scale injection to native preRenderTransform");
+                        return true;
+                }
+                return false;
+        }
+
+        private static final String WRAP_METHOD_ANNO="Lcom/llamalad7/mixinextras/injector/wrapmethod/WrapMethod;";
+        private static final String WRAP_OPERATION_OWNER="com/llamalad7/mixinextras/injector/wrapoperation/Operation";
+        private static final String POS_DESC="Lnet/minecraft/core/world/pos/TilePosc;";
+        private static boolean adaptCoordinateWrapMethod(MethodNode mn,List<String> targets,Map<String,String> rev){
+                if((mn.access&Opcodes.ACC_STATIC)!=0||targets.isEmpty())return false;
+                for(AnnotationNode a:annos(mn.visibleAnnotations,mn.invisibleAnnotations)){
+                        if(!WRAP_METHOD_ANNO.equals(a.desc)||a.values==null)continue;
+                        for(int i=0;i<a.values.size()-1;i+=2){
+                                if(!"method".equals(a.values.get(i)))continue;
+                                Object selector=a.values.get(i+1);String oldSpec=null;
+                                if(selector instanceof String str)oldSpec=str;
+                                else if(selector instanceof List<?> list&&list.size()==1&&list.get(0) instanceof String str)oldSpec=str;
+                                if(oldSpec==null||oldSpec.indexOf('(')<1)continue;
+                                int oldAt=oldSpec.indexOf('(');String oldName=oldSpec.substring(0,oldAt),oldDesc=oldSpec.substring(oldAt);
+                                String newSpec=rewriteMethodSpec(oldSpec,targets,rev,false);
+                                if(targets.stream().allMatch(t->t.startsWith("net/minecraft/core/block/"))){
+                                        if(oldName.equals("getDirectSignal")&&oldDesc.equals("(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/util/helper/Side;)Z"))
+                                                newSpec="isEmittingDirectSignal(Lnet/minecraft/core/world/World;"+POS_DESC+"Lnet/minecraft/core/util/helper/Side;)Z";
+                                        else if(oldName.equals("getSignal")&&oldDesc.equals("(Lnet/minecraft/core/world/WorldSource;IIILnet/minecraft/core/util/helper/Side;)Z"))
+                                                newSpec="isEmittingSignal(Lnet/minecraft/core/world/WorldSource;"+POS_DESC+"Lnet/minecraft/core/util/helper/Side;)Z";
+                                }
+                                if(newSpec==null||newSpec.equals(oldSpec)||newSpec.indexOf('(')<1)continue;
+                                int newAt=newSpec.indexOf('(');String newName=newSpec.substring(0,newAt),newDesc=newSpec.substring(newAt);
+                                if(!targets.stream().allMatch(t->engineDeclares(t,newName,newDesc)))continue;
+                                Type[] oldArgs=Type.getArgumentTypes(oldDesc),newArgs=Type.getArgumentTypes(newDesc),handler=Type.getArgumentTypes(mn.desc);
+                                if(handler.length!=oldArgs.length+1||!handler[oldArgs.length].getDescriptor().equals("L"+WRAP_OPERATION_OWNER+";")
+                                  ||!Type.getReturnType(mn.desc).equals(Type.getReturnType(oldDesc))||!Type.getReturnType(oldDesc).equals(Type.getReturnType(newDesc)))continue;
+                                boolean exact=true;for(int j=0;j<oldArgs.length;j++)if(!handler[j].equals(oldArgs[j]))exact=false;
+                                if(!exact||oldArgs.length!=newArgs.length+2)continue;
+                                int coord=-1;for(int j=0;j<newArgs.length;j++){
+                                        if(coord<0&&newArgs[j].getDescriptor().equals(POS_DESC)&&oldArgs[j].getSort()==Type.INT&&oldArgs[j+1].getSort()==Type.INT&&oldArgs[j+2].getSort()==Type.INT){coord=j;continue;}
+                                        int k=coord<0?j:j+2;if(!newArgs[j].equals(oldArgs[k])){exact=false;break;}
+                                }
+                                if(!exact||coord<0)continue;
+                                String handlerDesc=adaptDescriptor(mn.desc,oldDesc,newDesc);if(handlerDesc==null||!adaptHandlerBody(mn,handlerDesc))continue;
+                                mn.desc=handlerDesc;
+                                for(AbstractInsnNode insn:mn.instructions.toArray())if(insn instanceof MethodInsnNode call&&call.owner.equals(WRAP_OPERATION_OWNER)&&call.name.equals("call")&&call.desc.equals("([Ljava/lang/Object;)Ljava/lang/Object;")){
+                                        InsnList pre=new InsnList();pre.add(new LdcInsnNode(coord));
+                                        pre.add(new MethodInsnNode(Opcodes.INVOKESTATIC,"com/legacybridge/bridge/Legacy73CoordinateWrap","pack","([Ljava/lang/Object;I)[Ljava/lang/Object;",false));
+                                        mn.instructions.insertBefore(insn,pre);
+                                }
+                                if(selector instanceof List<?>){a.values.set(i+1,new ArrayList<String>(List.of(newSpec)));}else a.values.set(i+1,newSpec);
+                                com.legacybridge.Logger.info("[bta73] adapted coordinate WrapMethod "+oldSpec+" -> "+newSpec);
+                                return true;
+                        }
+                }
+                return false;
+        }
+
+        private static final String OLD_PLACED_NAME="onBlockPlacedByMob";
+        private static final String NEW_PLACED_NAME="onPlacedByMob";
+        private static final String OLD_PLACED_DESC="(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/util/helper/Side;Lnet/minecraft/core/entity/Mob;DD)V";
+        private static final String NEW_PLACED_DESC="(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;Lnet/minecraft/core/entity/Mob;DD)V";
+        private static boolean nativePlacedTarget(String owner){
+                return owner.startsWith("net/minecraft/core/block/")&&engineDeclares(owner,NEW_PLACED_NAME,NEW_PLACED_DESC);
+        }
+        private static final String OLD_COLLISION_NAME="onEntityCollidedWithBlock";
+        private static final String NEW_COLLISION_NAME="onEntityCollision";
+        private static final String OLD_COLLISION_DESC="(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/entity/Entity;)V";
+        private static final String NEW_COLLISION_DESC="(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/entity/Entity;)V";
+        private static boolean nativeCollisionTarget(String owner){
+                return owner.startsWith("net/minecraft/core/block/")&&engineDeclares(owner,NEW_COLLISION_NAME,NEW_COLLISION_DESC);
+        }
         private static String rewriteNameDesc(String nameDesc, String owner, Map<String, String> rev) {
                 int op = nameDesc.indexOf('(');
                 if (op <= 0) return null;
                 String name = nameDesc.substring(0, op);
-                                                                                 
-                                                                        
+                if(OLD_PLACED_NAME.equals(name)&&OLD_PLACED_DESC.equals(nameDesc.substring(op))&&nativePlacedTarget(owner))return NEW_PLACED_NAME+NEW_PLACED_DESC;
+                if(OLD_COLLISION_NAME.equals(name)&&OLD_COLLISION_DESC.equals(nameDesc.substring(op))&&nativeCollisionTarget(owner))
+                        return NEW_COLLISION_NAME+NEW_COLLISION_DESC;
+
+
                 String owner73 = sigDrift.containsKey(owner)
                                 ? owner
                                 : (rev.containsKey(owner) ? rev.get(owner) : owner);
                 Map<String, Map<String, String>> byName = sigDrift.get(owner73);
                 if (byName == null) {
-                                                                                
-                                                                             
-                                                                               
+
+
+
                         String rn = methodRenames.get(name);
                         return rn != null ? rn + nameDesc.substring(op) : null;
                 }
                 Map<String, String> dd = byName.get(name);
                 if (dd == null) {
-                                                                               
+
                         String rn = methodRenames.get(name);
                         return rn != null ? rn + nameDesc.substring(op) : null;
                 }
@@ -997,22 +1109,22 @@ public final class MixinRemap73 {
                 if (cp < 0) return null;
                 String desc = descPart.substring(0, cp + 1);
                 String ret = descPart.substring(cp + 1);
-                                                                               
-                                                                                
-                                                       
+
+
+
                 String d80 = dd.get(descPart);
                 if (d80 != null && d80.indexOf(')') < d80.length() - 1) {
-                        return name + d80;                                           
+                        return name + d80;
                 }
                 d80 = dd.get(desc);
                 if (d80 == null) return null;
                 return name + d80 + ret;
         }
 
-                                                                               
 
-                                                                       
-                                                                            
+
+
+
         private static String adaptHandlerDescriptor(ClassNode cn, MethodNode mn,
                         List<String> targets, Map<String, String> rev) {
                 List<AnnotationNode> ma = annos(mn.visibleAnnotations, mn.invisibleAnnotations);
@@ -1038,6 +1150,14 @@ public final class MixinRemap73 {
                 if (!isHandler || injectedName == null) return null;
                 int op = injectedName.indexOf('(');
                 String tname = op > 0 ? injectedName.substring(0, op) : injectedName;
+                if(NEW_PLACED_NAME.equals(tname)&&!targets.isEmpty()&&targets.stream().allMatch(MixinRemap73::nativePlacedTarget)){
+                        String migrated=adaptDescriptor(mn.desc,OLD_PLACED_DESC,NEW_PLACED_DESC);
+                        if(migrated!=null)return migrated;
+                }
+                if(NEW_COLLISION_NAME.equals(tname)&&!targets.isEmpty()&&targets.stream().allMatch(MixinRemap73::nativeCollisionTarget)){
+                        String migrated=adaptDescriptor(mn.desc,OLD_COLLISION_DESC,NEW_COLLISION_DESC);
+                        if(migrated!=null)return migrated;
+                }
                 for (String t : targets) {
                         String t73 = rev.containsKey(t) ? rev.get(t) : t;
                         Map<String, Map<String, String>> byName = sigDrift.get(t73);
@@ -1054,17 +1174,17 @@ public final class MixinRemap73 {
                 return null;
         }
 
-                                                                             
-                                                                            
-                                                                             
+
+
+
         private static String adaptDescriptor(String handlerDesc, String target73, String target80) {
                 Type[] hp = Type.getArgumentTypes(handlerDesc);
                 Type[] tp = Type.getArgumentTypes(target73);
                 Type[] op = Type.getArgumentTypes(target80);
-                                                                              
+
                 if (hp.length < tp.length) return null;
-                                                                 
-                                                                       
+
+
                 int i73 = 0, i80 = 0;
                 List<Type> outParams = new ArrayList<Type>();
                 boolean matchedPrefix = true;
@@ -1073,7 +1193,7 @@ public final class MixinRemap73 {
                         Type a = tp[i73], b = op[i80];
                         if (a.getSort() == Type.INT && b.getSort() == Type.OBJECT
                                         && "net/minecraft/core/world/pos/TilePosc".equals(b.getInternalName())) {
-                                                                                         
+
                                 if (i73 + 2 < tp.length && tp[i73 + 1].getSort() == Type.INT
                                                 && tp[i73 + 2].getSort() == Type.INT) {
                                         replaceAt = outParams.size();
@@ -1092,11 +1212,11 @@ public final class MixinRemap73 {
                         i80++;
                 }
                 if (!matchedPrefix || replaceAt < 0 || i73 != tp.length || i80 != op.length) return null;
-                                                                
+
                 for (int i = tp.length; i < hp.length; i++) {
                         outParams.add(hp[i]);
                 }
-                                                                                
+
                 if (replaceAt + 2 >= hp.length) return null;
                 if (hp[replaceAt].getSort() != Type.INT || hp[replaceAt + 1].getSort() != Type.INT
                                 || hp[replaceAt + 2].getSort() != Type.INT) return null;
@@ -1105,7 +1225,7 @@ public final class MixinRemap73 {
                 for (int i = 0; i < hp.length; i++) {
                         if (i == replaceAt) {
                                 sb.append("Lnet/minecraft/core/world/pos/TilePosc;");
-                                i += 2;                   
+                                i += 2;
                         } else {
                                 sb.append(hp[i].getDescriptor());
                         }
@@ -1114,15 +1234,15 @@ public final class MixinRemap73 {
                 return sb.toString();
         }
 
-                                                                                 
+
         private static boolean adaptHandlerBody(MethodNode mn, String newDesc) {
                 try {
                         stripParamLayout(mn);
                         Type[] oldP = Type.getArgumentTypes(mn.desc);
                         Type[] newP = Type.getArgumentTypes(newDesc);
-                                                                              
+
                         Map<Integer, Integer> slotMap = new HashMap<Integer, Integer>();
-                        int oldSlot = 1, newSlot = 1;                 
+                        int oldSlot = 1, newSlot = 1;
                         int tileposNewSlot = -1;
                         List<Integer> coordOldSlots = null;
                         int oldMax = Math.max(mn.maxLocals, oldSlot);
@@ -1153,7 +1273,7 @@ public final class MixinRemap73 {
                                 }
                         }
                         if (!ok || tileposNewSlot < 0 || coordOldSlots == null) return false;
-                                                   
+
                         while (io < oldP.length && in < newP.length) {
                                 slotMap.put(oldSlot, newSlot);
                                 oldSlot += oldP[io].getSize();
@@ -1161,17 +1281,17 @@ public final class MixinRemap73 {
                                 io++;
                                 in++;
                         }
-                                                        
-                        int xSlot = newSlot + (newP.length - in) * 0;                         
-                                                     
+
+                        int xSlot = newSlot + (newP.length - in) * 0;
+
                         int newParamsEnd = 1;
                         for (Type t : newP) newParamsEnd += t.getSize();
                         int xs = newParamsEnd, ys = newParamsEnd + 1, zs = newParamsEnd + 2;
                         slotMap.put(coordOldSlots.get(0), xs);
                         slotMap.put(coordOldSlots.get(1), ys);
                         slotMap.put(coordOldSlots.get(2), zs);
-                                                                             
-                                                   
+
+
                         int oldParamsEnd = 1;
                         for (Type t : oldP) oldParamsEnd += t.getSize();
                         for (int l = oldParamsEnd; l < oldMax; l++) {
@@ -1182,8 +1302,8 @@ public final class MixinRemap73 {
                         int newMaxLocals = Math.max(newParamsEnd + 3,
                                         oldMax + (zs + 1 - oldParamsEnd));
 
-                                                                           
-                                                                               
+
+
                         for (AbstractInsnNode insn : mn.instructions.toArray()) {
                                 if (insn instanceof VarInsnNode) {
                                         VarInsnNode v = (VarInsnNode) insn;
@@ -1196,7 +1316,7 @@ public final class MixinRemap73 {
                                         if (to != null) inc.var = to;
                                 }
                         }
-                                                                       
+
                         InsnList pro = new InsnList();
                         pro.add(new VarInsnNode(Opcodes.ALOAD, tileposNewSlot));
                         pro.add(new MethodInsnNode(Opcodes.INVOKEINTERFACE,
@@ -1219,47 +1339,47 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                              
 
-           
-                                                                            
-                                                                      
-                                                                             
-                                                                                   
-                                                                      
-                                     
-           
-                                                                           
-                                                                              
-                                                                            
-                                                                                  
+
+
+
+
+
+
+
+
+
+
+
+
+
         static final Set<String> MAP_DECLARED_METHODS = new HashSet<String>(java.util.Arrays.asList(
                         "values", "keySet", "entrySet", "size", "isEmpty", "get", "put", "remove",
                         "containsKey", "containsValue", "clear", "putAll", "forEach", "getOrDefault",
                         "putIfAbsent", "computeIfAbsent", "computeIfPresent", "merge", "replace"));
 
-                                                                          
-                                                                        
-                                                                               
-                                                                    
-                                                                             
-                                                                             
-                                                             
+
+
+
+
+
+
+
         static final String WIDEN_TO = "net/minecraft/client/render/block/model/BlockModelStandard";
         static final String TORCH_TYPE = "net/minecraft/client/render/block/model/generic/BlockModelGenericTorch";
         static final Set<String> WIDENED_BRIDGES = new HashSet<String>(java.util.Arrays.asList(
                         "setTexDropInt", "setAllTexturesDropInt"));
 
-                                                                              
-                                                                       
+
+
         static final Set<String> OBJECT_PARAM0_BRIDGES = new HashSet<String>(java.util.Arrays.asList(
                         "recipeCreateAny"));
 
         static final Map<String, String> MANUAL_BRIDGES = new HashMap<String, String>();
         static {
-                                                                            
-                                                                           
-                                                                            
+
+
+
                 MANUAL_BRIDGES.put("net/minecraft/core/player/inventory/container/ContainerInventory\tarmorItemInSlot\t(I)Lnet/minecraft/core/item/ItemStack;", "armorItemInSlot");
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/BlockBuilder\tsetImmovable\t()Lturniplabs/halplibe/helper/BlockBuilder;", "setBlockBuilderNoop");
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/BlockBuilder\tsetVisualUpdateOnMetadata\t()Lturniplabs/halplibe/helper/BlockBuilder;", "setBlockBuilderNoop");
@@ -1269,29 +1389,29 @@ public final class MixinRemap73 {
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/EntityHelper\tcreateTileEntity\t(Ljava/lang/Class;Lnet/minecraft/core/util/collection/NamespaceID;Ljava/lang/String;)V", "createTileEntity3");
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/ModelHelper\tsetEntityModel\t(Ljava/lang/Class;Ljava/util/function/Supplier;)V", "setEntityModel");
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/ModelHelper\tsetTileEntityModel\t(Ljava/lang/Class;Ljava/util/function/Supplier;)V", "setTileEntityModel");
-                                                                             
-                                                                             
+
+
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/ModelHelper\tsetBlockModel\t(Lnet/minecraft/core/block/Block;Ljava/util/function/Supplier;)V", "setBlockModel");
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/ModelHelper\tsetBlockColor\t(Lnet/minecraft/core/block/Block;Ljava/util/function/Supplier;)V", "setBlockColor");
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/ModelHelper\tsetItemModel\t(Lnet/minecraft/core/item/Item;Ljava/util/function/Supplier;)V", "setItemModel");
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/TextureHelper\tinitializeAllFiles\t(Ljava/lang/String;Lnet/minecraft/client/render/texture/stitcher/AtlasStitcher;I)V", "initializeAllFiles");
-                                                                              
+
                 MANUAL_BRIDGES.put("net/minecraft/core/world/generate/feature/WorldFeatureOre$OreMap\tput\t(II)V", "oreMapPut");
-                                                                              
-                                                                           
-                                                              
-                                                                            
-                                                          
+
+
+
+
+
                 MANUAL_BRIDGES.put("net/minecraft/client/render/LightmapHelper\tisLightmapEnabled\t()Z", "lightmapEnabled73");
                 MANUAL_BRIDGES.put("net/minecraft/client/render/LightmapHelper\tsetLightmapCoord\t(I)V", "lightmapSetCoord73");
                 MANUAL_BRIDGES.put("net/minecraft/client/render/LightmapHelper\tgetLightmapCoord\t(II)I", "lightmapCoord73");
-                                                                                
-                                                                             
-                                                                              
-                                                           
+
+
+
+
                 MANUAL_BRIDGES.put("net/minecraft/core/world/World\tcanPlaceOnSurfaceOfBlock\t(III)Z", "canPlaceOnSurfaceOfBlock73");
-                                                                                           
-                                                                                 
+
+
                 String SETTEX73 = "\tsetTex\t(ILjava/lang/String;[Lnet/minecraft/core/util/helper/Side;)Lnet/minecraft/client/render/block/model/BlockModelStandard;";
                 String SETALL73 = "\tsetAllTextures\t(ILjava/lang/String;)Lnet/minecraft/client/render/block/model/BlockModelStandard;";
                 for (String ow : new String[] {
@@ -1305,9 +1425,9 @@ public final class MixinRemap73 {
                                 "net/minecraft/client/render/block/model/BlockModelFluid",
                                 "net/minecraft/client/render/block/model/BlockModelFullyRotatable",
                                 "net/minecraft/client/render/block/model/BlockModelLayer",
-                                                                                   
-                                                                                 
-                                                                  
+
+
+
                                 "net/minecraft/client/render/block/model/BlockModelLadder",
                                 "net/minecraft/client/render/block/model/BlockModelLever",
                                 "net/minecraft/client/render/block/model/BlockModelWool",
@@ -1318,45 +1438,44 @@ public final class MixinRemap73 {
                         MANUAL_BRIDGES.put(ow + SETTEX73, "setTexDropInt");
                         MANUAL_BRIDGES.put(ow + SETALL73, "setAllTexturesDropInt");
                 }
-                                                                               
-                                                                                 
-                                                                           
+
+
+
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/recipeBuilders/RecipeBuilderFurnace\tcreate\t(Ljava/lang/String;Lnet/minecraft/core/item/ItemStack;)V", "recipeCreateAny");
-                                                                                
-                                                            
-                MANUAL_BRIDGES.put("net/minecraft/client/render/item/model/ItemModelStandard\tsetFull3D\t()Lnet/minecraft/client/render/item/model/ItemModelStandard;", "itemModelIdentity");
-                                                                                 
+
+
+
                 MANUAL_BRIDGES.put("net/minecraft/core/block/Block\twithImmovableFlagSet\t()Lnet/minecraft/core/block/Block;", "blockIdentity");
                 MANUAL_BRIDGES.put("net/minecraft/core/block/Block\twithDisabledNeighborNotifyOnMetadataChange\t()Lnet/minecraft/core/block/Block;", "blockIdentity");
-                                                                        
-                                                                        
-                                                                      
-                                                                      
-                                                               
+
+
+
+
+
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/RecipeBuilder\tModifyTrommel\t(Ljava/lang/String;Ljava/lang/String;)Lturniplabs/halplibe/helper/recipeBuilders/modifiers/TrommelModifier;", "modifyTrommelSafe");
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/RecipeBuilder\tModifyWorkbench\t(Ljava/lang/String;)Lturniplabs/halplibe/helper/recipeBuilders/modifiers/WorkbenchModifier;", "modifyWorkbenchSafe");
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/RecipeBuilder\tModifyFurnace\t(Ljava/lang/String;)Lturniplabs/halplibe/helper/recipeBuilders/modifiers/FurnaceModifier;", "modifyFurnaceSafe");
                 MANUAL_BRIDGES.put("turniplabs/halplibe/helper/RecipeBuilder\tModifyBlastFurnace\t(Ljava/lang/String;)Lturniplabs/halplibe/helper/recipeBuilders/modifiers/BlastFurnaceModifier;", "modifyBlastFurnaceSafe");
         }
 
-                                                                             
-                                                                          
-                                                                             
-                                                          
+
+
+
+
         static final Map<String, String> DESC_REWRITES = new HashMap<String, String>();
         static {
-                                                                               
-                                                                               
+
+
                 DESC_REWRITES.put("net/minecraft/core/world/generate/feature/WorldFeatureOre\t<init>\t(Lnet/minecraft/core/world/generate/feature/WorldFeatureOre$OreMap;I)V",
                                 "(Lit/unimi/dsi/fastutil/ints/Int2IntArrayMap;I)V");
-                                                                      
-                                                                    
+
+
                 DESC_REWRITES.put("com/mojang/logging/LogUtils\tgetLogger\t()Lorg/slf4j/Logger;",
                                 "()Lcom/mojang/logging/CategorizedLogger;");
-                                                                                     
-                                                                                   
-                                                                              
-                                                                                 
+
+
+
+
                 String BF = "turniplabs/halplibe/helper/recipeBuilders/RecipeBuilderBlastFurnace";
                 String RB = "turniplabs/halplibe/helper/recipeBuilders/RecipeBuilder";
                 DESC_REWRITES.put(BF + "\tsetInput\t(Lnet/minecraft/core/item/IItemConvertible;)L" + RB + "Furnace;",
@@ -1365,31 +1484,31 @@ public final class MixinRemap73 {
                                 "(Lnet/minecraft/core/item/ItemStack;)L" + BF + ";");
                 DESC_REWRITES.put(BF + "\tsetInput\t(Ljava/lang/String;)L" + RB + "Furnace;",
                                 "(Ljava/lang/String;)L" + BF + ";");
-                                                                     
-                                                                             
-                                                                             
-                                                                            
-                                                                        
-                                                                          
-                                       
+
+
+
+
+
+
+
                 DESC_REWRITES.put("net/minecraft/core/world/World\tcheckIfAABBIsClear\t(Lnet/minecraft/core/util/phys/AABB;)Z",
                                 "(Lorg/joml/primitives/AABBdc;)Z");
         }
 
-                                                                            
-                                                                   
-                                                                             
-                                                    
+
+
+
+
         private static final java.util.concurrent.ConcurrentHashMap<String, String> supersOf =
                         new java.util.concurrent.ConcurrentHashMap<String, String>();
 
-                                                                   
-                                                              
+
+
         public static void registerSuper(String cls, String sup) {
                 if (cls != null && sup != null) supersOf.put(cls, sup);
         }
 
-                                                                                
+
         private static boolean descendsFromTorch(String owner) {
                 String s = owner;
                 for (int i = 0; i < 12 && s != null; i++) {
@@ -1418,6 +1537,9 @@ public final class MixinRemap73 {
                 if (option.name.equals("thirdPersonView")
                                 && option.desc.equals("Lnet/minecraft/client/option/OptionInteger;")) {
                         currentName = "THIRD_PERSON_VIEW";
+                } else if (option.name.equals("items3D")
+                                && option.desc.equals("Lnet/minecraft/client/option/OptionBoolean;")) {
+                        currentName = "ITEMS_3D";
                 } else if (option.name.equals("keyJump")
                                 && option.desc.equals("Lnet/minecraft/client/option/KeyBinding;")) {
                         currentName = "KEY_JUMP";
@@ -1431,6 +1553,30 @@ public final class MixinRemap73 {
                 return true;
         }
 
+
+
+
+
+
+        private static boolean bridgeStaticSoundCategory(MethodNode method, AbstractInsnNode instruction) {
+                if (!(instruction instanceof FieldInsnNode settings)
+                                || settings.getOpcode() != Opcodes.GETFIELD
+                                || !settings.owner.equals("net/minecraft/client/Minecraft")
+                                || !settings.name.equals("gameSettings")
+                                || !settings.desc.equals("Lnet/minecraft/client/option/GameSettings;")) return false;
+                AbstractInsnNode next = settings.getNext();
+
+                while (next instanceof LineNumberNode) next = next.getNext();
+                if (!(next instanceof MethodInsnNode call)
+                                || call.getOpcode() != Opcodes.INVOKESTATIC
+                                || !call.owner.equals("net/minecraft/client/sound/SoundCategoryHelper")
+                                || !(call.name.equals("getEffectiveVolume") || call.name.equals("getVolume"))
+                                || !call.desc.equals("(Lnet/minecraft/core/sound/SoundCategory;Lnet/minecraft/client/option/GameSettings;)F")) return false;
+                method.instructions.set(settings, new InsnNode(Opcodes.POP));
+                call.desc = "(Lnet/minecraft/core/sound/SoundCategory;)F";
+                return true;
+        }
+
         public static byte[] bridgeCallSites(byte[] remappedBytes, Map<String, String> classRenames) {
                 ClassNode cn = new ClassNode();
                 new ClassReader(remappedBytes).accept(cn, 0);
@@ -1440,20 +1586,79 @@ public final class MixinRemap73 {
                 }
                 boolean changed = false;
                 for (MethodNode mn : cn.methods) {
+                        if (LegacyRendererAbi73.adapt(cn,mn)) changed=true;
                         for (AbstractInsnNode insn : mn.instructions.toArray()) {
-                                if (bridgeStaticClientOption(mn, insn)) {
+                                if (Legacy73BucketCalls.adapt(mn, insn) || LegacyItemDirectionAbi73.adapt(mn, insn)
+                                                || bridgeStaticClientOption(mn, insn) || bridgeStaticSoundCategory(mn, insn)) {
                                         changed = true;
                                         continue;
                                 }
+                                if(insn instanceof FieldInsnNode field&&field.getOpcode()==Opcodes.GETSTATIC
+                                        &&field.owner.equals("net/minecraft/core/item/Items")
+                                        &&field.desc.equals("Lnet/minecraft/core/item/Item;")) {
+                                        String state=switch(field.name) {
+                                                case "BUCKET_WATER" -> "water";case "BUCKET_LAVA" -> "lava";
+                                                case "BUCKET_MILK" -> "milk";case "BUCKET_EMPTY" -> "empty";default -> null;};
+                                        AbstractInsnNode next=field.getNext();
+                                        while(next!=null&&next.getOpcode()<0)next=next.getNext();
+                                        if(state!=null&&next instanceof MethodInsnNode call&&call.getOpcode()==Opcodes.INVOKEVIRTUAL
+                                                &&call.owner.equals("turniplabs/halplibe/helper/recipeBuilders/RecipeBuilderShapeless")
+                                                &&call.name.equals("addInput")
+                                                &&call.desc.equals("(Lnet/minecraft/core/item/IItemConvertible;)Lturniplabs/halplibe/helper/recipeBuilders/RecipeBuilderShapeless;")) {
+                                                InsnList replacement=new InsnList();
+                                                replacement.add(new LdcInsnNode(state));
+                                                replacement.add(new MethodInsnNode(Opcodes.INVOKESTATIC,
+                                                        "com/legacybridge/bridge/Legacy73Compat","bucketRecipeSymbol",
+                                                        "(Ljava/lang/String;)Lnet/minecraft/core/data/registry/recipe/RecipeSymbol;",false));
+                                                mn.instructions.insertBefore(field,replacement);mn.instructions.remove(field);
+                                                call.desc="(Lnet/minecraft/core/data/registry/recipe/RecipeSymbol;)Lturniplabs/halplibe/helper/recipeBuilders/RecipeBuilderShapeless;";
+                                                changed=true;continue;
+                                        }
+                                }
                                 if (!(insn instanceof MethodInsnNode)) continue;
                                 MethodInsnNode mi = (MethodInsnNode) insn;
-                                                                                     
-                                                                                        
-                                                                                          
-                                                                                          
-                                                                                          
-                                                                                       
-                                                                          
+                                if (mi.getOpcode() == Opcodes.INVOKESTATIC
+                                                && "net/minecraft/core/util/phys/AABB".equals(mi.owner)
+                                                && "(DDDDDD)Lnet/minecraft/core/util/phys/AABB;".equals(mi.desc)
+                                                && "org/joml/primitives/AABBd".equals(classRenames.get(mi.owner))) {
+                                        String factory = switch (mi.name) {
+                                                case "getPermanentBB" -> "getBoundingBox";
+                                                case "getTemporaryBB", "fromPool" -> "getBoundingBoxFromPool";
+                                                default -> null;
+                                        };
+                                        if (factory != null) {
+                                                mi.owner = "com/legacybridge/bridge/LegacyAABBBridge";
+                                                mi.name = factory;
+                                                mi.desc = "(DDDDDD)Lorg/joml/primitives/AABBd;";
+                                                mi.itf = false;
+                                                changed = true;
+                                                continue;
+                                        }
+                                }
+                                if(mi.getOpcode()==Opcodes.INVOKEVIRTUAL&&"net/minecraft/core/util/phys/AABB".equals(mi.owner)
+                                        &&"expand".equals(mi.name)&&"(DDD)Lnet/minecraft/core/util/phys/AABB;".equals(mi.desc)
+                                        &&"org/joml/primitives/AABBd".equals(classRenames.get(mi.owner))){
+                                        mi.setOpcode(Opcodes.INVOKESTATIC);mi.owner="com/legacybridge/bridge/LegacyAABBBridge";
+                                        mi.name="addCoord";mi.desc="(Lnet/minecraft/core/util/phys/AABB;DDD)Lnet/minecraft/core/util/phys/AABB;";
+                                        mi.itf=false;changed=true;continue;
+                                }
+                                if (mi.getOpcode()==Opcodes.INVOKEVIRTUAL&&"net/minecraft/core/world/World".equals(mi.owner)
+                                                &&"checkBlockCollisionBetweenPoints".equals(mi.name)) {
+                                        String prefix="(Lnet/minecraft/core/util/phys/Vec3;Lnet/minecraft/core/util/phys/Vec3;";
+                                        String ret=")Lnet/minecraft/core/util/phys/HitResult;";
+                                        if(mi.desc.equals(prefix+ret)||mi.desc.equals(prefix+"Z"+ret)||mi.desc.equals(prefix+"ZZZ"+ret)){
+                                                mi.setOpcode(Opcodes.INVOKESTATIC);mi.owner="com/legacybridge/bridge/Legacy73Hits";
+                                                mi.name="raycast";mi.desc="(Lnet/minecraft/core/world/World;"+mi.desc.substring(1);
+                                                mi.itf=false;changed=true;continue;
+                                        }
+                                }
+
+
+
+
+
+
+
                                 if (mi.getOpcode() == Opcodes.INVOKEVIRTUAL
                                                 && "net/minecraft/core/world/World".equals(mi.owner)
                                                 && "getWorldType".equals(mi.name)
@@ -1477,29 +1682,29 @@ public final class MixinRemap73 {
                                                 }
                                         }
                                 }
-                                                                                       
-                                                                                   
-                                                                                   
-                                                                                        
-                                                                                    
-                                                                                      
-                                                                             
+
+
+
+
+
+
+
                                 if (mi.getOpcode() == Opcodes.INVOKEVIRTUAL
                                                 && "java/util/HashMap".equals(mi.owner)
                                                 && MAP_DECLARED_METHODS.contains(mi.name)) {
-                                                                                    
-                                                                             
+
+
                                         mi.setOpcode(Opcodes.INVOKEINTERFACE);
                                         mi.owner = "java/util/Map";
                                         mi.itf = true;
                                         changed = true;
                                         continue;
                                 }
-                                                                                    
-                                                                                     
-                                                                                   
-                                                                                     
-                                                                               
+
+
+
+
+
                                 if (mi.getOpcode() == Opcodes.INVOKEVIRTUAL
                                                 && "setArmorModel".equals(mi.name)
                                                 && mi.desc.equals("(Lnet/minecraft/client/render/model/ModelBase;)V")) {
@@ -1511,16 +1716,16 @@ public final class MixinRemap73 {
                                         changed = true;
                                         continue;
                                 }
-                                                                                   
-                                                                                     
-                                                                                       
-                                                                               
-                                                                                
-                                                                                       
-                                                                                   
-                                                                                    
-                                                                               
-                                                           
+
+
+
+
+
+
+
+
+
+
                                 if (mi.getOpcode() == Opcodes.INVOKEVIRTUAL
                                                 && "addDispatch".equals(mi.name)
                                                 && mi.desc.equals("(Ljava/lang/Object;Ljava/lang/Object;)V")
@@ -1534,20 +1739,20 @@ public final class MixinRemap73 {
                                         changed = true;
                                         continue;
                                 }
-                                                                                       
-                                                                                    
-                                                                                       
-                                                                                       
-                                                                                       
-                                                                                     
-                                                                                           
+
+
+
+
+
+
+
                                 if (mi.name.equals("setLightmapCoord1i") && mi.desc.equals("(I)V")
                                                 && (mi.owner.endsWith("TessellatorGeneral")
                                                                 || mi.owner.endsWith("LightmapHelper"))) {
                                         boolean originallyStatic = mi.getOpcode() == Opcodes.INVOKESTATIC;
                                         mi.setOpcode(Opcodes.INVOKESTATIC);
                                         mi.owner = "com/legacybridge/bridge/Halplibe53Bridge";
-                                        mi.name = originallyStatic ? "lightmapSetCoord73" : "lightmapSet1i73";
+                                        mi.name = originallyStatic ? "lightmapSetIndex73" : "lightmapSet1i73";
                                         mi.desc = originallyStatic ? "(I)V" : "(Ljava/lang/Object;I)V";
                                         mi.itf = false;
                                         changed = true;
@@ -1677,10 +1882,10 @@ public final class MixinRemap73 {
                                         continue;
                                 }
                                 if (mi.owner.equals("net/minecraft/client/Minecraft")) {
-                                                                                        
-                                                                                             
-                                                                                          
-                                                                                          
+
+
+
+
                                         if ((mi.name.equals("o") || mi.name.equals("p"))
                                                         && mi.desc.equals("()Ljava/lang/String;")) {
                                                 mi.setOpcode(Opcodes.INVOKESTATIC);
@@ -1719,34 +1924,46 @@ public final class MixinRemap73 {
                                                 continue;
                                         }
                                 }
-                                                                               
-                                                                                   
-                                                                                    
-                                                                                 
-                                                                                  
-                                                                                   
-                                                                                
-                                                                                    
-                                                                                 
-                                                                         
+
+
+
+
+
+
+
+
+
+
                                 String owner73 = sigDrift.containsKey(mi.owner)
                                                 ? mi.owner
                                                 : (rev.containsKey(mi.owner) ? rev.get(mi.owner) : mi.owner);
-                                                                                                
+
                                 String d80 = DESC_REWRITES.get(owner73 + "\t" + mi.name + "\t" + mi.desc);
                                 if (d80 != null) {
                                         mi.desc = d80;
                                         changed = true;
                                         continue;
                                 }
-                                                                              
+
+
+
+                                if(mi.getOpcode()==Opcodes.INVOKEVIRTUAL&&"getLookAngle".equals(mi.name)
+                                        &&"()Lnet/minecraft/core/util/phys/Vec3;".equals(mi.desc)
+                                        &&engineAncestors(mi.owner).contains("net/minecraft/core/entity/Mob")) {
+                                        mi.setOpcode(Opcodes.INVOKESTATIC);
+                                        mi.owner="com/legacybridge/bridge/Legacy73Compat";
+                                        mi.name="currentLookAngle";
+                                        mi.desc="(Lnet/minecraft/core/entity/Mob;)Lnet/minecraft/core/util/phys/Vec3;";
+                                        mi.itf=false;changed=true;continue;
+                                }
+
                                 String manual = MANUAL_BRIDGES.get(owner73 + "\t" + mi.name + "\t" + mi.desc);
-                                                                                                    
-                                                                                              
-                                                                                               
-                                                                                           
-                                                                                            
-                                                                                 
+
+
+
+
+
+
                                 if (manual == null && mi.getOpcode() == Opcodes.INVOKEVIRTUAL
                                                 && ("setTex".equals(mi.name) || "setAllTextures".equals(mi.name))) {
                                         boolean tex = "setTex".equals(mi.name)
@@ -1757,10 +1974,10 @@ public final class MixinRemap73 {
                                                 manual = tex ? "setTexDropInt" : "setAllTexturesDropInt";
                                         }
                                 }
-                                                                                    
-                                                                                 
-                                                                                
-                                                                                       
+
+
+
+
                                 if (manual == null && mi.getOpcode() == Opcodes.INVOKEVIRTUAL
                                                 && isFaceMethodName(mi.name)
                                                 && mi.desc.equals("(Lnet/minecraft/client/render/tessellator/Tessellator;"
@@ -1768,7 +1985,7 @@ public final class MixinRemap73 {
                                                                 + "Lnet/minecraft/client/render/texture/stitcher/IconCoordinate;)V")) {
                                         mi.setOpcode(Opcodes.INVOKESTATIC);
                                         mi.owner = "com/legacybridge/bridge/Legacy73Compat";
-                                        mi.name = mi.name;                                              
+                                        mi.name = mi.name;
                                         mi.desc = "(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;"
                                                         + "DDDLjava/lang/Object;)V";
                                         mi.itf = false;
@@ -1777,18 +1994,18 @@ public final class MixinRemap73 {
                                 }
                                 if (manual != null) {
                                         StringBuilder msb = new StringBuilder("(");
-                                                                                        
-                                                                                        
-                                                                                        
-                                                                                       
-                                                                                 
+
+
+
+
+
                                         String torchRet = null;
                                         if (mi.getOpcode() != Opcodes.INVOKESTATIC) {
-                                                                                                 
-                                                                                                  
-                                                                                                 
-                                                                                              
-                                                                                                
+
+
+
+
+
                                                 boolean objectParam0 = OBJECT_PARAM0_BRIDGES.contains(manual);
                                                 boolean torch = mi.owner.endsWith("BlockModelGenericTorch")
                                                                 || mi.owner.endsWith("BlockModelTorch")
@@ -1824,7 +2041,7 @@ public final class MixinRemap73 {
                                 if (sd80 == null || sd80.equals(mi.desc)) continue;
                                 if (!Legacy73Calls.hasBridge(mi.owner, mi.name, mi.desc)) continue;
                                 String bridgeName = Legacy73Calls.bridgeName(mi.owner, mi.name, mi.desc);
-                                                                                                
+
                                 StringBuilder sb = new StringBuilder("(");
                                 if (mi.getOpcode() != Opcodes.INVOKESTATIC) {
                                         sb.append('L').append(mi.owner).append(';');
@@ -1851,10 +2068,10 @@ public final class MixinRemap73 {
                 return cw.toByteArray();
         }
 
-                                                                          
-                                                                           
-                                                                            
-                                                                             
+
+
+
+
         @SuppressWarnings("unchecked")
         private static void trimParamAnnotations(ClassNode cn) {
                 for (MethodNode mn : cn.methods) {
@@ -1882,10 +2099,10 @@ public final class MixinRemap73 {
                                         }
                                         mn.invisibleParameterAnnotations = v;
                                 }
-                                                                                
-                                                                                
-                                                                              
-                                                                         
+
+
+
+
                                 int vlen = mn.visibleParameterAnnotations != null
                                                 ? mn.visibleParameterAnnotations.length : 0;
                                 int ilen = mn.invisibleParameterAnnotations != null
@@ -1897,9 +2114,9 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                             
-                                                                              
-                                                                              
+
+
+
         private static void trySetField(MethodNode mn, String name, int value) {
                 try {
                     java.lang.reflect.Field f = MethodNode.class.getDeclaredField(name);
@@ -1909,47 +2126,63 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                               
+
         static int descHash(String s) {
                 return s.hashCode();
         }
 
-                                                                               
 
-           
-                                                                          
-                                                                           
-                                                                        
-                                                                            
-                          
-                                                                        
-                                                                         
-                                                    
-                                                                           
-                                                                          
-                                                                       
-                                                                           
-                                              
-           
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         public static byte[] redirectFinalOverrides(byte[] remappedBytes) {
+                return redirectFinalOverrides(remappedBytes,java.util.Collections.emptyMap());
+        }
+
+        public static byte[] redirectFinalOverrides(byte[] remappedBytes,Map<String,String> ownSupers) {
                 ClassNode cn = new ClassNode();
                 new ClassReader(remappedBytes).accept(cn, 0);
                 if (cn.superName == null) return remappedBytes;
-                                                         
-                List<String> chain = new ArrayList<String>();
-                String s = cn.superName;
-                while (s != null && chain.size() < 12 && s.startsWith("net/minecraft/")) {
-                        chain.add(s);
-                        s = superclassOf(s);
-                }
+
+
+
+                List<String> chain = nativeFinalChain(cn.superName,ownSupers);
                 if (chain.isEmpty()) return remappedBytes;
                 boolean changed = false;
                 for (MethodNode mn : cn.methods) {
+
+
+                        for(AbstractInsnNode insn:mn.instructions.toArray()) {
+                                if(!(insn instanceof MethodInsnNode call)||call.getOpcode()!=Opcodes.INVOKESPECIAL)continue;
+                                if(call.name.startsWith("<")||!chain.contains(call.owner)&&!ownSupers.containsKey(call.owner))continue;
+                                String owner=findFinal(nativeFinalChain(call.owner,ownSupers),call.name,call.desc);
+                                Map<String,Map<String,String>> table=owner==null?null:finalRedirects.get(owner);
+                                Map<String,String> target=table==null?null:table.get(call.name+"\t"+call.desc);
+                                if(target!=null&&call.desc.equals(target.get("desc"))&&target.get("to")!=null) {
+                                        call.name=target.get("to");changed=true;
+                                } else if(target!=null&&"net/minecraft/core/item/Item".equals(owner)
+                                    &&Set.of("beforeDestroyBlock","onBlockDestroyed","canHarvestBlock","getDamageVsEntity").contains(call.name)) {
+                                        if(adaptFinalItemSuperCall(mn,call,target))changed=true;
+                                }
+                        }
                         if ((mn.access & Opcodes.ACC_STATIC) != 0) continue;
                         if (mn.name.startsWith("<")) continue;
                         String hit = findFinal(chain, mn.name, mn.desc);
                         if (hit == null) continue;
-                                                                         
+
                         Map<String, String> rd = finalRedirects.get(hit) != null
                                         ? finalRedirects.get(hit).get(mn.name + "\t" + mn.desc) : null;
                         if (rd != null) {
@@ -1972,7 +2205,7 @@ public final class MixinRemap73 {
                                 }
                                 if (done) continue;
                         }
-                                                                              
+
                         String driftDesc = openDriftDesc(chain, hit, mn.name, mn.desc);
                         if (driftDesc != null) {
                                 String newDesc = adaptDescriptor(mn.desc, mn.desc, driftDesc);
@@ -1982,7 +2215,7 @@ public final class MixinRemap73 {
                                         continue;
                                 }
                         }
-                                                                             
+
                         mn.name = mn.name + "$lb73final";
                         changed = true;
                         com.legacybridge.Logger.warn("[bta73] " + cn.name + "." + mn.name
@@ -1995,9 +2228,58 @@ public final class MixinRemap73 {
                 return cw.toByteArray();
         }
 
-                                                                         
-                                                                             
-                                                                      
+
+
+
+        private static boolean adaptFinalItemSuperCall(MethodNode mn,MethodInsnNode call,Map<String,String> target){
+                Type[] old=Type.getArgumentTypes(call.desc),now=Type.getArgumentTypes(target.get("desc"));
+                List<Integer> map=parsePerm(target.get("map"));
+                if(map==null||map.size()!=old.length)return false;
+                List<List<Integer>> groups=new ArrayList<>();
+                for(int i=0;i<now.length;i++)groups.add(new ArrayList<>());
+                for(int i=0;i<old.length;i++){int n=map.get(i);if(n<0||n>=now.length)return false;groups.get(n).add(i);}
+                for(int n=0;n<now.length;n++){
+                    var group=groups.get(n);
+                    boolean coords=now[n].getDescriptor().equals("Lnet/minecraft/core/world/pos/TilePosc;")&&group.size()==3&&group.stream().allMatch(i->old[i].equals(Type.INT_TYPE));
+                    boolean block=now[n].getDescriptor().equals("Lnet/minecraft/core/block/Block;")&&group.size()==1&&old[group.get(0)].equals(Type.INT_TYPE);
+                    if(!coords&&!block&&(group.size()!=1||!old[group.get(0)].equals(now[n])))return false;
+                }
+                int[] locals=new int[old.length];int cursor=mn.maxLocals;
+                for(int i=0;i<old.length;i++){locals[i]=cursor;cursor+=old[i].getSize();}
+                InsnList ins=new InsnList();
+                for(int i=old.length-1;i>=0;i--)ins.add(new VarInsnNode(old[i].getOpcode(Opcodes.ISTORE),locals[i]));
+                for(int n=0;n<now.length;n++){
+                    var group=groups.get(n);
+                    if(group.size()==3){
+                        ins.add(new TypeInsnNode(Opcodes.NEW,"net/minecraft/core/world/pos/TilePos"));
+                        ins.add(new InsnNode(Opcodes.DUP));
+                        for(int i:group)ins.add(new VarInsnNode(Opcodes.ILOAD,locals[i]));
+                        ins.add(new MethodInsnNode(Opcodes.INVOKESPECIAL,"net/minecraft/core/world/pos/TilePos","<init>","(III)V",false));
+                    }else{
+                        int i=group.get(0);ins.add(new VarInsnNode(old[i].getOpcode(Opcodes.ILOAD),locals[i]));
+                        if(!old[i].equals(now[n]))ins.add(new MethodInsnNode(Opcodes.INVOKESTATIC,"net/minecraft/core/block/Blocks","getBlock","(I)Lnet/minecraft/core/block/Block;",false));
+                    }
+                }
+                mn.instructions.insertBefore(call,ins);mn.maxLocals=cursor;
+                call.name=target.get("to");call.desc=target.get("desc");return true;
+        }
+
+        private static List<String> nativeFinalChain(String start,Map<String,String> ownSupers) {
+                List<String> chain=new ArrayList<String>();
+                Set<String> seen=new HashSet<String>();
+                String cursor=start;
+                while(cursor!=null&&seen.size()<64&&seen.add(cursor)) {
+                        if(ownSupers.containsKey(cursor)) cursor=ownSupers.get(cursor);
+                        else if(cursor.startsWith("net/minecraft/")) {
+                                chain.add(cursor);cursor=superclassOf(cursor);
+                        } else break;
+                }
+                return chain;
+        }
+
+
+
+
         private static void stripParamLayout(MethodNode mn) {
                 mn.visibleParameterAnnotations = null;
                 mn.invisibleParameterAnnotations = null;
@@ -2007,10 +2289,10 @@ public final class MixinRemap73 {
                 mn.localVariables = null;
         }
 
-                                                               
-                                                                            
-                                                                          
-                                          
+
+
+
+
         static boolean adaptHandlerBodyPerm(MethodNode mn, String newDesc, List<Integer> perm) {
                 try {
                         Type[] oldP = Type.getArgumentTypes(mn.desc);
@@ -2018,7 +2300,7 @@ public final class MixinRemap73 {
                         if (!newDesc.equals(mn.desc)) stripParamLayout(mn);
                         if (perm.size() != oldP.length) return false;
                         Map<Integer, Integer> slotMap = new HashMap<Integer, Integer>();
-                                          
+
                         int[] newSlots = new int[newP.length];
                         int s = 1;
                         for (int i = 0; i < newP.length; i++) {
@@ -2027,19 +2309,22 @@ public final class MixinRemap73 {
                         }
                         int newParamsEnd = s;
                         int xs = -1, ys = -1, zs = -1;
-                                                    
+
                         int oldSlot = 1;
                         List<Integer> coordOld = new ArrayList<Integer>();
                         int tileposNew = -1;
+                        List<int[]> blockOld = new ArrayList<>();
                         for (int i = 0; i < oldP.length; i++) {
                                 int target = perm.get(i);
                                 if (oldP[i].getSort() == Type.INT && target < newP.length
                                                 && newP[target].getSort() == Type.OBJECT
                                                 && "net/minecraft/core/world/pos/TilePosc".equals(newP[target].getInternalName())) {
-                                                                                
+
                                         coordOld.add(oldSlot);
                                         tileposNew = newSlots[target];
                                         oldSlot += 1;
+                                } else if(oldP[i].equals(Type.INT_TYPE) && newP[target].getDescriptor().equals("Lnet/minecraft/core/block/Block;")) {
+                                        blockOld.add(new int[]{newSlots[target],oldSlot});oldSlot++;
                                 } else {
                                         slotMap.put(oldSlot, newSlots[target]);
                                         oldSlot += oldP[i].getSize();
@@ -2056,16 +2341,17 @@ public final class MixinRemap73 {
                         int oldParamsEnd = 1;
                         for (Type t : oldP) oldParamsEnd += t.getSize();
                         int oldMax = Math.max(mn.maxLocals, oldParamsEnd);
-                        int shift = coordOld.size() == 3 ? (newParamsEnd + 3 - oldParamsEnd)
-                                        : (newParamsEnd - oldParamsEnd);
+                        int unpackEnd=newParamsEnd+(coordOld.size()==3?3:0);
+                        for(int[] block:blockOld){int old=block[1];block[1]=unpackEnd++;slotMap.put(old,block[1]);}
+                        int shift=unpackEnd-oldParamsEnd;
                         for (int l = oldParamsEnd; l < oldMax; l++) {
                                 if (!slotMap.containsKey(l)) slotMap.put(l, l + shift);
                         }
-                                                                                
-                                                                             
-                                                                      
-                                                                               
-                                                                           
+
+
+
+
+
                         for (AbstractInsnNode insn : mn.instructions.toArray()) {
                                 if (insn instanceof VarInsnNode) {
                                         VarInsnNode v = (VarInsnNode) insn;
@@ -2094,8 +2380,16 @@ public final class MixinRemap73 {
                                 pro.add(new VarInsnNode(Opcodes.ISTORE, zs));
                                 mn.instructions.insert(pro);
                         }
-                        mn.maxLocals = Math.max(newParamsEnd + (coordOld.size() == 3 ? 3 : 0),
-                                        oldMax + shift);
+                        if(!blockOld.isEmpty()){
+                                InsnList pro=new InsnList();
+                                for(int[] block:blockOld){
+                                        pro.add(new VarInsnNode(Opcodes.ALOAD,block[0]));
+                                        pro.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL,"net/minecraft/core/block/Block","id","()I",false));
+                                        pro.add(new VarInsnNode(Opcodes.ISTORE,block[1]));
+                                }
+                                mn.instructions.insert(pro);
+                        }
+                        mn.maxLocals = Math.max(unpackEnd,oldMax+shift);
                         return true;
                 } catch (Throwable t) {
                         com.legacybridge.Logger.warn("[bta73-mixin] perm body adapt failed: " + t);
@@ -2103,26 +2397,26 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                   
-                                                                                         
 
-                                                                             
-                                                                             
-                                                                              
-                                                                         
-                                                        
-                                                                                                          
-                                                                                 
-                                                                  
+
+
+
+
+
+
+
+
+
+
         private static final class CtorFix {
                 final String desc80;
                 final int[] ops;
                 final String[] strs;
-                                                                   
-                                                                     
-                                                                              
-                                                                              
-                                                                             
+
+
+
+
+
                 final boolean attachModel;
                 CtorFix(String d, int[] o) { desc80 = d; ops = o; strs = null; attachModel = false; }
                 CtorFix(String d, int[] o, String[] s) { desc80 = d; ops = o; strs = s; attachModel = false; }
@@ -2131,62 +2425,66 @@ public final class MixinRemap73 {
 
         static final Map<String, CtorFix> CTOR_FIXES = new HashMap<String, CtorFix>();
         static {
+                CTOR_FIXES.put("net/minecraft/core/data/gamerule/GameRuleBoolean\t<init>\t(Ljava/lang/String;Ljava/lang/Boolean;)V",
+                                new CtorFix("(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;)V", new int[] {0,3,4,4,1}));
+                CTOR_FIXES.put("net/minecraft/core/data/gamerule/GameRule\t<init>\t(Ljava/lang/String;Ljava/lang/Object;)V",
+                                new CtorFix("(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V", new int[] {0,3,4,4,1}));
                 CTOR_FIXES.put("net/minecraft/core/block/BlockLogicFluidFlowing\t<init>\t(Lnet/minecraft/core/block/Block;Lnet/minecraft/core/block/material/Material;Lnet/minecraft/core/block/Block;)V",
                                 new CtorFix("(Lnet/minecraft/core/block/Block;Lnet/minecraft/core/block/material/Material;Lnet/minecraft/core/block/Fluid;Lnet/minecraft/core/block/Block;)V",
                                                 new int[] {0, 3, 4, 4, 7, 1}));
-                                                                                 
-                                                                            
+
+
                 CTOR_FIXES.put("net/minecraft/core/block/BlockLogicSand\t<init>\t(Lnet/minecraft/core/block/Block;)V",
                                 new CtorFix("(Lnet/minecraft/core/block/Block;Lnet/minecraft/core/block/material/Material;)V",
                                                 new int[] {6}));
                 CTOR_FIXES.put("net/minecraft/core/block/BlockLogicFluidStill\t<init>\t(Lnet/minecraft/core/block/Block;Lnet/minecraft/core/block/material/Material;Lnet/minecraft/core/block/Block;)V",
                                 new CtorFix("(Lnet/minecraft/core/block/Block;Lnet/minecraft/core/block/material/Material;Lnet/minecraft/core/block/Fluid;Lnet/minecraft/core/block/Block;)V",
                                                 new int[] {0, 3, 4, 4, 7, 1}));
-                                                                               
-                                                                             
-                                                                                 
-                                                             
+
+
+
+
                 CTOR_FIXES.put("net/minecraft/core/block/BlockLogicCandle\t<init>\t(Lnet/minecraft/core/block/Block;Lnet/minecraft/core/block/material/Material;)V",
                                 new CtorFix("(Lnet/minecraft/core/block/Block;)V",
                                                 new int[] {5}));
-                                                                             
-                                                                              
-                                                                       
-                                                                               
+
+
+
+
                 CTOR_FIXES.put("net/minecraft/client/render/entity/MobRenderer\t<init>\t(Lnet/minecraft/client/render/model/ModelBase;F)V",
                                 new CtorFix("(F)V",
                                                 new int[] {9, 3, 10}, null, true));
-                                                                                    
-                                                                               
-                                                                                 
-                                                                             
-                                                                      
+
+
+
+
+
                 CTOR_FIXES.put("net/minecraft/core/item/ItemArmor\t<init>\t(Ljava/lang/String;Ljava/lang/String;ILnet/minecraft/core/item/material/ArmorMaterial;I)V",
                                 new CtorFix("(Ljava/lang/String;Ljava/lang/String;ILnet/minecraft/core/item/material/ArmorMaterial;Lnet/minecraft/core/enums/IArmorShape;)V",
                                                 new int[] {2, 3, 4, 8, 12}));
-                                                                             
-                                                                            
-                                                                           
+
+
+
                 CTOR_FIXES.put("net/minecraft/client/render/block/model/BlockModelTorch\t<init>\t(Lnet/minecraft/core/block/Block;)V",
                                 new CtorFix("(Lnet/minecraft/core/block/Block;Ljava/lang/String;)V",
                                                 new int[] {13},
                                                 new String[] {"minecraft:block/torch"}));
-                                                                                 
-                                                        
+
+
                 CTOR_FIXES.put("net/minecraft/client/render/block/model/BlockModelFluid\t<init>\t(Lnet/minecraft/core/block/Block;)V",
                                 new CtorFix("(Lnet/minecraft/core/block/Block;Ljava/lang/String;Ljava/lang/String;)V",
                                                 new int[] {13, 14},
                                                 new String[] {"minecraft:block/fluid/water/still", "minecraft:block/fluid/water/flowing"}));
-                                                                          
-                                                                       
-                                                                          
-                                                                               
+
+
+
+
                 CTOR_FIXES.put("net/minecraft/client/render/entity/MobRendererBiped\t<init>\t(Lnet/minecraft/client/render/model/ModelBiped;F)V",
                                 new CtorFix("(F)V",
                                                 new int[] {9, 3, 10}, null, true));
         }
 
-                                  
+
         static final String[][] OP_TARGETS = {
                         {}, {}, {}, {}, {},
                         { "net/minecraft/core/block/material/Materials\tSAND\tLnet/minecraft/core/block/material/Material;" },
@@ -2195,21 +2493,21 @@ public final class MixinRemap73 {
                         { "com/legacybridge/bridge/Halplibe53Bridge\tarmorShapeFor\t(I)Lnet/minecraft/core/enums/IArmorShape;" },
         };
 
-                                                                           
+
         private static int ctorBridgeSeq = 0;
 
-                                                                       
-                                                                            
-                                                                          
-                                                                        
-                                                                    
-                                                                             
-                                                                             
-                                                                           
-                                                                           
-                                                                        
-                                                                             
-                                                                             
+
+
+
+
+
+
+
+
+
+
+
+
         public static byte[] wrapEntrypointMethods(String internalName, byte[] bytes, String modId) {
                 try {
                         ClassNode cn = new ClassNode();
@@ -2223,7 +2521,7 @@ public final class MixinRemap73 {
                                                 | Opcodes.ACC_FINAL | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_BRIDGE)) != 0) continue;
                                 if ((m.access & Opcodes.ACC_PRIVATE) != 0) continue;
                                 Type ret = Type.getReturnType(m.desc);
-                                                                               
+
                                 if (ret.getSort() != Type.VOID
                                                 && (m.name.startsWith("get") || m.name.startsWith("is")
                                                                 || m.name.startsWith("has"))) continue;
@@ -2241,9 +2539,9 @@ public final class MixinRemap73 {
                                 m.instructions.insert(pre);
                                 InsnList post = new InsnList();
                                 post.add(end);
-                                                                                           
-                                                                                              
-                                                                                    
+
+
+
                                 post.add(handler);
                                 post.add(new VarInsnNode(Opcodes.ASTORE, slot));
                                 post.add(new LdcInsnNode(modId == null ? internalName : modId));
@@ -2276,22 +2574,22 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                            
-                                                                              
+
+
         private static final java.util.Set<String> AABB_COORD_FIELDS = new java.util.HashSet<String>(
                         java.util.Arrays.asList("minX", "minY", "minZ", "maxX", "maxY", "maxZ"));
 
-                                                                         
-                                                                              
-                                                                              
-                                                                             
-                                                                          
-                                                                            
-                                                                      
-                                                                            
-                                                                             
-                                                                      
-                                                                              
+
+
+
+
+
+
+
+
+
+
+
         private static boolean fixLegacyCubeFields(ClassNode cn) {
                 boolean changed = false;
                 for (MethodNode m : cn.methods) {
@@ -2317,20 +2615,20 @@ public final class MixinRemap73 {
         private static boolean fixAabbFieldOwners(ClassNode cn) {
                 boolean changed = false;
                 for (MethodNode mn : cn.methods) {
-                                                                               
-                                                                                
-                                                                               
-                                                                        
-                                                                             
-                                                                            
-                                                                               
-                                                                         
-                                                                              
+
+
+
+
+
+
+
+
+
                         String[] slotOrigin = new String[Math.max(16, mn.maxLocals + 8)];
                         java.util.Arrays.fill(slotOrigin, null);
                         for (AbstractInsnNode insn : mn.instructions.toArray()) {
                                 if (!(insn instanceof FieldInsnNode)) {
-                                                                                 
+
                                         if (insn instanceof VarInsnNode) {
                                                 VarInsnNode v = (VarInsnNode) insn;
                                                 if (v.getOpcode() == Opcodes.ASTORE && v.var < slotOrigin.length) {
@@ -2357,17 +2655,17 @@ public final class MixinRemap73 {
                                         fi.owner = "org/joml/primitives/AABBd";
                                         changed = true;
                                 }
-                                                                                 
-                                                                                   
-                                                                                   
-                                                                                 
+
+
+
+
                         }
                 }
                 return changed;
         }
 
-                                                                             
-                                                                           
+
+
         private static String producerResultType(AbstractInsnNode p) {
                 if (p == null) return null;
                 if (p instanceof FieldInsnNode) {
@@ -2383,15 +2681,15 @@ public final class MixinRemap73 {
                 return null;
         }
 
-                                                                        
-                                                                              
-                                                       
-                                                                          
-                                                                   
-                                                                       
-                                                                           
-                                                                          
-                                                                        
+
+
+
+
+
+
+
+
+
         public static byte[] neutralizeBrokenModelOverrides(byte[] bytes) {
                 try {
                         ClassNode cn = new ClassNode();
@@ -2442,8 +2740,8 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                           
-                                                                 
+
+
         private static final java.util.Map<String, java.util.Set<String>> ENGINE_FIELD_CACHE =
                         new java.util.HashMap<String, java.util.Set<String>>();
 
@@ -2474,26 +2772,26 @@ public final class MixinRemap73 {
                         }
                         return fields.contains(field);
                 } catch (Throwable t) {
-                        return true;                           
+                        return true;
                 }
         }
 
-                                                                             
-                                                                              
-                                                                  
-                                                                               
-                                                                           
-                                                                              
-                                                                             
-                                                                          
-                                                                       
-                                                                           
-                                                                             
-                                                                            
-                                                  
-                                                                              
-                                                                             
-                                                                           
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         private static boolean fixLambdaCtors(ClassNode cn, Map<String, String> rev, Map<String, String> classRenames) {
                 boolean changed = false;
                 List<MethodNode> bridges = new ArrayList<MethodNode>();
@@ -2514,10 +2812,12 @@ public final class MixinRemap73 {
                                         for (int op : fx.ops) {
                                                 if (op != 6 && op != 13 && op != 14) { simple = false; break; }
                                         }
-                                        if (!simple) continue;
+                                        boolean duplicatedRuleKey=owner73.equals("net/minecraft/core/data/gamerule/GameRuleBoolean")
+                                                        && java.util.Arrays.equals(fx.ops,new int[]{0,3,4,4,1});
+                                        if (!simple&&!duplicatedRuleKey) continue;
                                         String owner801 = classRenames.containsKey(owner73)
                                                         ? classRenames.get(owner73) : owner73;
-                                                                                           
+
                                         String bridgeName = "lb$ctorBridge$" + (ctorBridgeSeq++);
                                         Type[] args = Type.getArgumentTypes(h.getDesc());
                                         StringBuilder bd = new StringBuilder("(");
@@ -2529,8 +2829,10 @@ public final class MixinRemap73 {
                                         bridge.instructions.add(new TypeInsnNode(Opcodes.NEW, owner801));
                                         bridge.instructions.add(new InsnNode(Opcodes.DUP));
                                         int slot = 0;
-                                        for (Type a : args) {
+                                        for (int ai=0;ai<args.length;ai++) {
+                                                Type a=args[ai];
                                                 bridge.instructions.add(new VarInsnNode(a.getOpcode(Opcodes.ILOAD), slot));
+                                                if(duplicatedRuleKey&&ai==0)bridge.instructions.add(new VarInsnNode(Opcodes.ALOAD,slot));
                                                 slot += a.getSize();
                                         }
                                         for (int op : fx.ops) {
@@ -2561,12 +2863,12 @@ public final class MixinRemap73 {
                                 }
                         }
                 }
-                                                                                    
+
                 if (!bridges.isEmpty()) cn.methods.addAll(bridges);
                 return changed;
         }
 
-                                                                             
+
         private static boolean fixSuperCtors(ClassNode cn, Map<String, String> rev) {
                 boolean changed = false;
                 for (MethodNode mn : cn.methods) {
@@ -2578,15 +2880,15 @@ public final class MixinRemap73 {
                                 CtorFix fx = CTOR_FIXES.get(owner73 + "\t" + mi.name + "\t" + mi.desc);
                                 if (fx == null) fx = CTOR_FIXES.get(mi.owner + "\t" + mi.name + "\t" + mi.desc);
                                 if (fx == null) continue;
-                                                                                   
-                                                                                  
-                                                                                    
-                                                                                   
-                                                                                
-                                                                                 
-                                                                               
-                                                                              
-                                                                             
+
+
+
+
+
+
+
+
+
                                 TypeInsnNode allocation = duplicatedAllocation(mn, insn, mi.owner);
                                 String direct = fx.attachModel && allocation != null ? directRenderer(mi.owner) : null;
                                 if (direct != null) {
@@ -2600,9 +2902,9 @@ public final class MixinRemap73 {
                                 if ((mn.access & Opcodes.ACC_STATIC) != 0) receiverOnStack = true;
                                 int t1 = mn.maxLocals + 1;
                                 int t2 = mn.maxLocals + 2;
-                                                                            
-                                                                                
-                                                         
+
+
+
                                 mn.maxLocals = t2 + 1;
                                 InsnList pre = new InsnList();
                                 for (int op : fx.ops) {
@@ -2651,17 +2953,17 @@ public final class MixinRemap73 {
                                 }
                                 mn.instructions.insertBefore(insn, pre);
                                 mi.desc = fx.desc80;
-                                                                       
+
                                 if (fx.attachModel) {
                                         InsnList post = new InsnList();
                                         if (receiverOnStack) {
-                                                                                          
-                                                                                
-                                                                                  
+
+
+
                                                 post.add(new InsnNode(Opcodes.DUP));
                                         } else {
-                                                                                  
-                                                                          
+
+
                                                 post.add(new VarInsnNode(Opcodes.ALOAD, 0));
                                         }
                                         post.add(new VarInsnNode(Opcodes.ALOAD, t2));
@@ -2686,12 +2988,12 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                               
-                                                                             
-                                                                            
-                                                                            
-                                                                          
-                                                                              
+
+
+
+
+
+
         private static TypeInsnNode duplicatedAllocation(MethodNode mn, AbstractInsnNode target, String owner) {
                 try {
                         java.util.List<Object> stack = new ArrayList<Object>();
@@ -2709,20 +3011,20 @@ public final class MixinRemap73 {
                         }
                         for (AbstractInsnNode in : mn.instructions) {
                                 if (in instanceof LabelNode && jumpTargets.contains(in)) {
-                                                                               
-                                                                                   
+
+
                                         return null;
                                 }
                                 if (in == target) {
-                                                                               
-                                                                          
+
+
                                         int argc = Type.getArgumentTypes(((MethodInsnNode) target).desc).length;
                                         int need = argc + 1;
                                         if (stack.size() < need) return null;
                                         Object recv = stack.get(stack.size() - need);
                                         if (!(recv instanceof TypeInsnNode) || !owner.equals(((TypeInsnNode) recv).desc)) return null;
-                                                                               
-                                                                              
+
+
                                         if (stack.size() < need + 1) return null;
                                         Object below = stack.get(stack.size() - need - 1);
                                         return below == recv ? (TypeInsnNode)recv : null;
@@ -2735,9 +3037,9 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                                 
-                                                                              
-                                                                          
+
+
+
         private static void simStep(AbstractInsnNode in, java.util.List<Object> stack) {
                 if (in instanceof FrameNode || in instanceof LineNumberNode) return;
                 if (in instanceof LabelNode) return;
@@ -2746,7 +3048,7 @@ public final class MixinRemap73 {
                 switch (op) {
                         case Opcodes.NOP: case Opcodes.GOTO: case Opcodes.IINC:
                                 break;
-                                         
+
                         case Opcodes.ACONST_NULL: case Opcodes.ICONST_M1: case Opcodes.ICONST_0:
                         case Opcodes.ICONST_1: case Opcodes.ICONST_2: case Opcodes.ICONST_3:
                         case Opcodes.ICONST_4: case Opcodes.ICONST_5: case Opcodes.FCONST_0:
@@ -2757,34 +3059,34 @@ public final class MixinRemap73 {
                                 Object c = ((LdcInsnNode) in).cst;
                                 stack.add((c instanceof Double || c instanceof Long) ? "W" : "T"); break;
                         }
-                                                                               
-                                             
+
+
                         case Opcodes.LCONST_0: case Opcodes.LCONST_1: case Opcodes.DCONST_0:
                         case Opcodes.DCONST_1:
                                 stack.add("W"); break;
-                                                               
+
                         case Opcodes.ILOAD: case Opcodes.FLOAD: case Opcodes.ALOAD:
                                 stack.add("T"); break;
                         case Opcodes.LLOAD: case Opcodes.DLOAD:
                                 stack.add("W"); break;
-                                                                
+
                         case Opcodes.ISTORE: case Opcodes.FSTORE: case Opcodes.ASTORE:
                         case Opcodes.LSTORE: case Opcodes.DSTORE:
                                 popN(stack, 1); break;
-                                      
+
                         case Opcodes.IALOAD: case Opcodes.FALOAD: case Opcodes.AALOAD:
                         case Opcodes.BALOAD: case Opcodes.CALOAD: case Opcodes.SALOAD:
                                 popN(stack, 2); stack.add("T"); break;
                         case Opcodes.LALOAD: case Opcodes.DALOAD:
                                 popN(stack, 2); stack.add("W"); break;
-                                                                          
+
                         case Opcodes.IASTORE: case Opcodes.FASTORE: case Opcodes.AASTORE:
                         case Opcodes.BASTORE: case Opcodes.CASTORE: case Opcodes.SASTORE:
                         case Opcodes.LASTORE: case Opcodes.DASTORE:
                                 popN(stack, 3); break;
                         case Opcodes.POP: popN(stack, 1); break;
                         case Opcodes.POP2: {
-                                                       
+
                                 if (!stack.isEmpty() && "W".equals(stack.get(stack.size() - 1))) {
                                         popN(stack, 1);
                                 } else {
@@ -2814,7 +3116,7 @@ public final class MixinRemap73 {
                         case Opcodes.DUP2: {
                                 if (stack.size() >= 2) {
                                         if ("W".equals(stack.get(stack.size() - 1))) {
-                                                stack.add("W");                      
+                                                stack.add("W");
                                         } else {
                                                 stack.add(stack.get(stack.size() - 2));
                                                 stack.add(stack.get(stack.size() - 2));
@@ -2823,7 +3125,7 @@ public final class MixinRemap73 {
                                 break;
                         }
                         case Opcodes.DUP2_X1: case Opcodes.DUP2_X2: {
-                                                                                    
+
                                 break;
                         }
                         case Opcodes.SWAP: {
@@ -2834,7 +3136,7 @@ public final class MixinRemap73 {
                                 }
                                 break;
                         }
-                                                      
+
                         case Opcodes.IADD: case Opcodes.ISUB: case Opcodes.IMUL:
                         case Opcodes.IDIV: case Opcodes.IREM: case Opcodes.ISHL:
                         case Opcodes.ISHR: case Opcodes.IUSHR: case Opcodes.IAND:
@@ -2842,21 +3144,21 @@ public final class MixinRemap73 {
                         case Opcodes.FSUB: case Opcodes.FMUL: case Opcodes.FDIV:
                         case Opcodes.FREM:
                                 popN(stack, 2); stack.add("T"); break;
-                                                       
+
                         case Opcodes.LADD: case Opcodes.LSUB: case Opcodes.LMUL:
                         case Opcodes.LDIV: case Opcodes.LREM: case Opcodes.LAND:
                         case Opcodes.LOR: case Opcodes.LXOR: case Opcodes.DADD:
                         case Opcodes.DSUB: case Opcodes.DMUL: case Opcodes.DDIV:
                         case Opcodes.DREM:
                                 popN(stack, 2); stack.add("W"); break;
-                                                         
+
                         case Opcodes.LSHL: case Opcodes.LSHR: case Opcodes.LUSHR:
                                 popN(stack, 2); stack.add("W"); break;
-                                                   
+
                         case Opcodes.LCMP: case Opcodes.FCMPL: case Opcodes.FCMPG:
                         case Opcodes.DCMPL: case Opcodes.DCMPG:
                                 popN(stack, 2); stack.add("T"); break;
-                                                                        
+
                         case Opcodes.I2L: case Opcodes.I2D: case Opcodes.F2L: case Opcodes.F2D:
                                 popN(stack, 1); stack.add("W"); break;
                         case Opcodes.L2I: case Opcodes.L2F: case Opcodes.L2D:
@@ -2868,7 +3170,7 @@ public final class MixinRemap73 {
                                 popN(stack, 1); stack.add("T"); break;
                         case Opcodes.LNEG: case Opcodes.DNEG:
                                 popN(stack, 1); stack.add("W"); break;
-                                                                                
+
                         case Opcodes.IFEQ: case Opcodes.IFNE: case Opcodes.IFLT:
                         case Opcodes.IFGE: case Opcodes.IFGT: case Opcodes.IFLE:
                         case Opcodes.IFNULL: case Opcodes.IFNONNULL:
@@ -2898,7 +3200,7 @@ public final class MixinRemap73 {
                         case Opcodes.MULTIANEWARRAY:
                                 popN(stack, ((MultiANewArrayInsnNode) in).dims); stack.add("T"); break;
                         case Opcodes.CHECKCAST:
-                                break;                            
+                                break;
                         case Opcodes.INSTANCEOF:
                                 popN(stack, 1); stack.add("T"); break;
                         case Opcodes.MONITORENTER: case Opcodes.MONITOREXIT:
@@ -2921,8 +3223,8 @@ public final class MixinRemap73 {
                                 stack.add(ret.getSize() == 2 ? "W" : "T"); break;
                         }
                         default:
-                                                                             
-                                                                          
+
+
                                 break;
                 }
         }
@@ -2955,22 +3257,22 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                               
+
         private static String findFinal(List<String> chain, String name, String desc) {
                 for (String c : chain) {
                         Map<String, String> mm = finalMethods.get(c);
                         if (mm == null) continue;
                         String f = mm.get(name + "\t" + desc);
                         if ("F".equals(f)) return c;
-                        if ("O".equals(f)) return null;                              
+                        if ("O".equals(f)) return null;
                 }
                 return null;
         }
 
-                                                                               
-                                                                            
-                                                                            
-                                                                        
+
+
+
+
         private static String openDriftDesc(List<String> chain, String owner, String name, String desc) {
                 Map<String, String> mm = finalMethods.get(owner);
                 if (mm == null) return null;
@@ -2986,94 +3288,92 @@ public final class MixinRemap73 {
                 return null;
         }
 
-                                                                                   
-                                                                            
-          
-                                                                           
-                                                                              
-                                                                            
-                                                                         
-                                                                            
-                                                                               
-                                                                           
-                                                                               
-                                                                             
-                                                               
-                                            
-          
-                                                                             
-                                                                               
-                                                                        
-                                                                              
-                                                                            
-                                                                            
-                                                                            
 
-                                                                             
-                                                                   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         static final Map<String, String> MEMBER_RENAMES = new HashMap<String, String>();
         static {
-                MEMBER_RENAMES.put("net/minecraft/client/render/tessellator/TessellatorGeneral"
-                                + "\tsetLightmapCoord\t(I)V", "setLightmapCoord1i");
-                                                                             
-                                                                               
-                                                                               
-                                                                        
-                                                                            
-                                                                           
-                                                                         
-                                                                         
+
+
+
+
+
+
+
+
                 MEMBER_RENAMES.put("net/minecraft/client/render/tessellator/TessellatorGeneral"
                                 + "\tsetColorOpaque\t(III)V", "setColorOpaque3i");
                 MEMBER_RENAMES.put("net/minecraft/client/render/tessellator/TessellatorGeneral"
                                 + "\tsetColorRGBA\t(IIII)V", "setColor4i");
         }
 
-                                                                            
-                                                                           
-                                                                  
+
+
+
         static final Map<String, String> MISSING_COMPAT = new HashMap<String, String>();
         static {
-                                                                               
-                                                                            
-                                                                         
-                                               
+
+
+
+
                 MISSING_COMPAT.put("getBlockBrightness"
                                 + "\t(Lnet/minecraft/core/world/WorldSource;III)F", "getBlockBrightness");
-                                                                               
-                                                                               
-                                                                               
-                                                                               
+
+
+
+
                 MISSING_COMPAT.put("isLightmapEnabled\t()Z", "isLightmapEnabled");
-                                                                             
-                                                                              
-                                                                               
-                                                                              
-                                                                              
+
+
+
+
+
                 MISSING_COMPAT.put("getBlockBoundsFromState"
                                 + "\t(Lnet/minecraft/core/world/WorldSource;III)Lnet/minecraft/core/util/phys/AABB;",
                                 "getBlockBoundsFromState");
-                                                                              
-                                                                              
-                                                                               
-                                                                 
+
+
+
+
                 MISSING_COMPAT.put("getLightmapCoord"
                                 + "\t(Lnet/minecraft/core/world/WorldSource;III)I", "getLightmapCoord");
-                                                                    
-                                                                             
-                                                                            
-                                                                            
-                                                            
+
+
+
+
+
                 MISSING_COMPAT.put("setColorOpaque_F\t(FFF)V", "tessSetColorOpaqueF");
                 MISSING_COMPAT.put("setColorRGBA_F\t(FFFF)V", "tessSetColorRGBAF");
-                                                                            
-                                                                             
-                                                                                 
-                                                                              
-                                                                           
-                                                                               
-                                                                             
-                                                            
+
+
+
+
+
+
+
+
                 MISSING_COMPAT.put("net/minecraft/core/world/World\tsetBlock\t(IIII)Z", "setBlock73");
                 MISSING_COMPAT.put("net/minecraft/core/world/World\tsetBlockRaw\t(IIII)Z", "setBlock73");
                 MISSING_COMPAT.put("net/minecraft/core/world/World\tsetBlockAndMetadata\t(IIIII)Z", "setBlockAndMeta73");
@@ -3081,35 +3381,35 @@ public final class MixinRemap73 {
                 MISSING_COMPAT.put("net/minecraft/core/world/World\tsetBlockMetadataWithNotify\t(IIII)V", "setBlockMetaNotify73");
         }
 
-                                                                         
+
         static final Map<String, Boolean> ownerIsInterface = new HashMap<String, Boolean>();
 
         private static boolean isEngineInterface(String owner) {
                 Boolean b = ownerIsInterface.get(owner);
                 if (b != null) return b.booleanValue();
                 boolean out = false;
-                                                                              
-                                                                               
-                                                                                 
-                                                                              
-                                                                                 
-                                                                             
+
+
+
+
+
+
                 try {
                         byte[] bytes = com.legacybridge.bridge.LegacyBTA73Bridge.readEngineClass(owner);
                         out = bytes != null && (classAccessFromBytes(bytes) & 0x0200) != 0;
                 } catch (Throwable ignored) {
-                        out = false;                               
+                        out = false;
                 }
                 ownerIsInterface.put(owner, out);
                 return out;
         }
 
-                                   
+
         private static int u2(byte[] b, int off) {
                 return ((b[off] & 0xFF) << 8) | (b[off + 1] & 0xFF);
         }
 
-                                                                     
+
         private static int poolEnd(byte[] b) {
                 try {
                         int n = u2(b, 8);
@@ -3135,26 +3435,26 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                      
+
         private static int classAccessFromBytes(byte[] b) {
                 int off = poolEnd(b);
                 if (off < 0 || off + 2 > b.length) return 0;
                 return u2(b, off);
         }
 
-                                                                  
-                                                                           
-                                                                              
-                                                                           
-                                                                     
-                        
+
+
+
+
+
+
         private static String[] classHierarchyFromBytes(byte[] b) {
                 try {
                         if (b == null || b.length < 10) return null;
                         int off = poolEnd(b);
                         if (off < 0) return null;
-                        off += 2;                
-                        off += 2;              
+                        off += 2;
+                        off += 2;
                         int superIdx = u2(b, off); off += 2;
                         int nIf = u2(b, off); off += 2;
                         if (nIf < 0 || nIf > 64) return null;
@@ -3162,7 +3462,7 @@ public final class MixinRemap73 {
                         for (int k = 0; k < nIf; k++) {
                                 clsIdxs[k] = u2(b, off); off += 2;
                         }
-                                                                                     
+
                         java.util.Map<Integer, String> cache = new HashMap<Integer, String>();
                         String sup = superIdx == 0 ? null : cpClassName(b, cache, superIdx);
                         StringBuilder ifs = new StringBuilder();
@@ -3178,7 +3478,7 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                                
+
         private static String cpClassName(byte[] b, java.util.Map<Integer, String> cache, int idx) {
                 try {
                         String hit = cache.get(idx);
@@ -3216,7 +3516,7 @@ public final class MixinRemap73 {
                 }
         }
 
-                                         
+
         private static String cpUtf8(byte[] b, int idx) {
                 try {
                         int off = 10;
@@ -3249,7 +3549,7 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                            
+
         private static java.util.Set<String> typeClosureBytes(String cls) {
                 java.util.Set<String> out = new java.util.LinkedHashSet<String>();
                 java.util.ArrayDeque<String> q = new java.util.ArrayDeque<String>();
@@ -3276,9 +3576,9 @@ public final class MixinRemap73 {
                 return out;
         }
 
-                                                                              
-                                                                            
-                                                  
+
+
+
         private static boolean isInterfaceBytes(String cls) {
                 try {
                         byte[] b = com.legacybridge.bridge.LegacyBTA73Bridge.readEngineClass(cls);
@@ -3314,9 +3614,9 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                          
-                                                                      
-                                                                
+
+
+
         static List<String> engineAncestors(String cls) {
                 List<String> out = new ArrayList<String>();
                 java.util.Set<String> seen = new HashSet<String>();
@@ -3331,7 +3631,7 @@ public final class MixinRemap73 {
                 return out;
         }
 
-                                                                          
+
         private static boolean engineDeclares(String cls, String name, String desc) {
                 try {
                         byte[] b = com.legacybridge.bridge.LegacyBTA73Bridge.readEngineClass(cls);
@@ -3346,9 +3646,9 @@ public final class MixinRemap73 {
                 return false;
         }
 
-                                                                             
-                                                                               
-                                                                 
+
+
+
         static String remapDescThrough(String desc, Map<String, String> renames) {
                 if (desc == null || renames == null || renames.isEmpty()) return desc;
                 Type[] args = Type.getArgumentTypes(desc);
@@ -3372,56 +3672,66 @@ public final class MixinRemap73 {
                 return sb.toString();
         }
 
-                                                                                   
-                                                     
 
-                                                                             
-                                                                             
-                                                                            
-                                                                            
-                                                                      
-                                                                           
-                                                                             
+
+
+
+
+
+
+
+
+
         private static final String[][] LOGIC_BRIDGES = {
-                                                                       
-                                                                                             
+
+
                         { "canBlockStay", "(Lnet/minecraft/core/world/World;III)Z",
                           "canStay", "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z", "0" },
                         { "canPlaceBlockAt", "(Lnet/minecraft/core/world/World;III)Z",
                           "canPlaceAt", "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z", "0" },
-                                                                                  
+                        { "getSignal", "(Lnet/minecraft/core/world/WorldSource;IIILnet/minecraft/core/util/helper/Side;)Z",
+                          "isEmittingSignal", "(Lnet/minecraft/core/world/WorldSource;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;)Z", "7" },
+                        { "getDirectSignal", "(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/util/helper/Side;)Z",
+                          "isEmittingDirectSignal", "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;)Z", "7" },
+                        { "onBlockPlacedByWorld", "(Lnet/minecraft/core/world/World;III)V",
+                          "onPlacedByWorld", "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)V", "0" },
+                        { "onBlockPlacedByMob", "(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/util/helper/Side;Lnet/minecraft/core/entity/Mob;DD)V",
+                          "onPlacedByMob", "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;Lnet/minecraft/core/entity/Mob;DD)V", "3" },
+                        { "onBlockPlacedOnSide", "(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/util/helper/Side;DD)V",
+                          "onPlacedOnSide", "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;DD)V", "8" },
+
                         { "onNeighborBlockChange", "(Lnet/minecraft/core/world/World;IIII)V",
                           "onNeighborChanged", "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/block/Block;)V", "1" },
-                                                                                         
+
                         { "onBlockRightClicked", "(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/entity/player/Player;Lnet/minecraft/core/util/helper/Side;DD)Z",
                           "onInteracted", "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/entity/player/Player;Lnet/minecraft/core/util/helper/Side;DD)Z", "2" },
-                                                                                     
+
                         { "onPlacedByMob", "(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/util/helper/Side;Lnet/minecraft/core/entity/Mob;DD)V",
                           "onPlacedByMob", "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/util/helper/Side;Lnet/minecraft/core/entity/Mob;DD)V", "3" },
-                                                                                   
-                                                                                    
-                                                                                 
-                                                                                   
-                                                                               
-                                                                               
-                                                                    
+
+
+
+
+
+
+
                         { "getCollisionBoundingBoxFromPool", "(Lnet/minecraft/core/world/WorldSource;III)Lnet/minecraft/core/util/phys/AABB;",
                           "getCollisionAABB", "(Lnet/minecraft/core/world/WorldSource;Lnet/minecraft/core/world/pos/TilePosc;)Lorg/joml/primitives/AABBdc;", "4" },
-                                                                                      
-                                                                         
+
+
                         { "onEntityCollidedWithBlock", "(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/entity/Entity;)V",
                           "onEntityInside", "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/entity/Entity;Lorg/joml/Vector3d;)V", "5" },
-                                                                               
+
                         { "onEntityWalking", "(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/entity/Entity;)V",
                           "onEntityWalkedOn", "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/entity/Entity;)V", "6" },
         };
 
-                                                                          
-                                                                                 
-                                                                             
-                                                                           
-                                                                            
-                                                                            
+
+
+
+
+
+
         private static boolean hasMethod(ClassNode cn, String name, String desc) {
                 for (MethodNode m : cn.methods) {
                         if (m.name.equals(name) && m.desc.equals(desc)) return true;
@@ -3432,8 +3742,8 @@ public final class MixinRemap73 {
         private static boolean synthesizeBridges(ClassNode cn, List<String> chain) {
                 boolean changed = false;
                 try {
-                                                                                  
-                                                                        
+
+
                         if (cn.name.contains("Dripleaf") || cn.name.contains("PowderSnow")) {
                                 StringBuilder dbg = new StringBuilder("[syn-diag] " + cn.name + " super=" + cn.superName
                                                 + " chain=" + chain + " methods:");
@@ -3442,19 +3752,20 @@ public final class MixinRemap73 {
                                 }
                                 com.legacybridge.Logger.warn(dbg.toString());
                         }
-                                                      
+
                         if (chain.contains("net/minecraft/core/block/BlockLogic")) {
-                                                                                     
-                                                                                    
-                                                                                     
-                                                                                     
-                                                                         
-                                                                                   
-                                                                                
-                                                                                  
-                                                                                   
-                                                                                
-                                                                                 
+                                if (Legacy73BlockCallbackAbi.adapt(cn)) changed = true;
+
+
+
+
+
+
+
+
+
+
+
                                 if (cn.name.endsWith("DripleafBig")
                                                 && !hasMethod(cn, "canPlaceAt",
                                                                 "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;)Z")) {
@@ -3487,15 +3798,15 @@ public final class MixinRemap73 {
                                         String oldName = spec[0], oldDesc = spec[1];
                                         String newName = spec[2], newDesc = spec[3];
                                         int mode = Integer.parseInt(spec[4]);
-                                        if (oldName.equals(newName) && hasMethod(cn, newName, newDesc)) continue;                   
+                                        if (oldName.equals(newName) && hasMethod(cn, newName, newDesc)) continue;
                                         if (!hasMethod(cn, oldName, oldDesc)) continue;
-                                        if (hasMethod(cn, newName, newDesc)) continue;                    
+                                        if (hasMethod(cn, newName, newDesc)) continue;
                                         MethodNode mv = new MethodNode(Opcodes.ACC_PUBLIC, newName, newDesc,
                                                         null, null);
                                         InsnList il = mv.instructions;
                                         il.add(new VarInsnNode(Opcodes.ALOAD, 0));
                                         il.add(new VarInsnNode(Opcodes.ALOAD, 1));
-                                                                                                 
+
                                         String[] xyz = { "x", "y", "z" };
                                         for (String ax : xyz) {
                                                 il.add(new VarInsnNode(Opcodes.ALOAD, 2));
@@ -3504,33 +3815,39 @@ public final class MixinRemap73 {
                                                                 ax, "()I", true));
                                         }
                                         if (mode == 1) {
-                                                                                   
+
                                                 il.add(new VarInsnNode(Opcodes.ALOAD, 3));
                                                 il.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL,
                                                                 "net/minecraft/core/block/Block",
                                                                 "id", "()I", false));
                                         } else if (mode == 2) {
-                                                il.add(new VarInsnNode(Opcodes.ALOAD, 3));          
-                                                il.add(new VarInsnNode(Opcodes.ALOAD, 4));        
+                                                il.add(new VarInsnNode(Opcodes.ALOAD, 3));
+                                                il.add(new VarInsnNode(Opcodes.ALOAD, 4));
                                                 il.add(new VarInsnNode(Opcodes.DLOAD, 5));
                                                 il.add(new VarInsnNode(Opcodes.DLOAD, 7));
                                         } else if (mode == 3) {
-                                                il.add(new VarInsnNode(Opcodes.ALOAD, 3));        
-                                                il.add(new VarInsnNode(Opcodes.ALOAD, 4));       
+                                                il.add(new VarInsnNode(Opcodes.ALOAD, 3));
+                                                il.add(new VarInsnNode(Opcodes.ALOAD, 4));
                                                 il.add(new VarInsnNode(Opcodes.DLOAD, 5));
                                                 il.add(new VarInsnNode(Opcodes.DLOAD, 7));
+                                        } else if (mode == 7) {
+                                                il.add(new VarInsnNode(Opcodes.ALOAD,3));
+                                        } else if (mode == 8) {
+                                                il.add(new VarInsnNode(Opcodes.ALOAD,3));
+                                                il.add(new VarInsnNode(Opcodes.DLOAD,4));
+                                                il.add(new VarInsnNode(Opcodes.DLOAD,6));
                                         } else if (mode == 5 || mode == 6) {
-                                                                                         
-                                                il.add(new VarInsnNode(Opcodes.ALOAD, 3));          
-                                                                                               
+
+                                                il.add(new VarInsnNode(Opcodes.ALOAD, 3));
+
                                         }
                                         if (mode == 4) {
-                                                                                                   
-                                                                                                     
-                                                                                                   
-                                                                                         
-                                                                                              
-                                                                                        
+
+
+
+
+
+
                                                 il.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL, cn.name,
                                                                 oldName, oldDesc, false));
                                                 il.add(new MethodInsnNode(Opcodes.INVOKESTATIC,
@@ -3556,7 +3873,7 @@ public final class MixinRemap73 {
                                                         + newName + " -> " + oldName + " (mode " + mode + ")");
                                 }
                         }
-                                                       
+
                         if (chain.contains("net/minecraft/client/render/entity/MobRenderer")
                                         && !"net/minecraft/client/render/entity/MobRenderer".equals(cn.name)) {
                                 String gDesc = "(Lnet/minecraft/core/entity/Mob;FFI)Lorg/useless/dragonfly/models/entity/StaticEntityModel;";
@@ -3589,8 +3906,8 @@ public final class MixinRemap73 {
                                         InsnList il = mv.instructions;
                                         il.add(new VarInsnNode(Opcodes.ALOAD, 0));
                                         il.add(new VarInsnNode(Opcodes.ALOAD, 1));
-                                                                                                
-                                                                           
+
+
                                         il.add(new VarInsnNode(Opcodes.DLOAD, 2));
                                         il.add(new VarInsnNode(Opcodes.DLOAD, 4));
                                         il.add(new VarInsnNode(Opcodes.DLOAD, 6));
@@ -3616,32 +3933,32 @@ public final class MixinRemap73 {
                 return changed;
         }
 
-                                                                       
-                                                                            
-                                                                          
-                                                                            
-                                                                           
-                                                                          
-                                                                         
-                                                                          
-                                                                     
-                                                                       
-                                                                   
-                                                            
-                                                                         
-                                                                           
-                                                                        
-                                                                         
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         private static boolean migrateMayPlaceOn(ClassNode cn, List<String> chain) {
                 boolean changed = false;
                 try {
                         if (!chain.contains("net/minecraft/core/block/BlockLogic")) return false;
                         boolean blockForm = hasMethod(cn, "mayPlaceOn", "(Lnet/minecraft/core/block/Block;)Z");
                         boolean intForm = hasMethod(cn, "mayPlaceOn", "(I)Z");
-                                                                                  
-                                                                                 
-                                                                                  
-                                                                     
+
+
+
+
                         if (intForm && !blockForm && !hasMethod(cn, "lb$mayPlaceOnI", "(I)Z")) {
                                 for (MethodNode m : cn.methods) {
                                         if (m.name.equals("mayPlaceOn") && m.desc.equals("(I)Z")) {
@@ -3674,19 +3991,19 @@ public final class MixinRemap73 {
                                                         + ": mayPlaceOn(I)Z -> lb$mayPlaceOnI + mayPlaceOn(Block)Z");
                                 }
                         }
-                                                                                  
-                                                                              
-                                                                                
-                                                                                
-                                                                                  
-                                                                                 
-                                                                              
-                                                                                  
-                                                                                 
-                                                                            
-                                                                             
-                                                                                
-                                                                
+
+
+
+
+
+
+
+
+
+
+
+
+
                         if (chain.contains("net/minecraft/core/block/BlockLogicFlower")
                                         && (blockForm || intForm)
                                         && !hasMethod(cn, "canStay",
@@ -3717,18 +4034,57 @@ public final class MixinRemap73 {
                 return changed;
         }
 
-           
-                                                                     
-                                                                            
-                                                                         
-                                                                
-                                                                            
-                                                                       
-                                                                      
-                                                                  
-                                                  
-                                                                      
-                                                                          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        public static byte[] fixBemiComparisonHash(byte[] bytes) {
+                try {
+                        ClassReader reader=new ClassReader(bytes);
+                        if(!reader.getClassName().equals("dev/emi/emi/registry/EmiStackList$ComparisonHashStrategy"))return bytes;
+                        ClassNode node=new ClassNode();reader.accept(node,0);
+                        for(MethodNode method:node.methods){
+                                if(!method.name.equals("hashCode")||!method.desc.equals("(Ldev/emi/emi/api/stack/EmiStack;)I"))continue;
+                                List<MethodInsnNode> sites=new ArrayList<>();
+                                for(AbstractInsnNode insn:method.instructions.toArray()){
+                                        if(!(insn instanceof MethodInsnNode call)||call.getOpcode()!=Opcodes.INVOKEVIRTUAL
+                                                        ||!call.owner.equals("java/lang/Object")||!call.name.equals("hashCode")||!call.desc.equals("()I"))continue;
+                                        AbstractInsnNode prev=call.getPrevious();while(prev!=null&&prev.getOpcode()<0)prev=prev.getPrevious();
+                                        if(prev instanceof MethodInsnNode key&&key.getOpcode()==Opcodes.INVOKEVIRTUAL
+                                                        &&key.owner.equals("dev/emi/emi/api/stack/EmiStack")&&key.name.equals("getKey")&&key.desc.equals("()Ljava/lang/Object;"))sites.add(call);
+                                }
+                                if(sites.size()!=1)return bytes;
+                                MethodInsnNode call=sites.get(0);LabelNode ordinary=new LabelNode();InsnList replacement=new InsnList();
+                                replacement.add(new InsnNode(Opcodes.DUP));
+                                replacement.add(new TypeInsnNode(Opcodes.INSTANCEOF,"com/rewindmc/retroemi/Prototype"));
+                                replacement.add(new JumpInsnNode(Opcodes.IFEQ,ordinary));
+                                replacement.add(new TypeInsnNode(Opcodes.CHECKCAST,"com/rewindmc/retroemi/Prototype"));
+                                replacement.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL,"com/rewindmc/retroemi/Prototype","getItem","()Lnet/minecraft/core/item/Item;",false));
+                                replacement.add(ordinary);
+                                replacement.add(new MethodInsnNode(Opcodes.INVOKESTATIC,"java/util/Objects","hashCode","(Ljava/lang/Object;)I",false));
+                                method.instructions.insertBefore(call,replacement);method.instructions.remove(call);
+                                ClassWriter writer=framesWriter();node.accept(writer);
+                                com.legacybridge.Logger.info("[bta73] bEMI recipe index hashes normalized to comparison key identity");
+                                return writer.toByteArray();
+                        }
+                }catch(Throwable failure){com.legacybridge.Logger.warn("[bta73] bEMI index hash compatibility unavailable: "+failure);}
+                return bytes;
+        }
+
         public static byte[] fixInterfaceDefaultSupers(byte[] bytes) {
                 try {
                         ClassNode cn = new ClassNode();
@@ -3748,8 +4104,8 @@ public final class MixinRemap73 {
                                         if (mi.getOpcode() != Opcodes.INVOKESPECIAL) continue;
                                         if (!TARGET_OWNER.equals(mi.owner) || !TARGET_NAME.equals(mi.name)
                                                         || !TARGET_DESC.equals(mi.desc)) continue;
-                                                                               
-                                                                                      
+
+
                                         int need = 6;
                                         java.util.List<AbstractInsnNode> pushes = new ArrayList<AbstractInsnNode>(need);
                                         AbstractInsnNode cur = mi.getPrevious();
@@ -3807,7 +4163,7 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                              
+
         public static byte[] adaptOverrides(byte[] bytes, Map<String, String> classRenames) {
                 ClassNode cn = new ClassNode();
                 new ClassReader(bytes).accept(cn, 0);
@@ -3815,16 +4171,16 @@ public final class MixinRemap73 {
                 List<String> chain = engineAncestors(cn.superName);
                 for (MethodNode mn : cn.methods) {
                         if (mn.name.startsWith("<")) continue;
-                                                                                  
-                                                            
+
+
                         if (DeepItemModels73.adapt(cn.name, mn)) changed = true;
                         if (LegacyMobEffects73.adapt(cn.name, chain.contains(LegacyMobEffects73.ENTITY)
                                         && cn.fields.stream().noneMatch(f -> "noPhysics".equals(f.name)), mn))
                                 changed = true;
                         if (fixupCalls(cn, mn, classRenames)) changed = true;
-                                                                                 
-                                                                 
-                        if (hasInjectionAnno(mn)) continue;
+
+
+                        if (hasInjectionAnno(mn) || (mn.access & (Opcodes.ACC_PRIVATE | Opcodes.ACC_STATIC)) != 0) continue;
                         try {
                                 String[] pair = findDriftForOverride(chain, mn, classRenames);
                                 if (pair != null) {
@@ -3835,10 +4191,10 @@ public final class MixinRemap73 {
                                                 changed = true;
                                                 com.legacybridge.Logger.info("[bta73-ov] adapted override "
                                                                 + cn.name + "." + mn.name + " -> " + desc80);
-                                                                                 
-                                                                            
-                                                                                  
-                                                                                   
+
+
+
+
                                                 if (fixupCalls(cn, mn, classRenames)) changed = true;
                                         }
                                 }
@@ -3847,18 +4203,19 @@ public final class MixinRemap73 {
                                                 + cn.name + "." + mn.name + ": " + t);
                         }
                 }
-                                                                           
-                                                                           
-                                                                             
-                                                                          
-                                                                         
-                                                               
+                if (bridgeRenderSourceHelpers(cn, chain, classRenames)) changed = true;
+
+
+
+
+
+
                 if (synthesizeBridges(cn, chain)) changed = true;
-                                                                              
-                                                                           
-                                                                        
-                                                                        
-                                                            
+
+
+
+
+
                 if (migrateMayPlaceOn(cn, chain)) changed = true;
                 if (!changed) return bytes;
                 ClassWriter cw = framesWriter();
@@ -3866,9 +4223,9 @@ public final class MixinRemap73 {
                         cn.accept(cw);
                         return cw.toByteArray();
                 } catch (Throwable t) {
-                                                                           
-                                                                             
-                                                                          
+
+
+
                         try {
                                 java.io.File d = new java.io.File("build/augment-out/dump73");
                                 d.mkdirs();
@@ -3878,7 +4235,7 @@ public final class MixinRemap73 {
                                         sb.append("  ").append(m.name).append(m.desc)
                                                         .append(" maxLocals=").append(m.maxLocals)
                                                         .append(" maxStack=").append(m.maxStack).append('\n');
-                                                                                         
+
                                         if (!m.name.startsWith("<")) {
                                                 for (AbstractInsnNode ai : m.instructions.toArray()) {
                                                         if (ai instanceof MethodInsnNode) {
@@ -3947,11 +4304,21 @@ public final class MixinRemap73 {
                 final String box = "L" + boxOwner + ";";
                 if (!boxOwner.equals(call.owner)) return false;
                 String name;
-                if (call.getOpcode() == Opcodes.INVOKESTATIC &&
-                                "getTemporaryBB".equals(call.name) && ("(DDDDDD)" + box).equals(call.desc)) {
-                        name = "getBoundingBoxFromPool";
+                if (call.getOpcode() == Opcodes.INVOKESTATIC && ("(DDDDDD)" + box).equals(call.desc)) {
+                        name = switch (call.name) {
+                                case "getPermanentBB" -> "getBoundingBox";
+                                case "getTemporaryBB", "fromPool" -> "getBoundingBoxFromPool";
+                                default -> null;
+                        };
+                        if (name == null) return false;
                 } else if (call.getOpcode() == Opcodes.INVOKEVIRTUAL) {
-                        if ("copy".equals(call.name) && ("()" + box).equals(call.desc)) {
+                        if ("set".equals(call.name) && ("(DDDDDD)"+box).equals(call.desc)) {
+                                name="setBounds";
+                        } else if ("cloneMove".equals(call.name) && ("(DDD)"+box).equals(call.desc)) {
+                                name="getOffsetBoundingBox";
+                        } else if ("expand".equals(call.name) && ("(DDD)"+box).equals(call.desc)) {
+                                name="expand";
+                        } else if ("copy".equals(call.name) && ("()" + box).equals(call.desc)) {
                                 name = "copy";
                         } else if (("(DDD)" + box).equals(call.desc) && "grow".equals(call.name)) {
                                 name = "expand";
@@ -3971,18 +4338,35 @@ public final class MixinRemap73 {
                 return true;
         }
 
-                                      
+
         private static boolean fixupCalls(ClassNode cn, MethodNode mn, Map<String, String> classRenames) {
                 boolean changed = false;
                 for (AbstractInsnNode insn : mn.instructions.toArray()) {
-                                                                             
-                                                                                
-                                                                              
-                                                                              
-                                                                                
-                                                                             
+
+
+
+
+
+
                         if (insn instanceof FieldInsnNode) {
                                 FieldInsnNode fi = (FieldInsnNode) insn;
+
+
+                                if(fi.getOpcode()==Opcodes.GETFIELD&&"net/minecraft/core/util/helper/Direction".equals(fi.owner)
+                                                &&"index".equals(fi.name)&&"I".equals(fi.desc)){
+                                        mn.instructions.set(fi,new MethodInsnNode(Opcodes.INVOKEVIRTUAL,fi.owner,"legacyIndex","()I",false));
+                                        changed=true;continue;
+                                }
+
+
+                                if (fi.getOpcode()==Opcodes.GETFIELD
+                                                && "net/minecraft/client/render/block/model/RenderBlocks".equals(fi.owner)
+                                                && "overbright".equals(fi.name)&&"Z".equals(fi.desc)) {
+                                        InsnList repl=new InsnList();repl.add(new InsnNode(Opcodes.POP));
+                                        repl.add(new InsnNode(Opcodes.ICONST_0));
+                                        mn.instructions.insert(fi,repl);mn.instructions.remove(fi);
+                                        changed=true;continue;
+                                }
                                 if (fi.getOpcode() == Opcodes.GETFIELD
                                                 && "net/minecraft/client/render/block/model/RenderBlocks".equals(fi.owner)
                                                 && "blockAccess".equals(fi.name)
@@ -4004,14 +4388,124 @@ public final class MixinRemap73 {
                         }
                         if (!(insn instanceof MethodInsnNode)) continue;
                         MethodInsnNode mi = (MethodInsnNode) insn;
+                        final String menuOwner="net/minecraft/core/player/inventory/menu/MenuAbstract";
+                        if((mi.getOpcode()==Opcodes.INVOKEVIRTUAL||mi.getOpcode()==Opcodes.INVOKESPECIAL)&&"getSlots".equals(mi.name)
+                                        &&"(IIZ)Ljava/util/List;".equals(mi.desc)
+                                        &&engineAncestors(mi.owner).contains(menuOwner)
+                                        &&cn.methods.stream().noneMatch(m->m.name.equals(mi.name)&&m.desc.equals(mi.desc))
+                                        &&engineAncestors(mi.owner).stream().noneMatch(a->engineDeclares(a,mi.name,mi.desc))){
+                                mi.desc="(IIZ)Lit/unimi/dsi/fastutil/ints/IntList;";changed=true;continue;
+                        }
+
+
+
+
+                        final String logicOwner="net/minecraft/core/block/BlockLogic";
+                        if(mi.getOpcode()==Opcodes.INVOKESPECIAL&&mi.owner.startsWith("net/minecraft/")
+                                        && engineAncestors(cn.superName).contains(mi.owner)
+                                        && engineAncestors(mi.owner).contains(logicOwner)){
+                                boolean done=false;
+                                for(String[] spec:LOGIC_BRIDGES){
+                                        if(!spec[0].equals(mi.name)||!spec[1].equals(mi.desc)||spec[0].equals(spec[2]))continue;
+                                        String packing=switch(spec[4]){
+                                                case "0" -> "0,1,1,1";
+                                                case "7" -> "0,1,1,1,2";
+                                                case "3" -> "0,1,1,1,2,3,4,5";
+                                                case "8" -> "0,1,1,1,2,3,4";
+                                                default -> null;
+                                        };
+                                        if(packing==null)continue;
+                                        if(engineAncestors(mi.owner).stream().anyMatch(a->engineDeclares(a,spec[2],spec[3]))
+                                                &&adaptFinalItemSuperCall(mn,mi,Map.of("to",spec[2],"desc",spec[3],"map",packing))){
+                                                changed=true;done=true;break;
+                                        }
+                                }
+                                if(done)continue;
+                        }
+                        if(mi.getOpcode()==Opcodes.INVOKEVIRTUAL&&"net/minecraft/core/util/helper/Side".equals(mi.owner)
+                                        &&"getDirection".equals(mi.name)
+                                        &&"()Lnet/minecraft/core/util/helper/Direction;".equals(mi.desc)){
+                                mi.name="direction";changed=true;continue;
+                        }
+
+
+                        final String modelOwner="net/minecraft/client/render/block/model/BlockModelStandard";
+                        final String renderPrefix="(Lnet/minecraft/client/render/tessellator/TessellatorGeneral;Lorg/joml/primitives/AABBd;III";
+                        if((mi.getOpcode()==Opcodes.INVOKEVIRTUAL||mi.getOpcode()==Opcodes.INVOKESPECIAL)
+                                        && "resetRenderBlocks".equals(mi.name)&&"()V".equals(mi.desc)
+                                        && engineAncestors(cn.superName).contains(modelOwner)
+                                        && (engineAncestors(cn.superName).contains(mi.owner)
+                                            ||(mi.owner.equals(cn.name)&&cn.superName.startsWith("net/minecraft/")))
+                                        && cn.methods.stream().noneMatch(m->m.name.equals(mi.name)&&m.desc.equals(mi.desc))
+                                        && engineAncestors(cn.superName).stream().noneMatch(a->engineDeclares(a,mi.name,mi.desc))){
+                                InsnList reset=new InsnList();
+                                reset.add(new InsnNode(Opcodes.POP));
+                                reset.add(new FieldInsnNode(Opcodes.GETSTATIC,modelOwner,"renderBlocks",
+                                                "Lnet/minecraft/client/render/block/model/RenderBlocks;"));
+                                mn.instructions.insertBefore(mi,reset);
+                                mi.setOpcode(Opcodes.INVOKEVIRTUAL);
+                                mi.owner="net/minecraft/client/render/block/model/RenderBlocks";mi.itf=false;
+                                changed=true;continue;
+                        }
+                        if(mi.getOpcode()==Opcodes.INVOKEVIRTUAL&&"renderStandardBlock".equals(mi.name)
+                                        && (mi.desc.equals(renderPrefix+")Z")||mi.desc.equals(renderPrefix+"FFF)Z"))
+                                        && (mn.access&Opcodes.ACC_STATIC)==0
+                                        && engineAncestors(cn.superName).contains(modelOwner)
+                                        && (mi.owner.equals(cn.name)||engineAncestors(cn.superName).contains(mi.owner))
+                                        && cn.methods.stream().noneMatch(m->m.name.equals(mi.name)&&m.desc.equals(mi.desc))
+                                        && engineAncestors(cn.superName).stream().noneMatch(a->engineDeclares(a,mi.name,mi.desc))) {
+                                Integer srcSlot=worldSourceSlot(mn);
+                                if(srcSlot!=null){
+                                        mn.instructions.insertBefore(mi,new VarInsnNode(Opcodes.ALOAD,srcSlot));
+                                        mn.instructions.insertBefore(mi,new FieldInsnNode(Opcodes.GETSTATIC,modelOwner,
+                                                        "renderBlocks","Lnet/minecraft/client/render/block/model/RenderBlocks;"));
+                                        mi.setOpcode(Opcodes.INVOKESTATIC);mi.owner="com/legacybridge/bridge/Legacy73BlockRenderCompat";
+                                        mi.desc="(L"+modelOwner+";"+mi.desc.substring(1,mi.desc.length()-2)
+                                                        +"Lnet/minecraft/core/world/WorldSource;Lnet/minecraft/client/render/block/model/RenderBlocks;)Z";
+                                        mi.itf=false;changed=true;continue;
+                                }
+                        }
+                        if(mi.getOpcode()==Opcodes.INVOKESTATIC
+                                        && "net/minecraft/client/render/LightmapHelper".equals(mi.owner)
+                                        && "(II)I".equals(mi.desc)
+                                        && ("setBlocklightValue".equals(mi.name)||"setSkylightValue".equals(mi.name))){
+                                mi.owner="com/legacybridge/bridge/Legacy73BlockRenderCompat";mi.itf=false;
+                                changed=true;continue;
+                        }
+                        if(mi.getOpcode()==Opcodes.INVOKEVIRTUAL&&TORCH_TYPE.equals(mi.owner)
+                                        &&"renderTorchAtAngle".equals(mi.name)
+                                        &&"(Lnet/minecraft/client/render/tessellator/TessellatorGeneral;DDDDD)V".equals(mi.desc)){
+                                mi.setOpcode(Opcodes.INVOKESTATIC);mi.owner="com/legacybridge/bridge/Legacy73BlockRenderCompat";
+                                mi.desc="(L"+TORCH_TYPE+";"+mi.desc.substring(1);mi.itf=false;
+                                changed=true;continue;
+                        }
                         if (bridgeOldAabbCall(mi)) {
                                 changed = true;
                                 continue;
                         }
-                                                          
+                        if(mi.getOpcode()==Opcodes.INVOKEVIRTUAL&&"net/minecraft/core/world/World".equals(mi.owner)
+                                        &&"getEntitiesWithinAABBExcludingEntity".equals(mi.name)
+                                        &&"(Lnet/minecraft/core/entity/Entity;Lorg/joml/primitives/AABBd;)Ljava/util/List;".equals(mi.desc)){
+                                mi.desc="(Lnet/minecraft/core/entity/Entity;Lorg/joml/primitives/AABBdc;)Ljava/util/List;";
+                                changed=true;continue;
+                        }
+
+                        if (mi.getOpcode() != Opcodes.INVOKESTATIC
+                                        && mi.name.equals("setLightmapCoord") && mi.desc.equals("(I)V")
+                                        && (mi.owner.equals("net/minecraft/client/render/tessellator/TessellatorGeneral")
+                                                        || mi.owner.equals("net/minecraft/client/render/tessellator/Tessellator"))) {
+                                mi.setOpcode(Opcodes.INVOKESTATIC);
+                                mi.owner = "com/legacybridge/bridge/Legacy73Compat";
+                                mi.name = "tessSetLightmapCoord";
+                                mi.desc = "(Ljava/lang/Object;I)V";
+                                mi.itf = false;
+                                changed = true;
+                                continue;
+                        }
+
                         String rn = MEMBER_RENAMES.get(mi.owner + "\t" + mi.name + "\t" + mi.desc);
                         if (rn == null && classRenames != null) {
-                                                                               
+
                                 String rev = null;
                                 for (Map.Entry<String, String> e : classRenames.entrySet()) {
                                         if (e.getValue().equals(mi.owner)) { rev = e.getKey(); break; }
@@ -4024,20 +4518,25 @@ public final class MixinRemap73 {
                                 mi.name = rn;
                                 changed = true;
                         }
-                                                                        
+
                         if (mi.getOpcode() == Opcodes.INVOKEVIRTUAL
                                         || mi.getOpcode() == Opcodes.INVOKESPECIAL
                                         || mi.getOpcode() == Opcodes.INVOKESTATIC) {
-                                if (isEngineInterface(mi.owner) && mi.getOpcode() != Opcodes.INVOKESTATIC) {
+
+
+
+
+                                if (isEngineInterface(mi.owner) && mi.getOpcode() != Opcodes.INVOKESTATIC
+                                                && !(mi.getOpcode() == Opcodes.INVOKESPECIAL && mi.itf)) {
                                         mi.setOpcode(Opcodes.INVOKEINTERFACE);
                                         mi.itf = true;
                                         changed = true;
                                 }
                         } else if (mi.getOpcode() == Opcodes.INVOKEINTERFACE) {
                                 if (!isEngineInterface(mi.owner)) {
-                                                                                 
-                                                                                   
-                                                                             
+
+
+
                                         try {
                                                 byte[] ob = com.legacybridge.bridge.LegacyBTA73Bridge.readEngineClass(mi.owner);
                                                 if (ob != null && (classAccessFromBytes(ob) & 0x0200) == 0) {
@@ -4049,14 +4548,14 @@ public final class MixinRemap73 {
                                         }
                                 }
                         }
-                                                                                 
-                                                                                  
-                                                                                   
-                                                                               
-                                                                                  
+
+
+
+
+
                         String compat = MISSING_COMPAT.get(mi.name + "\t" + mi.desc);
-                                                                                    
-                                                                                 
+
+
                         String compatScoped = MISSING_COMPAT.get(mi.owner + "\t" + mi.name + "\t" + mi.desc);
                         if (compatScoped != null) compat = compatScoped;
                         if (compat != null
@@ -4066,24 +4565,24 @@ public final class MixinRemap73 {
                                         if (engineDeclares(anc, mi.name, mi.desc)) { engineHas = true; break; }
                                 }
                                 if (!mi.owner.equals(cn.name)) {
-                                                                                              
-                                                                                   
+
+
                                         for (String anc : engineAncestors(cn.superName)) {
                                                 if (mi.owner.equals(anc)) { engineHas = true; break; }
                                         }
                                 }
                                 if (!engineHas) {
-                                                                                         
-                                                                                         
-                                                                                   
-                                                                                       
+
+
+
+
                                         boolean wasStatic = mi.getOpcode() == Opcodes.INVOKESTATIC;
                                         String newDesc = wasStatic
                                                         ? mi.desc
                                                         : "(Ljava/lang/Object;" + mi.desc.substring(1);
                                         String compatName = compat;
                                         if (wasStatic) {
-                                                                                                   
+
                                                 compatName = compat + "S";
                                         }
                                         mi.setOpcode(Opcodes.INVOKESTATIC);
@@ -4094,27 +4593,27 @@ public final class MixinRemap73 {
                                         changed = true;
                                 }
                         }
-                                                                               
-                                                                               
-                                                                              
-                                                                               
-                                                                              
+
+
+
+
+
                         if (mi.owner.startsWith("turniplabs/halplibe/")) {
                                 if (halplibeDriftFixup(cn, mn, mi)) changed = true;
                         }
-                                                                                
-                                                                             
-                                                                              
-                                                                               
-                                                                             
-                                                                              
-                                                                                   
-                                                                               
-                                                                           
-                                                                      
-                                                                                 
-                                                                                 
-                                         
+
+
+
+
+
+
+
+
+
+
+
+
+
                         if ("mayPlaceOn".equals(mi.name) && "(I)Z".equals(mi.desc)
                                         && mi.getOpcode() != Opcodes.INVOKESTATIC) {
                                 mn.instructions.insertBefore(mi, new MethodInsnNode(
@@ -4129,12 +4628,12 @@ public final class MixinRemap73 {
                 return changed;
         }
 
-                                                                      
-                                                                         
-                                                                            
-                                                    
+
+
+
+
         private static boolean halplibeDriftFixup(ClassNode cn, MethodNode mn, MethodInsnNode mi) {
-                                                                       
+
                 if ("turniplabs/halplibe/helper/BlockBuilder".equals(mi.owner)
                                 && "setTickOnLoad".equals(mi.name)
                                 && "()Lturniplabs/halplibe/helper/BlockBuilder;".equals(mi.desc)) {
@@ -4143,20 +4642,20 @@ public final class MixinRemap73 {
                         mi.desc = "(Z)Lturniplabs/halplibe/helper/BlockBuilder;";
                         return true;
                 }
-                                                                              
-                                                                       
-                                                                            
-                                                                
+
+
+
+
                 if ("turniplabs/halplibe/helper/BlockBuilder".equals(mi.owner)
                                 && "setVisualUpdateOnMetadata".equals(mi.name)
                                 && "()Lturniplabs/halplibe/helper/BlockBuilder;".equals(mi.desc)) {
                         mn.instructions.remove(mi);
                         return true;
                 }
-                                                                             
-                                                                             
-                                                                           
-                                                                    
+
+
+
+
                 if ("turniplabs/halplibe/helper/EntityHelper".equals(mi.owner)
                                 && "createEntity".equals(mi.name)
                                 && "(Ljava/lang/Class;Lnet/minecraft/core/util/collection/NamespaceID;Ljava/lang/String;)V".equals(mi.desc)) {
@@ -4167,9 +4666,19 @@ public final class MixinRemap73 {
                         mi.itf = false;
                         return true;
                 }
-                                                                    
-                                                                     
-                                                           
+
+
+                if ("turniplabs/halplibe/helper/EntityHelper".equals(mi.owner)
+                                && "createEntity".equals(mi.name)
+                                && "(Ljava/lang/Class;Lnet/minecraft/core/util/collection/NamespaceID;Ljava/lang/String;Ljava/lang/String;I)V".equals(mi.desc)) {
+                        mi.setOpcode(Opcodes.INVOKESTATIC);
+                        mi.owner="com/legacybridge/bridge/Legacy73Compat";
+                        mi.itf=false;
+                        return true;
+                }
+
+
+
                 if ("turniplabs/halplibe/helper/ModelHelper".equals(mi.owner)
                                 && "setEntityModel".equals(mi.name)
                                 && "(Ljava/lang/Class;Ljava/util/function/Supplier;)V".equals(mi.desc)) {
@@ -4184,8 +4693,8 @@ public final class MixinRemap73 {
                         mi.itf = false;
                         return true;
                 }
-                                                                                
-                                                                               
+
+
                 if ("turniplabs/halplibe/helper/recipeBuilders/RecipeBuilderBlastFurnace".equals(mi.owner)
                                 && "setInput".equals(mi.name)
                                 && mi.desc.endsWith(")Lturniplabs/halplibe/helper/recipeBuilders/RecipeBuilderFurnace;")) {
@@ -4196,8 +4705,53 @@ public final class MixinRemap73 {
                 return false;
         }
 
-                                                                            
-                                          
+        private static boolean bridgeRenderSourceHelpers(ClassNode cn, List<String> chain, Map<String,String> classRenames) {
+                if (!chain.contains("net/minecraft/client/render/block/model/BlockModelStandard")) return false;
+                boolean changed=false;
+                for (MethodNode helper : new ArrayList<MethodNode>(cn.methods)) {
+                        if (helper.name.startsWith("<") || (helper.access & (Opcodes.ACC_STATIC|Opcodes.ACC_ABSTRACT|Opcodes.ACC_NATIVE))!=0 || worldSourceSlot(helper)!=null) continue;
+                        boolean needsSource=false;
+                        for (AbstractInsnNode n:helper.instructions.toArray()) {
+                                if(n instanceof FieldInsnNode f && f.getOpcode()==Opcodes.GETFIELD && f.owner.equals("net/minecraft/client/render/block/model/RenderBlocks") && f.name.equals("blockAccess")) needsSource=true;
+                                if(n instanceof MethodInsnNode m && m.getOpcode()==Opcodes.INVOKEVIRTUAL && m.name.equals("renderStandardBlock") && m.desc.startsWith("(Lnet/minecraft/client/render/tessellator/TessellatorGeneral;Lorg/joml/primitives/AABBd;III")) needsSource=true;
+                        }
+                        if(!needsSource) continue;
+                        String desc=helper.desc.substring(0,helper.desc.indexOf(')'))+"Lnet/minecraft/core/world/WorldSource;"+helper.desc.substring(helper.desc.indexOf(')'));
+                        if(cn.methods.stream().anyMatch(m->m.name.equals(helper.name)&&m.desc.equals(desc))) continue;
+                        java.util.List<MethodNode> callers=new java.util.ArrayList<>();
+                        java.util.List<MethodInsnNode> calls=new java.util.ArrayList<>();
+                        boolean unsuitable=false;
+                        for(MethodNode caller:cn.methods) for(AbstractInsnNode n:caller.instructions.toArray()) {
+                                if(n instanceof MethodInsnNode call && call.owner.equals(cn.name) && call.name.equals(helper.name)&&call.desc.equals(helper.desc)) {
+                                        if(worldSourceSlot(caller)==null || caller==helper || call.getOpcode()!=Opcodes.INVOKEVIRTUAL) unsuitable=true;
+                                        else { callers.add(caller);calls.add(call); }
+                                }
+                        }
+                        if(unsuitable||calls.isEmpty()) continue;
+                        MethodNode copy=new MethodNode(Opcodes.ASM9,helper.access,helper.name,desc,null,helper.exceptions.toArray(new String[0]));
+                        helper.accept(copy);copy.desc=desc;copy.signature=null;
+                        int slot=1;for(Type arg:Type.getArgumentTypes(helper.desc))slot+=arg.getSize();
+                        for(AbstractInsnNode n:copy.instructions.toArray()) {
+                                if(n instanceof VarInsnNode v && v.var>=slot)v.var++;
+                                if(n instanceof org.objectweb.asm.tree.IincInsnNode i && i.var>=slot)i.var++;
+                                if(n instanceof FrameNode)copy.instructions.remove(n);
+                        }
+                        copy.localVariables=null;copy.visibleLocalVariableAnnotations=null;copy.invisibleLocalVariableAnnotations=null;
+                        copy.visibleParameterAnnotations=null;copy.invisibleParameterAnnotations=null;copy.parameters=null;copy.maxLocals++;
+                        if(!fixupCalls(cn,copy,classRenames))continue;
+                        cn.methods.add(copy);
+                        for(int i=0;i<calls.size();i++) {
+                                MethodNode caller=callers.get(i);MethodInsnNode call=calls.get(i);
+                                caller.instructions.insertBefore(call,new VarInsnNode(Opcodes.ALOAD,worldSourceSlot(caller)));
+                                call.desc=desc;
+                        }
+                        changed=true;
+                }
+                return changed;
+        }
+
+
+
         private static Integer worldSourceSlot(MethodNode mn) {
                 try {
                         Type[] ps = Type.getArgumentTypes(mn.desc);
@@ -4220,8 +4774,8 @@ public final class MixinRemap73 {
                                 || "renderWestFace".equals(n) || "renderEastFace".equals(n);
         }
 
-                                                                        
-                                                                  
+
+
         private static String[] findDriftForOverride(List<String> chain, MethodNode mn,
                         Map<String, String> classRenames) {
                 for (String anc : chain) {
@@ -4233,8 +4787,8 @@ public final class MixinRemap73 {
                                 String desc73r = remapDescThrough(e.getKey(), classRenames);
                                 if (!mn.desc.equals(desc73r)) continue;
                                 String desc80 = e.getValue();
-                                if (mn.desc.equals(desc80)) continue;                         
-                                                                            
+                                if (mn.desc.equals(desc80)) continue;
+
                                 if (!engineDeclares(anc, mn.name, desc80)) continue;
                                 return new String[] { desc73r, desc80 };
                         }
@@ -4254,8 +4808,8 @@ public final class MixinRemap73 {
                                 !chain.contains(renderer) || !engineDeclares(renderer, method.name, entityRender)) {
                         return false;
                 }
-                                                                             
-                                                                            
+
+
                 for (MethodNode other : owner.methods) {
                         if (other != method && other.name.equals(method.name) && other.desc.equals(mobRender)) {
                                 return true;
@@ -4264,26 +4818,26 @@ public final class MixinRemap73 {
                 return false;
         }
 
-                                                                       
-                                                                        
-                                                                      
-                                                                        
-                                                                         
+
+
+
+
+
         private static boolean adaptOverrideBody(MethodNode mn, String desc73, String desc80,
                         Map<String, String> classRenames) {
                 stripParamLayout(mn);
                 Type[] oldP = Type.getArgumentTypes(desc73);
                 Type[] newP = Type.getArgumentTypes(desc80);
                 Map<Integer, Integer> slotMap = new HashMap<Integer, Integer>();
-                                                                                                   
+
                 List<int[]> tileRuns = new ArrayList<int[]>();
                 List<int[]> blockUnpacks = new ArrayList<int[]>();
-                                                                              
-                                                                   
+
+
                 int insertedSourceSlot = -1;
-                                                                               
-                                                                               
-                                                                
+
+
+
                 List<int[]> insertedTailSlots = new ArrayList<int[]>();
                 int oldSlot = 1, newSlot = 1;
                 int i = 0, j = 0;
@@ -4291,7 +4845,7 @@ public final class MixinRemap73 {
                 while (i < oldP.length) {
                         if (j >= newP.length) { ok = false; break; }
                         Type a = oldP[i], b = newP[j];
-                                              
+
                         if (a.getSort() == Type.INT && b.getSort() == Type.OBJECT
                                         && "net/minecraft/core/world/pos/TilePosc".equals(b.getInternalName())
                                         && i + 2 < oldP.length
@@ -4303,7 +4857,7 @@ public final class MixinRemap73 {
                                 j += 1;
                                 continue;
                         }
-                                                            
+
                         if (a.getSort() == Type.INT && b.getSort() == Type.OBJECT
                                         && "net/minecraft/core/block/Block".equals(b.getInternalName())) {
                                 blockUnpacks.add(new int[] { newSlot, oldSlot });
@@ -4313,7 +4867,7 @@ public final class MixinRemap73 {
                                 j += 1;
                                 continue;
                         }
-                                          
+
                         if (a.equals(b)) {
                                 slotMap.put(oldSlot, newSlot);
                                 oldSlot += a.getSize();
@@ -4322,7 +4876,7 @@ public final class MixinRemap73 {
                                 j++;
                                 continue;
                         }
-                                                                          
+
                         if (a.getSort() == Type.OBJECT && b.getSort() == Type.OBJECT) {
                                 slotMap.put(oldSlot, newSlot);
                                 oldSlot += 1;
@@ -4331,9 +4885,9 @@ public final class MixinRemap73 {
                                 j++;
                                 continue;
                         }
-                                                                                
-                                                                              
-                                                
+
+
+
                         if (b.getSort() == Type.OBJECT || b.getSort() == Type.INT
                                         || b.getSort() == Type.BOOLEAN) {
                                 if (b.getSort() == Type.OBJECT
@@ -4346,11 +4900,11 @@ public final class MixinRemap73 {
                                 j++;
                                 continue;
                         }
-                                                                              
+
                         ok = false;
                         break;
                 }
-                                                                              
+
                 while (j < newP.length) {
                         insertedTailSlots.add(new int[] { newSlot, newP[j].getSort() });
                         newSlot += newP[j].getSize();
@@ -4359,10 +4913,10 @@ public final class MixinRemap73 {
                 if (!ok) return false;
                 int oldParamsEnd = 1;
                 for (Type t : oldP) oldParamsEnd += t.getSize();
-                int newParamsEnd = newSlot;                            
-                                                               
-                                                                               
-                                                                                
+                int newParamsEnd = newSlot;
+
+
+
                 int cursor = newParamsEnd;
                 for (int k = 0; k < tileRuns.size(); k++) {
                         int[] r = tileRuns.get(k);
@@ -4374,8 +4928,8 @@ public final class MixinRemap73 {
                         tileRuns.set(k, new int[] { r[0], xs, ys, zs });
                         cursor += 3;
                 }
-                                                                   
-                                                                              
+
+
                 for (int k = 0; k < blockUnpacks.size(); k++) {
                         int[] u = blockUnpacks.get(k);
                         int oldI = u[1];
@@ -4384,7 +4938,7 @@ public final class MixinRemap73 {
                         blockUnpacks.set(k, new int[] { u[0], unpack });
                         cursor += 1;
                 }
-                                                             
+
                 int oldMax = Math.max(mn.maxLocals, oldParamsEnd);
                 for (int l = oldParamsEnd; l < oldMax; l++) {
                         if (!slotMap.containsKey(l)) {
@@ -4392,7 +4946,7 @@ public final class MixinRemap73 {
                         }
                 }
                 mn.maxLocals = Math.max(cursor, oldMax + (cursor - oldParamsEnd));
-                                     
+
                 for (AbstractInsnNode insn : mn.instructions.toArray()) {
                         if (insn instanceof VarInsnNode) {
                                 VarInsnNode v = (VarInsnNode) insn;
@@ -4405,7 +4959,7 @@ public final class MixinRemap73 {
                                 if (to != null) inc.var = to;
                         }
                 }
-                                                                                
+
                 InsnList pro = new InsnList();
                 for (int[] r : tileRuns) {
                         pro.add(new VarInsnNode(Opcodes.ALOAD, r[0]));
@@ -4428,12 +4982,12 @@ public final class MixinRemap73 {
                         pro.add(new VarInsnNode(Opcodes.ISTORE, u[1]));
                 }
                 mn.instructions.insert(pro);
-                                                                             
-                                                                               
-                                                    
-                                                                             
-                                                                             
-                                                                              
+
+
+
+
+
+
                 try {
                         superCallRewrite(mn, desc73, desc80, tileRuns, blockUnpacks,
                                         insertedSourceSlot, insertedTailSlots);
@@ -4444,20 +4998,20 @@ public final class MixinRemap73 {
                 return true;
         }
 
-                                                                         
-                                                                            
-                                                                           
-                                                                          
-                                                                          
-                                                                            
-                               
+
+
+
+
+
+
+
         private static void middleRunRewrite(MethodNode mn, String desc73, String desc80,
                         List<int[]> tileRuns, List<int[]> insertedTailSlots) {
                 if (tileRuns.isEmpty()) return;
                 Type[] oldP = Type.getArgumentTypes(desc73);
                 java.util.Map<Integer, int[]> runByXs = new java.util.HashMap<Integer, int[]>();
                 for (int[] r : tileRuns) {
-                        runByXs.put(r[1], r);                                    
+                        runByXs.put(r[1], r);
                 }
                 for (AbstractInsnNode insn : mn.instructions.toArray()) {
                         if (!(insn instanceof MethodInsnNode)) continue;
@@ -4465,8 +5019,8 @@ public final class MixinRemap73 {
                         if (mi.getOpcode() != Opcodes.INVOKESPECIAL) continue;
                         if (!mi.name.equals(mn.name)) continue;
                         if (!mi.desc.equals(desc73)) continue;
-                                                                               
-                                                                            
+
+
                         java.util.List<AbstractInsnNode> pushes =
                                         new ArrayList<AbstractInsnNode>(oldP.length);
                         AbstractInsnNode cur = mi.getPrevious();
@@ -4475,11 +5029,11 @@ public final class MixinRemap73 {
                                 if (cur == null || !(cur instanceof VarInsnNode)) { simple = false; break; }
                                 VarInsnNode v = (VarInsnNode) cur;
                                 int psort = oldP[oldP.length - 1 - k].getSort();
-                                                                                       
-                                                                                         
-                                                                                     
-                                                                                  
-                                                                            
+
+
+
+
+
                                 boolean primLoad = (psort == Type.INT || psort == Type.BOOLEAN
                                                 || psort == Type.BYTE || psort == Type.SHORT || psort == Type.CHAR);
                                 boolean isLoad = (v.getOpcode() == Opcodes.ALOAD
@@ -4490,8 +5044,8 @@ public final class MixinRemap73 {
                                 cur = cur.getPrevious();
                         }
                         if (!simple) continue;
-                                                                                 
-                                                            
+
+
                         InsnList rep = new InsnList();
                         int p = 0;
                         boolean ok = true;
@@ -4514,8 +5068,8 @@ public final class MixinRemap73 {
                                 p += a.getSize();
                         }
                         if (!ok) continue;
-                                                                          
-                                                                         
+
+
                         for (int[] ins : insertedTailSlots) {
                                 int sort = ins[1];
                                 if (sort == Type.OBJECT) {
@@ -4530,7 +5084,7 @@ public final class MixinRemap73 {
                                         rep.add(new VarInsnNode(Opcodes.DLOAD, ins[0]));
                                 }
                         }
-                                                                          
+
                         for (AbstractInsnNode pn : pushes) {
                                 mn.instructions.remove(pn);
                         }
@@ -4541,13 +5095,13 @@ public final class MixinRemap73 {
                 }
         }
 
-                                                                 
+
         private static void superCallRewrite(MethodNode mn, String desc73, String desc80,
                         List<int[]> tileRuns, List<int[]> blockUnpacks, int sourceSlot,
                         List<int[]> insertedTailSlots) {
                 Type[] oldP = Type.getArgumentTypes(desc73);
-                                                                        
-                                                   
+
+
                 boolean tailIII = oldP.length >= 3
                                 && oldP[oldP.length - 1].getSort() == Type.INT
                                 && oldP[oldP.length - 2].getSort() == Type.INT
@@ -4556,43 +5110,48 @@ public final class MixinRemap73 {
                                 && Type.getArgumentTypes(desc80)[oldP.length - 3].getSort() == Type.OBJECT
                                 && "net/minecraft/core/world/pos/TilePosc"
                                                 .equals(Type.getArgumentTypes(desc80)[oldP.length - 3].getInternalName());
-                                              
+
                 boolean tailI = !tailIII && oldP.length >= 1
                                 && oldP[oldP.length - 1].getSort() == Type.INT
                                 && Type.getArgumentTypes(desc80).length == oldP.length
                                 && Type.getArgumentTypes(desc80)[oldP.length - 1].getSort() == Type.OBJECT
                                 && "net/minecraft/core/block/Block"
                                                 .equals(Type.getArgumentTypes(desc80)[oldP.length - 1].getInternalName());
-                                                                                  
-                boolean tailIIISrc = false;
-                if (tailIII && sourceSlot > 0) {
-                        Type[] newP = Type.getArgumentTypes(desc80);
-                                                                                
-                                                                            
-                        tailIIISrc = newP.length >= 2
-                                        && "net/minecraft/core/world/WorldSource"
-                                                        .equals(newP[newP.length - 2].getInternalName());
-                }
+
+                Type[] newP = Type.getArgumentTypes(desc80);
+                boolean tailIIISrc = sourceSlot > 0 && oldP.length >= 3
+                                && oldP[oldP.length-1].getSort()==Type.INT
+                                && oldP[oldP.length-2].getSort()==Type.INT
+                                && oldP[oldP.length-3].getSort()==Type.INT
+                                && newP.length == oldP.length-1
+                                && newP[newP.length-2].getSort()==Type.OBJECT
+                                && "net/minecraft/core/world/WorldSource".equals(newP[newP.length-2].getInternalName())
+                                && newP[newP.length-1].getSort()==Type.OBJECT
+                                && "net/minecraft/core/world/pos/TilePosc".equals(newP[newP.length-1].getInternalName());
+
+
+
+                tailIII |= tailIIISrc;
                 if (!tailIII && !tailI) {
-                                                                                  
-                                                                                    
-                                                                                   
-                                                                               
-                                                                                 
-                                                                                 
-                                                                                 
-                                                                                        
-                                                
+
+
+
+
+
+
+
+
+
                         middleRunRewrite(mn, desc73, desc80, tileRuns, insertedTailSlots);
                         return;
                 }
                 java.util.Map<Integer, int[]> runByXs = new java.util.HashMap<Integer, int[]>();
                 for (int[] r : tileRuns) {
-                        runByXs.put(r[1], r);                                         
+                        runByXs.put(r[1], r);
                 }
                 java.util.Map<Integer, int[]> blockByUnpack = new java.util.HashMap<Integer, int[]>();
                 for (int[] u : blockUnpacks) {
-                        blockByUnpack.put(u[1], u);                                           
+                        blockByUnpack.put(u[1], u);
                 }
                 for (AbstractInsnNode insn : mn.instructions.toArray()) {
                         if (!(insn instanceof MethodInsnNode)) continue;
@@ -4600,7 +5159,7 @@ public final class MixinRemap73 {
                         if (mi.getOpcode() != Opcodes.INVOKESPECIAL) continue;
                         if (!mi.name.equals(mn.name)) continue;
                         if (!mi.desc.equals(desc73)) continue;
-                                                        
+
                         if (tailI) {
                                 AbstractInsnNode prev = mi.getPrevious();
                                 if (prev instanceof VarInsnNode && prev.getOpcode() == Opcodes.ILOAD) {
@@ -4611,10 +5170,10 @@ public final class MixinRemap73 {
                                                 mn.instructions.set(prev, al);
                                                 mi.desc = desc80;
                                         } else {
-                                                                                               
-                                                                                              
-                                                                                            
-                                                                                               
+
+
+
+
                                                 String owner0 = mi.owner;
                                                 String name0 = mi.name;
                                                 String desc73Full = mi.desc;
@@ -4628,7 +5187,7 @@ public final class MixinRemap73 {
                                         }
                                 }
                         } else if (tailIII) {
-                                                                 
+
                                 AbstractInsnNode i3 = mi.getPrevious();
                                 AbstractInsnNode i2 = i3 != null ? i3.getPrevious() : null;
                                 AbstractInsnNode i1 = i2 != null ? i2.getPrevious() : null;
@@ -4655,7 +5214,7 @@ public final class MixinRemap73 {
         }
 
         private static String lookupBlockDesc(String intDesc) {
-                                                     
+
                 int cp = intDesc.lastIndexOf(')');
                 return intDesc.substring(0, cp) + "Lnet/minecraft/core/block/Block;" + intDesc.substring(cp);
         }

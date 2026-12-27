@@ -14,12 +14,12 @@ import org.useless.dragonfly.models.entity.StaticEntityModel;
 import java.nio.IntBuffer;
 import java.util.*;
 
-                                                                          
-                                                                         
-                                                                           
-                                                                     
-                                                                              
-   
+
+
+
+
+
+
 public final class LegacyAether101Visuals {
     private LegacyAether101Visuals(){}
     private static final Set<String> logged=new HashSet<>();
@@ -73,14 +73,14 @@ public final class LegacyAether101Visuals {
         LegacyGL11.glColor4f(tint?b*((rgb>>>16)&255)/255f:b,tint?b*((rgb>>>8)&255)/255f:b,tint?b*(rgb&255)/255f:b,1);
     }
     private static void draw(StaticEntityModel model,Part part,float capeTilt){
-                                                                          
-                                                                              
+
+
         GLRenderer.pushFrame();
         int[] mark=LegacyGL11.markDepth();
         try{
             model.translateToBone(part.bone());
             if(capeTilt!=0)GLRenderer.modelM4f().rotateX((float)Math.toRadians(-capeTilt));
-                                                                     
+
             GLRenderer.modelM4f().scale(1,-1,1);
             part.model().render(1.0f);
         }finally{LegacyGL11.restoreDepth(mark);GLRenderer.popFrame();}
@@ -101,9 +101,9 @@ public final class LegacyAether101Visuals {
             part(model,GLOVE_R,glove,p,pt);part(model,GLOVE_L,glove,p,pt);
             String capeTexture=texture(cape);
             if(capeTexture!=null&&!sameOriginal(cape,p,"RepShield")&&!sameOriginal(cape,p,"InvisibilityCloak")){
-                                                                           
-                                                                               
-                                                                            
+
+
+
                 float tilt=6f+Math.min(45f,(float)Math.hypot(p.xd,p.zd)*100f)+(p.isSneaking()?25f:0f);
                 LegacyEntityBridge.bindModTexture(capeTexture);LegacyGL11.glColor4f(1,1,1,1);draw(model,CAPE,tilt);
                 noted("cape",capeTexture);
@@ -131,9 +131,9 @@ public final class LegacyAether101Visuals {
     }
     static void drawModScoped(TessellatorGeneral tess,Player p,float pt,LegacyModContainer owner,Draw draw){
         var oldShader=GLRenderer.getShader();int oldColor=GLRenderer.getColor();
-                                                                            
-                                                                            
-                                                                            
+
+
+
         int oldUnit=org.lwjgl.opengl.GL11.glGetInteger(org.lwjgl.opengl.GL13.GL_ACTIVE_TEXTURE);
         int[] units={org.lwjgl.opengl.GL13.GL_TEXTURE0,org.lwjgl.opengl.GL13.GL_TEXTURE2,org.lwjgl.opengl.GL13.GL_TEXTURE3};
         int[] oldTextures=new int[units.length];

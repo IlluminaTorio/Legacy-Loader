@@ -6,9 +6,9 @@ import java.util.HexFormat;
 import java.security.MessageDigest;
 import java.util.Set;
 
-                                                                           
-                                                                         
-                                                                      
+
+
+
 public final class LegacyMinecessityProps {
     private LegacyMinecessityProps(){}
     public static byte[] remapOriginal(byte[] b){

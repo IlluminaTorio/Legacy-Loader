@@ -2,13 +2,14 @@ package net.minecraft.src;
 
 import java.util.Properties;
 
-                                                                         
-                                                           
-public class StringTranslate {
+
+
+public class StringTranslate implements StationTranslationAccessor {
     private static StringTranslate instance = new StringTranslate();
     private Properties translateTable = new Properties();
 
     public static StringTranslate getInstance() { return instance; }
+    @Override public Properties getTranslations(){return translateTable;}
 
     void put(String key, String value) {
         if (key != null && value != null) translateTable.setProperty(key, value);
@@ -44,5 +45,14 @@ public class StringTranslate {
 
     public String translateNamedKey(String key) {
         return key == null ? "" : translateTable.getProperty(key + ".name", "");
+    }
+
+    public String getCurrentLanguage(){
+        try{
+            var language=net.minecraft.core.lang.I18n.getInstance().getCurrentLanguage();
+            if(language!=null){String id=language.getId().replace('-','_');String[] p=id.split("_",2);
+                return p.length==2?p[0].toLowerCase(java.util.Locale.ROOT)+"_"+p[1].toUpperCase(java.util.Locale.ROOT):id;}
+        }catch(RuntimeException|LinkageError|AssertionError ignored){}
+        return "en_US";
     }
 }

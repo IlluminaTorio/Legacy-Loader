@@ -13,8 +13,8 @@ import net.minecraft.src.GuiContainer;
 import net.minecraft.src.ItemStack;
 import net.minecraft.src.Slot;
 
-                                                                        
-                                                                 
+
+
 public final class LegacyInvTweaksViews {
     private LegacyInvTweaksViews(){}
     public static class View extends Container {
@@ -23,10 +23,10 @@ public final class LegacyInvTweaksViews {
             this.nativeMenu=menu;this.windowId=menu.containerId;
             for(var slot:menu.slots){
                 int physical=slot.index;
-                                                                            
-                                                                              
+
+
                 var c=slot.getContainer();
-                for(int i=0;i<c.getContainerSize();i++)if(slot.isAt(c,i)){physical=i;break;}
+                if(c!=null)for(int i=0;i<c.getContainerSize();i++)if(slot.isAt(c,i)){physical=i;break;}
                 slots.add(slot.getClass()==net.minecraft.core.player.inventory.slot.Slot.class?
                     new Slot(slot,physical):new SpecialSlot(slot,physical));
             }
@@ -49,8 +49,8 @@ public final class LegacyInvTweaksViews {
     }
     public static Container current(Player p){return p==null?null:view(p.containerMenu);}
     public static Container player(Player p){return p==null?null:view(p.inventoryMenu);}
-                                                                   
-                                                                   
+
+
     public static class NativeGui extends GuiContainer {
         public final Screen nativeScreen;
         NativeGui(Screen screen,View view){super(view);nativeScreen=screen;if(screen instanceof ScreenContainerAbstract c){this.xSize=c.xSize;this.ySize=c.ySize;}}
@@ -80,9 +80,9 @@ public final class LegacyInvTweaksViews {
         if(mc.thePlayer!=null&&nativeGui.container() instanceof View v)mc.thePlayer.containerMenu=v.nativeMenu;
         mc.displayScreen(nativeGui.nativeScreen);return true;
     }
-                                                                          
-                                                                             
-                                                        
+
+
+
     public static NativeGui nativeFacade(Screen screen){
         return screen==lastScreen&&lastFacade instanceof NativeGui n?n:null;
     }

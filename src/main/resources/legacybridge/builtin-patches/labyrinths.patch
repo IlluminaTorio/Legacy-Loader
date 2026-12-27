@@ -1,0 +1,83 @@
+# Exact shipped content rules; no standalone patch archive is required.
+[meta]
+targetSha256 = "54707d1df6e2a4d22b11978c1a9be50f622914524be6457f1542477acc6d06bd"
+
+[[items]]
+legacyName = "*"
+matchSlug = "divine_axe_1500"
+description = "Fells connected logs and leaves when chopping a tree."
+
+[[items]]
+legacyName = "*"
+matchSlug = "divine_pickaxe_1501"
+description = "Yields extra drops from blocks it can harvest."
+
+[[items]]
+legacyName = "*"
+matchSlug = "divine_shovel_1502"
+description = "Yields extra sand and flint when digging."
+
+[[items]]
+legacyName = "*"
+matchSlug = "divine_sword_1503"
+description = "A divine blade that slowly recharges after unleashing its power."
+
+[[items]]
+legacyName = "*"
+matchSlug = "divine_hoe_1504"
+description = "Tills soil and yields extra seeds when harvesting crops."
+
+[[items]]
+legacyName = "ItemDivineArmor"
+matchSlug = "divine_boots_1505"
+description = "Allows a second jump while airborne."
+armor = { combat = 12, blast = 12, fire = 12, fall = 0, directPiecePercent = true }
+
+[[items]]
+legacyName = "ItemDivineArmor"
+matchSlug = "divine_legs_1506"
+description = "Prevents fall damage."
+armor = { combat = 24, blast = 24, fire = 24, fall = 100, directPiecePercent = true }
+
+[[items]]
+legacyName = "ItemDivineArmor"
+matchSlug = "divine_chest_1507"
+description = "Makes nearby arrows recoverable. A full set protects from fire."
+armor = { combat = 32, blast = 32, fire = 32, fall = 0, directPiecePercent = true }
+
+[[items]]
+legacyName = "ItemDivineArmor"
+matchSlug = "divine_helmet_1508"
+description = "Protects against drowning."
+armor = { combat = 12, blast = 12, fire = 12, fall = 0, directPiecePercent = true }
+
+[[items]]
+legacyName = "*"
+matchSlug = "labyrinth_portal_1509"
+description = "Use to travel between the Labyrinth and the Overworld."
+
+[[items]]
+legacyName = "*"
+matchSlug = "block_150"
+description = "An indestructible wall from the Labyrinth."
+
+[[items]]
+legacyName = "*"
+matchSlug = "block_151"
+description = "Contains a rotating divine reward."
+
+[[blocks]]
+legacyName = "*"
+matchSlug = "maze_wall_150"
+description = "An indestructible wall from the Labyrinth."
+
+[[blocks]]
+legacyName = "*"
+matchSlug = "reward_case_151"
+description = "Contains a rotating divine reward."
+
+[[blocks]]
+legacyName = "*"
+matchSlug = "pitfall_152"
+description = "A false floor that gives way beneath players."
+

@@ -1,4 +1,4 @@
-                                                                         
+
 public class SettingBoolean extends Setting<Boolean> {
     public SettingBoolean(String name) { this(name, false); }
     public SettingBoolean(String name, Boolean value) { initialize(name, Boolean.TRUE.equals(value)); }

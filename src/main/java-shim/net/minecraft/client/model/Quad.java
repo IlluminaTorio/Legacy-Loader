@@ -2,11 +2,11 @@ package net.minecraft.client.model;
 
 import com.legacybridge.gl.LegacyGL11;
 
-   
-                                                                        
-                                                                            
-                                            
-   
+
+
+
+
+
 public class Quad {
         public Vertex[] vertexPositions = new Vertex[0];
         public int nVertices;
@@ -20,11 +20,11 @@ public class Quad {
                 this.nVertices = vertices.length;
         }
 
-           
-                                                                             
-                                                                                
-                                      
-           
+
+
+
+
+
         public Quad(Vertex[] verts, int u, int v, int u2, int v2) {
                 this(verts, u, v, u2, v2, 64.0F, 32.0F);
         }
@@ -39,7 +39,7 @@ public class Quad {
                 verts[3] = verts[3].setTexturePosition(u2 / texW - insetU, v2 / texH - insetV);
         }
 
-                                                                           
+
         public void flipFace() {
                 Vertex[] flipped = new Vertex[vertexPositions.length];
                 for (int i = 0; i < vertexPositions.length; i++) {
@@ -48,7 +48,7 @@ public class Quad {
                 vertexPositions = flipped;
         }
 
-                                                                                 
+
         public void draw(net.minecraft.src.Tessellator tessellator, float scale) {
                 if (vertexPositions == null || vertexPositions.length < 3) return;
                 LegacyGL11.glBegin(LegacyGL11.GL_QUADS);
@@ -56,9 +56,9 @@ public class Quad {
                 LegacyGL11.glEnd();
         }
 
-                                                                                         
+
         public void lb$emitFace(float scale) {
-                                                      
+
                 Vertex v0 = vertexPositions[0];
                 Vertex v1 = vertexPositions[1];
                 Vertex v2 = vertexPositions[2];

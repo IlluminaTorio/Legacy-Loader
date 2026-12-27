@@ -6,8 +6,8 @@ import java.util.zip.ZipFile;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                          
-                                                                               
+
+
 public final class LegacyOneWayGlassCompat {
  private static final String MOD="20c7ded2518cdcfbcd9a184166399b1101fb1341f51202e6593da758396b009b";
  private static final Map<String,String> BLOCKS=Map.of(

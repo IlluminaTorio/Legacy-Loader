@@ -1079,6 +1079,24 @@
    "static": false
   },
   {
+   "desc": "()Lnet/minecraft/core/util/helper/Axis;",
+   "name": "getAxis",
+   "new_name": "axis",
+   "new_owner": "net/minecraft/core/util/helper/Side",
+   "owner": "net/minecraft/core/util/helper/Side",
+   "owner73": "net/minecraft/core/util/helper/Side",
+   "static": false
+  },
+  {
+   "desc": "()I",
+   "name": "getCurrentItemIndex",
+   "new_name": "getCurrentSlot",
+   "new_owner": "net/minecraft/core/player/inventory/container/ContainerInventory",
+   "owner": "net/minecraft/core/player/inventory/container/ContainerInventory",
+   "owner73": "net/minecraft/core/player/inventory/container/ContainerInventory",
+   "static": false
+  },
+  {
    "desc": "()Z",
    "name": "currentItemLocked",
    "new_name": "currentSlotLocked",
@@ -1123,6 +1141,16 @@
    "owner73": "net/minecraft/client/render/font/FontRendererDefault",
    "static": false
   },
+  {
+   "desc": "()Z",
+   "name": "isPlayerInvulnerable",
+   "new_name": "hasInvulnerablePlayer",
+   "new_owner": "net/minecraft/core/player/gamemode/Gamemode",
+   "owner": "net/minecraft/core/player/gamemode/Gamemode",
+   "owner73": "net/minecraft/core/player/gamemode/Gamemode",
+   "static": false
+  },
+
   {
    "desc": "()Z",
    "name": "isPermaDeath",
@@ -1270,7 +1298,7 @@
   {
    "desc": "()I",
    "name": "getId",
-   "new_name": "legacyIndex",
+   "new_name": "getId",
    "new_owner": "net/minecraft/core/util/helper/Direction",
    "owner": "net/minecraft/core/util/helper/Direction",
    "owner73": "net/minecraft/core/util/helper/Direction",

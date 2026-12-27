@@ -5,11 +5,11 @@ import java.util.HexFormat;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                         
-                                                                           
-                                                                            
-                                                                          
-                                                                           
+
+
+
+
+
 public final class LegacyEarlyAnimalCompat {
     private LegacyEarlyAnimalCompat(){}
     private static final String FISH="b3cb568fbed32edda64adda9f15d04e3aaf79a9c9b9fa88a9da16851ffb4b3f5";
@@ -32,7 +32,7 @@ public final class LegacyEarlyAnimalCompat {
                     InsnList p=new InsnList();
                     p.add(new TypeInsnNode(Opcodes.NEW,"iz"));p.add(new InsnNode(Opcodes.DUP));p.add(new FieldInsnNode(Opcodes.GETSTATIC,"mod_arrowAcid","arrowAcid","Lgm;"));p.add(new InsnNode(Opcodes.ICONST_4));p.add(new MethodInsnNode(Opcodes.INVOKESPECIAL,"iz","<init>","(Lgm;I)V",false));
                     p.add(new IntInsnNode(Opcodes.BIPUSH,6));p.add(new TypeInsnNode(Opcodes.ANEWARRAY,"java/lang/Object"));
-                                                                                            
+
                     for(int k=0;k<6;k++){
                         p.add(new InsnNode(Opcodes.DUP));p.add(new InsnNode(Opcodes.ICONST_0+k));
                         if(k==0||k==1)p.add(new LdcInsnNode(k==0?"#":"X"));

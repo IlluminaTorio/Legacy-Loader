@@ -1,15 +1,15 @@
 package net.minecraft.src;
 
-   
-                                              
-  
-                                                                          
-                                                                                
-                                                              
-                                                                         
-                                                                        
-                                                                    
-   
+
+
+
+
+
+
+
+
+
+
 public class ItemSword extends ItemTool {
 	public int weaponDamage;
 	protected final EnumToolMaterial toolMaterial;
@@ -25,13 +25,13 @@ public class ItemSword extends ItemTool {
 		}
 	}
 
-	                                                                 
+
 	@Override
 	public int getDamageVsEntity(net.minecraft.core.entity.Entity entity) {
 		return this.weaponDamage;
 	}
 
-	                                                                       
+
 	@Override public float getStrVsBlock(ItemStack stack, Block block) {
 		return block != null && block.legacyId == Block.web.legacyId ? 15.0F : 1.5F;
 	}
@@ -47,7 +47,7 @@ public class ItemSword extends ItemTool {
 
 	@Override public boolean isFull3D() { return true; }
 
-	                                                              
+
 	@Override
 	public boolean hitEntity(ItemStack stack, net.minecraft.core.entity.Mob target,
 	                net.minecraft.core.entity.Mob attacker) {
@@ -55,7 +55,7 @@ public class ItemSword extends ItemTool {
 		return true;
 	}
 
-                                                                                          
+
     public Item a(String name) {
         setItemName(name);
         return this;

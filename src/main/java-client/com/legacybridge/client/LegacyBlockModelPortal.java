@@ -10,7 +10,7 @@ import net.minecraft.core.world.pos.TilePosc;
 import org.useless.dragonfly.data.block.BlockModelData;
 import org.useless.dragonfly.models.block.StaticBlockModel;
 
-                                                                                              
+
 public final class LegacyBlockModelPortal<T extends BlockLogic> extends BlockModelGeneric<T> {
     private final String id;
     private final Block<T> portal;

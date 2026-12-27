@@ -10,11 +10,11 @@ import net.minecraft.core.item.Item;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.data.registry.recipe.RecipeSymbol;
 
-                                                                          
-                                                                          
-                                                                          
-                                                                         
-                                                                  
+
+
+
+
+
 public final class LegacyBetterBlocksCompat {
     private static final String ORIGINAL_ARCHIVE="e52ace05a5b4b27a88fc9639f2a7e44138e75c83da4a0d58b5da10c51bebfa3d";
     private static boolean verified;
@@ -25,8 +25,8 @@ public final class LegacyBetterBlocksCompat {
         try{
             if(!ORIGINAL_ARCHIVE.equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(c.jar.toPath())))))return;
             verified=true;
-                                                                              
-                                                                     
+
+
             String[] options={"StackSizeFood","StackSizeVehicle","StackSizePlacable"};
             int[] limits=new int[options.length];
             for(int i=0;i<options.length;i++)limits[i]=mod.getClass().getField(options[i]).getInt(null);
@@ -34,8 +34,8 @@ public final class LegacyBetterBlocksCompat {
             applyPendingStackLimits();
         }catch(Exception e){Logger.warn("[BetterBlocks] native stock settings not applied: "+e);}
     }
-                                                                              
-                                                                          
+
+
     public static synchronized void applyPendingStackLimits(){
         int[] limits=pendingStackLimits;
         if(limits==null||!VanillaItems.ready())return;

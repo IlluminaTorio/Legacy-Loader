@@ -6,9 +6,9 @@ import java.util.HexFormat;
 import java.security.MessageDigest;
 import net.minecraft.core.entity.Mob;
 
-                                                                         
-                                                                         
-                                                                              
+
+
+
 public final class LegacyHumansPlusCompat {
  static byte[] remapOriginal(byte[] b){
   try{

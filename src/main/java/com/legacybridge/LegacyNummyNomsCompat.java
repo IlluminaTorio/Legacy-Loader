@@ -1,9 +1,9 @@
 package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import org.objectweb.asm.*;import org.objectweb.asm.tree.*;
-                                                                  
-                                                                          
-                                                                           
-                                                                  
+
+
+
+
 public final class LegacyNummyNomsCompat{
  public static byte[] remapOriginal(byte[] b){try{
  var r=new ClassReader(b);if(!r.getClassName().equals("mod_NummyNoms")||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b)).equals("ee57398b7f01509079222a3142340b2ab4cc0033f285a2db32064cca26b97752"))return b;

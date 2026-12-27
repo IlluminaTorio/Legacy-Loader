@@ -2,13 +2,13 @@ package net.minecraft.src;
 
 import com.legacybridge.LegacyBiomeResolver;
 
-   
-                                                                   
-                                                                           
-                                                                          
-                                                                      
-                                            
-   
+
+
+
+
+
+
+
 public class WorldChunkManager {
         public double[] temperature = new double[0];
         public double[] humidity = new double[0];
@@ -26,8 +26,8 @@ public class WorldChunkManager {
         }
 
         public BiomeGenBase getBiomeGenAt(int x, int z) {
-                                                                               
-                                                                           
+
+
                 if(getClass().getName().equals("BiosphereWeather")){
                         return loadBlockGeneratorData(null,x,z,1,1)[0];
                 }
@@ -72,13 +72,13 @@ public class WorldChunkManager {
                 return dest;
         }
 
-                                                                                 
-                                                                                
-                                                                                  
-                                                                              
-                                                                                 
-                                                                         
-                                                        
+
+
+
+
+
+
+
         public BiomeGenBase[] getBiomesForCoords(int x, int z, int width, int depth) {
                 BiomeGenBase[] out = new BiomeGenBase[width * depth];
                 for (int dz = 0; dz < depth; dz++) {
@@ -91,10 +91,10 @@ public class WorldChunkManager {
                 return out;
         }
 
-                                                                                  
+
         public BiomeGenBase[] getBiomeGenBaseAt(int x,int z,int width,int depth){return getBiomesForCoords(x,z,width,depth);}
 
-                                                              
+
         public double[] getHumidityArray(double[] dest, int x, int z, int width, int depth) {
                 if (dest == null || dest.length < width * depth) {
                         dest = new double[width * depth];
@@ -119,6 +119,6 @@ public class WorldChunkManager {
                 return dest;
         }
 
-                                                        
+
     public double[] rain = new double[256];
 }

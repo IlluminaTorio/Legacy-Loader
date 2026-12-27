@@ -2,21 +2,21 @@ package net.minecraft.client.render.model;
 
 import net.minecraft.client.model.ModelPart;
 
-   
-                                                                        
-                                                                          
-                                                                         
-                                                                     
-  
-                                                                     
-                                                                          
-  
-                                                  
-                                
-                                                
-                                                    
-                                                                     
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class Cube extends ModelPart {
 
     public Cube() {
@@ -27,20 +27,24 @@ public class Cube extends ModelPart {
         super(textureOffsetX, textureOffsetY);
     }
 
-                                                          
+
     public Cube(int textureOffsetX, int textureOffsetY, int textureWidth, int textureHeight) {
         super(textureOffsetX, textureOffsetY);
         setTextureSize(textureWidth, textureHeight);
     }
 
-                                    
+
+
+    @Override protected boolean lb$replaceBoxes() { return false; }
+
+
     public void setRotationAngle(float x, float y, float z) {
         rotateAngleX = x;
         rotateAngleY = y;
         rotateAngleZ = z;
     }
 
-                                                             
+
     public void addBox(float x, float y, float z, int w, int h, int d, float extra, boolean mirrored) {
         boolean old = mirror;
         mirror = mirrored;
@@ -51,13 +55,13 @@ public class Cube extends ModelPart {
         }
     }
 
-                                                                  
+
     public void translateTo(float scale) {
         postRender(scale);
     }
 
-                                                                        
-                                                              
+
+
     public void compile(float scale) {
     }
 }

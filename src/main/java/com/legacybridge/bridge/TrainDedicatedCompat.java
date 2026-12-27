@@ -1,6 +1,6 @@
-  
-                             
-   
+
+
+
 package com.legacybridge.bridge;
 
 import com.legacybridge.bridge.TrainStationaryRendererCompat;
@@ -89,8 +89,8 @@ public final class TrainDedicatedCompat {
             if (!object2.name.equals("tick") || !object2.desc.equals("()V")) continue;
             bl4 |= TrainDedicatedCompat.removeLocalInput(object2);
         }
-                                                                            
-                                                                                 
+
+
         String coupler = "com/legacybridge/bridge/TrainCouplings";
         String entity = "Lnet/minecraft/core/entity/Entity;";
         String player = "Lnet/minecraft/core/entity/player/Player;";
@@ -103,6 +103,24 @@ public final class TrainDedicatedCompat {
                 add.add(new JumpInsnNode(153,original)); add.add(new InsnNode(4)); add.add(new InsnNode(172));
                 add.add(original); add.add(new FrameNode(3,0,null,0,null));
                 m.instructions.insert(add);m.maxStack=Math.max(m.maxStack,2);bl4=true;
+            }
+            if (m.name.equals("pressKey") && m.desc.equals("(I)V")) {
+
+
+
+                JumpInsnNode skip=null;int matches=0;
+                for(AbstractInsnNode insn:m.instructions.toArray()){
+                    if(insn instanceof MethodInsnNode call&&call.owner.equals("java/util/Random")
+                            &&call.name.equals("nextInt")&&call.desc.equals("(I)I")
+                            &&insn.getPrevious()!=null&&insn.getPrevious().getOpcode()==7
+                            &&insn.getNext() instanceof JumpInsnNode jump&&jump.getOpcode()==154){skip=jump;matches++;}
+                }
+                if(matches==1){
+                    InsnList add=new InsnList();add.add(new VarInsnNode(25,0));add.add(new VarInsnNode(21,1));
+                    add.add(new MethodInsnNode(184,coupler,"suppressThrottle","("+entity+"I)Z",false));
+                    add.add(new JumpInsnNode(154,skip.label));m.instructions.insert(skip,add);
+                    m.maxStack=Math.max(m.maxStack,2);bl4=true;
+                }
             }
             if (m.name.equals("tick") && m.desc.equals("()V")) {
                 InsnList add=new InsnList();add.add(new VarInsnNode(25,0));
@@ -126,8 +144,8 @@ public final class TrainDedicatedCompat {
                 m.maxStack=Math.max(m.maxStack,2);
             }
             if (m.name.equals("remove")&&m.desc.equals("()V")) {
-                                                                            
-                                                                           
+
+
                 InsnList add=new InsnList();add.add(new VarInsnNode(25,0));
                 add.add(new MethodInsnNode(184,coupler,"destroyed","("+entity+")V",false));
                 m.instructions.insert(add);m.maxStack=Math.max(m.maxStack,1);bl4=true;
@@ -142,10 +160,10 @@ public final class TrainDedicatedCompat {
     }
 
 
-                                                                             
-                                                                             
-                                                                              
-                                                                                
+
+
+
+
     private static byte[] defaultBuilderBlocks(byte[] bytes) {
         ClassNode node=new ClassNode();new ClassReader(bytes).accept(node,0);
         if(!node.fields.stream().anyMatch(f->f.name.equals("UnderBlock")&&f.desc.equals("I"))

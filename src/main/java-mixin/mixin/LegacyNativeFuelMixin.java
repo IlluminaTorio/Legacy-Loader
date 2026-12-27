@@ -4,8 +4,8 @@ import net.minecraft.core.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-                                                                          
-                                                                               
+
+
 @Mixin(LookupFuelFurnace.class)
 public abstract class LegacyNativeFuelMixin{
  @Inject(method="getFuelYield(Lnet/minecraft/core/item/ItemStack;)I",at=@At("RETURN"),cancellable=true,require=1)

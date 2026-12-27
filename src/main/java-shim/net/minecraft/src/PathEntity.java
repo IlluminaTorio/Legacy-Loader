@@ -3,8 +3,12 @@ package net.minecraft.src;
 import net.minecraft.core.world.pathfinder.Path;
 import net.minecraft.core.world.pathfinder.Node;
 
-                                                                                      
+
 public class PathEntity {
+    private boolean lb$millenaireWorkPath;
+    public void lb$markMillenaireWorkPath(){lb$millenaireWorkPath=true;}
+    public boolean lb$isMillenaireWorkPath(){return lb$millenaireWorkPath;}
+
     private final PathPoint[] points;
     public final int pathLength;
     private int pathIndex;
@@ -31,12 +35,17 @@ public class PathEntity {
         }catch(ReflectiveOperationException e){throw new IllegalStateException("Cannot read BTA path",e);}
     }
     public Path corePath(){return core;}
+
+    public PathPoint lb$pointRelative(int offset){
+        int i=pathIndex+offset;
+        return i>=0&&i<pathLength?points[i]:null;
+    }
     public void incrementPathIndex(){++pathIndex;if(core!=null)core.next();}
     public boolean isFinished(){return core!=null?core.isDone():pathIndex>=pathLength;}
     public PathPoint func_22328_c(){return pathLength>0?points[pathLength-1]:null;}
     public Vec3D getPosition(net.minecraft.core.entity.Entity e){
         if(core==null||isFinished())return null;
-                                                                       
+
         if(pathIndex>=pathLength)return null;
         PathPoint p=points[pathIndex];
         double d=(int)(e.bbWidth+1.0F)*0.5;

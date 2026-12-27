@@ -23,7 +23,7 @@ public abstract class WorldGenerator {
 		return b == null ? 0 : LegacyIdMap.blockLegacy(b.id());
 	}
 
-                                                               
+
         public void func_517_a(double x, double y, double z) {
         }
 }

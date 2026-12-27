@@ -5,7 +5,7 @@ import net.minecraft.core.block.entity.TileEntityJukebox;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
-                                                                               
+
 public class ItemRecord extends Item {
     public final String recordName;
     public ItemRecord(int id,String name) {

@@ -1,0 +1,215 @@
+# Exact original BRH Oil v0.4.
+[meta]
+id = "oil"
+
+[[blocks]]
+legacyName = "fossil_oil_230"
+description = "Fossilised oil embedded in stone. Can be smelted into oil."
+
+[[items]]
+legacyName = "fossil_oil_230"
+description = "Fossilised oil embedded in stone. Can be smelted into oil."
+
+[[items]]
+legacyName = "block_230"
+description = "Fossilised oil embedded in stone. Can be smelted into oil."
+
+[[blocks]]
+legacyName = "plastic_red_231"
+description = "A block of plastic dyed red."
+
+[[items]]
+legacyName = "plastic_red_231"
+description = "A block of plastic dyed red."
+
+[[items]]
+legacyName = "block_231"
+description = "A block of plastic dyed red."
+
+[[blocks]]
+legacyName = "plastic_yellow_232"
+description = "A block of plastic dyed yellow."
+
+[[items]]
+legacyName = "plastic_yellow_232"
+description = "A block of plastic dyed yellow."
+
+[[items]]
+legacyName = "block_232"
+description = "A block of plastic dyed yellow."
+
+[[blocks]]
+legacyName = "plastic_blue_233"
+description = "A block of plastic dyed blue."
+
+[[items]]
+legacyName = "plastic_blue_233"
+description = "A block of plastic dyed blue."
+
+[[items]]
+legacyName = "block_233"
+description = "A block of plastic dyed blue."
+
+[[blocks]]
+legacyName = "plastic_light_blue_234"
+description = "A block of plastic dyed light blue."
+
+[[items]]
+legacyName = "plastic_light_blue_234"
+description = "A block of plastic dyed light blue."
+
+[[items]]
+legacyName = "block_234"
+description = "A block of plastic dyed light blue."
+
+[[blocks]]
+legacyName = "plastic_green_235"
+description = "A block of plastic dyed green."
+
+[[items]]
+legacyName = "plastic_green_235"
+description = "A block of plastic dyed green."
+
+[[items]]
+legacyName = "block_235"
+description = "A block of plastic dyed green."
+
+[[blocks]]
+legacyName = "plastic_brown_236"
+description = "A block of plastic dyed brown."
+
+[[items]]
+legacyName = "plastic_brown_236"
+description = "A block of plastic dyed brown."
+
+[[items]]
+legacyName = "block_236"
+description = "A block of plastic dyed brown."
+
+[[blocks]]
+legacyName = "plastic_orange_237"
+description = "A block of plastic dyed orange."
+
+[[items]]
+legacyName = "plastic_orange_237"
+description = "A block of plastic dyed orange."
+
+[[items]]
+legacyName = "block_237"
+description = "A block of plastic dyed orange."
+
+[[blocks]]
+legacyName = "plastic_purple_238"
+description = "A block of plastic dyed purple."
+
+[[items]]
+legacyName = "plastic_purple_238"
+description = "A block of plastic dyed purple."
+
+[[items]]
+legacyName = "block_238"
+description = "A block of plastic dyed purple."
+
+[[blocks]]
+legacyName = "plastic_gray_239"
+description = "A block of plastic dyed gray."
+
+[[items]]
+legacyName = "plastic_gray_239"
+description = "A block of plastic dyed gray."
+
+[[items]]
+legacyName = "block_239"
+description = "A block of plastic dyed gray."
+
+[[blocks]]
+legacyName = "plastic_pink_240"
+description = "A block of plastic dyed pink."
+
+[[items]]
+legacyName = "plastic_pink_240"
+description = "A block of plastic dyed pink."
+
+[[items]]
+legacyName = "block_240"
+description = "A block of plastic dyed pink."
+
+[[blocks]]
+legacyName = "plastic_lime_241"
+description = "A block of plastic dyed lime."
+
+[[items]]
+legacyName = "plastic_lime_241"
+description = "A block of plastic dyed lime."
+
+[[items]]
+legacyName = "block_241"
+description = "A block of plastic dyed lime."
+
+[[blocks]]
+legacyName = "plastic_magenta_242"
+description = "A block of plastic dyed magenta."
+
+[[items]]
+legacyName = "plastic_magenta_242"
+description = "A block of plastic dyed magenta."
+
+[[items]]
+legacyName = "block_242"
+description = "A block of plastic dyed magenta."
+
+[[blocks]]
+legacyName = "plastic_light_gray_243"
+description = "A block of plastic dyed light gray."
+
+[[items]]
+legacyName = "plastic_light_gray_243"
+description = "A block of plastic dyed light gray."
+
+[[items]]
+legacyName = "block_243"
+description = "A block of plastic dyed light gray."
+
+[[blocks]]
+legacyName = "plastic_cyan_244"
+description = "A block of plastic dyed cyan."
+
+[[items]]
+legacyName = "plastic_cyan_244"
+description = "A block of plastic dyed cyan."
+
+[[items]]
+legacyName = "block_244"
+description = "A block of plastic dyed cyan."
+
+[[blocks]]
+legacyName = "plastic_block_245"
+description = "A block of solid plastic."
+
+[[items]]
+legacyName = "plastic_block_245"
+description = "A block of solid plastic."
+
+[[items]]
+legacyName = "block_245"
+description = "A block of solid plastic."
+
+[[items]]
+legacyName = "oil_3765"
+description = "A thick black fuel. Burns for a long time."
+
+[[items]]
+legacyName = "plastic_3766"
+description = "A lump of plastic made from oil."
+
+[[items]]
+legacyName = "plastic_bottle_3767"
+description = "A bottle made of plastic."
+
+[[items]]
+legacyName = "water_bottle_3768"
+description = "A bottle full of water. Refreshing!"
+
+[[items]]
+legacyName = "lighter_3769"
+description = "Starts fires at the flick of a thumb."

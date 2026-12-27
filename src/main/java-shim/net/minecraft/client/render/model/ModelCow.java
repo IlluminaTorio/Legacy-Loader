@@ -1,9 +1,9 @@
 package net.minecraft.client.render.model;
 
-   
-                                                               
-                                                       
-   
+
+
+
+
 public class ModelCow extends ModelQuadruped {
 
     public Cube udders;

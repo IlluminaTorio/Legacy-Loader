@@ -7,9 +7,9 @@ import java.security.MessageDigest;
 import java.util.Set;
 import java.io.File;
 
-                                                                       
-                                                                       
-                                                               
+
+
+
 public final class LegacyIsraphelCompat {
  static byte[] remapOriginal(byte[] b){
   try{
@@ -39,8 +39,8 @@ public final class LegacyIsraphelCompat {
  public static File currentSave(String ignored){
     return ClientSave.current();
  }
-                                                                         
-                                                                              
+
+
  private static final class ClientSave {
   static File current(){
     var m=net.minecraft.client.Minecraft.getMinecraft();

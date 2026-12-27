@@ -12,10 +12,10 @@ import net.minecraft.core.world.pos.TilePosc;
 import net.minecraft.core.player.inventory.container.Container;
 import net.minecraft.src.IInventory;
 
-                                                                         
-                                                                             
-                                                                        
-                                                     
+
+
+
+
 public final class LegacyShelfCompat {
  private record Exact(Block<?> block,Class<?> tile){}
  private static final IdentityHashMap<Object,Exact> exact=new IdentityHashMap<>();
@@ -51,12 +51,12 @@ public final class LegacyShelfCompat {
   var e=resolve(shim);
   return e==null?null:new ItemStack[]{new ItemStack(e.block(),1,meta&12)};
  }
-                                                    
+
  public static Boolean openServer(Object shim, World world, TilePosc pos, Player player) {
   if(world==null||world.isClientSide||player==null)return null;
   var e=resolve(shim);if(e==null)return null;
   try {
-                                                                                           
+
    Class<?> server=Class.forName("net.minecraft.server.entity.player.PlayerServer",false,LegacyShelfCompat.class.getClassLoader());
    if(!server.isInstance(player))return null;
    var tile=world.getTileEntity(pos);
@@ -66,8 +66,8 @@ public final class LegacyShelfCompat {
    return true;
   }catch(ReflectiveOperationException|LinkageError err){Logger.warn("[shelf] could not open native dedicated menu: "+err);return false;}
  }
-                                                                             
-                                                                               
+
+
  private static final class ShelfInventory implements Container {
   final IInventory source;final World world;final TilePosc pos;
   ShelfInventory(IInventory source,World world,TilePosc pos){this.source=source;this.world=world;this.pos=pos;}

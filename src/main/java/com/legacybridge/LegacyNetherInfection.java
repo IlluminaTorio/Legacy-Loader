@@ -8,9 +8,9 @@ import net.minecraft.core.world.Dimension;
 import net.minecraft.core.world.pos.TilePosc;
 import net.minecraft.core.block.Block;
 import net.minecraft.src.*;
-                                                                           
-                                                                      
-                                                                                 
+
+
+
 public final class LegacyNetherInfection {
  private static java.lang.reflect.Method infect;
  private static LegacyModContainer owner;
@@ -23,8 +23,8 @@ public final class LegacyNetherInfection {
    String method=switch(t.desc){case "vg"->"log";case "wb"->"flower";case "nr"->"leaves";case "rp"->"fluid";case "ak"->"portal";default->null;};
    if(method!=null){m.instructions.set(t,new MethodInsnNode(Opcodes.INVOKESTATIC,SELF,method,"(Ljava/lang/Object;)Z",false));count++;}
   }
-                                                                             
-                                                                            
+
+
   if(m.name.equals("<init>")&&m.desc.equals("()V")){
    m.instructions.clear();m.tryCatchBlocks.clear();if(m.localVariables!=null)m.localVariables.clear();
    m.instructions.add(new VarInsnNode(Opcodes.ALOAD,0));m.instructions.add(new MethodInsnNode(Opcodes.INVOKESPECIAL,"BaseMod","<init>","()V",false));m.instructions.add(new VarInsnNode(Opcodes.ALOAD,0));m.instructions.add(new InsnNode(Opcodes.ICONST_1));m.instructions.add(new InsnNode(Opcodes.ICONST_0));m.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC,"ModLoader","SetInGameHook","(LBaseMod;ZZ)V",false));m.instructions.add(new InsnNode(Opcodes.RETURN));

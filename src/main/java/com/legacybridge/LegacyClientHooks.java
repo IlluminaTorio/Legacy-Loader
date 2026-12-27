@@ -7,23 +7,23 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-   
-                                                                                
-                                          
-  
-                                                                       
-                                                                       
-                                                                          
-                                                                
-                                                                                       
-  
-                                                                               
-                                                                                 
-                                                                                 
-                                                                 
-                                                                               
-                                                     
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyClientHooks {
 
     private static boolean applied;
@@ -38,7 +38,7 @@ public final class LegacyClientHooks {
             Logger.info("[client] client classes not found; hooks skipped");
             return;
         }
-                                                                                 
+
         try {
             Object[] itemsList = (Object[]) Class.forName("net.minecraft.core.item.Item")
                     .getField("itemsList").get(null);
@@ -51,16 +51,16 @@ public final class LegacyClientHooks {
             Logger.warn("[client] boot sentinel check failed: " + t);
         }
         try {
-                                                                           
-                                                                         
-                                                             
+
+
+
             applyBlockModels();
         } catch (Throwable t) {
             Logger.error("[client] block model wiring failed", t);
         }
-                                                                            
-                                                                             
-                                                                             
+
+
+
         try {
             com.legacybridge.bridge.LegacyBTA73Bridge.runDeferredModelInits();
         } catch (Throwable t) {
@@ -72,19 +72,19 @@ public final class LegacyClientHooks {
             Logger.error("[client] item model wiring failed", t);
         }
         try {
-                                                                             
-                                                                           
-                                                                         
-                                                                             
-                                                                              
+
+
+
+
+
             applyWiredBlockItemModels();
         } catch (Throwable t) {
             Logger.error("[client] wired block item model wiring failed", t);
         }
         try {
-                                                                                 
-                                                                            
-                                                       
+
+
+
             Object mc = BridgeRuntime.findMinecraftInstance();
             if (mc != null) {
                 try {
@@ -93,7 +93,7 @@ public final class LegacyClientHooks {
                         sfw.set(mc, new net.minecraft.src.StatFileWriter());
                     }
                 } catch (NoSuchFieldException ignored) {
-                                                                          
+
                 }
             }
         } catch (Throwable t) {
@@ -112,26 +112,26 @@ public final class LegacyClientHooks {
             Logger.error("[client] creative menu wiring failed", t);
         }
         try {
-                                                                   
-                                                                           
-                                                                          
-                                                                       
+
+
+
+
             com.legacybridge.client.BlockRenderCommand.registerCommand();
         } catch (Throwable t) {
             Logger.warn("[client] /blockrender command registration failed: " + t);
         }
-                                                                             
-                                                                            
-                                                                             
-                                                                          
-                                                                              
-                                
+
+
+
+
+
+
         try {
             Class<?> tmb = Class.forName("turing.tmb.TMB");
             tmb.getMethod("reloadTMB").invoke(null);
             Logger.info("[client] TMB ingredient index reloaded (legacy items now searchable)");
         } catch (ClassNotFoundException notInstalled) {
-                                     
+
         } catch (Throwable t) {
             Logger.warn("[client] TMB reload failed (search index may be stale): " + t);
         }
@@ -140,18 +140,19 @@ public final class LegacyClientHooks {
         } catch (Throwable t) {
             Logger.error("[client] texture verification failed", t);
         }
-                                                                          
-                                                                            
-                                                                              
-                                                                          
-                                                                           
-                                                 
+
+
+
+
+
+
         try {
             reapplyBlockModels();
         } catch (Throwable t) {
             Logger.warn("[client] post-verify model rebuild failed: " + t);
         }
         try {
+            com.legacybridge.client.LegacyEmiAdapter.registerTranslationKeys();
             applyTranslationsNow();
         } catch (Throwable t) {
             Logger.warn("[client] translation re-apply failed: " + t);
@@ -162,25 +163,25 @@ public final class LegacyClientHooks {
             Logger.warn("[client] recipe flush failed: " + t);
         }
         try {
-                                                                           
-                                                                      
-                                                                         
-                                                                           
-                                                                           
+
+
+
+
+
             int collected = collectModRenderers();
             Logger.info("[client] renderer callbacks collected: " + collected + " renderers");
         } catch (Throwable t) {
             Logger.warn("[client] renderer callback collection failed: " + t);
         }
         try {
-                                                                      
+
             LegacyEntityRegistry.applyRenderers();
         } catch (Throwable t) {
             Logger.warn("[client] entity renderer wiring failed: " + t);
         }
         try {
-                                                                                   
-                                                   
+
+
             com.legacybridge.client.LegacyTileEntityRendererAdapter.installAll();
         } catch (Throwable t) {
             Logger.warn("[client] tile special renderer wiring failed: " + t);
@@ -190,12 +191,11 @@ public final class LegacyClientHooks {
         } catch (Throwable t) {
             Logger.warn("[client] TMB refresh failed: " + t);
         }
-
     }
 
-                                                                         
-                                                                            
-                                                                          
+
+
+
     private static int collectModRenderers() {
         int collected = 0;
         List<LegacyModContainer> containers;
@@ -212,44 +212,54 @@ public final class LegacyClientHooks {
                 + totalMods + " base mods");
         for (LegacyModContainer c : containers) {
             for (Object mod : c.baseMods) {
+                java.util.Map<Object,Object> map = new java.util.HashMap<>();
+                LegacyExactHook.Hook hook;
+                Throwable failure = null;
                 try {
-                    LegacyExactHook.Hook m = findRendererCallback(mod.getClass());
-                    if (m == null) continue;
-                    java.util.Map<Object, Object> map = new java.util.HashMap<Object, Object>();
-                    m.handle().invoke(mod, map);
-                    int added = 0;
-                    for (Object eo : map.entrySet()) {
-                        java.util.Map.Entry<?, ?> e = (java.util.Map.Entry<?, ?>) eo;
-                        if (e.getKey() instanceof Class && e.getValue() != null) {
-                            LegacyEntityRegistry.addRenderer((Class<?>) e.getKey(), e.getValue());
-                            added++;
-                                                                                
-                                                                                  
-                                                                              
-                                                                                 
-                                                                                 
-                                                                                  
-                            LegacyEntityRegistry.registerNetEntry((Class<?>) e.getKey());
-                        }
-                    }
-                    collected += added;
-                    Logger.info("[client] " + mod.getClass().getName() + "."
-                            + m.name() + "(Map) yielded " + added + " renderers");
+                    hook = findRendererCallback(mod.getClass());
+                    if (hook == null) continue;
+                    hook.handle().invoke(mod, map);
                 } catch (Throwable t) {
-                    Throwable cause = t instanceof java.lang.reflect.InvocationTargetException
-                            && t.getCause() != null ? t.getCause() : t;
-                    Logger.warn("[client] renderer callback failed for "
-                            + mod.getClass().getName() + ": " + cause);
+                    failure = t instanceof java.lang.reflect.InvocationTargetException && t.getCause()!=null ? t.getCause() : t;
+
+
+
+
+
+                    c.failure("renderer:"+mod.getClass().getName(), failure);
+                    if ("loaded".equals(c.status)) c.status = "partial";
+                    Logger.warn("[client] renderer callback failed for "+mod.getClass().getName()+": "+failure);
+                    hook = null;
+                }
+                int added=0;
+                for (var entry : map.entrySet()) {
+                    if (!(entry.getKey() instanceof Class<?> type) || entry.getValue()==null) continue;
+                    if (failure!=null && (!(type.getClassLoader() instanceof LegacyClassLoader)
+                        || !net.minecraft.core.entity.Entity.class.isAssignableFrom(type)
+                        || !(entry.getValue() instanceof net.minecraft.src.Render))) continue;
+                    try {
+                        LegacyEntityRegistry.addRenderer(type,entry.getValue());
+                        LegacyEntityRegistry.registerNetEntry(type);
+                        added++;
+                    } catch (Throwable registrationFailure) {
+                        Logger.warn("[client] renderer entry failed "+type.getName()+": "+registrationFailure);
+                    }
+                }
+                collected+=added;
+                if (failure!=null) {
+                    Logger.warn("[client] "+mod.getClass().getName()+": retained "+added+" valid original renderer(s) registered before failure; remaining renderer callbacks incomplete");
+                } else {
+                    Logger.info("[client] "+mod.getClass().getName()+"."+hook.name()+"(Map) yielded "+added+" renderers");
                 }
             }
         }
         return collected;
     }
 
-                                                                 
-                                                                               
-                                                                         
-                             
+
+
+
+
     private static LegacyExactHook.Hook findRendererCallback(Class<?> c) {
         try{
             for(Class<?> k=c;k!=null&&k!=Object.class;k=k.getSuperclass()){
@@ -266,10 +276,10 @@ public final class LegacyClientHooks {
         catch(IllegalAccessException failed){throw new IllegalStateException("Legacy renderer callback not accessible",failed);}
     }
 
-                                                                         
-                                                                      
-                                                                              
-                                                  
+
+
+
+
     private static void applyTranslationsNow() {
         try {
             java.lang.reflect.Method m = LegacyContentRegistry.class
@@ -281,10 +291,10 @@ public final class LegacyClientHooks {
         }
     }
 
-                                                                             
-                                                                              
-                                                                          
-                                                                  
+
+
+
+
     private static void refreshTMB() {
         try {
             Class<?> fl = Class.forName("net.fabricmc.loader.api.FabricLoader");
@@ -295,14 +305,14 @@ public final class LegacyClientHooks {
             tmb.getMethod("reloadTMB").invoke(null);
             Logger.info("[client] TMB reloaded with legacy content");
         } catch (ClassNotFoundException absent) {
-                                       
+
         } catch (Throwable t) {
             Logger.warn("[client] TMB reload failed: " + t);
         }
     }
 
     private static boolean isClient() {
-                                                                 
+
         try {
             Class<?> fl = Class.forName("net.fabricmc.loader.api.FabricLoader");
             Object inst = fl.getMethod("getInstance").invoke(null);
@@ -312,7 +322,7 @@ public final class LegacyClientHooks {
             }
         } catch (Throwable ignored) {
         }
-                                                                              
+
         try {
             Class.forName("net.minecraft.client.Minecraft", false,
                     LegacyClientHooks.class.getClassLoader());
@@ -322,9 +332,9 @@ public final class LegacyClientHooks {
         }
     }
 
-                                                                               
 
-                                                                             
+
+
     public static net.minecraft.core.entity.player.Player currentPlayer() {
         try {
             Object mc = Class.forName("net.minecraft.client.Minecraft")
@@ -336,7 +346,7 @@ public final class LegacyClientHooks {
         }
     }
 
-                                                                         
+
     public static boolean isShiftDown() {
         try {
             Class<?> kb = Class.forName("org.lwjgl.input.Keyboard");
@@ -347,7 +357,7 @@ public final class LegacyClientHooks {
         }
     }
 
-                                                                               
+
 
     private static void applyItemModels() throws Exception {
         Class<?> standard = Class.forName("net.minecraft.client.render.item.model.ItemModelStandard");
@@ -375,7 +385,7 @@ public final class LegacyClientHooks {
             } catch (Throwable ignored) {
             }
         }
-                                                                          
+
         java.lang.reflect.Method getTexture = null;
         try {
             Class<?> texReg = Class.forName("net.minecraft.client.render.texture.stitcher.TextureRegistry");
@@ -394,11 +404,34 @@ public final class LegacyClientHooks {
             try {
                 Object model;
                 Object btaBlock = btaBlockOfItem(p);
-                                                                          
-                                                                             
+                net.minecraft.src.Item tintSource=null;
+
+
+
+                if(btaBlock==null&&!LegacyContentRegistry.hasBakedItemTint(p)
+                    &&p.shimItem instanceof net.minecraft.src.Item source
+                    &&!(source instanceof net.minecraft.src.ItemBlock)
+                    &&source.getClass().getMethod("getColorFromDamage",int.class).getDeclaringClass()!=net.minecraft.src.Item.class)
+                    tintSource=source;
+
+
                 java.util.List<Integer> metas = LegacyContentRegistry.itemMetasWithTextures(p.modId, p.slug);
                 Object multiModel = null;
-                if (metas.size() > 1 && getTexture != null
+                var damagePlan=LegacyDamageItemIcons.plan(p.modId,p.slug);
+                if(damagePlan!=null&&btaBlock==null&&p.btaItem instanceof net.minecraft.core.item.Item item){
+                    String baseNsid=LegacyContentRegistry.namespaceIdOf(p.btaItem,p.modId+":item/"+p.slug);
+                    var mapped=new java.util.HashMap<Integer,net.minecraft.client.render.texture.stitcher.IconCoordinate>();
+                    for(Integer index:damagePlan.art().keySet()){
+                        var ico=com.legacybridge.client.LegacyTextureLookup.find(baseNsid+"_damageicon_"+index);
+                        if(ico!=null)mapped.put(index,ico);
+                    }
+                    if(mapped.size()==damagePlan.art().size()&&mapped.size()>1){
+                        multiModel=new com.legacybridge.client.LegacyItemModelDamageIcon(item,damagePlan.selector(),mapped,
+                            com.legacybridge.client.LegacyTextureLookup.find(baseNsid));
+                        multi++;
+                    }
+                }
+                if (multiModel==null&&metas.size() > 1 && getTexture != null
                                 && p.btaItem instanceof net.minecraft.core.item.Item) {
                     try {
                         String baseNsid = LegacyContentRegistry.namespaceIdOf(
@@ -420,22 +453,29 @@ public final class LegacyClientHooks {
                     } catch (Throwable ignored) {
                     }
                 }
-                if (multiModel != null) {
+                var renderPassPlan=LegacyItemRenderPasses.plan(p.btaItem);
+                if(renderPassPlan!=null&&btaBlock==null&&p.btaItem instanceof net.minecraft.core.item.Item nativeItem){
+                    model=new com.legacybridge.client.LegacyItemModelPasses(nativeItem,renderPassPlan);
+                    flat++;
+                } else if (multiModel != null) {
                     model = multiModel;
                 } else if (btaBlock instanceof net.minecraft.core.block.Block) {
-                                                                                       
-                                                                  
+
+
                     model = new com.legacybridge.client.LegacyItemModelBlock3D(
                             (net.minecraft.core.item.Item) p.btaItem,
                             (net.minecraft.core.block.Block) btaBlock);
                     blocks3d++;
                 } else {
-                    model = ctor.newInstance(p.btaItem);
+                    model = tintSource!=null&&p.btaItem instanceof net.minecraft.core.item.Item item
+                        ?new com.legacybridge.client.LegacyFlatItemModel(item):ctor.newInstance(p.btaItem);
                     flat++;
                 }
-                                                                         
-                                                                             
-                                                                            
+                if(tintSource!=null&&model instanceof com.legacybridge.client.LegacyFlatItemModel tinted)
+                    tinted.setSourceTint(tintSource);
+
+
+
                 if (setIcon != null && multiModel == null) {
                     try {
                         String nsidStr = LegacyContentRegistry.namespaceIdOf(
@@ -460,11 +500,11 @@ public final class LegacyClientHooks {
         }
     }
 
-                                                                             
-                                                                                
-                                                                             
-                                                                         
-                                                                                
+
+
+
+
+
     private static Object btaBlockOfItem(LegacyContentRegistry.PendingItem p) {
         Object shim = p.shimItem;
         if (!(shim instanceof net.minecraft.src.ItemBlock)) return null;
@@ -472,16 +512,16 @@ public final class LegacyClientHooks {
         Object btaBlock = LegacyIdMap.blockHandleById(p.modId, legacyBlockId);
         if (btaBlock == null) btaBlock = LegacyIdMap.blockHandleById(legacyBlockId);
         if (!(btaBlock instanceof net.minecraft.core.block.Block)) return null;
-                                                                          
-                                                                              
+
+
         return btaBlock;
     }
 
-                                                                        
-                                                                            
-                                                                           
-                                                                              
-                                                               
+
+
+
+
+
     private static void applyWiredBlockItemModels() throws Exception {
         Class<?> dispatcher = Class.forName("net.minecraft.client.render.item.model.ItemModelDispatcher");
         Object instance = dispatcher.getMethod("getInstance").invoke(null);
@@ -495,8 +535,8 @@ public final class LegacyClientHooks {
         if (addDispatch == null) return;
         Object[] itemsList = (Object[]) Class.forName("net.minecraft.core.item.Item")
                 .getField("itemsList").get(null);
-                                                                             
-                                                                              
+
+
         Class<?> nsidCls = null;
         java.lang.reflect.Method setIcon = null;
         try {
@@ -545,11 +585,11 @@ public final class LegacyClientHooks {
         Logger.info("[client] wired block item models registered: " + n);
     }
 
-                                                                       
-                                                                        
-                                                                          
-                                                                      
-                                                 
+
+
+
+
+
     public static void reapplyItemModels() {
         try {
             applyItemModels();
@@ -559,17 +599,17 @@ public final class LegacyClientHooks {
         }
     }
 
-                                                                              
 
-                                                                        
-                                                                             
-                                                                              
+
+
+
+
     public static void reapplyBlockColors() {
         applyBlockColors();
     }
 
-                                                                          
-                                                                               
+
+
     public static void reapplyBlockModels() {
         try {
             applyBlockModels();
@@ -578,20 +618,20 @@ public final class LegacyClientHooks {
         }
     }
 
-                                                                             
-                                                                                
-                                                                                
-                                                                       
+
+
+
+
     private static void applyBlockColors() {
         try {
             Class<?> dispatcherCls = Class.forName("net.minecraft.client.render.block.color.BlockColorDispatcher");
             Object dispatcher = dispatcherCls.getMethod("getInstance").invoke(null);
             if (dispatcher == null) {
-                                                                           
-                                                                              
-                                                                             
-                                                                            
-                                                                            
+
+
+
+
+
                 return;
             }
             Method addDispatch = null;
@@ -614,7 +654,7 @@ public final class LegacyClientHooks {
                 }
                 if (!(p.shimBlock instanceof net.minecraft.src.Block)) {
                     skipReasons.add("noshim:" + p.modId + ":" + p.slug);
-                    continue;                     
+                    continue;
                 }
                 if (!overridesColorHooks(p.shimBlock)) {
                     skipped++;
@@ -635,30 +675,30 @@ public final class LegacyClientHooks {
                     + " legacy block(s) (" + skipped + " without color overrides)"
                     + (skipReasons.isEmpty() ? "" : (" skips=" + skipReasons)));
         } catch (ClassNotFoundException noClient) {
-                                               
+
         } catch (Throwable t) {
             Logger.warn("[tint] dispatcher unavailable: " + t);
         }
     }
 
-                                                                              
-                                                                  
-                                                                           
-                                                                       
-                                                                          
-                                                                           
-                                                                        
-                             
+
+
+
+
+
+
+
+
     private static boolean overridesColorHooks(Object shimBlock) {
         if (shimBlock == null) return false;
         try {
             Class<?> iblockAccess = Class.forName("net.minecraft.src.IBlockAccess");
             for (Class<?> c = shimBlock.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
                 String cn = c.getName();
-                if ("net.minecraft.src.Block".equals(cn)) break;                         
+                if ("net.minecraft.src.Block".equals(cn)) break;
                 for (Method m : c.getDeclaredMethods()) {
                     if (m.getName().equals("colorMultiplier")) {
-                                                                                                 
+
                         Class<?>[] pt = m.getParameterTypes();
                         if (pt.length == 4 && pt[0] == iblockAccess) return true;
                     }
@@ -673,17 +713,17 @@ public final class LegacyClientHooks {
         return false;
     }
 
-                                                                               
 
-                                                                           
-                                                                          
-                                                                            
-                                                                        
+
+
+
+
+
     private static final java.util.List<Object> LEGACY_DISPATCHED = new java.util.ArrayList<Object>();
 
-                                                                        
-                                                                          
-                                                
+
+
+
     private static boolean isGlassFamily(LegacyContentRegistry.PendingBlock p) {
         try {
             if (!(p.shimBlock instanceof net.minecraft.src.Block)) return false;
@@ -701,16 +741,16 @@ public final class LegacyClientHooks {
         com.legacybridge.client.LegacySandCastlesModels.apply();
         Class<?> dispatcherCls = Class.forName("net.minecraft.client.render.block.model.BlockModelDispatcher");
         Object instance = dispatcherCls.getMethod("getInstance").invoke(null);
-                                                                            
-                                                                 
-                                                                              
-                                                                              
-                                                                            
-                                         
+
+
+
+
+
+
         try {
             if (!LEGACY_DISPATCHED.isEmpty()) {
-                                                                            
-                                                                  
+
+
                 java.lang.reflect.Field f = null;
                 for (Class<?> c = instance.getClass(); c != null && f == null; c = c.getSuperclass()) {
                     try {
@@ -756,8 +796,8 @@ public final class LegacyClientHooks {
         Class<?> modelDataType = Class.forName("org.useless.dragonfly.data.block.BlockModelData");
         for (Constructor<?> c : generic.getDeclaredConstructors()) {
             Class<?>[] pt = c.getParameterTypes();
-                                                                                     
-                                                                                
+
+
             if (pt.length == 2 && pt[0] == Class.forName("net.minecraft.core.block.Block")
                     && pt[1] == modelDataType) {
                 ctor = c;
@@ -769,11 +809,11 @@ public final class LegacyClientHooks {
             Logger.warn("[client] block model API shapes not found; block models skipped");
             return;
         }
-                                                                         
-                                                                            
-                                                                     
-                                                                       
-                                                                         
+
+
+
+
+
         Constructor<?> crossCtor = null;
         try {
             Class<?> crossed = Class.forName("net.minecraft.client.render.block.model.BlockModelCrossedSquares");
@@ -791,7 +831,7 @@ public final class LegacyClientHooks {
         for (LegacyContentRegistry.PendingBlock p : LegacyContentRegistry.blocks()) {
             if (p.btaBlock == null) continue;
             try {
-                                                                             
+
                 String nsid;
                 try {
                     nsid = String.valueOf(p.btaBlock.getClass().getMethod("namespaceId").invoke(p.btaBlock));
@@ -800,8 +840,8 @@ public final class LegacyClientHooks {
                 }
                 Object modelData = loadDataModel.invoke(null, nsid);
                 if (modelData == null) {
-                                                                                   
-                                                         
+
+
                     skipped++;
                     Logger.warn("[client] block model data not found for " + nsid + " (check assets exposure + namespace registration)");
                     continue;
@@ -811,7 +851,7 @@ public final class LegacyClientHooks {
                 boolean cable = false;
                 boolean rail = false;
                 boolean door = false;
-                                                                              
+
                 boolean custom = false;
                 int customRt = -1;
                 try {
@@ -822,8 +862,8 @@ public final class LegacyClientHooks {
                         if (!cross && !cable) rail = sb.lb$isRailBlock();
                         if (!cross && !cable && !rail) {
                             try {
-                                                                             
-                                                                             
+
+
                                 door = sb.getRenderType() == 7
                                                 || p.shimBlock.getClass().getSimpleName().contains("Door");
                             } catch (Throwable ignored) {
@@ -843,14 +883,26 @@ public final class LegacyClientHooks {
                 } else if("sdkflasher".equals(p.modId)&&p.shimBlock.getClass().getName().equals("SdkBlockPlaque")){
                     model=new com.legacybridge.client.LegacyBlockModelWallPlane((net.minecraft.core.block.Block)p.btaBlock,nsid);
                     model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
+                } else if(customRt==8&&!custom&&NetherCraftCompat.isGlowoodLadder(p.shimBlock)){
+                    model=new com.legacybridge.client.LegacyBlockModelWallPlane((net.minecraft.core.block.Block)p.btaBlock,nsid);
+                    model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
                 } else if("freerun".equals(p.modId)&&p.shimBlock.getClass().getName().equals("frun_BlockEdge")){
                     model=new com.legacybridge.client.LegacyBlockModelWallPlane((net.minecraft.core.block.Block)p.btaBlock,nsid);
                     model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
                 } else if ("train".equals(p.modId) && p.shimBlock.getClass().getName().equals("BlockSignal")) {
                     model = new com.legacybridge.client.LegacyBlockModelTrainSignal((net.minecraft.core.block.Block)p.btaBlock, nsid);
                     model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
-                } else if(LegacyIronFenceCompat.exactFence(p.shimBlock)||("machinecraft".equals(p.modId)&&LegacyMachineCraftCompat.exactFence(p.shimBlock))){
-                    model=new com.legacybridge.client.LegacyBlockModelIronFence((net.minecraft.core.block.Block)p.btaBlock);
+                } else if(p.shimBlock instanceof net.minecraft.src.FutureFenceGate){
+
+
+                    model=new net.minecraft.client.render.block.model.BlockModelFenceGate((net.minecraft.core.block.Block)p.btaBlock);
+                    model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
+                } else if(p.shimBlock instanceof FutureFenceRules.Fence||(customRt==11&&!custom)||LegacyIronFenceCompat.exactFence(p.shimBlock)||("machinecraft".equals(p.modId)&&LegacyMachineCraftCompat.exactFence(p.shimBlock))){
+
+
+
+
+                    model=new com.legacybridge.client.LegacyBlockModelIronFence((net.minecraft.core.block.Block)p.btaBlock,p.shimBlock);
                     model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
                 } else if(LegacyCctvCompat.originalCamera(p.modId,p.shimBlock)){
                     model=new com.legacybridge.client.LegacyBlockModelCctvCamera((net.minecraft.core.block.Block)p.btaBlock,nsid);
@@ -867,6 +919,16 @@ public final class LegacyClientHooks {
                     model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
                 } else if(LegacyBookCompat.bookshelf(p.modId,p.shimBlock)){
                     model=new com.legacybridge.client.LegacyBlockModelBookShelf((net.minecraft.core.block.Block)p.btaBlock,nsid);
+                } else if(p.shimBlock instanceof net.minecraft.src.MillenaireBlocks.Panel panel && panel.getRenderType()==-1){
+
+
+
+
+                    model=new net.minecraft.client.render.block.model.BlockModelEmpty((net.minecraft.core.block.Block)p.btaBlock)
+                            .setAllTextures("minecraft:item/sign");
+                } else if("millenaire".equals(p.modId)&&p.shimBlock instanceof net.minecraft.src.MillenaireBlocks.Building sb){
+                    model=new com.legacybridge.client.LegacyBlockModelMagicChest((net.minecraft.core.block.Block)p.btaBlock,sb,"millenaire");
+                    model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
                 } else if("easychest".equals(p.modId)&&p.shimBlock instanceof net.minecraft.src.Block sb&&sb.getClass().getName().equals("EasyChest_BlockEasyChest")){
                     model=new com.legacybridge.client.LegacyBlockModelMagicChest((net.minecraft.core.block.Block)p.btaBlock,sb);
                     model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
@@ -895,9 +957,9 @@ public final class LegacyClientHooks {
                     model=new net.minecraft.client.render.block.model.BlockModelFire((net.minecraft.core.block.Block)p.btaBlock);
                     model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
                 } else if(p.shimBlock instanceof net.minecraft.src.BlockFire){
-                                                                           
-                                                                              
-                                                                           
+
+
+
                     model=new net.minecraft.client.render.block.model.BlockModelFire((net.minecraft.core.block.Block)p.btaBlock);
                     model.getClass().getMethod("setAllTextures",String.class).invoke(model,"minecraft:block/fire");
                 } else if (("castlegates".equals(p.modId)&&p.shimBlock.getClass().getName().equals("BlockCastleGate"))||("garages".equals(p.modId)&&p.shimBlock.getClass().getName().equals("BlockGarage"))) {
@@ -906,6 +968,9 @@ public final class LegacyClientHooks {
                 } else if (p.shimBlock instanceof net.minecraft.src.Block bs&&LegacyEquivalentExchangeCompat.privateCube(p.modId,bs)) {
                     model=new com.legacybridge.client.LegacyBlockModelEquivalentExchange((net.minecraft.core.block.Block)p.btaBlock,bs);
                     model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
+                } else if ("buildcraftbuilders".equals(p.modId)&&p.shimBlock.getClass().getName().equals("buildcraft.builders.BlockMarker")) {
+                    model=new com.legacybridge.client.LegacyBlockModelBuildCraftMarker((net.minecraft.core.block.Block)p.btaBlock,
+                        (net.minecraft.src.Block)p.shimBlock,com.legacybridge.LegacyShapeRegistry.customModelMod(customRt));
                 } else if (p.shimBlock.getClass().getName().equals("BC_BlockBanner")) {
                     model=new com.legacybridge.client.LegacyBlockModelCustom((net.minecraft.core.block.Block)p.btaBlock,p.shimBlock,
                         com.legacybridge.LegacyShapeRegistry.customModelMod(customRt),customRt);
@@ -923,40 +988,46 @@ public final class LegacyClientHooks {
                     model = new net.minecraft.client.render.block.model.generic.BlockModelGenericTorch(
                                     (net.minecraft.core.block.Block) p.btaBlock, nsid);
                 } else if (cable) {
-                                                                             
-                                                                
+
+
                     nCable++;
                     model = new com.legacybridge.client.LegacyBlockModelCable(
                                     (net.minecraft.core.block.Block) p.btaBlock,
                                     p.shimBlock, nsid);
-                                                                               
-                                                                              
-                                                                             
-                                                                            
+
+
+
+
                     try {
                         Method setAll = model.getClass().getMethod("setAllTextures", String.class);
                         setAll.invoke(model, nsid);
                     } catch (Throwable ignored) {
                     }
                 } else if (rail) {
-                                                                          
-                                                                       
+
+
                     nRail++;
                     model = new com.legacybridge.client.LegacyBlockModelRail(
                                     (net.minecraft.core.block.Block) p.btaBlock,
                                     p.shimBlock, nsid);
-                                                                           
+
                     try {
                         Method setAll = model.getClass().getMethod("setAllTextures", String.class);
                         setAll.invoke(model, nsid);
                     } catch (Throwable ignored) {
                     }
+                } else if(door&&p.shimBlock instanceof net.minecraft.src.BlockDoor sb&&NetherCraftCompat.isGlowoodDoor(sb)){
+                    model=new com.legacybridge.client.LegacyBlockModelNetherDoor((net.minecraft.core.block.Block)p.btaBlock,sb,nsid,LegacyContentRegistry.metaModelIds(p,nsid));
+                    model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
+                } else if (door&&LegacyMultiuseDoorTextureCompat.ownsBlock(p.shimBlock)) {
+                    model=new com.legacybridge.client.LegacyBlockModelMultiuseDoor((net.minecraft.core.block.Block)p.btaBlock,(net.minecraft.src.BlockDoor)p.shimBlock,nsid,LegacyContentRegistry.metaModelIds(p,nsid));
+                    model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
                 } else if (door) {
-                                                                              
-                                                                             
-                                                                               
-                                                                             
-                                                                 
+
+
+
+
+
                     nDoor++;
                     model = new com.legacybridge.client.LegacyBlockModelDoor(
                                     (net.minecraft.core.block.Block) p.btaBlock, nsid,
@@ -966,18 +1037,21 @@ public final class LegacyClientHooks {
                         setAll.invoke(model, nsid);
                     } catch (Throwable ignored) {
                     }
+                } else if (customRt==6 && !custom) {
+                    String[] ids=LegacyContentRegistry.metaModelIds(p,nsid);
+                    model=new com.legacybridge.client.LegacyBlockModelCrop((net.minecraft.core.block.Block)p.btaBlock,nsid,ids);
                 } else if (cross && "pamdesertcraft".equals(p.modId)
                         && "BlockPamCactusFruitCrop".equals(p.shimBlock.getClass().getName())
                         && LegacyContentRegistry.isMultiMetaBlock(p)) {
-                                                                               
-                                                                                    
+
+
                     model=new com.legacybridge.client.LegacyBlockModelMulti((net.minecraft.core.block.Block)p.btaBlock,
                             (org.useless.dragonfly.data.block.BlockModelData)modelData,LegacyContentRegistry.metaModelIds(p,nsid));
                 } else if (cross && crossCtor != null && !LegacyContentRegistry.isMultiMetaBlock(p)) {
                     nCross++;
-                                                                               
-                                                                               
-                                                                     
+
+
+
                     model = crossCtor.newInstance(p.btaBlock);
                     try {
                         Method setAll = model.getClass().getMethod("setAllTextures", String.class);
@@ -985,9 +1059,9 @@ public final class LegacyClientHooks {
                     } catch (Throwable ignored) {
                     }
                 } else if (cross && LegacyContentRegistry.isMultiMetaBlock(p)) {
-                                                                            
-                                                                         
-                                                                          
+
+
+
                     nCrossMulti++;
                     String[] metaIds = LegacyContentRegistry.metaModelIds(p, nsid);
                     String[] texIds = new String[16];
@@ -1005,11 +1079,11 @@ public final class LegacyClientHooks {
                             (net.minecraft.core.block.Block)p.btaBlock,
                             (org.useless.dragonfly.data.block.BlockModelData)modelData,LegacyContentRegistry.metaModelIds(p,nsid));
                 } else if (custom) {
-                                                                                 
-                                                                                 
-                                                                               
-                                                                                
-                                                                    
+
+
+
+
+
                     nCustom++;
                     if (nCustom <= 8) Logger.info("[client] custom block model: " + nsid);
                     model = new com.legacybridge.client.LegacyBlockModelCustom(
@@ -1023,7 +1097,7 @@ public final class LegacyClientHooks {
                     } catch (Throwable ignored) {
                     }
                 } else if (LegacyGlowMushCompat.exactPoison(p)) {
-                                                                                                
+
                     var cloud = new net.minecraft.client.render.block.model.BlockModelTransparent(
                             (net.minecraft.core.block.Block)p.btaBlock,true);
                     cloud.setAllTextures(nsid);
@@ -1031,18 +1105,18 @@ public final class LegacyClientHooks {
                     model=cloud;
                 } else if (isGlassFamily(p) && LegacyContentRegistry.isMultiMetaBlock(p)
                         && !"onewayglass".equals(p.modId)) {
-                                                                                  
-                                                                               
+
+
                     int pass=p.shimBlock instanceof net.minecraft.src.Block b?b.getRenderBlockPass():0;
                     model=new com.legacybridge.client.LegacyBlockModelTransparentMulti(
                             (net.minecraft.core.block.Block)p.btaBlock,nsid,pass==1?1:0,LegacyContentRegistry.metaModelIds(p,nsid));
                 } else if (isGlassFamily(p) && !("onewayglass".equals(p.modId)&&LegacyContentRegistry.isMultiMetaBlock(p))) {
-                                                                               
-                                                                                  
-                                                                               
-                                                                               
-                                                                              
-                                              
+
+
+
+
+
+
                     try {
                         Class<?> transCls = Class.forName("net.minecraft.client.render.block.model.BlockModelTransparent");
                         Constructor<?> tc = null;
@@ -1068,16 +1142,28 @@ public final class LegacyClientHooks {
                     } catch (Throwable t) {
                         model = ctor.newInstance(p.btaBlock, modelData);
                     }
+                } else if (LegacyContentRegistry.stationStateModels(p,nsid)!=null) {
+                    model=new com.legacybridge.client.LegacyBlockModelStationState((net.minecraft.core.block.Block)p.btaBlock,
+                        (org.useless.dragonfly.data.block.BlockModelData)modelData,LegacyContentRegistry.stationStateModels(p,nsid));
+                } else if(customRt==0&&!custom&&p.shimBlock instanceof net.minecraft.src.Block sb
+                        &&sb.lb$hasOriginalStateBoundsOverride()&&!sb.isOpaqueCube()
+                        &&!LegacyContentRegistry.worldTextureCallback(p)
+                        &&LegacyModManager.loaded().stream().anyMatch(owner->owner.id.equals(p.modId)&&owner.future!=null&&owner.active())){
+                    model=new com.legacybridge.client.LegacyBlockModelStateBounds(
+                        (net.minecraft.core.block.Block)p.btaBlock,sb,nsid,
+                        LegacyContentRegistry.hasBakedFaces(p),LegacyContentRegistry.metaModelIds(p,nsid));
                 } else if (LegacyContentRegistry.isMultiMetaBlock(p)) {
-                                                                               
-                                                                     
-                                                                          
-                                                                   
+
+
+
+
                     String[] metaIds = LegacyContentRegistry.metaModelIds(p, nsid);
                     model = new com.legacybridge.client.LegacyBlockModelMulti(
                                     (net.minecraft.core.block.Block) p.btaBlock,
                                     (org.useless.dragonfly.data.block.BlockModelData) modelData, metaIds,
                                     LegacyContentRegistry.isIc2MachineBlock(p.shimBlock) ? nsid : null);
+                } else if (LegacyContentRegistry.worldTextureCallback(p) && p.shimBlock instanceof net.minecraft.src.Block sb) {
+                    model=new com.legacybridge.client.LegacyBlockModelWorldTexture((net.minecraft.core.block.Block)p.btaBlock,sb,p.modId,nsid,LegacyContentRegistry.hasBakedFaces(p));
                 } else {
                     model = ctor.newInstance(p.btaBlock, modelData);
                 }
@@ -1094,83 +1180,14 @@ public final class LegacyClientHooks {
                         + " rail=" + nRail + " door=" + nDoor + "]");
     }
 
-                                                                               
 
-                                                                         
-                                                                           
-                                                                
-    private static boolean isExplicitDebugBlockName(String value) {
-        if (value == null) return false;
-        String key = value.toLowerCase(java.util.Locale.ROOT)
-                .replaceFirst("_[0-9]+$", "").replaceAll("[^a-z0-9]", "");
-        return key.equals("debug") || key.equals("debugblock") || key.equals("blockdebug")
-                || key.equals("testblock") || key.equals("blocktest")
-                || key.equals("dummyblock") || key.equals("blockdummy")
-                || key.equals("placeholderblock") || key.equals("blockplaceholder");
-    }
 
-                                                                              
-    private static boolean isTechnicalCreativeBlock(LegacyContentRegistry.PendingBlock p) {
-        String cls = p.shimBlock == null ? "" : p.shimBlock.getClass().getName();
-        String simple = cls.substring(cls.lastIndexOf('.') + 1);
-        if(LegacyWecraftCompat.hidden(p))return true;
-        if (isExplicitDebugBlockName(p.slug) || isExplicitDebugBlockName(p.display)
-                || isExplicitDebugBlockName(simple)) return true;
-                                                                          
-                                                                           
-                                                                       
-        if(p.shimBlock instanceof net.minecraft.src.BlockContainer container&&container.blockHardness<0&&p.display!=null){
-            String lower=p.display.toLowerCase(java.util.Locale.ROOT);
-            if(lower.contains("unbreakable")&&lower.contains("inventory storage"))return true;
-        }
-                                                                          
-                                                                       
-        if("2by2".equals(p.modId)&&(cls.equals("E22_BlockStep")||cls.equals("E22_BlockCoalStep")))try{
-            if(p.shimBlock.getClass().getField("fullStep").get(p.shimBlock)==p.shimBlock&&
-               p.shimBlock.getClass().getField("halfStep").get(p.shimBlock)!=p.shimBlock)return true;
-        }catch(ReflectiveOperationException ignored){}
-                                                                                    
-        if("allocator".equals(p.modId)&&cls.equals("BlockFan"))try{
-            var active=p.shimBlock.getClass().getDeclaredField("isActive");active.setAccessible(true);
-            if(active.getBoolean(p.shimBlock))return true;
-        }catch(ReflectiveOperationException ignored){}
-                                                                          
-                                                                           
-                                                                                
-                                                                                
-        if ("ic2".equals(p.modId)) {
-            if (cls.equals("ic2.BlockMiningTip") || cls.equals("ic2.BlockResin")
-                    || cls.equals("ic2.BlockDynamite") || cls.equals("ic2.BlockIC2Door")
-                    || cls.equals("ic2.BlockCable")) return true;
-        }
-                                                                         
-                                                                           
-                                                                             
-        if ("beer".equals(p.modId)) {
-            if (cls.equals("BlockPompe") && p.legacyId == 168
-                    || cls.equals("BlockTonneau") && p.legacyId == 163
-                    || cls.equals("BlockCropRice") && p.legacyId == 165
-                    || cls.equals("BlockCropMalt") && p.legacyId == 166) return true;
-        }
-                                                                      
-                                                                         
-                                                                     
-        if ("nether".equals(p.modId)) {
-            if (cls.equals("BlockNFurnace") && p.slug != null
-                    && p.slug.matches("activefurnace(?:_[0-9]+)?")) return true;
-            if (cls.equals("BlockNDoor") || cls.equals("BlockNetherCrops")
-                    || cls.equals("BlockNetherReed")) return true;
-        }
-                                                                      
-                                                                             
-        if ("sunday_drive".equals(p.modId)&&simple.equals("BlockHeadlightBlock"))return true;
-        if ("camping".equals(p.modId)&&simple.equals("BlockFabricDoor"))return true;
-        if ("fcbetterthanwolves".equals(p.modId)&&simple.equals("FCBlockStokedFire"))return true;
-        return p.btaBlock instanceof net.minecraft.core.block.Block<?> b
-                && b.hasTag(net.minecraft.core.block.tag.BlockTags.NOT_IN_CREATIVE_MENU);
-    }
+
+
 
     private static void applyCreativeMenu() throws Exception {
+        LegacyCreativeVisibility.prepareCatalogVariants();
+        FutureItemPresentation.prepareCatalog();
         Class<?> menu = Class.forName("net.minecraft.core.player.inventory.menu.MenuInventoryCreative");
         Field f = menu.getDeclaredField("creativeContents");
         f.setAccessible(true);
@@ -1180,36 +1197,49 @@ public final class LegacyClientHooks {
             return;
         }
         List<Object> contents = castList(listObj);
+
+
+        contents.removeIf(v -> v instanceof net.minecraft.core.item.ItemStack stack&&FutureItemPresentation.hasCatalog(stack.getItem()));
+
+
+        contents.removeIf(v -> v instanceof net.minecraft.core.item.ItemStack stack
+                && (LegacyFailedContent.itemFailed(stack.getItem())
+                        || LegacyCreativeVisibility.hidden(stack.getItem())
+                        || LegacyCreativeVisibility.invalidCatalogVariant(stack)));
         int n = 0;
-                                                                         
-                                                                          
-                                                                           
-                                                                                  
+
+
+
+
         java.util.Set<Object> seenItems = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
         int itemVariants = 0;
         for (LegacyContentRegistry.PendingItem p : LegacyContentRegistry.items()) {
-            if (p.btaItem == null || !p.registered) continue;
+            if (p.btaItem == null || !p.registered || LegacyFailedContent.ownerFailed(p.modId)) continue;
             if(p.shimItem instanceof net.minecraft.src.Item original&&LegacyE22Compat.nativeStock(original)!=null)continue;
             if(LegacyXieCompat.hideAlias(p)||LegacyXieCompat.hiddenDebug(p)||LegacyWecraftCompat.hiddenItem(p))continue;
             if (p.btaItem instanceof net.minecraft.core.item.Item nativeItem
                     && nativeItem.hasTag(net.minecraft.core.item.tag.ItemTags.NOT_IN_CREATIVE_MENU)) continue;
-                                                                               
-                                                                                
+
+
             if (p.btaItem instanceof net.minecraft.src.ItemBlock
                     || p.shimItem instanceof net.minecraft.src.ItemBlock) continue;
             if (!seenItems.add(p.btaItem)) continue;
+            if(p.btaItem instanceof net.minecraft.core.item.Item sourceItem&&FutureItemPresentation.hasCatalog(sourceItem)){
+                for(var entry:FutureItemPresentation.catalog(sourceItem))contents.add(entry.copy());
+                n++;continue;
+            }
             try {
                 Object stack = Class.forName("net.minecraft.core.item.Item")
                         .getMethod("getDefaultStack").invoke(p.btaItem);
                 contents.add(stack);
                 n++;
-                                                                             
-                                                                               
-                                                                             
-                                                                               
-                                                                               
-                                                                           
-                                                                            
+
+
+
+
+
+
+
                 boolean subtypes;
                 if (p.btaItem instanceof net.minecraft.src.Item) {
                     try {
@@ -1229,22 +1259,22 @@ public final class LegacyClientHooks {
                         for (int meta = 0; meta < 16; meta++) {
                             String key;
                             try {
-                                                                               
-                                                                            
-                                                                               
-                                                                 
+
+
+
+
                                 net.minecraft.src.ItemStack shimStack = new net.minecraft.src.ItemStack(
                                                 p.legacyId, 1, meta);
                                 key = ((net.minecraft.src.Item) p.btaItem).getItemNameIS(shimStack);
                             } catch (Throwable t) {
                                 key = null;
                             }
-                                                                                       
-                                                                                        
-                                                                                         
+
+
+
                             boolean valid=key!=null&&!key.isBlank()&&!key.contains("null");
                             boolean first=valid&&seenKeys.add(key);
-                            if(meta==0)continue;                                      
+                            if(meta==0)continue;
                             String explicit=LegacyContentRegistry.itemVariantNameKey(p.shimItem,meta);
                             if(explicit==null&&!first)continue;
                             Object st = ctor0.newInstance(p.btaItem, 1, meta);
@@ -1267,23 +1297,28 @@ public final class LegacyClientHooks {
         int metaEntries = 0;
         int hiddenBlocks = 0, invalidVariants = 0;
         for (LegacyContentRegistry.PendingBlock p : LegacyContentRegistry.blocks()) {
-            if (p.btaBlock == null) continue;
-            if (isTechnicalCreativeBlock(p)) {
+            if (p.btaBlock == null || LegacyFailedContent.ownerFailed(p.modId)) continue;
+            if (LegacyCreativeVisibility.isTechnicalBlock(p)) {
+                LegacyCreativeVisibility.markTechnicalBlock(p);
                 hiddenBlocks++;
                 Logger.info("[client] hidden technical creative block " + p.modId + ":" + p.slug);
                 continue;
             }
             try {
-                                                                          
-                                                                           
-                                                                         
-                                                                           
+                if(p.btaBlock instanceof net.minecraft.core.block.Block<?> sourceBlock&&FutureItemPresentation.hasCatalog(sourceBlock.asItem())){
+                    for(var entry:FutureItemPresentation.catalog(sourceBlock.asItem())){contents.add(entry.copy());metaEntries++;}
+                    n++;continue;
+                }
+
+
+
+
                 java.util.Set<String> seenKeys = new java.util.HashSet<String>();
                 net.minecraft.src.ItemBlock provider = LegacyContentRegistry.creativeBlockNameProvider(p);
-                                                                              
-                                                                         
-                                                                             
-                                                                                     
+
+
+
+
                 if(provider!=null&&"redpowerwiring".equals(p.modId)&&
                     "eloraam.wiring.ItemRedwire".equals(provider.getClass().getName())){
                     java.util.Set<Integer> already=new java.util.HashSet<>();
@@ -1312,16 +1347,16 @@ public final class LegacyClientHooks {
                             validMeta[meta] = name != null && !name.isBlank() && !"null".equalsIgnoreCase(name);
                             providerHasValidMeta |= validMeta[meta];
                         } catch (RuntimeException | LinkageError incompatibleMeta) {
-                                                                                    
+
                         }
                     }
                 }
                 int metaLimit=LegacyUsefulTntCompat.cube(p)?3:16;
                 if ("2by2".equals(p.modId)&&java.util.Set.of("E22_BlockTopiary","E22_BlockBranch").contains(p.shimBlock.getClass().getName())&&LegacyContentRegistry.hasExplicitBlockVariant(p,2))metaLimit=3;
                 for (int meta = 0; meta < metaLimit; meta++) {
-                                                                         
-                                                                              
-                                                                         
+
+
+
                     if (providerHasValidMeta && !validMeta[meta] && !LegacyContentRegistry.hasExplicitBlockVariant(p,meta)) {
                         invalidVariants++;
                         continue;
@@ -1330,8 +1365,8 @@ public final class LegacyClientHooks {
                     Object nativeItem = stackCls.getMethod("getItem").invoke(st);
                     if (nativeItem instanceof net.minecraft.core.item.Item it
                             && it.hasTag(net.minecraft.core.item.tag.ItemTags.NOT_IN_CREATIVE_MENU)) continue;
-                                                                            
-                                                                          
+
+
                     String key = LegacyContentRegistry.hasExplicitBlockVariant(p,meta)
                             ? LegacyContentRegistry.blockNameKey(p.btaBlock,meta)
                             : String.valueOf(langKey.invoke(nativeItem, st));
@@ -1344,6 +1379,7 @@ public final class LegacyClientHooks {
                 Logger.warn("[client] creative stack failed for " + p.modId + ":" + p.slug + " (" + t + ")");
             }
         }
+        contents.removeIf(v -> v instanceof net.minecraft.core.item.ItemStack stack && (LegacyCreativeVisibility.hidden(stack.getItem())||LegacyCreativeVisibility.invalidCatalogVariant(stack)));
         Logger.info("[client] creative menu entries appended: " + n + " blocks, " + metaEntries + " block stacks (meta-scan), " + itemVariants + " item variants; hidden " + hiddenBlocks
                 + " technical blocks, " + invalidVariants + " invalid metadata slots");
     }
@@ -1353,11 +1389,11 @@ public final class LegacyClientHooks {
         return (List<Object>) o;
     }
 
-                                                                               
 
-                                                                                 
-                                                                                
-                                                                                 
+
+
+
+
     private static void checkTextures() throws Exception {
         Class<?> tr = Class.forName("net.minecraft.client.render.texture.stitcher.TextureRegistry");
         Method hasTexture = tr.getMethod("hasTexture", String.class);
@@ -1366,8 +1402,8 @@ public final class LegacyClientHooks {
         for (LegacyContentRegistry.PendingItem p : LegacyContentRegistry.items()) {
             if (p.btaItem == null) continue;
             n++;
-                                                                             
-                                                                                 
+
+
             String probe = LegacyContentRegistry.namespaceIdOf(p.btaItem, p.modId + ":item/" + p.slug);
             if (Boolean.TRUE.equals(hasTexture.invoke(null, probe))) {
                 itemOk++;
@@ -1391,9 +1427,9 @@ public final class LegacyClientHooks {
                 + ", blocks " + blockOk + "/" + (blockOk + blockBad) + " of " + n + " probed by real nsid"
                 + (firstMiss != null ? " (first missing: " + firstMiss + ")" : " (all)"));
         if (itemBad + blockBad > 0) {
-                                                                                   
+
             try {
-                Class.forName("net.minecraft.core.data.registry.Registries");                 
+                Class.forName("net.minecraft.core.data.registry.Registries");
                 tr.getMethod("init").invoke(null);
                 Object mc = Class.forName("net.minecraft.client.Minecraft")
                         .getMethod("getMinecraft").invoke(null);

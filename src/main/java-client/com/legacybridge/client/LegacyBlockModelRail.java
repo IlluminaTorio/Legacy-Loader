@@ -12,20 +12,20 @@ import net.minecraft.core.world.pos.TilePosc;
 
 import org.jetbrains.annotations.NotNull;
 
-   
-                                                                           
-                                                                             
-                                                                        
-                                                                        
-                                                                           
-                                                                             
-                                                                             
-                                                           
-  
-                                                                               
-                                                                               
-                                                
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class LegacyBlockModelRail<T extends BlockLogic> extends BlockModelStandard<T> {
 
     private final String textureNsid;
@@ -42,7 +42,8 @@ public class LegacyBlockModelRail<T extends BlockLogic> extends BlockModelStanda
                           @NotNull TilePosc pos) {
         int data = source.getBlockData(pos) & 0xF;
         IconCoordinate icon = getBlockTextureFromSideAndMetadata(Side.BOTTOM, data);
-        int meta = geometryMetadata(textureNsid, shimBlock.getClass().getName(), data);
+        int meta = shimBlock instanceof net.minecraft.src.Block shim
+                ? shim.lb$railGeometryMeta(data) : geometryMetadata(textureNsid, shimBlock.getClass().getName(), data);
         if (icon == null) return false;
         try {
             tessellator.setLightmapCoord1i((int) this.block.getLightIndex(source, pos));
@@ -55,13 +56,13 @@ public class LegacyBlockModelRail<T extends BlockLogic> extends BlockModelStanda
         double minV = icon.getIconVMin();
         double maxV = icon.getIconVMax();
 
-                                                                      
+
         float x1 = pos.x() + 1, x2 = pos.x() + 1, x3 = pos.x(), x4 = pos.x();
         float z1 = pos.z(), z2 = pos.z() + 1, z3 = pos.z() + 1, z4 = pos.z();
         float h = 0.0625f;
         float y1 = pos.y() + h, y2 = y1, y3 = y1, y4 = y1;
         if (meta == 1 || meta == 2 || meta == 3 || meta == 7) {
-                                                            
+
             x1 = x4 = pos.x() + 1;
             x2 = x3 = pos.x();
             z1 = z2 = pos.z() + 1;
@@ -84,7 +85,7 @@ public class LegacyBlockModelRail<T extends BlockLogic> extends BlockModelStanda
             y2 += 1.0f;
             y3 += 1.0f;
         }
-                                                          
+
         tessellator.addVertexWithUV(x1, y1, z1, maxU, minV);
         tessellator.addVertexWithUV(x2, y2, z2, maxU, maxV);
         tessellator.addVertexWithUV(x3, y3, z3, minU, maxV);
@@ -96,10 +97,10 @@ public class LegacyBlockModelRail<T extends BlockLogic> extends BlockModelStanda
         return true;
     }
 
-                                                                             
-                                                                        
-                                                                               
-                                                                                 
+
+
+
+
     public static int geometryMetadata(String namespace, String className, int data) {
         if (namespace.startsWith("train:") && ("BlockDetectorRailLoco".equals(className)
                 || "BlockDetectorRailFreight".equals(className)
@@ -107,12 +108,12 @@ public class LegacyBlockModelRail<T extends BlockLogic> extends BlockModelStanda
         return data & 15;
     }
 
-                                                                                
+
     @Override
     public IconCoordinate getBlockTextureFromSideAndMetadata(@NotNull Side side, int data) {
-                                                                             
-                                                                            
-                                                                          
+
+
+
         if (textureNsid.startsWith("train:") && ("BlockDetectorRailLoco".equals(shimBlock.getClass().getName())
                 || "BlockDetectorRailPassenger".equals(shimBlock.getClass().getName())
                 || "BlockDetectorRailFreight".equals(shimBlock.getClass().getName()))) {

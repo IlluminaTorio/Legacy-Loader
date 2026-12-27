@@ -14,7 +14,7 @@ public abstract class LegacyHelmetHudMixin {
     @Inject(method="renderGameOverlay(FZII)V",at=@At(value="INVOKE",target="Lnet/minecraft/client/render/Lighting;disable()V",ordinal=0),require=1)
     private void legacy$aetherOverlay(float partialTicks,boolean flag,int mouseX,int mouseY,CallbackInfo ci){com.legacybridge.client.LegacyAetherHud.overlay(mc);}
     @Inject(method="renderGameOverlay(FZII)V",at=@At(value="INVOKE",target="Lnet/minecraft/client/render/Lighting;disable()V",ordinal=0),require=1)
-    private void legacy$forgePost(float partialTicks,boolean flag,int mouseX,int mouseY,CallbackInfo ci){com.legacybridge.client.LegacyForgeHud.render(mc,partialTicks,flag,mouseX,mouseY,false);}
+    private void legacy$forgePost(float partialTicks,boolean flag,int mouseX,int mouseY,CallbackInfo ci){com.legacybridge.client.LegacyForgeHud.render(mc,partialTicks,flag,mouseX,mouseY,false);com.legacybridge.client.LegacyMinecartRecorderHud.render(mc);}
     @Inject(method="renderGameOverlay(FZII)V",at=@At(value="INVOKE",target="Lnet/minecraft/client/gui/hud/HudIngame;updateAcidOverlayForFrame(IIF)V"),require=1)
     private void legacy$helmet(float partialTicks,boolean flag,int mouseX,int mouseY,CallbackInfo ci){
         com.legacybridge.client.LegacyAetherHud.effects(mc);

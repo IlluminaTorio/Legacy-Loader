@@ -5,11 +5,34 @@ import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.EntityDispatcher;
 import net.minecraft.core.world.World;
 
-                                                                      
-                                                                         
-                                                                           
+
+
+
 public final class LegacyEntityFactory {
     private LegacyEntityFactory(){}
+    private static final java.util.Set<String> REPORTED=new java.util.LinkedHashSet<>();
+
+
+    public static Entity constructRegistered(Class<?> type,World world,boolean declaredAssignable,String mapping){
+        if(type==null||world==null||!Entity.class.isAssignableFrom(type))return null;
+        try {
+            java.lang.reflect.Constructor<?> chosen=null;
+            if(declaredAssignable){
+                for(var c:type.getDeclaredConstructors()){Class<?>[] p=c.getParameterTypes();if(p.length==1&&p[0].isInstance(world)){chosen=c;break;}}
+                if(chosen==null)throw new NoSuchMethodException(type.getName()+"(World)");chosen.setAccessible(true);
+            }else chosen=type.getConstructor(World.class);
+            return (Entity)chosen.newInstance(world);
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError failure){
+            Throwable cause=failure;
+            for(int i=0;i<16&&(cause instanceof java.lang.reflect.InvocationTargetException||cause instanceof java.lang.reflect.UndeclaredThrowableException||cause instanceof ExceptionInInitializerError)&&cause.getCause()!=null&&cause.getCause()!=cause;i++)cause=cause.getCause();
+            if(cause instanceof VirtualMachineError fatal)throw fatal;if(cause instanceof ThreadDeath fatal)throw fatal;
+            if(cause instanceof InterruptedException)Thread.currentThread().interrupt();
+            String key=mapping+"|"+type.getName()+"|"+cause.getClass().getName();boolean report;
+            synchronized(REPORTED){report=REPORTED.size()<128&&REPORTED.add(key);}
+            if(report)Logger.error("[entity] source factory failed for "+mapping+" ("+type.getName()+")",cause);
+            return null;
+        }
+    }
     @SuppressWarnings("unchecked")
     private static Entity fromClass(Class<?> clazz,World world){
         if(clazz==null||world==null||!Entity.class.isAssignableFrom(clazz))return null;

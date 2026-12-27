@@ -4,7 +4,7 @@ import com.legacybridge.gl.LegacyGL11;
 import net.minecraft.client.render.item.model.ItemModelDispatcher;
 import net.minecraft.client.render.renderer.*;
 import net.minecraft.core.entity.Mob;
-                                                                                     
+
 public final class LegacyVillagerClient{
  private static boolean warned;
  private static long heldDraws;
@@ -15,7 +15,7 @@ public final class LegacyVillagerClient{
   if(!matches(mob))return;
   renderOriginalHeld(mob,stack);
  }
-                                                                               
+
  public static void renderOriginalHeld(Mob mob,net.minecraft.core.item.ItemStack stack){
   if(mob==null||stack==null||stack.getItem()==null)return;
   try{
@@ -24,8 +24,8 @@ public final class LegacyVillagerClient{
    GLRenderer.pushFrame();try{
     GLRenderer.setShader(Shaders.ITEM);GLRenderer.enableState(State.BLEND);GLRenderer.disableState(State.CULL_FACE);
     GLRenderer.setBlendFunc(BlendFactor.SRC_ALPHA,BlendFactor.ONE_MINUS_SRC_ALPHA);GLRenderer.setColor4f(1,1,1,1);
-                                                                         
-                                                                               
+
+
     model.render(t,mob,stack,matches(mob)?"legacybridge_villager_hand":"legacybridge_original_hand",true,1,mob.getLightIndex(0),0,false);heldDraws++;
    }finally{GLRenderer.popFrame();}
   }catch(Exception|LinkageError failure){if(!warned){warned=true;Logger.warn("[entity] original held-item render "+failure);}}

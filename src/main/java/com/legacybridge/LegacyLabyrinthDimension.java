@@ -12,10 +12,10 @@ import net.minecraft.core.world.generate.chunk.*;
 import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.core.world.type.*;
 
-                                                                           
-                                                                           
-                                                                              
-                                                                    
+
+
+
+
 public final class LegacyLabyrinthDimension {
     public static final int ID=42;
     private static volatile Dimension dimension;
@@ -30,8 +30,8 @@ public final class LegacyLabyrinthDimension {
     private LegacyLabyrinthDimension(){}
     static Class<?> original(String name)throws ReflectiveOperationException{return Class.forName(name,true,loader);}
     public static boolean active(){return dimension!=null;}
-                                                                            
-                                                                               
+
+
     public static void registerContentNames(){
         for(var c:LegacyModManager.loaded())for(var m:c.baseMods)if(c.active()&&"mod_labyrinths".equals(m.getClass().getName())){
             BridgeRuntime.pushOwner(c);
@@ -94,8 +94,8 @@ public final class LegacyLabyrinthDimension {
         @Override protected synchronized ChunkGeneratorResult doBlockGeneration(Chunk c){
             BridgeRuntime.pushOwner(owner);try{
                 byte[] raw=new byte[32768];
-                                                                                
-                                                                               
+
+
                 terrain.invoke(provider,0,0,raw);
                 var result=new ChunkGeneratorResult();
                 int[] ids=new int[256];java.util.Arrays.fill(ids,-1);
@@ -113,12 +113,12 @@ public final class LegacyLabyrinthDimension {
     public static synchronized void ensureMaze(World w){
         if(!active()||w.getDimension()!=dimension||generated.containsKey(w))return;
         BridgeRuntime.pushOwner(owner);try{
-                                                                                  
+
             w.getChunkFromChunkCoords(0,0);
             if(w.getBlockType(new TilePos(0,65,0))==mazeWall){generated.put(w,Boolean.TRUE);return;}
             for(int x=0;x<=6;x++)for(int z=-1;z<=6;z++)w.getChunkFromChunkCoords(x,z);
             var original=provider(w);
-                                                                       
+
             terrainMethod(original).invoke(original,-1,-1,new byte[32768]);
             if(w.getBlockType(new TilePos(0,65,0))!=mazeWall)throw new IllegalStateException("Source maze did not place its origin marker");
             generated.put(w,Boolean.TRUE);
@@ -126,9 +126,9 @@ public final class LegacyLabyrinthDimension {
         }catch(ReflectiveOperationException failure){throw new IllegalStateException("Original Labyrinth maze failed",failure);}
         finally{BridgeRuntime.popOwner();}
     }
-                                                                     
-                                                                            
-                                                                            
+
+
+
     public static void tickPlayer(net.minecraft.core.entity.player.Player p){
         if(!active()||p==null||p.world==null)return;
         if(!p.world.isClientSide&&pitfallShim!=null&&pitfallBlock!=null){
@@ -139,8 +139,8 @@ public final class LegacyLabyrinthDimension {
                 finally{BridgeRuntime.popOwner();}
             }
         }
-                                                                           
-                                                                                
+
+
         boolean full=true;
         var slots=new net.minecraft.core.enums.HumanArmorShape[]{net.minecraft.core.enums.HumanArmorShape.HEAD,net.minecraft.core.enums.HumanArmorShape.CHEST,net.minecraft.core.enums.HumanArmorShape.LEGS,net.minecraft.core.enums.HumanArmorShape.BOOTS};
         for(int i=0;i<4;i++){var st=p.getItemInArmorSlot(slots[i]);if(armor[i]==null||st==null||st.getItem()!=armor[i]){full=false;break;}}
@@ -159,13 +159,13 @@ public final class LegacyLabyrinthDimension {
         if(!active()||(old!=dimension&&target!=dimension))return false;
         if(target==dimension){
             ensureMaze(w);
-                                                                           
-                                                                               
+
+
             w.getChunkFromChunkCoords(3,-1);
             e.moveTo(50.0,w.getHeightValue(50,-10)+2,-10.0,e.yRot,0);
         }else{
-                                                                     
-                                                                     
+
+
             w.getChunkFromChunkCoords(3,-1);
             e.moveTo(50.0,w.getHeightValue(50,-10)+2,-10.0,e.yRot,0);
         }

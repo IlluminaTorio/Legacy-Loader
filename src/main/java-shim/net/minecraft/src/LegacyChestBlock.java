@@ -7,8 +7,8 @@ import net.minecraft.core.entity.EntityItem;
 import net.minecraft.core.entity.player.Player;
 import java.util.Random;
 
-                                                                         
-                                                                                        
+
+
 public class LegacyChestBlock extends BlockContainer {
     private final Random chestRandom=new Random();
     public LegacyChestBlock(int id){super(id,26,Material.wood);}

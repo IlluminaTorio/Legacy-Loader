@@ -1,7 +1,7 @@
 package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import java.util.WeakHashMap;import java.util.zip.ZipFile;
 import net.minecraft.core.item.ItemStack;
-                                                                                                                      
+
 public final class LegacyChainCompat{
  private LegacyChainCompat(){}
  private static final WeakHashMap<LegacyModContainer,Boolean> exact=new WeakHashMap<>();

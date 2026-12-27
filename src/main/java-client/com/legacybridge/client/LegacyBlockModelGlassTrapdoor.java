@@ -8,7 +8,7 @@ import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
 import org.joml.primitives.AABBd;
 
-                                                                                    
+
 public class LegacyBlockModelGlassTrapdoor<T extends BlockLogic> extends BlockModelStandard<T> {
   public LegacyBlockModelGlassTrapdoor(Block<T> block){super(block);}
   static AABBd shape(int data){

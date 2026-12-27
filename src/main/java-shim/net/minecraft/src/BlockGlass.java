@@ -1,9 +1,9 @@
 package net.minecraft.src;
 
-   
-                                                                                      
-                                                               
-   
+
+
+
+
 public class BlockGlass extends Block {
 
         public BlockGlass(int id, int texture) {

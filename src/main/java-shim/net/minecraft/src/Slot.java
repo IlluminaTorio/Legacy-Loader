@@ -1,15 +1,15 @@
 package net.minecraft.src;
 
-   
-                                                                               
-                                                          
-   
+
+
+
+
 public class Slot {
         public final Object inventory;
         public final int slotIndex;
         public int xDisplayPosition;
         public int yDisplayPosition;
-                                                                                
+
         private net.minecraft.core.player.inventory.slot.Slot nativeSlot;
         public Slot(net.minecraft.core.player.inventory.slot.Slot slot,int index){
                 this((Object)null,index,slot.x,slot.y);
@@ -24,9 +24,9 @@ public class Slot {
                 this.yDisplayPosition = y;
         }
 
-                                                                              
-                                                                            
-                                                                               
+
+
+
         public Slot(IInventory inventory, int slotIndex, int x, int y) {
                 this((Object) inventory, slotIndex, x, y);
         }
@@ -41,9 +41,9 @@ public class Slot {
                         return ((IInventory) inventory).getStackInSlot(slotIndex);
                 }
                 if (inventory instanceof InventoryPlayer) {
-                                                                             
-                                                                              
-                                                          
+
+
+
                         return ((InventoryPlayer) inventory).getStackInSlot(slotIndex);
                 }
                 return null;
@@ -89,14 +89,18 @@ public class Slot {
                 return true;
         }
 
-                                     
 
-                                  
+
+
         public int slotNumber;
 
-                                              
+
         public void onPickupFromSlot(net.minecraft.src.ItemStack stack) {
                 if(nativeSlot!=null&&stack!=null)nativeSlot.onTake(stack.toCore());
         }
 
+
+        public IInventory ll$inventory() {
+                return inventory instanceof IInventory inv ? inv : null;
+        }
 }

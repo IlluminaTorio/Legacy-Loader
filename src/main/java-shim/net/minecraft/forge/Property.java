@@ -1,14 +1,14 @@
 package forge;
 
-   
-                                                                       
-                                                                    
-                                                               
-   
+
+
+
+
+
 public class Property {
 	public String value;
 	public String name;
-	                                                        
+
 	public String comment;
 
 	public Property() {

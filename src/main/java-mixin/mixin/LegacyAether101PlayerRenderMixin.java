@@ -24,9 +24,13 @@ public abstract class LegacyAether101PlayerRenderMixin {
     private void aether101$gloves(TessellatorGeneral tess,Player p,boolean left,CallbackInfo ci){
         if(LegacyAether101Visuals.supported(p))LegacyAether101Visuals.hand(tess,p,getActiveModel(p,true),left);
     }
+    @Inject(method="preRenderTransform(Lnet/minecraft/core/entity/player/Player;DDDFF)V",at=@At("TAIL"),require=1)
+    private void legacy$swimTransform(Player p,double x,double y,double z,float yaw,float pt,CallbackInfo ci){ com.legacybridge.client.LegacyEarlySwimVisuals.rotate(p,pt); }
     @Inject(method="setupAnimations(Lnet/minecraft/core/entity/player/Player;Lorg/useless/dragonfly/models/entity/StaticEntityModel;FI)Lorg/useless/dragonfly/models/entity/StaticEntityModel;",at=@At("RETURN"),require=1)
     private void legacy$playerModelPose(Player p,StaticEntityModel model,float pt,int layer,
                org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<StaticEntityModel> cir){
         com.legacybridge.client.LegacyPlayerModelTweaks.apply(p,cir.getReturnValue(),pt);
+        if(layer==0)com.legacybridge.client.LegacySmartMovingPose.apply(p,cir.getReturnValue(),pt);
+        com.legacybridge.client.LegacyEarlySwimVisuals.apply(p,cir.getReturnValue(),pt);
     }
 }

@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value=Player.class,remap=false)
 public abstract class LegacyPlayerAPIMixin implements LegacyPlayerBases.Access{
-                                                                                  
+
     @Unique public List<Object> playerBases=new ArrayList<>();
     @Unique public Container inventorySlots;
     @Unique private Set<Class<?>> legacy$attempts=new HashSet<>();

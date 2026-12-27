@@ -6,7 +6,7 @@ import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.Dimension;
 
-                                                              
+
 public final class LegacyCrystalWingCompat {
     private static final String ORIGINAL="ad1db7026bb5034c41d8320b158713dc7c95be2c5d585ed756770c4c1cfa0594";
     private static final String OWNER="com/legacybridge/LegacyCrystalWingCompat";
@@ -27,11 +27,11 @@ public final class LegacyCrystalWingCompat {
         if(use==null||tick==null||dimension==null||messages.size()!=2||east==null||yStore==null||yStart==null||clientLookup!=1)return bytes;
         use.instructions.set(dimension,call("legacyDimension","("+PLAYER+")I"));
         for(MethodInsnNode c:messages)use.instructions.set(c,call("message","("+PLAYER+"Ljava/lang/String;)V"));
-                                                                                                     
+
         InsnList e=new InsnList();LabelNode keepEast=new LabelNode();e.add(new VarInsnNode(Opcodes.ALOAD,3));e.add(new VarInsnNode(Opcodes.ILOAD,5));e.add(call("withinLavaSearch","("+PLAYER+"I)Z"));e.add(new JumpInsnNode(Opcodes.IFNE,keepEast));abort(e,"No still lava nearby.");e.add(keepEast);e.add(new FrameNode(Opcodes.F_SAME,0,null,0,null));use.instructions.insert(east,e);
-                                                                                                        
+
         InsnList y=new InsnList();LabelNode keepY=new LabelNode();y.add(new VarInsnNode(Opcodes.ALOAD,2));y.add(new VarInsnNode(Opcodes.ILOAD,6));y.add(call("validSpawnY","("+WORLD+"I)Z"));y.add(new JumpInsnNode(Opcodes.IFNE,keepY));abort(y,"No room to teleport home.");y.add(keepY);y.add(new FrameNode(Opcodes.F_SAME,0,null,0,null));AbstractInsnNode loop=yStart.getNext();while(loop!=null&&loop.getOpcode()<0)loop=loop.getNext();if(loop==null)return bytes;use.instructions.insertBefore(loop,y);
-                                                                                                           
+
         InsnList t=new InsnList();LabelNode client=new LabelNode();t.add(new VarInsnNode(Opcodes.ALOAD,2));t.add(call("clientReady","("+WORLD+")Z"));t.add(new JumpInsnNode(Opcodes.IFNE,client));t.add(new InsnNode(Opcodes.RETURN));t.add(client);t.add(new FrameNode(Opcodes.F_SAME,0,null,0,null));tick.instructions.insert(t);
         ClassWriter writer=new ClassWriter(ClassWriter.COMPUTE_MAXS);n.accept(writer);Logger.info("[crystalwing] exact item: chat, BTA Nether, bounded searches and client-only note tick");return writer.toByteArray();
     }

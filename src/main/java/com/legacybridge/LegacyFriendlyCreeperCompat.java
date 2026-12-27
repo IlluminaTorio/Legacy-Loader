@@ -3,9 +3,9 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
-                                                                              
-                                                                              
-                                                                             
+
+
+
 public final class LegacyFriendlyCreeperCompat {
  private static final String SOURCE="9a3e83bcd940ab7355638a739e4b309090f596dbc6e14625db20c3481410d93b";
  private LegacyFriendlyCreeperCompat(){}

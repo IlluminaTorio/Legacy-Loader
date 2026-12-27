@@ -11,7 +11,7 @@ import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-                                                                                   
+
 public final class LegacyDoggyGui {
     private LegacyDoggyGui() {}
     public static final String SKIN_PREFIX = "/assets/legacybridge/textures/entity/doggytalents/doggytex";
@@ -25,7 +25,7 @@ public final class LegacyDoggyGui {
                 && player.uuid.equals(wolf.getWolfOwner()) && player.world == wolf.world
                 && player.distanceToSqr(wolf) <= 64.0;
     }
-                                                                           
+
     public static boolean ctrlHeld() {
         try {
             Class<?> type=Class.forName("com.legacybridge.client.LegacyDoggyClientGui");
@@ -44,14 +44,14 @@ public final class LegacyDoggyGui {
             Class<?> type = Class.forName("com.legacybridge.client.LegacyDoggyClientGui");
             return Boolean.TRUE.equals(type.getMethod(method,MobWolf.class,Player.class).invoke(null,wolf,player));
         } catch (ClassNotFoundException ignored) {
-            return false;                                   
+            return false;
         } catch (ReflectiveOperationException | LinkageError failure) {
             Logger.warn("[doggytalents] "+method+" failed: "+failure);
             return false;
         }
     }
 
-                                                                                
+
     public static String texture(MobWolf wolf, String vanilla) {
         if (!LegacyDoggyTalentsCompat.enabled() || wolf == null || !wolf.isWolfTamed()) return vanilla;
         int n = LegacyDoggyTalentsCompat.state(wolf).skin;
@@ -59,10 +59,10 @@ public final class LegacyDoggyGui {
     }
     public static boolean hasPackTexture() { return packAvailable; }
 
-                                                                             
-                                                                               
-                                                                                
-       
+
+
+
+
     public static void writeAssets(Path assets) {
         availableSkins = 0;
         packAvailable = false;

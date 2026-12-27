@@ -1,9 +1,9 @@
 package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import java.util.zip.ZipFile;
 import net.minecraft.core.block.*;import net.minecraft.core.block.material.Materials;import net.minecraft.core.world.World;import net.minecraft.core.world.pos.*;
-                                                                       
-                                                                      
-                                                                             
+
+
+
 public final class LegacySpongesBaseCompat {
  private static volatile boolean active;
  private LegacySpongesBaseCompat(){}

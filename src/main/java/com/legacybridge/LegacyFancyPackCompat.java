@@ -7,10 +7,10 @@ import java.util.zip.ZipFile;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.block.Block;
 
-                                                                               
-                                                                          
-                                                                             
-                                                                       
+
+
+
+
 public final class LegacyFancyPackCompat {
  private record Group(Block<?> base,int offset){}
  private static final IdentityHashMap<Object,Group> groups=new IdentityHashMap<>();

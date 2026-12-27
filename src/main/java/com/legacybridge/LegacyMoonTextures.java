@@ -4,8 +4,8 @@ import java.io.File;
 import java.nio.file.Files;
 import java.util.Random;
 import javax.imageio.ImageIO;
-                                                                          
-                                                                                  
+
+
 public final class LegacyMoonTextures {
  private static BufferedImage strip;
  private static float[] SIN=new float[65536];

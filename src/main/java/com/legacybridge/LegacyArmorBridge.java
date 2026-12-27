@@ -11,45 +11,45 @@ import net.minecraft.core.item.material.ArmorMaterial;
 import net.minecraft.core.util.collection.NamespaceID;
 import net.minecraft.core.util.helper.DamageType;
 
-   
-                             
-  
-                                                                              
-                                                                                         
-                                                                               
-                         
-  
-                                                                             
-                                                                                             
-  
-                                                                                
-                                                                           
-                                                                           
-                                                                              
-                                                                            
-                                                        
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyArmorBridge {
 
-                                                                                     
+
     private static final String[] VANILLA_PREFIX = {"cloth", "chain", "iron", "diamond", "gold"};
 
-                                                          
+
     private static final Map<Integer, String> prefixByIndex = new HashMap<Integer, String>();
-                                                  
+
     private static final Map<String, ArmorMaterial> materialByName = new LinkedHashMap<String, ArmorMaterial>();
-                                                                             
+
     private static final Map<String, Boolean> exported = new HashMap<String, Boolean>();
-                                                                  
+
     private static int nextIndex = 5;
 
     private LegacyArmorBridge() {}
 
-                                                                            
-                                                       
+
+
     public static synchronized int addArmor(String prefix) {
         if (prefix == null) prefix = "missing";
-                                                                              
+
         StringBuilder sb = new StringBuilder();
         for (char c : prefix.toCharArray()) {
             if (Character.isLetterOrDigit(c) || c == '_' || c == '-') sb.append(c);
@@ -62,62 +62,62 @@ public final class LegacyArmorBridge {
         return idx;
     }
 
-                                                                             
-                                                                             
+
+
     public static String prefixForIndexPublic(int renderIndex) {
         return prefixForIndex(renderIndex);
     }
 
-                                                                                      
+
     public static synchronized String[] legacyPrefixTable() {
         String[] result=java.util.Arrays.copyOf(VANILLA_PREFIX,nextIndex);
         for (var entry:prefixByIndex.entrySet()) result[entry.getKey()]=entry.getValue();
         return result;
     }
 
-                                                              
+
     public static synchronized String prefixForIndex(int renderIndex) {
         if (renderIndex >= 0 && renderIndex < VANILLA_PREFIX.length) return VANILLA_PREFIX[renderIndex];
         String custom = prefixByIndex.get(renderIndex);
         return custom != null ? custom : null;
     }
 
-                                                                             
-                                                                             
-                                                                              
+
+
+
     public static synchronized ArmorMaterial materialFor(int renderIndex, LegacyModContainer owner) {
         return materialFor(renderIndex, -1, owner);
     }
 
-                                                                    
-                                                                      
-                                                                            
-                                                                           
-                                                        
+
+
+
+
+
     public static synchronized ArmorMaterial materialFor(int renderIndex, int points, LegacyModContainer owner) {
-                                                                       
-                                                                              
-                                                                              
+
+
+
         if (renderIndex == 5 && owner != null && "cobblearmour".equals(owner.id)) {
             return LegacyCobbleArmorCompat.original(owner)?cobbleSourceMaterial():materialByName("cobble", points);
         }
         if(renderIndex==5&&LegacyDirtArmorCompat.original(owner))return dirtSourceMaterial();
         if(renderIndex==5&&LegacyRedsArmorCompat.original(owner))return redsSourceMaterial();
         if(renderIndex==5&&swatArchive(owner))return LegacySwatArmorCompat.original(owner)?swatSourceMaterial():materialByName("swat",points);
-                                                                                 
-                                                                            
-                                                                               
+
+
+
         if(owner!=null&&"blackarmor".equals(owner.id)&&renderIndex>=5&&renderIndex<=13){
             String[] original={"red","dkgreenarmor","blackarmor","dkbluearmor","purple","orange","ltblue","ltgreen","pink"};
             return LegacyDyedArmorCompat.original(owner)?dyedSourceMaterial(original[renderIndex-5]):materialByName(original[renderIndex-5],points);
         }
-                                                                     
-                                                           
+
+
         if(renderIndex>=5&&renderIndex<=7&&LegacyNamekCompat.isArchive(owner))return materialByName(new String[]{"gru","lia","ora"}[renderIndex-5],points);
         if(renderIndex==5&&LegacyHaloVisualCompat.spartanArchive(owner))return materialByName("spartan",points);
-                                                                           
-                                                                         
-                                                                      
+
+
+
         if(owner!=null&&"adamantite".equals(owner.id)&&owner.jarName.startsWith("RuneCraft_Pack1_v1813")&&renderIndex>=5&&renderIndex<=11){
             String[] original={"steel","mithril","adamantite","runite","dragon","bronze","granite"};
             return materialByName(original[renderIndex-5],points);
@@ -125,10 +125,10 @@ public final class LegacyArmorBridge {
         if(LegacyWoolArmorCompat.original(owner)&&LegacyWoolArmorCompat.prefix(renderIndex)!=null)return woolSourceMaterial(LegacyWoolArmorCompat.prefix(renderIndex));
         String name = prefixForIndex(renderIndex);
         if(LegacyCamoArmorCompat.original(owner)&&LegacyCamoArmorCompat.prefix(name))return camoSourceMaterial(name);
-                                                                             
-                                                                            
-                                                                             
-                                                                              
+
+
+
+
         if(LegacyBirthstonesCompat.isArchive(owner)&&("emerald".equals(name)||"ruby".equals(name)))
             return birthstoneMaterial(name);
 
@@ -140,28 +140,28 @@ public final class LegacyArmorBridge {
         return materialByName(name, points);
     }
 
-                                                                                   
 
-                                                                
+
+
     private static final String[] PROFILE_NAMES =
                     {"leather", "chain", "iron", "gold", "diamond", "steel", "nano"};
-                                                                           
-                                                                     
-                                                                          
-                                               
+
+
+
+
     private static final float[][] PROFILE_VALUES = {
-                    {20.0F, 20.0F, 20.0F, 120.0F},             
-                    {120.0F, 35.0F, 35.0F, 35.0F},           
-                    {45.0F, 45.0F, 45.0F, 45.0F},           
-                    {70.0F, 70.0F, 70.0F, 70.0F},           
-                    {66.0F, 66.0F, 124.0F, 66.0F},             
-                    {55.0F, 150.0F, 55.0F, 55.0F},           
-                    {85.0F, 85.0F, 85.0F, 85.0F},           
+                    {20.0F, 20.0F, 20.0F, 120.0F},
+                    {120.0F, 35.0F, 35.0F, 35.0F},
+                    {45.0F, 45.0F, 45.0F, 45.0F},
+                    {70.0F, 70.0F, 70.0F, 70.0F},
+                    {66.0F, 66.0F, 124.0F, 66.0F},
+                    {55.0F, 150.0F, 55.0F, 55.0F},
+                    {85.0F, 85.0F, 85.0F, 85.0F},
     };
-                                                                    
+
     private static final Map<String, Integer> bestPointsByPrefix = new HashMap<String, Integer>();
 
-                                                                  
+
     private static int profileForPrefix(String prefix) {
         if ("cloth".equals(prefix) || "leather".equals(prefix)) return 0;
         if ("chain".equals(prefix)) return 1;
@@ -172,7 +172,7 @@ public final class LegacyArmorBridge {
         return -1;
     }
 
-                                                                    
+
     private static int profileForPoints(int points) {
         if (points <= 3) return 0;
         if (points <= 5) return 1;
@@ -183,7 +183,7 @@ public final class LegacyArmorBridge {
         return 6;
     }
 
-                                                                       
+
     private static void applyProfile(ArmorMaterial mat, int profile) {
         float[] v = PROFILE_VALUES[profile];
         try {
@@ -209,13 +209,13 @@ public final class LegacyArmorBridge {
         }
     }
 
-                                                                        
+
     public static synchronized ArmorMaterial materialByName(String name) {
         return materialByName(name, -1);
     }
 
-                                                                          
-                                                                        
+
+
     public static synchronized ArmorMaterial materialByName(String name, int points) {
         ArmorMaterial existing = materialByName.get(name);
         if (existing != null) {
@@ -224,7 +224,7 @@ public final class LegacyArmorBridge {
                 if (best == null || points > best) {
                     bestPointsByPrefix.put(name, points);
                     if (profileForPrefix(name) < 0) {
-                                                                          
+
                         applyProfile(existing, profileForPoints(points));
                     }
                 }
@@ -305,8 +305,69 @@ public final class LegacyArmorBridge {
         return material;
     }
 
-                                                                                  
-                                                                   
+
+
+
+
+    private static final java.util.IdentityHashMap<Object, ArmorMaterial> forgeMaterials = new java.util.IdentityHashMap<>();
+    private static final Map<String,BufferedImage[]> forgeArts = new LinkedHashMap<>();
+    public static synchronized ArmorMaterial forgeTextureMaterial(Object item, LegacyModContainer owner, ArmorMaterial base) {
+        if(item==null||owner==null||base==null)return base;
+        if(forgeMaterials.containsKey(item))return forgeMaterials.get(item);
+        ArmorMaterial result=base;
+        try {
+            if(hasTextureProvider(item)){
+                String file=armorTexturePath(item);
+                if(file!=null&&file.matches("/?[A-Za-z0-9_./-]+_[12]\\.png")&&!file.contains("..")){
+                    String stem=file.substring(0,file.length()-6);
+                    BufferedImage one=LegacyTextureBridge.loadImage(owner,null,stem+"_1.png",true);
+                    BufferedImage two=LegacyTextureBridge.loadImage(owner,null,stem+"_2.png",true);
+                    if(one!=null&&two!=null){
+                        String namespace=owner.id+"|"+stem+"|"+base.identifier;
+                        String key="forge_"+java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(namespace.getBytes(java.nio.charset.StandardCharsets.UTF_8))).substring(0,24);
+                        result=materialByName.get(key);
+                        if(result==null){
+                            result=new ArmorMaterial(NamespaceID.fromPool("legacybridge",key),base.durability);
+                            for(DamageType type:new DamageType[]{DamageType.COMBAT,DamageType.BLAST,DamageType.FIRE,DamageType.FALL})
+                                result.withProtectionPercentage(type,base.getProtection(type)*100F);
+                            ArmorMaterial.register(result);
+                            materialByName.put(key,result);
+                            forgeArts.put(key,new BufferedImage[]{one,two});
+                        }
+                    }
+                }
+            }
+        }catch(Throwable ignored){ result=base; }
+
+
+
+        if(result!=base)forgeMaterials.put(item,result);
+        return result;
+    }
+
+
+
+
+    private static boolean hasTextureProvider(Object item){
+        if(item instanceof forge.IArmorTextureProvider)return true;
+        if(!(item instanceof net.minecraft.src.Item))return false;
+        try{return item.getClass().getMethod("getArmorTextureFile",net.minecraft.src.ItemStack.class).getReturnType()==String.class;}
+        catch(ReflectiveOperationException|LinkageError ignored){return false;}
+    }
+    private static String armorTexturePath(Object item)throws ReflectiveOperationException{
+
+
+
+        try{
+            var method=item.getClass().getMethod("getArmorTextureFile",net.minecraft.src.ItemStack.class);
+            if(method.getReturnType()==String.class&&item instanceof net.minecraft.src.Item shim)
+                return (String)method.invoke(item,new net.minecraft.src.ItemStack(shim,1,0));
+        }catch(NoSuchMethodException ignored){}
+        return item instanceof forge.IArmorTextureProvider provider?provider.getArmorTextureFile():null;
+    }
+
+
+
     private static String guessPrefixFromJar(LegacyModContainer owner) {
         try {
             String best = null;
@@ -330,7 +391,7 @@ public final class LegacyArmorBridge {
             return e!=null&&java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(LegacyArchiveLayout.readClass(zip,e))).equals("973b02c6a911b91347dc19944b5342a0d31c6253df41155f49f73154323d384d");
         }catch(Exception e){return false;}});
     }
-                                                                  
+
     private static java.util.List<String> armorEntries(LegacyModContainer mod) {
         java.util.List<String> out = new java.util.ArrayList<String>();
         if (mod.jar == null || !mod.jar.isFile()) return out;
@@ -363,10 +424,10 @@ public final class LegacyArmorBridge {
         return out;
     }
 
-                                                                           
-                                                                            
-                                                                       
-                                                                       
+
+
+
+
     public static synchronized int exportArmorTextures(File assetsRoot) {
         if (exported.containsKey("*")) return 0;
         int n = 0;
@@ -430,6 +491,13 @@ public final class LegacyArmorBridge {
                             if(art!=null&&writePng(new File(armorDir,alias),art)){exported.put(alias,Boolean.TRUE);n++;}
                         }
                     }
+                    if(LegacyIc2ContentCompat.original(mod)){
+                        String alias=LegacyIc2ContentCompat.layerAlias(file);
+                        if(alias!=null&&!exported.containsKey(alias)){
+                            var art=LegacyTextureBridge.loadImage(mod,null,"armor/"+file,true);
+                            if(art!=null&&writePng(new File(armorDir,alias),art)){exported.put(alias,Boolean.TRUE);n++;}
+                        }
+                    }
                     if(LegacyPowerArmorCompat.original(mod)){
                         String alias=LegacyPowerArmorCompat.layerAlias(file);
                         if(alias!=null&&!exported.containsKey(alias)){
@@ -489,8 +557,19 @@ public final class LegacyArmorBridge {
                     }
                 }
             }
-                                                                           
-                                                                            
+
+
+
+
+            for(var p:LegacyContentRegistry.items())
+                if(p.registered&&p.btaItem instanceof net.minecraft.core.item.IArmorItem a
+                    &&hasTextureProvider(p.shimItem))a.getArmorMaterial();
+            for(var e:forgeArts.entrySet())for(int layer=1;layer<=2;layer++){
+                String name=e.getKey()+"_"+layer+".png";
+                if(!exported.containsKey(name)&&writePng(new File(armorDir,name),e.getValue()[layer-1])){
+                    exported.put(name,Boolean.TRUE);n++;
+                }
+            }
             for (String vanilla : VANILLA_PREFIX) {
                 for (int layer = 1; layer <= 2; layer++) {
                     String file = vanilla + "_" + layer + ".png";
@@ -544,14 +623,14 @@ public final class LegacyArmorBridge {
         }
     }
 
-                                                                   
-                                                                   
-                                                                     
-                                                                  
-                                                                   
 
-                                                                          
-                                         
+
+
+
+
+
+
+
     public static boolean wearsLegacyArmor(Object player) {
         try {
             return forEachArmorSlot(player, new SlotVisitor() {
@@ -568,8 +647,8 @@ public final class LegacyArmorBridge {
         Boolean visit(Object item, Object stack, String modId);
     }
 
-                                                                          
-                                                                              
+
+
     private static Boolean forEachArmorSlot(Object player, SlotVisitor v) {
         try {
             Class<?> wearing = Class.forName("net.minecraft.core.entity.IArmorWearing");
@@ -611,8 +690,8 @@ public final class LegacyArmorBridge {
         return null;
     }
 
-                                                                         
-                                        
+
+
     static String owningModId(Object item) {
         try {
             for (LegacyContentRegistry.PendingItem p : LegacyContentRegistry.items()) {
@@ -623,8 +702,8 @@ public final class LegacyArmorBridge {
         return null;
     }
 
-                                                                           
-                                                                               
+
+
     private static boolean wearEnabled(String modId, Object item) {
         if (item == null) return false;
         try {
@@ -638,8 +717,8 @@ public final class LegacyArmorBridge {
         return true;
     }
 
-                                                                            
-                                                                              
+
+
     private static final java.util.Set<String> WEAR_DIAG = java.util.Collections.synchronizedSet(
                     new java.util.HashSet<String>());
 
@@ -653,14 +732,14 @@ public final class LegacyArmorBridge {
         return patchedStatsFor(modId, item) != null;
     }
 
-                                                                       
-                                                                         
-                    
-                                                                        
-                                                                           
-                                                                           
-                                                                             
-                                                                             
+
+
+
+
+
+
+
+
     public static LegacyConfigManager.ArmorStats patchedStatsFor(String modId, Object item) {
         if (item == null) return null;
         try {
@@ -671,8 +750,8 @@ public final class LegacyArmorBridge {
             LegacyConfigManager.ArmorStats classWide = null;
             for (LegacyConfigManager.EntryDef d : pd.entries.values()) {
                 if (!"item".equals(d.type) || d.armorCustom == null) continue;
-                                                                             
-                                                                         
+
+
                 if(pd.generatedScaffold&&item instanceof net.minecraft.src.ItemArmor original&&
                     !d.armorCustom.hasPerType()&&(d.matchName==null||d.matchName.isBlank())&&
                     d.armorCustom.points==original.damageReduceAmount&&
@@ -682,20 +761,21 @@ public final class LegacyArmorBridge {
                 if (!cls.startsWith(d.legacyName)) continue;
                 String mn = d.matchName == null ? "" : d.matchName.trim().toLowerCase();
                 if (mn.length() > 0) {
-                    if (mn.equals(dn)) return d.armorCustom;                       
+                    if (mn.equals(dn)) return d.armorCustom;
                 } else if (classWide == null) {
-                    classWide = d.armorCustom;                                          
+                    classWide = d.armorCustom;
                 }
             }
             if(classWide!=null)return classWide;
-            return LegacyExternalPatches.armorFor(modId,item);
+            var external=LegacyExternalPatches.armorFor(modId,item);
+            return external!=null?external:LegacyConfigManager.builtinDirectArmorFor(modId,item);
         } catch (Throwable ignored) {
         }
         return null;
     }
 
-                                                                      
-                                        
+
+
     private static String displayNameOf(Object item) {
         try {
             for (LegacyContentRegistry.PendingItem p : LegacyContentRegistry.items()) {
@@ -708,8 +788,8 @@ public final class LegacyArmorBridge {
         return "";
     }
 
-                                                                             
-                                                                            
+
+
     static String damageTypeName(Object damageType) {
         if (damageType == null) return "";
         try {
@@ -723,7 +803,7 @@ public final class LegacyArmorBridge {
             }
         } catch (Throwable ignored) {
         }
-                                                                        
+
         try {
             String s = String.valueOf(damageType.getClass().getMethod("getLanguageKey").invoke(damageType));
             int dot = s.lastIndexOf('.');
@@ -733,15 +813,15 @@ public final class LegacyArmorBridge {
         return "";
     }
 
-       
-                                                                      
-                                                                         
-                                                                         
-                                                                          
-                                                                   
-                                                                       
-                          
-       
+
+
+
+
+
+
+
+
+
     public static Float computeWearProtection(Object player, Object damageType) {
         try {
             final java.util.List<Object> stacks = new java.util.ArrayList<Object>();
@@ -761,9 +841,9 @@ public final class LegacyArmorBridge {
             boolean direct=false;
             java.lang.reflect.Method getProt = null;
             boolean dbg = Boolean.getBoolean("legacybridge.debug");
-                                                                         
-                                                                          
-                                                                 
+
+
+
             String dtName = damageTypeName(damageType);
             for (int i = 0; i < items.size(); i++) {
                 Object item = items.get(i);
@@ -773,10 +853,10 @@ public final class LegacyArmorBridge {
                 net.minecraft.core.item.material.ArmorMaterial mat =
                                 (net.minecraft.core.item.material.ArmorMaterial)
                                 item.getClass().getMethod("getArmorMaterial").invoke(item);
-                                                                          
-                                                                              
-                                                                           
-                                                                     
+
+
+
+
                 LegacyConfigManager.ArmorStats pst = patchedStatsFor(modId, item);
                 if(pst!=null&&pst.directPiecePercent&&damageType instanceof DamageType dt){
                     if(LegacyBuiltinArmor.damageType(dt))total+=pst.pctFor(dtName);
@@ -801,17 +881,17 @@ public final class LegacyArmorBridge {
                 }
                 float piecePct;
                 if (wearEnabled(modId, item)) {
-                                                      
+
                     int max;
                     try {
                         max = ((Integer) stack.getClass().getMethod("getMaxDamage").invoke(stack)).intValue();
                     } catch (Throwable t) {
                         max = 0;
                     }
-                                                                              
-                                                                      
-                                                                              
-                                                                     
+
+
+
+
                     int dmg;
                     try {
                         dmg = ((Integer) stack.getClass().getMethod("getItemDamageForDisplay").invoke(stack)).intValue();
@@ -823,7 +903,7 @@ public final class LegacyArmorBridge {
                         }
                     }
                     float ratio = max > 0 ? Math.max(0.0F, (float) (max - dmg) / (float) max) : 1.0F;
-                    if (ratio < 0.05F) ratio = 0.05F;                                   
+                    if (ratio < 0.05F) ratio = 0.05F;
                     piecePct = basePct * ratio;
                     if (dbg) Logger.info("[armor] wear " + item.getClass().getSimpleName()
                             + " mod=" + modId + " max=" + max + " dmg=" + dmg

@@ -2,7 +2,7 @@ package net.minecraft.src.hook;
 
 import net.minecraft.core.item.ItemStack;
 
-                                                                                 
+
 public class ItemBlockHook extends net.minecraft.src.ItemBlock {
 	public final int blockLegacyId;
 

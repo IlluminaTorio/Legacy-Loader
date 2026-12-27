@@ -14,8 +14,8 @@ import net.minecraft.core.enums.MobCategory;
 import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.src.BiomeGenBase;
 
-                                                                         
-                                                                               
+
+
 public final class NetherCraftCompat {
   private static LegacyModContainer owner;
   private static final String HASH="b3096478e1596bb8c8e2088a6ffefca9a772cd1fd195a98349d7ceb940c322f8";
@@ -58,7 +58,7 @@ public final class NetherCraftCompat {
         if(id==183)sides.put(key,faces("glowoodinside","glowoodinside","netherlog","netherlog","netherlog","netherlog"));
         else if(id==201)sides.put(key,faces("nctop","nctop","ncmain","ncmain","ncside","ncside"));
         else if(id==202||id==203)sides.put(key,faces("nctop","nctop",BASE[id-181],"sidefurnace","sidefurnace","sidefurnace"));
-        else if(id==204)sides.put(key,faces("topchest","topchest","frontchest","sidechest","sidechest","sidechest"));
+        else if(id==204)sides.put(key,faces("topchest","topchest","sidechest","frontchest","sidechest","sidechest"));
         else if(id==207){
           BufferedImage[][] stages=new BufferedImage[16][];
           for(int i=0;i<16;i++){BufferedImage im=texture("crops"+Math.min(i,5));stages[i]=new BufferedImage[]{im,im,im,im,im,im};}
@@ -66,11 +66,18 @@ public final class NetherCraftCompat {
         }
         else if(id==214){
           BufferedImage[][] stages=new BufferedImage[16][];
-          for(int i=0;i<16;i++){BufferedImage im=texture((i&8)==0?"doorbottom":"doortop");stages[i]=new BufferedImage[]{im,im,im,im,im,im};}
+          if(isGlowoodDoor(p.shimBlock)&&p.shimBlock instanceof net.minecraft.src.BlockDoor door){
+
+
+            var mod=Class.forName("mod_Nether",false,owner.classLoader);
+            int sourceTop=mod.getField("doortopTexture").getInt(null);
+            BufferedImage lower=texture("doorbottom"),upper=texture("doortop");
+            for(int i=0;i<16;i++){stages[i]=new BufferedImage[6];for(int face=0;face<6;face++)stages[i][face]=Math.abs(door.getBlockTextureFromSideAndMetadata(face,i))==sourceTop?upper:lower;}
+          }else for(int i=0;i<16;i++){BufferedImage im=texture((i&8)==0?"doorbottom":"doortop");stages[i]=new BufferedImage[]{im,im,im,im,im,im};}
           metas.put(key,stages);
         }
       }
-                                                                    
+
       String[] classes={"EntityArcherPigZombie","EntityTribal","EntityTribalTrainee","EntityTribalArcher","EntityImpRed","EntityNetherSpider","EntityBlackZombie","EntityNetherSlime"};
       int[] weights={6,8,3,5,6,7,8,4};
       for(int i=0;i<classes.length;i++){
@@ -78,8 +85,8 @@ public final class NetherCraftCompat {
         if(MobCategory.MONSTER.getBaseClass().isAssignableFrom(c)) {
           LegacySpawnOverlay.add(c,weights[i],MobCategory.MONSTER,new Object[]{BiomeGenBase.hell});
         } else if(net.minecraft.core.entity.Mob.class.isAssignableFrom(c)) {
-                                                                               
-                                                                          
+
+
           java.lang.reflect.Method record=LegacySpawnOverlay.class.getDeclaredMethod("record",Class.class,int.class,MobCategory.class,Object.class);
           record.setAccessible(true);
           record.invoke(null,c,weights[i],MobCategory.MONSTER,new Object[]{BiomeGenBase.hell});
@@ -91,10 +98,67 @@ public final class NetherCraftCompat {
       Logger.info("[nethercraft] restored source textures for "+count+" blocks and original Nether spawn weights");
     }catch(Throwable failure){Logger.error("[nethercraft] compatibility initialization",failure);}
   }
+
+
+
+  private static final ClassValue<Boolean> LADDER_SOURCE=new ClassValue<>(){
+    @Override protected Boolean computeValue(Class<?> type){
+      if(!"BlockGloLadder".equals(type.getName()))return false;
+      var container=BridgeRuntime.ownerOfClass(type.getName());
+      if(container==null||!container.active()||!"nether".equals(container.id))return false;
+      try(ZipFile zip=new ZipFile(container.jar)){
+        String root=container.classRoot==null?"":container.classRoot;
+        var entry=zip.getEntry(root+"BlockGloLadder.class");if(entry==null)return false;
+        try(var in=zip.getInputStream(entry)){return Set.of("3cebea8ff931798ad7f95b0366ec4df7d49826a12fdbfab4dfe17650f5e4f8a3", "4bdea31f2de2ccf623cf81e8af535579f2aff1a7ad6b74d60921830bcaa85871").contains(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(in.readAllBytes())));}
+      }catch(Exception|LinkageError incompatible){return false;}
+    }
+  };
+  public static boolean isGlowoodLadder(Object shim){return shim!=null&&LADDER_SOURCE.get(shim.getClass());}
+
+
+
+  private static final ClassValue<Boolean> DOOR_SOURCE=new ClassValue<>(){
+    @Override protected Boolean computeValue(Class<?> type){
+      if(!"BlockNDoor".equals(type.getName()))return false;
+      var container=BridgeRuntime.ownerOfClass(type.getName());
+      if(container==null||!container.active()||!"nether".equals(container.id))return false;
+      try(ZipFile zip=new ZipFile(container.jar)){
+        String root=container.classRoot==null?"":container.classRoot;
+        var entry=zip.getEntry(root+"BlockNDoor.class");if(entry==null)return false;
+        try(var in=zip.getInputStream(entry)){return Set.of("31fbebfed4db336b0fc2c9db5ee7eed08d8f4e40d578046fddeeffadbbcf2ca6", "d5d39c35e2267eecc3f4b3b47c5426fe17af0b416ac82ca0adaf6e6cbd18df60").contains(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(in.readAllBytes())));}
+      }catch(Exception|LinkageError incompatible){return false;}
+    }
+  };
+  public static boolean isGlowoodDoor(Object shim){return shim!=null&&DOOR_SOURCE.get(shim.getClass());}
+
+
+  public static int chestFacing(float yaw){return switch((int)Math.floor(yaw*4.0/360.0+0.5)&3){case 0->2;case 1->5;case 2->3;default->4;};}
+  private static final ClassValue<Boolean> CHEST_SOURCE=new ClassValue<>(){
+    @Override protected Boolean computeValue(Class<?> type){
+      if(!"BlockNChest".equals(type.getName()))return false;
+      var container=BridgeRuntime.ownerOfClass(type.getName());if(container==null||!"nether".equals(container.id))return false;
+      if(container==owner)return true;
+
+
+      try(ZipFile zip=new ZipFile(container.jar)){
+        String root=container.classRoot==null?"":container.classRoot;
+        var entry=zip.getEntry(root+"BlockNChest.class");if(entry==null)return false;
+        try(var in=zip.getInputStream(entry)){return "225c8b430c89d62b0f48a8f363872cf3734438fc05de0e70e067e3ef8a8b97e7".equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(in.readAllBytes())));}
+      }catch(Exception|LinkageError incompatible){return false;}
+    }
+  };
+  public static boolean isGlowoodChest(Object shim){return shim!=null&&CHEST_SOURCE.get(shim.getClass());}
+  public static int chestWorldTexture(net.minecraft.src.Block shim,net.minecraft.core.world.WorldSource source,net.minecraft.core.world.pos.TilePosc pos,int side,int original){
+    if(side<2||!isGlowoodChest(shim))return original;
+    int meta=source.getBlockData(pos);if(meta<2||meta>5)return original;
+    var self=source.getBlockType(pos);
+    for(int[] d:new int[][]{{0,-1},{0,1},{-1,0},{1,0}}){var q=new TilePos(pos.x()+d[0],pos.y(),pos.z()+d[1]);if(source.getBlockType(q)==self||source.isBlockOpaqueCube(q))return original;}
+    try{var container=BridgeRuntime.ownerOfClass(shim.getClass().getName());if(container==null)return original;Class<?> mod=Class.forName("mod_Nether",false,container.classLoader);return mod.getField(side==meta?"frontchestTexture":"sidechestTexture").getInt(null);}catch(ReflectiveOperationException|RuntimeException e){return original;}
+  }
   private static Block<?> block(int id){Object b=LegacyIdMap.blockHandleById("nether",id);return b instanceof Block<?>?(Block<?>)b:null;}
   private static int blockId(int id){Block<?> b=block(id);return b==null?0:b.id();}
-                                                                                              
-                                                                                             
+
+
   public static void decorate(World w,Chunk chunk){
     if(owner==null||treeMethod==null)return;
     int dirt=blockId(181),sand=blockId(190),purple=blockId(192),green=blockId(191);
@@ -131,7 +195,7 @@ public final class NetherCraftCompat {
         }
       }
       if(!clear)continue;
-                                                                    
+
       for(int dy=h-3;dy<=h;dy++){
         int relative=dy-h,r=1-relative/2;
         for(int dx=-r;dx<=r;dx++)for(int dz=-r;dz<=r;dz++){

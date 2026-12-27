@@ -15,8 +15,8 @@ import net.minecraft.src.BiomeGenBase;
 import net.minecraft.src.WorldChunkManager;
 import net.minecraft.src.IChunkProvider;
 
-                                                                         
-                                                                         
+
+
 public final class LegacyNamekDimension {
  private static LegacyModContainer owner;
  private static ClassLoader loader;

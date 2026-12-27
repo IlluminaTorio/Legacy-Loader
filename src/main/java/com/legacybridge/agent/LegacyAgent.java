@@ -22,14 +22,14 @@ import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-   
-                                                                             
-                                                                             
-                            
-  
-                                                 
-                                                                         
-   
+
+
+
+
+
+
+
+
 public class LegacyAgent implements Opcodes {
 
     private static final String TILE_POS = "net/minecraft/core/world/pos/TilePos";
@@ -46,13 +46,13 @@ public class LegacyAgent implements Opcodes {
     private static final Map<String, List<Bridge>> BRIDGES = new HashMap<String, List<Bridge>>();
     private static final Map<String, List<String[]>> TE_GETTERS = new HashMap<String, List<String[]>>();
 
-                                                                              
-                                                               
-                                                                            
-                                                                                   
+
+
+
+
     private static final String IDMAP = "com/legacybridge/LegacyIdMap";
 
-                                                                                    
+
     private static final String[] DECOR_OVERWORLD = {
             "net/minecraft/core/world/generate/chunk/perlin/overworld/ChunkDecoratorOverworld",
             "net/minecraft/core/world/generate/chunk/perlin/overworld/b173/ChunkDecoratorOverworldB173",
@@ -106,14 +106,14 @@ public class LegacyAgent implements Opcodes {
                         }
                     }
                 }
-                                                                                 
-                                                                          
-                                                                                
-                                                                              
-                                                                            
-                                                                                
-                                                                          
-                                                         
+
+
+
+
+
+
+
+
                 boolean widen = !Boolean.getBoolean("legacybridge.agent.nowiden")
                         && className != null && className.startsWith("net/minecraft/");
                 if (widen) {
@@ -128,23 +128,23 @@ public class LegacyAgent implements Opcodes {
                 }
                 try {
                     byte[] out = bytes;
-                                                                       
-                                                                              
-                                                                            
-                                                                   
+
+
+
+
                     if ("net/fabricmc/loader/impl/FabricLoaderImpl".equals(className)) {
                         out = injectBta73ClaimGuard(out);
                     }
-                                                                              
-                                                                      
-                                                                          
+
+
+
                     if ("net/fabricmc/loader/impl/metadata/ModMetadataParser".equals(className)) {
                         out = injectBta73MetadataRelax(out);
                     }
                     if (donor != null) {
                         out = mergeDonor(loader, className, out, donor);
                     }
-                                                                             
+
                     String dumpDir = System.getProperty("legacybridge.agent.dump");
                     if (dumpDir != null && (className.endsWith("/World")
                                     || className.startsWith("net/fabricmc/"))) {
@@ -172,11 +172,11 @@ public class LegacyAgent implements Opcodes {
                             System.err.println("[LegacyAgent] widen(merged) failed for " + className + ": " + t);
                         }
                     }
-                                                                                
-                                                                           
-                                                                              
-                                                                              
-                                                      
+
+
+
+
+
                     if (out != null) {
                         out = CoreGuards.apply(className, out, loader);
                     }
@@ -189,7 +189,7 @@ public class LegacyAgent implements Opcodes {
         });
     }
 
-                                                                              
+
     private static void loadSpec() throws Exception {
         String src = System.getProperty("legacybridge.agent.jar");
         ZipFile zf = null;
@@ -282,24 +282,24 @@ public class LegacyAgent implements Opcodes {
         return new String(bos.toByteArray(), "UTF-8");
     }
 
-                                                                              
+
     static byte[] inject(String className, byte[] bytes, List<Bridge> bridges,
                          List<String[]> getters) {
         byte[] work = bytes;
-                                                                         
-                                                                                     
-                                                                                   
-                                                                                 
-                                                                               
-                                                                             
-                                                                              
-                                                                   
-                                                                            
-                                                                               
-                                                                                
-                                                                                
-                                               
-        {                           
+
+
+
+
+
+
+
+
+
+
+
+
+
+        {
             String hook = null;
             for (String d : DECOR_OVERWORLD) if (className.equals(d)) hook = "onDecorateOverworld";
             for (String d : DECOR_NETHER) if (className.equals(d)) hook = "onDecorateNether";
@@ -346,7 +346,7 @@ public class LegacyAgent implements Opcodes {
         cr.accept(new ClassVisitor(Opcodes.ASM9, cw) {
         }, 0);
         int added = 0;
-                                                                              
+
         if (bridges != null) {
             for (Bridge b : bridges) {
                 if (alreadyPresent(cr, b.name, b.desc)) continue;
@@ -387,7 +387,7 @@ public class LegacyAgent implements Opcodes {
         return found[0];
     }
 
-                                                                            
+
     private static int paramSlots(String desc) {
         int n = 0;
         int i = 1;
@@ -395,7 +395,7 @@ public class LegacyAgent implements Opcodes {
             char c = desc.charAt(i);
             n++;
             i++;
-            if (c == 'J' || c == 'D') n++;                                            
+            if (c == 'J' || c == 'D') n++;
         }
         return n;
     }
@@ -416,16 +416,16 @@ public class LegacyAgent implements Opcodes {
         char rc = ret.isEmpty() ? 'V' : ret.charAt(0);
         switch (b.kind) {
             case "identity": {
-                                                                            
-                                                                         
+
+
                 mv.visitVarInsn(ALOAD, 0);
                 mv.visitInsn(ARETURN);
                 return;
             }
             case "set_block": {
-                                                                                  
-                                                                               
-                                                                                  
+
+
+
                 mv.visitVarInsn(ALOAD, 0);
                 for (int i = 1; i <= 4; i++) mv.visitVarInsn(ILOAD, i);
                 mv.visitMethodInsn(INVOKESTATIC, WORLDGEN, "guardedSetBlock",
@@ -434,9 +434,9 @@ public class LegacyAgent implements Opcodes {
                 return;
             }
             case "set_block_meta": {
-                                                                                 
-                                                                              
-                                                                                   
+
+
+
                 mv.visitVarInsn(ALOAD, 0);
                 for (int i = 1; i <= 5; i++) mv.visitVarInsn(ILOAD, i);
                 mv.visitMethodInsn(INVOKESTATIC, WORLDGEN, "guardedSetBlockAndMetadata",
@@ -445,8 +445,8 @@ public class LegacyAgent implements Opcodes {
                 return;
             }
             case "set_te": {
-                                                                              
-                                                                               
+
+
                 org.objectweb.asm.Label doSet = new org.objectweb.asm.Label();
                 org.objectweb.asm.Label end = new org.objectweb.asm.Label();
                 mv.visitVarInsn(ALOAD, 4);
@@ -494,7 +494,7 @@ public class LegacyAgent implements Opcodes {
                 return;
             }
             case "get_te_shim": {
-                                                                                 
+
                 org.objectweb.asm.Label notShim = new org.objectweb.asm.Label();
                 mv.visitVarInsn(ALOAD, 0);
                 pos(mv, 1);
@@ -513,9 +513,9 @@ public class LegacyAgent implements Opcodes {
                 return;
             }
             case "get_id": {
-                                                                                 
-                                                                              
-                                                                             
+
+
+
                 mv.visitVarInsn(ALOAD, 0);
                 mv.visitVarInsn(ILOAD, 1);
                 mv.visitVarInsn(ILOAD, 2);
@@ -536,7 +536,7 @@ public class LegacyAgent implements Opcodes {
                 return;
             }
             default: {
-                                                                                 
+
                 mv.visitVarInsn(ALOAD, 0);
                 pos(mv, 1);
                 pushRest(mv, b.desc);
@@ -558,7 +558,7 @@ public class LegacyAgent implements Opcodes {
         }
     }
 
-                                                                                              
+
     private static void pushRest(MethodVisitor mv, String desc) {
         List<String> params = new ArrayList<String>();
         int i = 1;
@@ -585,7 +585,7 @@ public class LegacyAgent implements Opcodes {
         }
     }
 
-                                                        
+
     private static void pos(MethodVisitor mv, int slot) {
         mv.visitTypeInsn(NEW, TILE_POS);
         mv.visitInsn(DUP);
@@ -604,25 +604,25 @@ public class LegacyAgent implements Opcodes {
         return desc.substring(i);
     }
 
-                                                                              
-                                                                     
-                                                                             
-                                                                              
-                                                                        
-                                                                           
-                                                                          
-                                                                               
 
-                                           
+
+
+
+
+
+
+
+
+
     private static final Map<String, byte[]> DONORS = new HashMap<String, byte[]>();
-                                                                             
-                                                                             
+
+
     private static final Map<String, java.util.Set<String>> DONOR_CHAIN =
                     new HashMap<String, java.util.Set<String>>();
 
-                                                                       
-                                                                            
-                                                                  
+
+
+
     private static final Map<String, String[]> CTOR_PATCHES = new HashMap<String, String[]>();
     static {
         CTOR_PATCHES.put("net/minecraft/core/entity/EntityItem", new String[]{
@@ -667,7 +667,7 @@ public class LegacyAgent implements Opcodes {
         }
     }
 
-                                                                                   
+
     private static void parseChain(String json) {
         java.util.regex.Matcher km = java.util.regex.Pattern
                         .compile("\"([^\"]+)\"\\s*:\\s*\\[(.*?)\\]").matcher(json);
@@ -681,19 +681,19 @@ public class LegacyAgent implements Opcodes {
         }
     }
 
-                                                                            
-                                                                             
-                                                                          
-                                                                              
-                                                                              
-                                                        
+
+
+
+
+
+
     static byte[] stubDonorMethods(byte[] donor) {
         org.objectweb.asm.tree.ClassNode cn = new org.objectweb.asm.tree.ClassNode();
         new ClassReader(donor).accept(cn, 0);
         for (Object o : cn.methods) {
             org.objectweb.asm.tree.MethodNode mn = (org.objectweb.asm.tree.MethodNode) o;
-            if (mn.name.equals("<init>") || mn.name.equals("<clinit>")) continue;                       
-            if ((mn.access & ACC_ABSTRACT) != 0 || (mn.access & ACC_NATIVE) != 0) continue;                   
+            if (mn.name.equals("<init>") || mn.name.equals("<clinit>")) continue;
+            if ((mn.access & ACC_ABSTRACT) != 0 || (mn.access & ACC_NATIVE) != 0) continue;
             org.objectweb.asm.tree.InsnList insns = new org.objectweb.asm.tree.InsnList();
             String ret = mn.desc.substring(mn.desc.indexOf(')') + 1);
             if (ret.equals("V")) {
@@ -725,16 +725,16 @@ public class LegacyAgent implements Opcodes {
         return cw.toByteArray();
     }
 
-                                                                            
-                                                                              
-                                                                            
-                                                                        
+
+
+
+
     private static boolean donorBlacklisted(String className) {
         return className.startsWith("net/minecraft/core/world/save/");
     }
 
-                                                                           
-                                                                             
+
+
     private static String[] donorWhitelist() {
         String v = System.getProperty("legacybridge.agent.donorwhitelist");
         if (v == null || v.length() == 0) return null;
@@ -768,18 +768,18 @@ public class LegacyAgent implements Opcodes {
             }
         };
         StringBuilder rep = new StringBuilder();
-                                                                           
-                                                                            
-                                                                                
-                                                                            
+
+
+
+
         byte[] d2 = stubDonorMethods(donor);
         byte[] merged = com.legacybridge.agent.DonorMerger.merge(live, d2, ex, cb, rep, true, true);
         System.out.println("[LegacyAgent] donor merge " + target + ": " + rep);
         return merged;
     }
 
-                                                                            
-                                                                        
+
+
     static final class CtorPatch {
         static byte[] injectCtors(String owner, byte[] bytes, String[] descs) {
             org.objectweb.asm.tree.ClassNode cn = new org.objectweb.asm.tree.ClassNode();
@@ -803,9 +803,9 @@ public class LegacyAgent implements Opcodes {
             return cw.toByteArray();
         }
 
-                                                                                     
-                                                                             
-                                                                                 
+
+
+
         private static org.objectweb.asm.tree.MethodNode bridge(String owner, String shimDesc) {
             String coreDesc = shimDesc.replace(
                             "Lnet/minecraft/src/ItemStack;", "Lnet/minecraft/core/item/ItemStack;");
@@ -826,16 +826,16 @@ public class LegacyAgent implements Opcodes {
             return mn;
         }
     }
-                                                                               
 
-       
-                                                                             
-                                                                         
-                                                                               
-                                                                          
-                                                                            
-                                                                
-       
+
+
+
+
+
+
+
+
+
     private static byte[] injectBta73MetadataRelax(byte[] bytes) {
         try {
             ClassReader cr = new ClassReader(bytes);
@@ -855,7 +855,7 @@ public class LegacyAgent implements Opcodes {
                     return new MethodVisitor(Opcodes.ASM9, mv) {
                         public void visitCode() {
                             super.visitCode();
-                                                                                         
+
                             visitVarInsn(Opcodes.ALOAD, 0);
                             visitVarInsn(Opcodes.ALOAD, 1);
                             visitMethodInsn(Opcodes.INVOKESTATIC,
@@ -875,25 +875,25 @@ public class LegacyAgent implements Opcodes {
         }
     }
 
-                                                                                   
 
-       
-                                                                           
-                                                                               
-                                                                          
-                                                                        
-       
+
+
+
+
+
+
+
     private static byte[] injectBta73ClaimGuard(byte[] bytes) {
         try {
             ClassReader cr = new ClassReader(bytes);
-                                                                            
-                                                                              
-                                                                          
+
+
+
             ClassWriter cw = new ClassWriter(cr, ClassWriter.COMPUTE_FRAMES) {
                 @Override
                 protected ClassLoader getClassLoader() {
-                                                                               
-                                                                               
+
+
                     return LegacyAgent.class.getClassLoader();
                 }
             };
@@ -907,7 +907,7 @@ public class LegacyAgent implements Opcodes {
                     return new MethodVisitor(Opcodes.ASM9, mv) {
                         public void visitCode() {
                             super.visitCode();
-                                                                                  
+
                             visitVarInsn(Opcodes.ALOAD, 1);
                             visitMethodInsn(Opcodes.INVOKESTATIC,
                                     "com/legacybridge/bridge/LegacyBTA73Bridge",

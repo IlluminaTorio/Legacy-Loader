@@ -5,10 +5,10 @@ import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                           
-                                                                          
-                                                                         
-                                                                 
+
+
+
+
 public final class LegacyChainsawCompat {
     private LegacyChainsawCompat(){}
     public static byte[] remapOriginal(byte[] b){

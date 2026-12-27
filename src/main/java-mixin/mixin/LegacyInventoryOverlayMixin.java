@@ -43,8 +43,8 @@ public abstract class LegacyInventoryOverlayMixin extends ScreenContainerAbstrac
         if(button!=0||armorButton==null)return false;
         checkForArmor();int nativeY=my-lb$offsetY;
         for(ButtonElement b:buttons){
-                                                                               
-                                                                                
+
+
             if(!b.enabled||!b.isHovered(mx,nativeY)||!b.mouseClicked(mc,mx,nativeY))continue;
             if(b.playSound)mc.sndManager.playSound("random.click",SoundCategory.GUI_SOUNDS,1f,1f);
             if(b.listener!=null)b.listener.listen(b);else buttonClicked(b);

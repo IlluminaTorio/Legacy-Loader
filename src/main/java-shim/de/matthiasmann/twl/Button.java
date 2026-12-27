@@ -2,10 +2,10 @@ package de.matthiasmann.twl;
 
 import de.matthiasmann.twl.model.ButtonModel;
 
-                                                                      
-                                                               
-                                                                        
-                                                                     
+
+
+
+
 public class Button extends Widget {
 
     public Button() {

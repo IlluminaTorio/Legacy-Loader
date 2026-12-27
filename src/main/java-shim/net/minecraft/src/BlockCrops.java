@@ -1,11 +1,11 @@
-  
-                             
-   
-                                        
-                                  
-                                        
-                                         
-   
+
+
+
+
+
+
+
+
 package net.minecraft.src;
 
 import com.legacybridge.bridge.LegacyEngineBridge;
@@ -73,17 +73,17 @@ extends BlockFlower {
         return 1;
     }
 
-                                                                             
-                                            
+
+
     public void fertilize(World world, int x, int y, int z) {
         try {
             world.setBlockData((TilePosc) new TilePos(x, y, z), 7);
         } catch (Throwable ignored) {}
     }
 
-                                                                          
-                                                                         
-                                                               
+
+
+
     public float getGrowthRate(World world, int x, int y, int z) {
         float rate = 1.0f;
         try {
@@ -100,7 +100,7 @@ extends BlockFlower {
                     }
                 }
             }
-            if (same >= 9) rate /= 4.0f;                               
+            if (same >= 9) rate /= 4.0f;
         } catch (Throwable ignored) {}
         return Math.max(0.25f, rate);
     }

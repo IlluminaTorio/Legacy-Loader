@@ -3,11 +3,11 @@ package net.minecraft.src;
 import java.lang.reflect.Method;
 import com.legacybridge.LegacyClassLoader;
 
-                                                                        
-                                                                          
-                                                                          
-                                                                           
-                                
+
+
+
+
+
 public final class LegacySapiToolBridge{
     private LegacySapiToolBridge(){}
     private static boolean actualTool(Object item){
@@ -22,7 +22,7 @@ public final class LegacySapiToolBridge{
         try{
             Method m=tool.getClass().getMethod("getToolBase");return m.invoke(tool);
         }catch(NoSuchMethodException absent){
-                                                              
+
             String name=tool instanceof ItemPickaxe?"Pickaxe":tool instanceof ItemAxe?"Axe":tool instanceof ItemSpade?"Shovel":null;
             if(name==null)return null;
             ClassLoader loader=LegacyClassLoader.sharedOrNull();
@@ -31,7 +31,7 @@ public final class LegacySapiToolBridge{
         }
     }
     private static float power(ItemTool tool){
-                                                                              
+
         EnumToolMaterial material=tool.material;
         return material==EnumToolMaterial.EMERALD?80f:material==EnumToolMaterial.IRON?60f:material==EnumToolMaterial.STONE?40f:20f;
     }
@@ -50,8 +50,8 @@ public final class LegacySapiToolBridge{
             if(actualTool(item))return Boolean.TRUE.equals(item.getClass().getMethod("canHarvest",Block.class).invoke(item,block));
             if(!(item instanceof ItemTool tool))return false;
             Object base=toolBase(tool);float power=power(tool);
-                                                                             
-                                                                              
+
+
             if(!onList(tool,base,block.blockID)){
                 Material m=block.blockMaterial;
                 if(tool instanceof ItemPickaxe){
@@ -66,9 +66,9 @@ public final class LegacySapiToolBridge{
                 }
             }
             if(base!=null&&Boolean.TRUE.equals(base.getClass().getMethod("canHarvest",Block.class,float.class).invoke(base,block,power)))return true;
-                                                                           
-                                                                             
-                                                                             
+
+
+
             if(tool.blocksEffective!=null)for(Block b:tool.blocksEffective)
                 if(b!=null&&(b.blockID==block.blockID||power>=0f))return true;
             return false;

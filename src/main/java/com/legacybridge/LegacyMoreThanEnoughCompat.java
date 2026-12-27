@@ -1,9 +1,9 @@
 package com.legacybridge;
 import org.objectweb.asm.*;import org.objectweb.asm.tree.*;import java.util.*;import java.security.MessageDigest;
-                                                                           
-                                                                        
-                                                                       
-                                                                
+
+
+
+
 public final class LegacyMoreThanEnoughCompat{
  public static byte[] remapOriginal(byte[] b){try{
   var r=new ClassReader(b);if(!r.getClassName().equals("mod_MoreThanEnough")||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b)).equals("498957fe01786573ae22334ed7de7636c9735558064ba0fc6378ddabf8694878"))return b;

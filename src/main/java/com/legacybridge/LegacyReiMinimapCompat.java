@@ -5,7 +5,7 @@ import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                             
+
 public final class LegacyReiMinimapCompat {
  private static final String CLIENT="com/legacybridge/client/LegacyReiMinimapClient";
  public static byte[] remapOriginal(byte[] b){

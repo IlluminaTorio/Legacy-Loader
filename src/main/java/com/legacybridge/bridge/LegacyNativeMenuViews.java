@@ -7,9 +7,9 @@ import net.minecraft.core.player.inventory.menu.MenuAbstract;
 import net.minecraft.src.Container;
 import net.minecraft.src.Slot;
 
-                                                                          
-                                                                          
-                                                          
+
+
+
 public final class LegacyNativeMenuViews {
     private LegacyNativeMenuViews(){}
     private static final WeakHashMap<MenuAbstract,WeakReference<Container>> VIEWS=new WeakHashMap<>();

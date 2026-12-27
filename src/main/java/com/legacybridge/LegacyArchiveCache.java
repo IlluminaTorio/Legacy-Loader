@@ -23,10 +23,10 @@ final class LegacyArchiveCache {
 
     private LegacyArchiveCache() {}
 
-                                                                        
-                                                                                
-                                                                                 
-                                                                   
+
+
+
+
     static File wrapLooseEntrypoint(File source) throws IOException {
         if (Files.size(source.toPath()) > LegacyArchiveLayout.MAX_CLASS) return null;
         byte[] data;
@@ -36,8 +36,8 @@ final class LegacyArchiveCache {
         if (data.length > LegacyArchiveLayout.MAX_CLASS) return null;
         ClassReader reader = new ClassReader(data);
         String binary = reader.getClassName();
-                                                                                 
-                                                                              
+
+
         if (!binary.matches("(?:[A-Za-z_$][A-Za-z0-9_$]*/)*mod_[A-Za-z0-9_]+")
                 || !LegacyArchiveLayout.constructible(reader)) return null;
         String entryName = binary + ".class";
@@ -45,15 +45,15 @@ final class LegacyArchiveCache {
         Path base = FabricPaths.gameDir().resolve("config/legacybridge/cache/loose/v1");
         Path location = Files.createDirectories(base.resolve(identity(source, entryName, digest)));
         Path output = location.resolve(source.getName() + ".jar");
-                                                                                  
-                                                            
+
+
         if (Files.isRegularFile(output)) {
             try (ZipFile zip = new ZipFile(output.toFile())) {
                 ZipEntry entry = zip.getEntry(entryName);
                 if (zip.size() == 1 && entry != null && Arrays.equals(data, LegacyArchiveLayout.readClass(zip, entry))) {
                     return output.toFile();
                 }
-            } catch (IOException ignored) {                  }
+            } catch (IOException ignored) {   }
         }
         Path incoming = Files.createTempFile(location, ".wrap-", ".tmp");
         try {
@@ -71,9 +71,24 @@ final class LegacyArchiveCache {
         }
     }
 
+    static Path confinedDirectory(Path directory) throws IOException {
+        Path absolute=directory.toAbsolutePath().normalize();
+        Path current=absolute.getRoot();
+        for(Path component:absolute) {
+            current=current.resolve(component);
+            if(!Files.exists(current,java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                try { Files.createDirectory(current); }
+                catch(java.nio.file.FileAlreadyExistsException ignored) { }
+            }
+            if(Files.isSymbolicLink(current)||!Files.isDirectory(current,java.nio.file.LinkOption.NOFOLLOW_LINKS))
+                throw new IOException("Unconfined nested archive cache directory: "+current);
+        }
+        return absolute;
+    }
+
     static File extractNested(File outer, ZipFile zip, ZipEntry entry) throws IOException {
         Path base = FabricPaths.gameDir().resolve("config/legacybridge/cache/nested").resolve(VERSION);
-        Files.createDirectories(base);
+        base=confinedDirectory(base);
         String entryName = LegacyArchiveLayout.normalize(entry.getName());
         String basename = entryName.substring(entryName.lastIndexOf('/') + 1);
         if (basename.isEmpty() || basename.equals(".") || basename.equals("..") || basename.contains(":") || basename.indexOf('\\') >= 0) {
@@ -87,10 +102,11 @@ final class LegacyArchiveCache {
             }
             String digest = hex(bytes.digest());
             Path location = base.resolve(identity(outer, entryName, digest));
-            Files.createDirectories(location);
+            location=confinedDirectory(location);
             Path output = location.resolve(basename);
-                                                                                
-                                                                                   
+            if(Files.isSymbolicLink(output)) throw new IOException("Unconfined nested archive cache file: "+output);
+
+
             if (!Files.isRegularFile(output) || !digest.equals(fingerprint(output))) {
                 publish(incoming, output);
             }
@@ -108,15 +124,25 @@ final class LegacyArchiveCache {
     static LegacyModContainer ownerOfClass(Iterable<LegacyModContainer> containers, String className) {
         LegacyModContainer fallback = null;
         boolean ambiguous = false;
+        LegacyClassLoader previous = null;
+        File archive = null;
+        String basename = null;
         for (LegacyModContainer container : containers) {
-            if (!(container.classLoader instanceof LegacyClassLoader) || container.loadedJar == null) continue;
-            String selected = ((LegacyClassLoader) container.classLoader).jarOfClass(className);
-            if (selected == null) continue;
-            File archive = new File(selected);
-            if (archive.equals(container.loadedJar.getAbsoluteFile())) return container;
-                                                                                   
-                                                                            
-            if (archive.getName().equals(container.loadedJar.getName())) {
+            if (!(container.classLoader instanceof LegacyClassLoader loader) || container.loadedJar == null) continue;
+
+
+
+
+            if (previous != loader) {
+                previous = loader;
+                String selected = loader.jarOfClass(className);
+                archive = selected == null ? null : new File(selected);
+                basename = archive == null ? null : archive.getName();
+            }
+            if (archive == null) continue;
+            if (archive.equals(container.loadedJarAbsolute)) return container;
+
+            if (basename.equals(container.loadedJarBasename)) {
                 if (fallback != null) ambiguous = true;
                 else fallback = container;
             }

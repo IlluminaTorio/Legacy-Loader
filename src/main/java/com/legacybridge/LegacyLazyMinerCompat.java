@@ -13,11 +13,11 @@ import net.minecraft.core.data.registry.recipe.RecipeSymbol;
 import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCrafting;
 import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCraftingShaped;
 
-                                                                            
-                                                                            
-                                                                      
-                                                                        
-                                                
+
+
+
+
+
 public final class LegacyLazyMinerCompat {
  private static final String ORIGINAL="32657f6e5a03e5db828574bc57e2af952f1e1326921a7a51c3b78b3b7094f7bd",CLASS="19ea089d768fcfdeded67be79e6cb56d0bcf86df775bbcf13bf00c4f22882777";
  private static volatile LegacyModContainer owner;
@@ -70,9 +70,9 @@ public final class LegacyLazyMinerCompat {
   Object nativeItem=VanillaItems.resolve(id);if(!(nativeItem instanceof Item item))throw new IllegalStateException("missing native item "+id);return new ItemStack(item,quantity,data);
  }
  private static RecipeSymbol symbol(char c,Ingredient in){
-                                                                            
-                                                                             
-                                                                      
+
+
+
   if(in.legacyId()==17&&in.metadata()<0)return new RecipeSymbol(List.of(new ItemStack(Blocks.LOG_OAK.asItem(),1,-1),new ItemStack(Blocks.LOG_PINE.asItem(),1,-1),new ItemStack(Blocks.LOG_BIRCH.asItem(),1,-1)));
   return new RecipeSymbol(c,stack(in.legacyId(),1,in.metadata()));
  }

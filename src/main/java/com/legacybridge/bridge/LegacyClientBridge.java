@@ -14,14 +14,14 @@ import java.nio.FloatBuffer;
 import java.util.HashMap;
 import java.util.Map;
 
-   
-                                                                         
-                                                                     
-                                                              
-   
+
+
+
+
+
 public final class LegacyClientBridge {
 
-                                                                                 
+
     public static boolean legacyGuiVisible(){return net.minecraft.client.option.GameSettings.IMMERSIVE_MODE.drawNames();}
     public static boolean legacyFancyGraphics(){return net.minecraft.client.option.GameSettings.LEAVES_QUALITY.value==net.minecraft.client.option.enums.LeavesQuality.FANCY;}
     public static boolean legacyDebugVisible(){return Boolean.TRUE.equals(net.minecraft.client.option.GameSettings.SHOW_DEBUG_SCREEN.value);}
@@ -34,9 +34,9 @@ public final class LegacyClientBridge {
         return Minecraft.getMinecraft();
     }
 
-                                                                          
 
-                                                                 
+
+
     public static Object font(Object self) {
         try {
             Object m = mc();
@@ -47,7 +47,7 @@ public final class LegacyClientBridge {
         }
     }
 
-                                                                     
+
     public static Object playerController(Object self) {
         try {
             Object m = mc();
@@ -58,7 +58,7 @@ public final class LegacyClientBridge {
         }
     }
 
-                                                                                   
+
     public static Object gameRenderer(Object self) {
         try {
             Object m = mc();
@@ -75,7 +75,7 @@ public final class LegacyClientBridge {
         }
     }
 
-                                                        
+
     public static Object itemRenderer(Object self) {
         try {
             Object m = mc();
@@ -86,12 +86,12 @@ public final class LegacyClientBridge {
         }
     }
 
-                                                                    
+
     public static FloatBuffer fogColorBuffer(Object self) {
         return java.nio.ByteBuffer.allocateDirect(16 * 4).asFloatBuffer();
     }
 
-                                                                
+
     public static float fogColorRed(Object self) { return fogChannel(0); }
 
     public static float fogColorGreen(Object self) { return fogChannel(1); }
@@ -109,7 +109,7 @@ public final class LegacyClientBridge {
         return channel == 2 ? 1.0f : 0.75f;
     }
 
-                                        
+
     public static float renderPartialTicks(Object self) {
         try {
             Object m = mc();
@@ -120,7 +120,7 @@ public final class LegacyClientBridge {
         }
     }
 
-                                                  
+
     public static int scaleFactor(Object self) {
         try {
             return self.getClass().getMethod("getScale").invoke(self) instanceof Integer
@@ -130,7 +130,7 @@ public final class LegacyClientBridge {
         }
     }
 
-                                                   
+
     public static Object inventorySlots(Object self) {
         try {
             Field f = self.getClass().getField("inventoryMenu");
@@ -140,7 +140,7 @@ public final class LegacyClientBridge {
         }
     }
 
-                                       
+
     private static final java.util.Map<net.minecraft.core.entity.player.Player,net.minecraft.src.MovementInput> movementViews=new java.util.WeakHashMap<>();
     public static net.minecraft.src.MovementInput movementInput(net.minecraft.core.entity.player.Player self) {
         if(self==null)return null;
@@ -155,11 +155,14 @@ public final class LegacyClientBridge {
             return view;
         }
     }
+    public static net.minecraft.src.MovementInput liveLocalMovementInput(net.minecraft.core.entity.player.Player self) {
+        return self instanceof net.minecraft.client.entity.player.PlayerLocal ? movementInput(self) : null;
+    }
     public static Object movementInput(Object self) {
         return self instanceof net.minecraft.core.entity.player.Player p?movementInput(p):null;
     }
 
-                                             
+
     public static Object selectedTexturePack(Object self) {
         try {
             java.util.List<?> packs = (java.util.List<?>)
@@ -170,33 +173,34 @@ public final class LegacyClientBridge {
         }
     }
 
-                                                                           
 
-                                                         
-    @SuppressWarnings("unchecked")
+
+
     public static void addEntityToWorld(Object world, int id, Entity entity) {
-        try {
-            Object entities = world.getClass().getField("entities").get(world);
-            if (entities instanceof Map && entity != null) {
-                ((Map<Object, Object>) entities).put(Integer.valueOf(id), entity);
-            }
-        } catch (Throwable t) {
-            Logger.warn("[bridge] addEntityToWorld failed: " + t);
-        }
+        if(entity==null)return;
+        if(world instanceof net.minecraft.client.world.WorldClientMP remote)remote.addEntityToWorld(id,entity);
+        else if(world instanceof World local)local.entityJoinedWorld(entity);
+    }
+    public static Entity getEntityFromWorld(net.minecraft.client.world.WorldClient world,int id){
+        if(world instanceof net.minecraft.client.world.WorldClientMP remote)return remote.getEntityFromId(id);
+        return world==null?null:world.getEntityByID(id);
+    }
+    public static Entity removeEntityFromWorld(net.minecraft.client.world.WorldClient world,int id){
+        return world instanceof net.minecraft.client.world.WorldClientMP remote?remote.removeEntityFromWorld(id):null;
     }
 
-                                                       
+
     public static void clickBlock(Object controller, int x, int y, int z, int side) {
-                                                                          
+
     }
 
-                                                                    
+
     public static Object handleMouseClick(Object controller, int x, int y, int z, int side,
             Entity player) {
         return null;
     }
 
-                                                                    
+
     public static void renderItem(Object renderer, Object living, ItemStack stack) {
         if(living instanceof net.minecraft.core.entity.Mob mob)com.legacybridge.client.LegacyVillagerClient.renderOriginalHeld(mob,stack);
     }
@@ -205,7 +209,7 @@ public final class LegacyClientBridge {
         return mc().getClass().getField(name);
     }
 
-                                              
+
     public static void cameraSetPosition(Object camera, double x, double y, double z) {
         try {
             camera.getClass().getMethod("setPosition", double.class, double.class, double.class)
@@ -214,7 +218,7 @@ public final class LegacyClientBridge {
         }
     }
 
-                                                          
+
     private static int nextList = 1;
 
     public static int generateDisplayLists(Object self, int count) {
@@ -223,17 +227,17 @@ public final class LegacyClientBridge {
         return base;
     }
 
-       
-                                                                           
-                                                                          
-                                                                          
-                                                                            
-       
+
+
+
+
+
+
     public static int generateDisplayLists(int count) {
         return generateDisplayLists((Object) null, count);
     }
 
-                                                                 
+
     public static boolean hasSpecialRenderer(Object dispatcher, Object tileEntity) {
         try {
             Object r = dispatcher.getClass().getMethod("getSpecialRenderer",
@@ -245,13 +249,13 @@ public final class LegacyClientBridge {
         }
     }
 
-                                                                     
+
     public static void renderTileEntityAt(Object dispatcher, Object tileEntity,
             double x, double y, double z, float partialTick) {
-                                                                          
+
     }
 
-                                                    
+
     public static Object tileEntityRendererInstance(Object self) {
         try {
             Field f = self.getClass().getField("INSTANCE");
@@ -261,7 +265,7 @@ public final class LegacyClientBridge {
         }
     }
 
-                                                        
+
     public static Object tileEntityRenderEngine(Object self) {
         try {
             Object m = mc();
@@ -272,13 +276,13 @@ public final class LegacyClientBridge {
         }
     }
 
-                                                            
+
     public static Object[] statArray(Object self, String kind) {
         return kind.equals("mine") ? net.minecraft.src.StatisticList.C
                 : net.minecraft.src.StatisticList.E;
     }
 
-                                         
+
     private static final String[] DYE_NAMES = {
             "black", "red", "green", "brown", "blue", "purple", "cyan", "silver",
             "gray", "pink", "lime", "yellow", "lightBlue", "magenta", "orange", "white"
@@ -288,20 +292,20 @@ public final class LegacyClientBridge {
         return DYE_NAMES;
     }
 
-                                                                           
+
     public static String[] dyeColorNames() {
         return DYE_NAMES;
     }
 
-                                                                               
-                                                                              
 
-                                                     
+
+
+
     public static void addEntityToWorld(net.minecraft.client.world.WorldClient world, int id, Entity entity) {
         addEntityToWorld((Object) world, id, entity);
     }
 
-                                                         
+
     public static void clickBlock(net.minecraft.client.player.controller.PlayerController controller,
                     int x, int y, int z, int side) {
         if(controller==null||side<0||side>5)return;
@@ -311,8 +315,8 @@ public final class LegacyClientBridge {
         var face=net.minecraft.core.util.helper.Side.fromId(side);
         var b=mc.currentWorld.getBlockType(pos);
         controller.startDestroyBlock(pos,face,.5,.5,false);
-                                                                             
-                                                                                 
+
+
         if(mc.thePlayer.getGamemode().hasBlockBreakingAnimation()&&
            mc.currentWorld.getBlockType(pos)==b&&b.getStrength(mc.currentWorld,pos,face,mc.thePlayer)>=1.0F)
             controller.continueDestroyBlock(pos,face,.5,.5);
@@ -331,7 +335,7 @@ public final class LegacyClientBridge {
         return result;
     }
 
-                                                                                   
+
     public static net.minecraft.src.ItemStack handleMouseClick(
                     net.minecraft.client.player.controller.PlayerController controller,
                     int x, int y, int z, boolean sneaking,
@@ -339,29 +343,29 @@ public final class LegacyClientBridge {
         return null;
     }
 
-                                                                   
+
     public static void renderItem(net.minecraft.client.render.ItemRenderer renderer,
                     net.minecraft.core.entity.Mob living, net.minecraft.src.ItemStack stack) {
         if(living!=null&&stack!=null)com.legacybridge.client.LegacyVillagerClient.renderOriginalHeld(living,stack.toCore());
     }
 
-                                                     
+
     public static void cameraSetPosition(net.minecraft.src.Frustrum camera, double x, double y, double z) {
         cameraSetPosition((Object) camera, x, y, z);
     }
 
-                                                  
+
     public static int generateDisplayLists(net.minecraft.client.GLAllocation self, int count) {
         return generateDisplayLists((Object) self, count);
     }
 
-                                                            
+
     public static boolean hasSpecialRenderer(net.minecraft.client.render.tileentity.TileEntityRenderer dispatcher,
                     net.minecraft.src.TileEntity tileEntity) {
         return hasSpecialRenderer((Object) dispatcher, (Object) tileEntity);
     }
 
-                                                      
+
     public static void renderTileEntityAt(
                     net.minecraft.client.render.tileentity.TileEntityRenderer dispatcher,
                     net.minecraft.src.TileEntity tileEntity, double x, double y, double z, float partial) {

@@ -1,6 +1,6 @@
 package net.minecraft.src;
 import com.mojang.nbt.tags.CompoundTag;
-                                                                                       
+
 public abstract class MapDataBase {
     public final String mapName;
     private boolean dirty;

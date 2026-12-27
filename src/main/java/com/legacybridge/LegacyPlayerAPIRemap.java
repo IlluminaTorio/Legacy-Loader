@@ -2,9 +2,9 @@ package com.legacybridge;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                             
-                                                                              
-                                                                    
+
+
+
 public final class LegacyPlayerAPIRemap{
     private LegacyPlayerAPIRemap(){}
     public static byte[] remap(byte[] bytes){

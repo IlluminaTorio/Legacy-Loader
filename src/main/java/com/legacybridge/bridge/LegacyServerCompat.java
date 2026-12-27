@@ -1,19 +1,19 @@
 package com.legacybridge.bridge;
 
-   
-                                                                       
-  
-                                                                               
-                                                                              
-                                                                           
-                                                                           
-                                                                            
-                                                                           
-                                                                        
-  
-                                                                           
-                                          
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyServerCompat {
 
     private LegacyServerCompat() {}
@@ -33,7 +33,7 @@ public final class LegacyServerCompat {
         return null;
     }
 
-                                                               
+
     public static net.minecraft.core.net.entity.EntityTracker getTracker(
                     net.minecraft.server.MinecraftServer server, int dimension) {
         try {
@@ -55,13 +55,13 @@ public final class LegacyServerCompat {
         return null;
     }
 
-                                                                    
+
     public static void teleport(net.minecraft.server.entity.player.PlayerServer handler,
                     org.bukkit.Location where) {
-                                                                     
+
     }
 
-                                                                                 
+
     public static net.minecraft.core.entity.player.Player getPlayerByName(
                     net.minecraft.server.net.PlayerList playerList, String name) {
         try {
@@ -74,23 +74,23 @@ public final class LegacyServerCompat {
         }
     }
 
-                                                                              
+
     public static org.bukkit.craftbukkit.CraftServer craftServerNull(
                     net.minecraft.server.world.WorldServer worldServer) {
         return null;
     }
 
-                                                                            
+
     public static org.bukkit.craftbukkit.CraftWorld craftWorldNull(
                     net.minecraft.server.world.WorldServer worldServer) {
         return null;
     }
 
-                                                                       
-                                                                         
-                                                                             
-                                                                       
-                                                                       
+
+
+
+
+
     public static net.minecraft.server.MinecraftServer shimMinecraftServer2(
                     net.minecraft.src.ModLoader loader) {
         return null;

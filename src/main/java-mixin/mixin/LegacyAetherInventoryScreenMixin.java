@@ -31,6 +31,7 @@ public abstract class LegacyAetherInventoryScreenMixin {
 
     @Inject(method="displayScreen",at=@At("HEAD"),cancellable=true)
     private void legacy$aetherInventory(Screen screen,CallbackInfo ci){
+        if(screen!=null&&screen.getClass()==net.minecraft.client.gui.container.ScreenInventory.class&&com.legacybridge.client.LegacyEmiAdapter.needsNativeInventoryContext())return;
         if(LegacyAetherInventoryScreen.open((Minecraft)(Object)this,screen)||com.legacybridge.client.LegacyE22InventoryScreen.open((Minecraft)(Object)this,screen))ci.cancel();
     }
 }

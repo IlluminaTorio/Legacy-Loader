@@ -1,9 +1,9 @@
 package net.minecraft.src;
 
-   
-                                                                                         
-                                                               
-   
+
+
+
+
 public class BlockDeadBush extends Block {
 
         public BlockDeadBush(int id, int texture) {

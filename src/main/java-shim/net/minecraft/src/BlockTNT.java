@@ -1,9 +1,9 @@
 package net.minecraft.src;
 
-   
-                                                                                    
-                                                               
-   
+
+
+
+
 public class BlockTNT extends Block {
 
         public BlockTNT(int id, int texture) {
@@ -21,17 +21,17 @@ public class BlockTNT extends Block {
         public BlockTNT(int id, Material material) {
                 super(id, material);
         }
-                                                                        
-                                                                              
-                                                                                 
+
+
+
         private boolean usefulGameBlock(){return getClass().getName().startsWith("usefulTNT.")&&com.legacybridge.BridgeRuntime.ownerOfClass("mod_usefulTNT")!=null;}
         private void usefulPower(net.minecraft.core.world.World world,int x,int y,int z){
                 if(!usefulGameBlock()||world.isClientSide)return;
                 var pos=new net.minecraft.core.world.pos.TilePos(x,y,z);
                 if(world.getBlockType(pos)!=handle()||!world.hasNeighborSignal(pos))return;
                 if(getClass().getName().equals("usefulTNT.BlockCubeTNT")){
-                                                                                   
-                                                                
+
+
                         try{var field=getClass().getDeclaredField("metadetaBuf");field.setAccessible(true);field.setInt(this,world.getBlockData(pos));}
                         catch(ReflectiveOperationException e){throw new IllegalStateException(e);}
                 }

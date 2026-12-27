@@ -1,7 +1,7 @@
 package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import java.util.Map;import org.objectweb.asm.*;import org.objectweb.asm.tree.*;
-                                                                                
-                                                                         
+
+
 final class LegacyMAtmosCompat {
  private static final Map<String,String> HASHES=Map.of("mod_MAtmosphere","0398153017dd7479a3783d476b393a71f69f5f7d1857015765687701a6fc4ef9","MAtSoundManagerDefault","8bae6906d1a2fce25147900c0d484eb0512257efbd3b28d14863047ceaf37f29","MAtSoundManager","6db4da9619624eacfae22772fb2c53f5b75b0f8ec89e10bbc96ce99028d4dce2");
  static byte[] remapOriginal(byte[] b){try{var r=new ClassReader(b);String hash=HASHES.get(r.getClassName());if(hash==null||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b)).equals(hash))return b;

@@ -7,8 +7,8 @@ import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.util.helper.DamageType;
 import org.objectweb.asm.*;
 
-                                                                                
-                                                                                  
+
+
 public final class LegacyIC2ShockCompat {
     private LegacyIC2ShockCompat() {}
 
@@ -37,8 +37,8 @@ public final class LegacyIC2ShockCompat {
         return writer.toByteArray();
     }
 
-                                                                        
-                                                                          
+
+
     public static boolean shock(Mob target,Entity source,int damage) {
         if (damage<=0) return false;
         if (target instanceof Player) {

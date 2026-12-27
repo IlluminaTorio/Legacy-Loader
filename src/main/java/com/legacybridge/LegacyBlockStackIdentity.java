@@ -2,9 +2,9 @@ package com.legacybridge;
 import net.minecraft.core.item.Item;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.block.Block;
-                                                                              
-                                                                          
-                                                                             
+
+
+
 public final class LegacyBlockStackIdentity {
  private LegacyBlockStackIdentity(){}
  public static void normalize(ItemStack stack){

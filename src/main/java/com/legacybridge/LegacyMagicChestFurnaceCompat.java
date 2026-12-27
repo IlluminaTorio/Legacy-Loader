@@ -5,9 +5,9 @@ import net.minecraft.core.block.entity.TileEntity;
 import net.minecraft.core.block.entity.TileEntityFurnace;
 import net.minecraft.core.world.pos.TilePos;
 import org.objectweb.asm.*;import org.objectweb.asm.tree.*;
-                                                                            
-                                                                             
-                                                                              
+
+
+
 public final class LegacyMagicChestFurnaceCompat {
  private static final String SELF="com/legacybridge/LegacyMagicChestFurnaceCompat";
  private static final String FURNACE="net/minecraft/core/block/entity/TileEntityFurnace";
@@ -15,13 +15,13 @@ public final class LegacyMagicChestFurnaceCompat {
  public static TileEntityFurnace[] adjacentFurnaces(TileEntity chest){
   TileEntityFurnace[] found=new TileEntityFurnace[4];if(chest==null||chest.worldObj==null||chest.tilePos==null)return found;
   var w=chest.worldObj;var p=chest.tilePos;if(w.isClientSide||w.getTileEntity(p)!=chest||hasUnsupportedChestStacks(chest))return found;
-                                             
+
   int[][] steps={{1,0},{-1,0},{0,1},{0,-1}};
   for(int i=0;i<steps.length;i++){
     var q=new TilePos(p.x()+steps[i][0],p.y(),p.z()+steps[i][1]);if(!w.isBlockLoaded(q))continue;
     var adjacent=w.getTileEntity(q);
-                                                                             
-                                                                   
+
+
     if(adjacent!=null&&adjacent.getClass()==chest.getClass()&&hasUnsupportedChestStacks(adjacent))return new TileEntityFurnace[4];
     if(adjacent instanceof TileEntityFurnace f&&!hasUnsupportedFurnaceStacks(f))found[i]=f;
   }

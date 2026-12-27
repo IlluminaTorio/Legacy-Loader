@@ -6,9 +6,9 @@ import java.util.IdentityHashMap;
 import java.util.zip.ZipFile;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                            
-                                                                          
-                                                                             
+
+
+
 public final class LegacyCctvCompat {
  private static final String MOD_HASH="edd06a809b1b8cf91df6aa58993a50d6a2fc4402f269f4e6bc0ade2f988b722e";
  private static final String BLOCK_HASH="5e2bdc404052b018426d2c66db855db96eb8c72dd1b6eb4ddd5643ee5f5d829c";
@@ -43,9 +43,9 @@ public final class LegacyCctvCompat {
    if(!MOD_HASH.equals(hash(b)))return b;
    ClassNode n=new ClassNode();r.accept(n,0);int count=0;
    for(MethodNode m:n.methods)if(m.name.equals("OnTickInGame")&&m.desc.equals("(Lnet/minecraft/client/Minecraft;)Z")){
-                                                                            
-                                                                             
-                                                                 
+
+
+
     AbstractInsnNode first=m.instructions.getFirst();while(first!=null&&first.getOpcode()<0)first=first.getNext();
     if(!(first instanceof FieldInsnNode f)||f.getOpcode()!=Opcodes.GETSTATIC||!f.owner.equals("mod_CCTV")||!f.name.equals("rendererReplaced"))return b;
     InsnList ins=new InsnList();ins.add(new MethodInsnNode(Opcodes.INVOKESTATIC,"com/legacybridge/LegacyCctvCompat","warnUnavailableFeed","()V",false));ins.add(new InsnNode(Opcodes.ICONST_1));ins.add(new FieldInsnNode(Opcodes.PUTSTATIC,"mod_CCTV","rendererReplaced","Z"));

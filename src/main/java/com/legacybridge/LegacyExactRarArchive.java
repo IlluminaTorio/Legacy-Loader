@@ -6,10 +6,10 @@ import java.nio.file.*;
 import java.util.*;
 import java.util.zip.*;
 
-                                                                                
-                                                                             
-                                                                        
-                                                                                
+
+
+
+
 public final class LegacyExactRarArchive {
     private static final String ORIGINAL="f217fea781bb78e4ee7207d3296b143e7de975b1fdcbed2a4d8a5eec38f1569a";
     private static final long SOURCE_BYTES=21123;

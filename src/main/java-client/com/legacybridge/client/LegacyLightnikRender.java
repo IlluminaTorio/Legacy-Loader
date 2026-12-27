@@ -1,7 +1,7 @@
 package com.legacybridge.client;
 import net.minecraft.core.world.World;
-                                                                          
-                                                                               
+
+
 public final class LegacyLightnikRender {
  private static volatile float amount;private static volatile boolean enabled;
  private LegacyLightnikRender(){}

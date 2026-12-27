@@ -1,8 +1,8 @@
 package com.legacybridge.bridge;
 import net.minecraft.core.entity.monster.MobCreeper;
 import java.lang.reflect.Field;
-                                                                      
-                                                                          
+
+
 public final class LegacyCreeperCompat {
  private static final Field FUSE=field("timeSinceIgnited"),PREVIOUS=field("lastActiveTime");
  private LegacyCreeperCompat(){}

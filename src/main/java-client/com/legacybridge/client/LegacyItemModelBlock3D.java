@@ -18,38 +18,40 @@ import net.minecraft.core.entity.Entity;
 import net.minecraft.core.item.Item;
 import net.minecraft.core.item.ItemStack;
 
-   
-                                                       
-  
-                                                                             
-                                                                             
-                                                                            
-                                                                         
-                                                                           
-                                                                          
-                                             
-   
+
+
+
+
+
+
+
+
+
+
+
 public class LegacyItemModelBlock3D extends ItemModelStandard {
 
     private static final java.util.Random RANDOM = new java.util.Random();
 
     private final Block block;
-                                                                   
-                                                                        
-                                                                            
-                                                           
+
+
+
+
     private final boolean ic2MachineGui;
-                                                                         
-                                                                           
+
+
     private final ItemModelStandard torchGui;
 
-                                                                              
-                                                                              
-                                                                           
-                                                                          
-                                                                   
+
+
+
+
+
     private BlockModel blockModel;
-    private boolean blockModelResolved;
+    private final BlockModel originalBuildCraftInventoryModel;
+    private LegacyInventoryFaces.PrivateRenderer privateInventory;
+    private boolean privateInventoryResolved;
 
     public LegacyItemModelBlock3D(Item item, Block block) {
         super(item);
@@ -60,6 +62,17 @@ public class LegacyItemModelBlock3D extends ItemModelStandard {
         }
         this.ic2MachineGui = com.legacybridge.LegacyContentRegistry.isIc2MachineBlock(logic)
                 || (block.namespaceId().toString().startsWith("train:")&&logic!=null&&"BlockDistil".equals(logic.getClass().getName()));
+
+
+
+        BlockModel original=null;
+        if(logic instanceof net.minecraft.src.Block b&&java.util.Set.of("buildcraft.energy.BlockEngine","buildcraft.factory.BlockFrame").contains(b.getClass().getName())){
+            int id=b.getRenderType();
+            Object owner=com.legacybridge.LegacyShapeRegistry.customModelMod(id);
+            if(LegacyBuildCraftEngineArt.exactEngine(b,owner)||LegacyBuildCraftEngineArt.exactFrame(b,owner))
+                original=new LegacyBlockModelCustom(block,b,owner,id);
+        }
+        originalBuildCraftInventoryModel=original;
         this.torchGui = logic instanceof net.minecraft.src.Block
                 && "torch".equals(((net.minecraft.src.Block) logic).lb$shapeTag())
                 ? new ItemModelStandard(item).setIcon(block.namespaceId()).setFullBright()
@@ -67,19 +80,31 @@ public class LegacyItemModelBlock3D extends ItemModelStandard {
     }
 
     private BlockModel blockModel() {
-        if (blockModelResolved) return blockModel;
+        if(originalBuildCraftInventoryModel!=null)return originalBuildCraftInventoryModel;
+
+
         try {
-            blockModel = BlockModelDispatcher.getInstance().getDispatch(block);
-        } catch (Throwable ignored) {
-        }
-        if (blockModel != null) blockModelResolved = true;
+            BlockModel now=BlockModelDispatcher.getInstance().getDispatch(block);
+            if(now!=blockModel){blockModel=now;privateInventory=null;privateInventoryResolved=false;}
+        } catch (Throwable ignored) {}
         return blockModel;
     }
 
+    private LegacyInventoryFaces.PrivateRenderer privateInventory(BlockModel m){
+        if(m==null||m.shouldItemRender3d())return null;
+        if(!privateInventoryResolved){
+            privateInventoryResolved=true;
+            Object logic=block.getLogic();
+            if(logic instanceof net.minecraft.src.BlockLogicLegacy l)logic=l.legacyBlock;
+            if(logic instanceof net.minecraft.src.Block sb)
+                privateInventory=LegacyInventoryFaces.privateRenderer(sb,block.namespaceId().namespace());
+        }
+        return privateInventory;
+    }
     private boolean is3d() {
         BlockModel m = blockModel();
         try {
-            return m != null && m.shouldItemRender3d();
+            return m != null && (m.shouldItemRender3d()||privateInventory(m)!=null);
         } catch (Throwable t) {
             return false;
         }
@@ -90,7 +115,16 @@ public class LegacyItemModelBlock3D extends ItemModelStandard {
         BlockModel m = blockModel();
         if (m == null) return super.getIcon(entity, stack);
         try {
-            IconCoordinate icon = m.getOverlayTexture(stack == null ? 0 : stack.getMetadata());
+            int meta=stack == null ? 0 : stack.getMetadata();
+            IconCoordinate icon = m.getOverlayTexture(meta);
+            if(icon==null||"minecraft:block/texture_unassigned".equals(icon.namespaceId.toString())){
+                String source=com.legacybridge.LegacyXieCompat.standalonePlantIcon(block,meta);
+                if(source==null)source=com.legacybridge.LegacyXieCompat.combinedPlantIcon(block,meta);
+                if(source!=null){
+                    IconCoordinate original=TextureRegistry.getTexture(source);
+                    if(original!=null&&source.equals(original.namespaceId.toString()))return original;
+                }
+            }
             if (icon != null) return icon;
         } catch (Throwable ignored) {
         }
@@ -104,8 +138,8 @@ public class LegacyItemModelBlock3D extends ItemModelStandard {
             try {
                 org.useless.dragonfly.DisplayPos display = m.getItemDisplayPos(pos);
                 if (ic2MachineGui && "gui".equals(pos)) {
-                                                                          
-                                                                              
+
+
                     return new org.useless.dragonfly.DisplayPos(
                             display.tx, display.ty, display.tz,
                             display.rx, -45.0f, display.rz,
@@ -128,13 +162,13 @@ public class LegacyItemModelBlock3D extends ItemModelStandard {
         }
     }
 
-                                                                         
-                                                                        
-                                                                             
-                                                                           
-                                                                             
-                                                                           
-                                                    
+
+
+
+
+
+
+
     @Override
     protected void renderSingle(net.minecraft.client.render.tessellator.TessellatorGeneral tess,
                                 Entity entity, ItemStack stack, boolean noShade,
@@ -145,13 +179,16 @@ public class LegacyItemModelBlock3D extends ItemModelStandard {
             return;
         }
         TextureRegistry.worldAtlas.bind();
-        m.renderStandalone(tess, stack == null ? 0 : stack.getMetadata(), tint);
+        int metadata=stack==null?0:stack.getMetadata();
+        var original=privateInventory(m);
+        if(original!=null&&original.render(tess,tint&255,metadata))return;
+        m.renderStandalone(tess,metadata,tint);
     }
 
-                                                                        
-                                                                     
-                                                                            
-                                                                                 
+
+
+
+
     @Override
     public void render(net.minecraft.client.render.tessellator.TessellatorGeneral tess,
                        Entity entity, ItemStack stack, String pos,
@@ -182,8 +219,8 @@ public class LegacyItemModelBlock3D extends ItemModelStandard {
         }
     }
 
-                                                                           
-                                                                             
+
+
     @Override
     public void renderGui(net.minecraft.client.render.tessellator.TessellatorGeneral tess,
                           Entity entity, ItemStack stack, int x, int y, byte flags, float z) {
@@ -207,8 +244,8 @@ public class LegacyItemModelBlock3D extends ItemModelStandard {
         GLRenderer.popFrame();
     }
 
-                                                                            
-                                                                                  
+
+
     @Override
     public void renderItemEntity(net.minecraft.client.render.tessellator.TessellatorGeneral tess,
                                  ItemStack stack, boolean items3d, int clusterSize, int ticks,

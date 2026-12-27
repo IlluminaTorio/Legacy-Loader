@@ -33,14 +33,20 @@ public class EntityRendererDispatcherMixin {
         LegacyEntityRegistry.applyRenderers();
     }
 
-                                                                           
-                                                                          
-                                                                           
-                                                                          
-                                                                           
-                                                                            
-                                                                         
-                                                                           
+    @Inject(method={"getRenderer(Lnet/minecraft/core/entity/Entity;)Lnet/minecraft/client/render/entity/EntityRenderer;"},at=@At("RETURN"),cancellable=true)
+    private void lb$legacyLivingFallback(Entity entity,CallbackInfoReturnable<EntityRenderer> cir){
+        if(entity==null||!(cir.getReturnValue() instanceof net.minecraft.client.render.entity.EntityRendererDefault))return;
+        try{var adapter=(EntityRenderer)LegacyEntityRegistry.defaultLegacyMobRenderer(entity.getClass());if(adapter!=null){LegacyEntityRegistry.ensureInited(adapter,entity.getClass(),(EntityRendererDispatcher)(Object)this);cir.setReturnValue(adapter);}}catch(RuntimeException|LinkageError ignored){}
+    }
+
+
+
+
+
+
+
+
+
     @Inject(method={"getRenderer(Lnet/minecraft/core/entity/Entity;)Lnet/minecraft/client/render/entity/EntityRenderer;"},
                     at={@At(value="HEAD")}, cancellable=true)
     private void lb$resolveLegacyRenderer(Entity entity, CallbackInfoReturnable<EntityRenderer> cir) {
@@ -48,9 +54,9 @@ public class EntityRendererDispatcherMixin {
         try {
             EntityRenderer r = (EntityRenderer) LegacyEntityRegistry.resolveRendererFor(entity.getClass());
             if (r != null) {
-                                                                                
-                                                                                  
-                                                                             
+
+
+
                 LegacyEntityRegistry.ensureInited(r, entity.getClass(),
                                 (EntityRendererDispatcher) (Object) this);
                 cir.setReturnValue(r);

@@ -1,8 +1,8 @@
 import de.matthiasmann.twl.Widget;
 
-                                                                      
-                                                                      
-                                                         
+
+
+
 public class WidgetSimplewindow extends Widget {
 
     public WidgetSimplewindow() {

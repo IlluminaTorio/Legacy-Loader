@@ -4,20 +4,20 @@ import net.minecraft.core.entity.Entity;
 import net.minecraft.core.util.helper.DamageType;
 import net.minecraft.core.world.World;
 
-   
-                                                                             
-                                                                        
-                                                     
-   
+
+
+
+
+
 public class EntityLivingHook extends net.minecraft.core.entity.Mob {
 
-                                                                                
-                                                                                
-                                                                               
-                                                                          
-                                                                           
-                                                                               
-                                                                                   
+
+
+
+
+
+
+
         private static final java.util.Set<Entity> HURT_IN_FLIGHT =
                         java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<Entity, Boolean>());
 
@@ -30,7 +30,16 @@ public class EntityLivingHook extends net.minecraft.core.entity.Mob {
                 entityInit();
         }
 
-                                                                             
+
+
+        public final void lb$readNativeMobData(com.mojang.nbt.tags.CompoundTag tag) {
+                super.readAdditionalSaveData(tag);
+        }
+        public final void lb$writeNativeMobData(com.mojang.nbt.tags.CompoundTag tag) {
+                super.addAdditionalSaveData(tag);
+        }
+
+
         public void entityInit() {
         }
 
@@ -42,17 +51,17 @@ public class EntityLivingHook extends net.minecraft.core.entity.Mob {
         public void addAdditionalSaveData(com.mojang.nbt.tags.CompoundTag tag) {
         }
 
-           
-                                                                  
-                                                                       
-                                                                    
-          
-                                                                         
-                                                                       
-                                                                              
-                                                                            
-                                                                   
-           
+
+
+
+
+
+
+
+
+
+
+
         @Override
         public void tick() {
                 try {
@@ -72,19 +81,19 @@ public class EntityLivingHook extends net.minecraft.core.entity.Mob {
 
         private int tickFailures;
 
-           
-                                                                          
-                                                                    
-                                                                               
-                                                                                
-                                                                            
-           
+
+
+
+
+
+
+
         @Override
         public void onLivingUpdate() {
                 super.onLivingUpdate();
         }
 
-                                                           
+
         public void dropFewItems() {
                 com.legacybridge.LegacyMobDrops.drop(this);
         }
@@ -94,7 +103,7 @@ public class EntityLivingHook extends net.minecraft.core.entity.Mob {
                 dropFewItems();
         }
 
-                                                         
+
         public void onEntityDeath() {
         }
 
@@ -104,7 +113,7 @@ public class EntityLivingHook extends net.minecraft.core.entity.Mob {
                 onEntityDeath();
         }
 
-                                                      
+
         public boolean attackEntityFrom(Entity source, int damage) {
                 return super.hurt(source, damage, DamageType.GENERIC);
         }
@@ -112,8 +121,8 @@ public class EntityLivingHook extends net.minecraft.core.entity.Mob {
         @Override
         public boolean hurt(Entity attacker, int damage, DamageType type) {
                 if (HURT_IN_FLIGHT.contains(this)) {
-                                                                            
-                                                                            
+
+
                         return super.hurt(attacker, damage, type);
                 }
                 HURT_IN_FLIGHT.add(this);

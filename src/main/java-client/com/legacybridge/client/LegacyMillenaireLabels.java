@@ -10,10 +10,10 @@ import net.minecraft.client.render.tessellator.TessellatorGeneral;
 import java.util.ArrayList;
 import java.util.List;
 
-                                                                          
-                                                                            
-                                                                           
-                                                                            
+
+
+
+
 public final class LegacyMillenaireLabels {
     private LegacyMillenaireLabels(){}
     private record Label(String text,float scale,int color,float x,float y,float z){}

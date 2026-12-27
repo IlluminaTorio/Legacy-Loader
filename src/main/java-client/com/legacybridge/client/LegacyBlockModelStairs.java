@@ -6,7 +6,7 @@ import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
 import net.minecraft.core.util.helper.Side;
 
-                                                                          
+
 public class LegacyBlockModelStairs<T extends BlockLogic> extends BlockModelStandard<T> {
     public LegacyBlockModelStairs(Block<T> block){super(block);}
     @Override public boolean render(TessellatorGeneral tess,WorldSource world,TilePosc pos){

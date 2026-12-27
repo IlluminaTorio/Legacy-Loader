@@ -11,8 +11,8 @@ import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.*;
 import net.minecraft.core.enums.EnumDropCause;
 
-                                                                      
-                                                                             
+
+
 public final class LegacySandCastlesCompat {
  private static boolean active;
  private static Block<?> sand,gravel,soul;

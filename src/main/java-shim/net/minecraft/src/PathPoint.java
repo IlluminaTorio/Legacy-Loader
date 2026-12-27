@@ -1,6 +1,6 @@
 package net.minecraft.src;
 
-                                                                              
+
 public class PathPoint {
     public final int xCoord, yCoord, zCoord;
     private final int hash;

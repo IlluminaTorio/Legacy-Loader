@@ -2,6 +2,7 @@ package com.legacybridge.bridge;
 
 import com.legacybridge.BridgeRuntime;
 import com.legacybridge.Logger;
+import com.legacybridge.LegacyEntityState;
 import com.mojang.nbt.tags.CompoundTag;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.Blocks;
@@ -26,16 +27,15 @@ import java.util.*;
 
 import static net.minecraft.core.item.Items.*;
 
-                                                                       
-                                                                                  
-                                                                          
-                                                                                  
+
+
+
+
 public final class LegacyDoggyTalentsCompat {
     public static final int BLACKPELT=0,GUARDDOG=1,CREEPERSWEEPER=2,DOGLIGHT=3,HUNTERDOG=4,
             HELLHOUND=5,PILLOWPAW=6,WOLFMOUNT=7,PACKPUPPY=8,DOGGYDASH=9,FISHERDOG=10;
     private static final String[] KEYS={"BlackPelt","GuardDog","CreeperSweeper","DogLight","HunterDog",
             "HellHound","PillowPaw","WolfMount","PackPuppy","DoggyDash","FisherDog"};
-    private static final Map<MobWolf,State> STATES=Collections.synchronizedMap(new WeakHashMap<>());
     private static final String MOD="mod_DoggyTalents";
     private LegacyDoggyTalentsCompat() {}
 
@@ -58,7 +58,19 @@ public final class LegacyDoggyTalentsCompat {
         return false;
     }
     public static boolean active(MobWolf wolf){return enabled()&&wolf.isWolfTamed();}
-    public static State state(MobWolf wolf){return STATES.computeIfAbsent(wolf,w->new State());}
+    public static State state(MobWolf wolf){
+        LegacyEntityState attached=(LegacyEntityState)wolf;
+        State state=(State)attached.lb$legacyAttachment(State.class);
+        if(state!=null)return state;
+        synchronized(wolf){
+            state=(State)attached.lb$legacyAttachment(State.class);
+            if(state==null){
+                state=new State();
+                attached.lb$setLegacyAttachment(State.class,state);
+            }
+            return state;
+        }
+    }
     public static boolean owns(MobWolf wolf,Player owner){
         return wolf.isWolfTamed()&&owner!=null&&owner.uuid.equals(wolf.getWolfOwner());
     }
@@ -83,7 +95,7 @@ public final class LegacyDoggyTalentsCompat {
     private static boolean useTreat(Player player){
         Item treat=sourceItem("TrainingTreat");
         if(treat==null)return false;
-                                                                                
+
         for(int i=0;i<36;i++){ItemStack s=player.inventory.getItem(i);
             if(s==null||s.getItem()!=treat||s.stackSize<=0)continue;
             if(player.getGamemode().hasBlockConsumption()&&--s.stackSize<=0)player.inventory.setItem(i,null);
@@ -97,10 +109,10 @@ public final class LegacyDoggyTalentsCompat {
         if(item==FLINT)return HUNTERDOG;if(item==Item.getItem(Blocks.NETHERRACK.id()))return HELLHOUND;
         if(item==FEATHER_CHICKEN)return PILLOWPAW;if(item==SADDLE)return WOLFMOUNT;
         if(item==Item.getItem(Blocks.CHEST_LEGACY.id())||item==Item.getItem(Blocks.CHEST_PLANKS_OAK.id()))return PACKPUPPY;
-                                                                                  
+
         if(item==INGOT_GOLD)return DOGGYDASH;if(item==STRING)return FISHERDOG;return -1;
     }
-                                                       
+
     public static Boolean interact(MobWolf wolf,Player player){
         if(!active(wolf))return null;
         if(!owns(wolf,player))return null;
@@ -108,8 +120,8 @@ public final class LegacyDoggyTalentsCompat {
         if(item==sourceItem("DoggyCaddy"))return carrierNative(stack,wolf,player);
         if(item==STICK){return invokeGui("openStats",wolf,player);}
         if(!s.incapacitated&&s.levels[PACKPUPPY]>0&&player.isSneaking()){
-                                                                             
-                                                                                
+
+
             if(ctrlHeld()||item==null)return invokeGui("openPack",wolf,player);
         }
         if(!s.incapacitated&&s.levels[PACKPUPPY]>0&&ctrlHeld())return invokeGui("openPack",wolf,player);
@@ -120,7 +132,7 @@ public final class LegacyDoggyTalentsCompat {
             else feedback(wolf,false);return true;
         }
         if(item==FOOD_CAKE&&s.incapacitated){consumeHeld(player,stack);s.incapacitated=false;wolf.setHealthRaw(maximum(wolf));wolf.setWolfSitting(true);feedback(wolf,true);return true;}
-        if(s.incapacitated){return true;}                                                       
+        if(s.incapacitated){return true;}
         int skill=skill(item);
         if(skill>=0&&s.levels[skill]<5&&useTreat(player)){
             int old=s.levels[skill],mastery=s.mastery();
@@ -136,7 +148,7 @@ public final class LegacyDoggyTalentsCompat {
             s.freeRoam=false;wolf.setWolfSitting(false);wolf.setTarget(null);wolf.setPathToEntity(null);
             player.startRiding((IVehicle)(Object)wolf);return true;
         }
-                                                                            
+
         s.freeRoam=false;
         return null;
     }
@@ -161,10 +173,10 @@ public final class LegacyDoggyTalentsCompat {
         }catch(Throwable ignored){return vanilla;}
     }
 
-                                                                               
-                                                                                
-                                                                              
-                                                                           
+
+
+
+
     public static boolean carrierNative(ItemStack stack,Entity target,Player player){
         if(!enabled()||stack==null||player==null)return false;
         CompoundTag data=stack.getData();
@@ -182,7 +194,7 @@ public final class LegacyDoggyTalentsCompat {
         if(!(target instanceof Mob)||target instanceof Player||!((Mob)target).isAlive()
                 ||target.world!=player.world||player.distanceToSqr(target)>36.0
                 ||target.getPassenger()!=null||target.isPassenger())return false;
-                                                                      
+
         if(target instanceof MobWolf&&((MobWolf)target).isWolfTamed()&&!owns((MobWolf)target,player))return false;
         CompoundTag mobData=new CompoundTag();
         if(!target.save(mobData))return false;
@@ -202,7 +214,7 @@ public final class LegacyDoggyTalentsCompat {
         return stack;
     }
 
-                                                                          
+
     public static net.minecraft.src.ItemStack command(net.minecraft.src.ItemStack stack,World world,Player issuer,int command){
         if(!enabled()||world==null||issuer==null)return stack;
         AABBd box=new AABBd(issuer.x-16,issuer.y-4,issuer.z-16,issuer.x+17,issuer.y+5,issuer.z+17);
@@ -236,7 +248,7 @@ public final class LegacyDoggyTalentsCompat {
         return best;
     }
     public static void onTick(MobWolf wolf){
-        if(!active(wolf)){State old=STATES.get(wolf);if(old!=null)restoreRideBounds(wolf,old);return;}
+        if(!active(wolf)){State old=(State)((LegacyEntityState)wolf).lb$legacyAttachment(State.class);if(old!=null)restoreRideBounds(wolf,old);return;}
         State s=state(wolf);
         if(!(wolf.getPassenger() instanceof Player)||s.incapacitated)restoreRideBounds(wolf,s);
         if(s.incapacitated){wolf.setHealthRaw(1);wolf.setWolfSitting(true);wolf.setTarget(null);wolf.setPathToEntity(null);return;}
@@ -275,10 +287,10 @@ public final class LegacyDoggyTalentsCompat {
                 strafe=input.getClass().getField("moveStrafe").getFloat(input);
                 jump=input.getClass().getField("jump").getBoolean(input);
             } catch (NoSuchFieldException noClientInput) {
-                                                                         
-                                                                                 
-                                                                               
-                                                                
+
+
+
+
                 java.lang.reflect.Field f=Mob.class.getDeclaredField("moveForward");
                 java.lang.reflect.Field st=Mob.class.getDeclaredField("moveStrafing");
                 java.lang.reflect.Field j=Mob.class.getDeclaredField("isJumping");
@@ -290,9 +302,9 @@ public final class LegacyDoggyTalentsCompat {
             wolf.yRot=rider.yRot;
             wolf.xd=(strafe*Math.cos(yaw)-forward*Math.sin(yaw))*speed;
             wolf.zd=(forward*Math.cos(yaw)+strafe*Math.sin(yaw))*speed;
-                                                                     
-                                                                         
-                                                                         
+
+
+
             if(!s.ridingBounds){
                 s.previousFootSize=wolf.footSize;
                 s.previousStepDownSize=wolf.stepDownSize;
@@ -348,9 +360,9 @@ public final class LegacyDoggyTalentsCompat {
         if(!s.name.isEmpty())wolf.setNickname(s.name);
     }
 
-                                                                                
-                                                                             
-                                                              
+
+
+
     public static byte[] remapOriginal(byte[] bytes){
         ClassReader r=new ClassReader(bytes);int command=switch(r.getClassName()){
             case "AttackEmblem"->1;case "HuntEmblem"->2;case "HaltEmblem"->3;

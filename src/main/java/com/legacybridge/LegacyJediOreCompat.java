@@ -4,9 +4,9 @@ import org.objectweb.asm.tree.*;
 import java.util.HexFormat;
 import java.security.MessageDigest;
 import java.util.Set;
-                                                                 
-                                                                  
-                                                                           
+
+
+
 final class LegacyJediOreCompat {
  static byte[] remapOriginal(byte[] b){
   try{

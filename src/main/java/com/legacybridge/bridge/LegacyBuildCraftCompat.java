@@ -16,19 +16,19 @@ import org.objectweb.asm.tree.VarInsnNode;
 import java.util.ArrayList;
 import java.util.List;
 
-                                                                                                   
+
 public final class LegacyBuildCraftCompat {
     private static final String WORLD_TEST = "(Lnet/minecraft/core/world/World;)Z";
     private LegacyBuildCraftCompat() {}
 
-                                                                                                          
+
     public static void realizePlacedEngine(World world, net.minecraft.core.world.pos.TilePosc pos,
                                             net.minecraft.core.block.Block<?> placed) {
         if (world == null || world.isClientSide || placed == null || !placed.isEntityTile) return;
         Object legacy = com.legacybridge.LegacyContentRegistry.shimOf(placed);
         if (legacy == null || !"buildcraft.energy.BlockEngine".equals(legacy.getClass().getName())) return;
-                                                                                     
-                                                                                                              
+
+
         world.getTileEntity(pos);
     }
 
@@ -41,7 +41,7 @@ public final class LegacyBuildCraftCompat {
         return world.isClientSide;
     }
 
-                                                                           
+
     private static Object remoteEntityCall(World world,String name,Class<?>[] types,Object... args) {
         try { return world.getClass().getMethod(name,types).invoke(world,args); }
         catch (ReflectiveOperationException e) { throw new IllegalStateException("BuildCraft remote entity operation "+name,e); }
@@ -119,7 +119,7 @@ public final class LegacyBuildCraftCompat {
                     || code.get(1).getOpcode() != Opcodes.INSTANCEOF
                     || !"net/minecraft/client/world/WorldClient".equals(((TypeInsnNode) code.get(1)).desc)
                     || code.get(2).getOpcode() != Opcodes.IRETURN) continue;
-                                                                       
+
             m.instructions.set(code.get(1), new MethodInsnNode(Opcodes.INVOKESTATIC,
                     "com/legacybridge/bridge/LegacyBuildCraftCompat", "worldIsRemote", WORLD_TEST, false));
             patchProxyEntityMethods(node);
@@ -128,7 +128,7 @@ public final class LegacyBuildCraftCompat {
             com.legacybridge.Logger.info("[buildcraft] remapped APIProxy.isClient to BTA world's actual remote flag");
             return out.toByteArray();
         }
-                                                                           
+
         return bytes;
     }
     private static byte[] remapEntityBlockPhysics(byte[] bytes, ClassReader reader) {
@@ -172,7 +172,7 @@ public final class LegacyBuildCraftCompat {
                 MethodInsnNode call = (MethodInsnNode) insn;
                 if (!"java/io/File".equals(call.owner) || call.getOpcode()!=Opcodes.INVOKEVIRTUAL) continue;
                 if ("mkdir".equals(call.name) && "()Z".equals(call.desc)) {
-                    if (mkdir != null) return bytes;                                             
+                    if (mkdir != null) return bytes;
                     mkdir = call;
                 }
                 if ("list".equals(call.name) && "()[Ljava/lang/String;".equals(call.desc)) readsList = true;

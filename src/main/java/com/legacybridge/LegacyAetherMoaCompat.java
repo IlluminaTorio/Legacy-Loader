@@ -9,10 +9,10 @@ import net.minecraft.core.world.World;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                            
-                                                                             
-                                                                            
-                                                                                  
+
+
+
+
 public final class LegacyAetherMoaCompat {
     private static final String HASH="98367e481b53098b7d25b1033ce73389c818ae4fb075ec9e18ca76c5c59972c3";
     private LegacyAetherMoaCompat(){}
@@ -32,7 +32,7 @@ public final class LegacyAetherMoaCompat {
             for(Entity e:p.world.getLoadedEntityList())if(matches(e,state)) {
                 remembered.set(base,e);return e;
             }
-                                                                                      
+
             Class<?> moaType=Class.forName("EntityMoa",false,base.getClass().getClassLoader());
             Entity entity=(Entity)moaType.getMethod("fromString",World.class,String.class).invoke(null,p.world,state);
             if(entity==null||!p.world.entityJoinedWorld(entity))return null;

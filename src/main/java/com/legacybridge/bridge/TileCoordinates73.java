@@ -44,8 +44,10 @@ final class TileCoordinates73 {
                     } else if (insn instanceof MethodInsnNode && insn.getOpcode() == Opcodes.INVOKESPECIAL) {
                         MethodInsnNode call = (MethodInsnNode) insn;
                         if (TILE.equals(call.owner) && "(Lcom/mojang/nbt/tags/CompoundTag;)V".equals(call.desc)
-                                && (("readAdditionalData".equals(method.name) && "readFromNBT".equals(call.name))
-                                || ("writeAdditionalData".equals(method.name) && "writeToNBT".equals(call.name)))) {
+                                && (("readAdditionalData".equals(method.name)
+                                        && ("readFromNBT".equals(call.name) || "readAdditionalData".equals(call.name)))
+                                || ("writeAdditionalData".equals(method.name)
+                                        && ("writeToNBT".equals(call.name) || "writeAdditionalData".equals(call.name))))) {
                             method.instructions.set(call, new InsnNode(Opcodes.POP2));
                             changed = true;
                         }

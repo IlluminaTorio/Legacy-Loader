@@ -10,18 +10,18 @@ import net.minecraft.client.render.tessellator.TessellatorGeneral;
 import net.minecraft.client.render.tileentity.TileEntityRenderer;
 import net.minecraft.core.block.entity.TileEntity;
 
-   
-                                                           
-  
-                                                          
-                                                                       
-                                                                           
-                                                                         
-                                                                        
-                                                                    
-                                                        
-                                                           
-   
+
+
+
+
+
+
+
+
+
+
+
+
 public class LegacyTileEntityRendererAdapter extends TileEntityRenderer {
 
     private final Object specialRenderer;
@@ -41,7 +41,16 @@ public class LegacyTileEntityRendererAdapter extends TileEntityRenderer {
         this.specialRenderer = specialRenderer;
     }
 
-                                                                                                      
+
+    public static boolean ownsFutureTile(TileEntity tile,String namespace){
+        var r=net.minecraft.client.render.TileEntityRenderDispatcher.instance.getRenderer(tile);
+        if(!(r instanceof LegacyTileEntityRendererAdapter adapter))return false;
+        var owner=com.legacybridge.BridgeRuntime.ownerOfClass(adapter.specialRenderer.getClass().getName());
+        return owner!=null&&owner.future!=null&&namespace.equals(owner.id)
+             &&adapter.renderers.get(tile.getClass()).isPresent();
+    }
+
+
     static Method selectRenderer(Class<?> renderer, Class<?> actualTile) {
         Method best = null;
         for (Method method : renderer.getMethods()) {
@@ -90,6 +99,9 @@ public class LegacyTileEntityRendererAdapter extends TileEntityRenderer {
             }
             return;
         }
+        var owner=com.legacybridge.BridgeRuntime.ownerOfClass(specialRenderer.getClass().getName());
+        boolean future=owner!=null&&owner.future!=null;
+        if(future)com.legacybridge.BridgeRuntime.pushOwner(owner);
         int[] depth = LegacyGL11.markDepth();
         try {
             try {
@@ -104,7 +116,7 @@ public class LegacyTileEntityRendererAdapter extends TileEntityRenderer {
                 warnFailure(failure);
             }
         } finally {
-            LegacyGL11.restoreDepth(depth);
+            try{LegacyGL11.restoreDepth(depth);}finally{if(future)com.legacybridge.BridgeRuntime.popOwner();}
         }
     }
 
@@ -116,7 +128,7 @@ public class LegacyTileEntityRendererAdapter extends TileEntityRenderer {
         }
     }
 
-                                                                    
+
     public static void installAll() {
         try {
             Class<?> dispCls = Class.forName("net.minecraft.client.render.TileEntityRenderDispatcher");

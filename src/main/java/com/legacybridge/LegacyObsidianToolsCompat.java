@@ -3,10 +3,10 @@ import java.util.*;
 import net.minecraft.core.item.Item;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.data.registry.recipe.RecipeSymbol;
-                                                                          
-                                                                               
-                                                                             
-                                                                          
+
+
+
+
 public final class LegacyObsidianToolsCompat {
  private LegacyObsidianToolsCompat(){}
  private static final String SHA="26cffec05c6e3a422a9b4567f34ee72346848a22addd3e59d6f8d10a3e4f95e0";

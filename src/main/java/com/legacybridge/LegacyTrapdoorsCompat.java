@@ -7,9 +7,9 @@ import java.lang.reflect.Method;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePosc;
 
-                                                                         
-                                                                        
-                                                                      
+
+
+
 public final class LegacyTrapdoorsCompat {
  private static final IdentityHashMap<Object,Method> originals=new IdentityHashMap<>();
  private LegacyTrapdoorsCompat(){}

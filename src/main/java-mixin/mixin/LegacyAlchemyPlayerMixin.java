@@ -17,7 +17,7 @@ public abstract class LegacyAlchemyPlayerMixin {
         lb$alchemyInjuredTicks = LegacyAlchemyArmorCompat.tick((Player)(Object)this, lb$alchemyInjuredTicks);
     }
 
-                                                                     
+
     @Inject(method="causeFallDamage", at=@At(value="INVOKE", target="Lnet/minecraft/core/entity/Mob;causeFallDamage(F)V"), cancellable=true, require=1)
     private void lb$alchemyFall(float distance, CallbackInfo ci) {
         if (LegacyAlchemyArmorCompat.preventFall((Player)(Object)this, distance)) ci.cancel();

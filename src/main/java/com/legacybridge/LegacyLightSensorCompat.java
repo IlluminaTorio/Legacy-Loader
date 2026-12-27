@@ -1,8 +1,8 @@
 package com.legacybridge;
 import java.nio.file.Files;import java.security.MessageDigest;import java.util.HexFormat;import java.util.IdentityHashMap;import java.util.Map;import java.util.zip.ZipFile;
-                                                                          
-                                                                           
-                                                                             
+
+
+
 public final class LegacyLightSensorCompat {
  private static final String ORIGINAL="beec0f097828ef8d02ebcd8a9fb5bc0502858f16e3cb4c12147b10b603ce75b3";
  private static final Map<String,String> CLASSES=Map.of("mod_LightSensor","29577172345cd5832136f6f2f49c25e914320911244808ff298dd7269d605d77","BlockLightSensor","46df1fb2faa914393e02b7740987bda85e3a26218158cbb3cbc9573edd0b9c8c");

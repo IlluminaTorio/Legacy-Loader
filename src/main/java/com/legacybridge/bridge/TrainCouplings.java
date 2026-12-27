@@ -3,6 +3,8 @@ package com.legacybridge.bridge;
 import java.lang.ref.WeakReference;
 import java.util.*;
 import com.mojang.nbt.tags.CompoundTag;
+import com.legacybridge.LegacyEntityState;
+import com.legacybridge.WeakValueIndex;
 import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.Items;
@@ -10,24 +12,21 @@ import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.src.Block;
 
-   
-                                                                         
-                                                                        
-                                                                          
-   
+
+
+
+
+
 public final class TrainCouplings {
     private TrainCouplings() {}
     private static final String STATE="LegacyLoaderTrainCoupler";
     private static final double MAX_LINK=8.0, MAX_PATH=12.0, MAX_MOTION=.60;
     private static final int MAX_CONSIST=64;
-    private static final Map<Entity,State> states=new WeakHashMap<>();
-    private static final Map<World,Map<UUID,WeakReference<Entity>>> worlds=new WeakHashMap<>();
-    private static final Map<Player,WeakReference<Entity>> selections=new WeakHashMap<>();
+    private static final Map<World,WeakValueIndex<UUID,Entity>> worlds=new WeakHashMap<>();
 
     private static final class State {
         UUID id=UUID.randomUUID();
         final LinkedHashMap<UUID,Double> links=new LinkedHashMap<>();
-        long ticks;
     }
 
     private static boolean cart(Entity e) {
@@ -36,9 +35,9 @@ public final class TrainCouplings {
 
     private static boolean authoritative(World w) {
         if(w==null || LegacyEngineBridge.spIsRemote(w))return false;
-                                                                            
-                                                                               
-                                                                  
+
+
+
         if(w.isClientSide)try{
             Class<?> mc=Class.forName("net.minecraft.client.Minecraft");
             Object instance=mc.getMethod("getMinecraft").invoke(null);
@@ -47,39 +46,45 @@ public final class TrainCouplings {
         return true;
     }
 
+    private static State existingState(Entity e){
+        return (State)((LegacyEntityState)e).lb$legacyAttachment(State.class);
+    }
+    private static boolean loaded(World w,Entity target){
+        for(Entity e:w.getLoadedEntityList())if(e==target)return true;
+        return false;
+    }
     private static State state(Entity e) {
-        State s=states.computeIfAbsent(e,k->new State());
-        Map<UUID,WeakReference<Entity>> list=worlds.computeIfAbsent(e.world,k->new HashMap<>());
-        WeakReference<Entity> existing=list.get(s.id);
-        Entity other=existing==null?null:existing.get();
-                                                                               
-                                                                      
-                                                                               
-                                                                            
-        if(other!=null&&other!=e&&!other.removed&&e.world.getLoadedEntityList().contains(other)) {
+        State s=existingState(e);
+        if(s==null){s=new State();((LegacyEntityState)e).lb$setLegacyAttachment(State.class,s);}
+        WeakValueIndex<UUID,Entity> list=worlds.computeIfAbsent(e.world,k->new WeakValueIndex<>());
+        Entity other=list.get(s.id);
+
+
+
+
+        if(other!=null&&other!=e&&!other.removed&&loaded(e.world,other)) {
             s.id=UUID.randomUUID(); s.links.clear();
         }
-        list.put(s.id,new WeakReference<>(e));
+        if(other!=e)list.put(s.id,e);
         return s;
     }
 
     private static Entity lookup(World w,UUID id) {
-        Map<UUID,WeakReference<Entity>> list=worlds.get(w);
+        WeakValueIndex<UUID,Entity> list=worlds.get(w);
         if(list==null)return null;
-        WeakReference<Entity> ref=list.get(id);
-        Entity e=ref==null?null:ref.get();
-        if(e==null){list.remove(id);return null;}
-                                                                        
-                                                                         
-                                                                           
-                                                                  
-        return w.getLoadedEntityList().contains(e)?e:null;
+        Entity e=list.get(id);
+        if(e==null)return null;
+
+
+
+
+        return loaded(w,e)?e:null;
     }
 
-                                                                            
-                                                                             
-                                                                         
-                                                                       
+
+
+
+
     public static synchronized boolean interact(Entity e,Player p) {
         if(!cart(e)||p==null||p.world!=e.world||!p.isSneaking()||e.removed)return false;
         var held=p.inventory.getCurrentItem();
@@ -87,10 +92,10 @@ public final class TrainCouplings {
         if(!authoritative(e.world))return true;
         if(e.distanceToSqr(p)>64.0)return true;
         State s=state(e);
-        WeakReference<Entity> ref=selections.remove(p);
+        @SuppressWarnings("unchecked") WeakReference<Entity> ref=(WeakReference<Entity>)((LegacyEntityState)p).lb$setLegacyAttachment(TrainCouplings.class,null);
         Entity a=ref==null?null:ref.get();
-        if(!cart(a)||a.removed||a.world!=e.world||!e.world.getLoadedEntityList().contains(a)){
-            selections.put(p,new WeakReference<>(e));
+        if(!cart(a)||a.removed||a.world!=e.world||!loaded(e.world,a)){
+            ((LegacyEntityState)p).lb$setLegacyAttachment(TrainCouplings.class,new WeakReference<>(e));
             p.sendMessage("Coupler selected. Sneak-right-click another train cart with the stick.");
             return true;
         }
@@ -108,9 +113,9 @@ public final class TrainCouplings {
         String error=canLink(a,e);
         if(error!=null){p.sendMessage(error);return true;}
         Route route=between(a,e);
-                                                                            
-                                                                             
-                                                         
+
+
+
         double rest=Math.max(2.0,Math.min(MAX_LINK,route.distance));
         first.links.put(s.id,rest);
         s.links.put(first.id,rest);
@@ -151,30 +156,64 @@ public final class TrainCouplings {
         State s=state(e);s.links.remove(id);
         Entity n=lookup(e.world,id);
         if(cart(n)){
-            State other=states.get(n);
+            State other=existingState(n);
             if(other!=null)other.links.remove(s.id);
         }
     }
 
-                                                                             
-                                                                            
+
+
     public static synchronized void destroyed(Entity e){
         if(!cart(e)||!authoritative(e.world))return;
-        State s=states.get(e);
+        State s=existingState(e);
         if(s==null)return;
         for(UUID id:new ArrayList<>(s.links.keySet()))unlink(e,id);
+        WeakValueIndex<UUID,Entity> list=worlds.get(e.world);
+        if(list!=null)list.remove(s.id,e);
     }
+
+    public static synchronized void releaseWorld(World world){worlds.remove(world);}
 
     public static synchronized boolean linked(Entity a,Entity b){
         if(!cart(a)||!cart(b)||a.world!=b.world)return false;
-        State sa=states.get(a),sb=states.get(b);
+        State sa=existingState(a),sb=existingState(b);
         return sa!=null&&sb!=null&&sa.links.containsKey(sb.id)&&sb.links.containsKey(sa.id);
     }
 
-                                                                            
-                                                                             
+
+
     public static boolean suppressPush(Entity a,Entity b){
         return linked(a,b)&&authoritative(a.world);
+    }
+
+
+
+
+
+
+    public static synchronized boolean suppressThrottle(Entity e,int key){
+        if(key!=4||!cart(e)||e.removed||!authoritative(e.world))return false;
+        State origin=existingState(e);
+        if(origin==null||origin.links.isEmpty())return false;
+        Set<UUID> seen=new HashSet<>();ArrayDeque<Entity> pending=new ArrayDeque<>();
+        pending.add(e);
+        while(!pending.isEmpty()){
+            Entity current=pending.remove();State s=existingState(current);
+            if(s==null||!seen.add(s.id))continue;
+            if(seen.size()>MAX_CONSIST)return true;
+            for(UUID id:s.links.keySet()){
+                Entity n=lookup(e.world,id);
+                if(n==null)return true;
+                State other=existingState(n);
+
+                if(n.removed||!cart(n)||other==null||!other.links.containsKey(s.id))continue;
+                if(seen.contains(id))continue;
+                Route route=between(current,n);
+                if(route==null||route.distance>MAX_PATH)return true;
+                pending.add(n);
+            }
+        }
+        return false;
     }
 
     private static int type(Entity e){
@@ -185,23 +224,19 @@ public final class TrainCouplings {
         return type==2||type==3||type==5||type==7||type==12||type==13||type==14||type==15;
     }
 
-                                                                              
-                                                                              
-                                                              
+
+
+
     public static synchronized void beforeTick(Entity e){
         if(!cart(e)||e.removed||!authoritative(e.world))return;
         State s=state(e);
-        if(++s.ticks%512==0){
-            Map<UUID,WeakReference<Entity>> list=worlds.get(e.world);
-            if(list!=null)list.entrySet().removeIf(x->x.getValue().get()==null);
-        }
         if(s.links.isEmpty())return;
         double dx=0,dz=0;
         boolean waiting=false;
         for(var link:new ArrayList<>(s.links.entrySet())){
             Entity n=lookup(e.world,link.getKey());
-                                                                         
-                                                                           
+
+
             if(n==null){waiting=true;continue;}
             if(n.removed||!cart(n)||!state(n).links.containsKey(s.id)){
                 unlink(e,link.getKey());continue;
@@ -214,8 +249,8 @@ public final class TrainCouplings {
             double b=finite(n.xd)*r.bx+finite(n.zd)*r.bz;
             double error=r.distance-link.getValue();
             double weight=motor(type(e))?.40:motor(type(n))?.86:.68;
-                                                                         
-                                                                            
+
+
             if(Math.abs(error)<.035)error=0;
             double delta=clamp(weight*(.30*error-.74*(a+b)),-.34,.34);
             dx+=delta*r.ax; dz+=delta*r.az;
@@ -252,12 +287,12 @@ public final class TrainCouplings {
             double distance=info.getDouble("Distance"+i);
             if(!other.equals(s.id)&&Double.isFinite(distance)&&distance>=1.6&&distance<=MAX_LINK)s.links.put(other,distance);
         }catch(IllegalArgumentException ignored){}
-        states.put(e,s);
-        state(e);                                                         
+        ((LegacyEntityState)e).lb$setLegacyAttachment(State.class,s);
+        state(e);
     }
 
-                                                                           
-                                                                             
+
+
     private static final int[][][] RAIL = {
         {{0,0,-1},{0,0,1}},{{-1,0,0},{1,0,0}},
         {{-1,-1,0},{1,0,0}},{{-1,0,0},{1,-1,0}},

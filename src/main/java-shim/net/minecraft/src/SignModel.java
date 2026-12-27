@@ -2,7 +2,7 @@ package net.minecraft.src;
 
 import net.minecraft.client.model.ModelPart;
 
-                              
+
 public class SignModel extends ModelBase {
         public ModelPart signBoard = new ModelPart(0, 0);
         public ModelPart signStick = new ModelPart(0, 14);

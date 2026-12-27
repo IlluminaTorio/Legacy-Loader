@@ -3,8 +3,8 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 import java.util.HexFormat;
 import java.security.MessageDigest;
-                                                                            
-                                                                                  
+
+
 public final class LegacyAetherPaxelCompat{
  public static byte[] remapOriginal(byte[] b){
   ClassReader r=new ClassReader(b);if(!r.getClassName().equals("mod_PaxelAetherCompt"))return b;

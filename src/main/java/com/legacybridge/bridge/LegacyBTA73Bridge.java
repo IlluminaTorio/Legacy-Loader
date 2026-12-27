@@ -1,6 +1,9 @@
 package com.legacybridge.bridge;
 
 import java.io.ByteArrayOutputStream;
+import java.io.ByteArrayInputStream;
+import java.io.DataInputStream;
+import java.io.IOException;
 import java.io.File;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -18,6 +21,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
@@ -31,72 +35,77 @@ import org.objectweb.asm.commons.Remapper;
 import com.legacybridge.FabricPaths;
 import com.legacybridge.Logger;
 
-   
-                                                        
-  
-                                                                            
-                                                                          
-                                                                         
-                                             
-  
-            
-                                                                     
-                                                                            
-                                                                           
-                                                                            
-                                                                          
-                                          
-                                                                            
-                                                                           
-                                                                            
-                   
-                                                                           
-                                                                           
-                                                                          
-                                                                    
-                                                                      
-                                                                          
-                                                     
-  
-                                                                          
-                                                                            
-                                                 
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyBTA73Bridge {
 
     private LegacyBTA73Bridge() {
     }
 
-    private static final String RENDERER_CACHE_ABI = "render-owner4-buried1";
+    private static final String RENDERER_CACHE_ABI = "render-owner4-buried1-earlyGui3-item2-icon2-heldpose1-earlyaquatic2";
 
-                                
+
     static class ClaimedMod {
         File jar;
         String id;
+        String sourceName,sourceVersion,sourceGeneration;
+        Object sourceMinecraftPin;
         boolean fromInbox;
         Map<String, List<String>> entrypoints = new LinkedHashMap<String, List<String>>();
         List<String> mixinConfigs = new ArrayList<String>();
         int lastClassCount;
     }
 
-                                                                          
-                                                                           
-                                                                          
-                                                                           
-                                   
+
+
+
+
+
     private static final java.util.Set<String> fabricActive =
                     java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
 
-                                                                 
+
+    private static final Set<String> earlyInbox = java.util.Collections.synchronizedSet(new HashSet<String>());
+
+
     private static volatile Map<String, ClaimedMod> claimed;
     private static final Object SCAN_LOCK = new Object();
 
-                                                                            
-                                                                           
-                                                                          
-                                                         
-                                                                           
-                                                                          
+
+
+
+
+
+
     public static boolean isNative801Mod(String modId) {
         return modId != null && NATIVE_801_WHITELIST.contains(modId.toLowerCase(Locale.ROOT));
     }
@@ -108,23 +117,57 @@ public final class LegacyBTA73Bridge {
         return out;
     }
 
-                                                                          
+    public static boolean hasLegacySeasonalColormap(String name) {
+        if(name==null||!name.matches("[a-z0-9_-]+"))return false;
+        Map<String,ClaimedMod> mods=claimed;
+        if(mods==null||mods.isEmpty())return false;
+        String path="assets/minecraft/textures/colormap/"+name+"/";
+        for(ClaimedMod mod:mods.values()){
+            if(mod.jar==null)continue;
+            try(ZipFile zip=new ZipFile(mod.jar)){
+                if(zip.getEntry(path+"default.png")!=null&&zip.getEntry(path+"overworld_summer.png")!=null)return true;
+            }catch(IOException ignored){}
+        }
+        return false;
+    }
+
+    public static boolean sourceArchiveMatches(String id, String expectedSha256) {
+        Map<String, ClaimedMod> mods=claimed;
+        ClaimedMod mod=mods==null?null:mods.get(id);
+        if(mod==null||mod.jar==null||expectedSha256==null)return false;
+        try(java.io.InputStream in=Files.newInputStream(mod.jar.toPath())){
+            java.security.MessageDigest sha=java.security.MessageDigest.getInstance("SHA-256");
+            byte[] data=new byte[32768];
+            for(int n;(n=in.read(data))!=-1;)sha.update(data,0,n);
+            return expectedSha256.equals(java.util.HexFormat.of().formatHex(sha.digest()));
+        }catch(java.io.IOException|java.security.NoSuchAlgorithmException ignored){return false;}
+    }
+
+    public record SourceInfo(String name,String version,String generation){}
+    public static SourceInfo sourceInfo(String id){
+        Map<String,ClaimedMod> current=claimed;ClaimedMod cm=current==null?null:current.get(id);
+        if(cm==null)return new SourceInfo(id,"Unknown","Legacy BTA (source unknown)");
+        return new SourceInfo(cm.sourceName==null?id:cm.sourceName,cm.sourceVersion==null?"Unknown":cm.sourceVersion,
+                cm.sourceGeneration==null?"Legacy BTA (source unknown)":cm.sourceGeneration);
+    }
+
+
     private static volatile Set<String> markers;
 
-                                                                          
+
     static volatile Map<String, String> classRenames = new HashMap<String, String>();
-                                                                             
+
     static volatile Map<String, String> methodRedirects = new HashMap<String, String>();
-                                                                
+
     static volatile Set<String> redirectOwners = new HashSet<String>();
-                                                                                                 
+
     static volatile Map<String, String> fieldRedirects = new HashMap<String, String>();
 
     static {
         loadMappings();
     }
 
-                                                                             
+
 
     private static void loadMappings() {
         try {
@@ -169,13 +212,13 @@ public final class LegacyBTA73Bridge {
                     owners.add(String.valueOf(m.get("owner73")));
                 }
             }
-                                                                
-                                                                       
-                                                                       
-                                                                          
-                                                                        
-                                                                   
-                                                                     
+
+
+
+
+
+
+
             Object mren = root.get("member_renames");
             if (mren instanceof Map) {
                 Object mm = ((Map<?, ?>) mren).get("methods");
@@ -202,8 +245,8 @@ public final class LegacyBTA73Bridge {
             Logger.info("[bta73] mappings: " + ren.size() + " class renames, "
                             + redir.size() + " method redirects, "
                             + fred.size() + " field redirects");
-                                                                             
-                                                               
+
+
             try {
                 InputStream sd = LegacyBTA73Bridge.class.getClassLoader()
                                 .getResourceAsStream("assets/legacybridge/mappings/bta73-sigdrift.json");
@@ -235,7 +278,7 @@ public final class LegacyBTA73Bridge {
             } catch (Throwable t) {
                 Logger.warn("[bta73] sig-drift table load failed: " + t);
             }
-                                                               
+
             try {
                 InputStream fm = LegacyBTA73Bridge.class.getClassLoader()
                                 .getResourceAsStream("assets/legacybridge/mappings/bta73-final-methods.json");
@@ -289,9 +332,9 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                             
 
-                                                                 
+
+
     private static Map<String, ClaimedMod> claimedMods() {
         Map<String, ClaimedMod> c = claimed;
         if (c != null) return c;
@@ -299,9 +342,9 @@ public final class LegacyBTA73Bridge {
             if (claimed != null) return claimed;
             Map<String, ClaimedMod> out = new LinkedHashMap<String, ClaimedMod>();
             try {
-                                                                             
-                                                                            
-                                                                        
+
+
+
                 File inbox = FabricPaths.gameDir().resolve("mods").resolve("legacy73").toFile();
                 File[] inboxFiles = inbox.listFiles();
                 if (inboxFiles != null) {
@@ -324,11 +367,11 @@ public final class LegacyBTA73Bridge {
                         if (ln.contains("legacybridge")) continue;
                         ClaimedMod cm = inspect(f);
                         if (cm != null) out.put(cm.id, cm);
-                                                                                
-                                                                                 
-                                                                                 
-                                                                             
-                                                                       
+
+
+
+
+
                     }
                 }
             } catch (Throwable t) {
@@ -343,211 +386,207 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                                     
 
-       
-                                                                       
-                                                                            
-                                                                            
-                             
-       
-                                                                      
-                                                                     
-                                                                          
-                                                                       
-                                                                     
-                                                                          
-                                                                          
-                                                                     
-                                                                   
-                                                                       
-                                                                    
-                                                                  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     private static final java.util.Set<String> NATIVE_801_WHITELIST = new HashSet<String>(java.util.Arrays.asList(
                     "ironfurnaces", "betterwithenchanting"));
 
-    private static final String[] KNOWN_73X_MODS = {
-        "moonsteel", "cavecliff", "deep", "ironfurnaces", "betterwithenchanting",
-    };
 
-       
-                                                                             
-                                                                           
-                                                                        
-                                                                            
-                                                                             
-                                                                         
-                         
-      
-                                                                            
-                                                                          
-                                                                        
-                                                                         
-                                                                          
-                                                                     
-       
+
+
+
+
+
+
+
     public static void writeDependencyOverrides() {
-        try {
-            Path cfgDir = FabricPaths.gameDir().resolve("config");
-            Path f = cfgDir.resolve("fabric_loader_dependencies.json");
-            Map<String, Object> root = new LinkedHashMap<String, Object>();
-            Map<String, Object> overrides = new LinkedHashMap<String, Object>();
-            if (Files.exists(f)) {
-                try {
-                    Object o = MiniJson.parse(new String(Files.readAllBytes(f), "UTF-8"));
-                    if (o instanceof Map) {
-                        for (Map.Entry<?, ?> e : ((Map<?, ?>) o).entrySet()) {
-                            root.put(String.valueOf(e.getKey()), e.getValue());
-                        }
-                        Object ov = ((Map<?, ?>) o).get("overrides");
-                        if (ov instanceof Map) {
-                            for (Map.Entry<?, ?> e : ((Map<?, ?>) ov).entrySet()) {
-                                overrides.put(String.valueOf(e.getKey()), e.getValue());
-                            }
-                        }
-                    }
-                } catch (Throwable t) {
-                    Logger.warn("[bta73] existing fabric_loader_dependencies.json unreadable ("
-                                    + t + ") - backing it up and rewriting");
-                    try {
-                        Files.copy(f, f.resolveSibling("fabric_loader_dependencies.json.bak"),
-                                        StandardCopyOption.REPLACE_EXISTING);
-                    } catch (Throwable ignored) {
-                    }
-                    root.clear();
-                    overrides.clear();
+        String digest=System.getProperty("legacybridge.bta73.prepareOverrideSha256","");
+        if(digest.isBlank()){reportBroadDependencyOverrides();return;}
+        prepareDependencyOverride(digest);
+    }
+
+    private static String archiveSha256(File file)throws Exception{
+        var digest=java.security.MessageDigest.getInstance("SHA-256");
+        try(InputStream in=Files.newInputStream(file.toPath())){
+            byte[] buf=new byte[65536];int count;
+            while((count=in.read(buf))>=0)if(count>0)digest.update(buf,0,count);
+        }
+        return java.util.HexFormat.of().formatHex(digest.digest());
+    }
+
+    private static Map<?,?> archiveMetadata(File file)throws Exception{
+        try(ZipFile zip=new ZipFile(file)){
+            var entry=zip.getEntry("fabric.mod.json");
+            if(entry==null)return null;
+            try(InputStream in=zip.getInputStream(entry)){
+                Object parsed=MiniJson.parse(new String(readAll(in),java.nio.charset.StandardCharsets.UTF_8));
+                return parsed instanceof Map<?,?> map?map:null;
+            }
+        }
+    }
+
+
+
+
+    public static synchronized boolean prepareDependencyOverride(String digest){
+        try{
+            if(digest==null||!digest.matches("(?i)[0-9a-f]{64}"))return false;
+            File[] files=FabricPaths.gameDir().resolve("mods").toFile().listFiles();
+            if(files==null)return false;
+            File selected=null;Map<?,?> selectedMetadata=null;
+            Map<String,Integer> ids=new HashMap<>();
+            for(File file:files){
+                String name=file.getName().toLowerCase(Locale.ROOT);
+                if(!file.isFile()||(!name.endsWith(".jar")&&!name.endsWith(".zip")))continue;
+                Map<?,?> meta;
+                try{meta=archiveMetadata(file);}catch(Exception invalid){continue;}
+                if(meta==null||!(meta.get("id") instanceof String id))continue;
+                ids.merge(id,1,Integer::sum);
+                if(digest.equalsIgnoreCase(archiveSha256(file))){
+                    if(selected!=null)return false;
+                    selected=file;selectedMetadata=meta;
                 }
             }
-            root.put("version", Integer.valueOf(1));                             
-            Set<String> want = new java.util.LinkedHashSet<String>();
-            for (String k : KNOWN_73X_MODS) want.add(k);
-                                                                            
-            try {
-                File[] files = FabricPaths.gameDir().resolve("mods").toFile().listFiles();
-                if (files != null) {
-                    for (File mf : files) {
-                        if (!mf.isFile()) continue;
-                        String ln = mf.getName().toLowerCase(Locale.ROOT);
-                        if (!ln.endsWith(".jar") && !ln.endsWith(".zip")) continue;
-                        if (ln.contains("legacybridge")) continue;
-                        ZipFile zf = null;
-                        try {
-                            zf = new ZipFile(mf);
-                            ZipEntry e = zf.getEntry("fabric.mod.json");
-                            if (e == null) continue;
-                            Object o = MiniJson.parse(new String(readAll(zf.getInputStream(e)), "UTF-8"));
-                            if (!(o instanceof Map)) continue;
-                            Object id = ((Map<?, ?>) o).get("id");
-                            Object deps = ((Map<?, ?>) o).get("depends");
-                            if (!(id instanceof String) || !(deps instanceof Map)) continue;
-                            Object mc = ((Map<?, ?>) deps).get("minecraft");
-                            if (mc != null && mentions73(mc)) want.add((String) id);
-                        } catch (Throwable ignored) {
-                        } finally {
-                            if (zf != null) try { zf.close(); } catch (Throwable ignored) { }
-                        }
-                    }
+            if(selected==null||selectedMetadata==null
+                    ||!(selectedMetadata.get("id") instanceof String id)
+                    ||"legacybridge".equalsIgnoreCase(id)||ids.getOrDefault(id,0)!=1
+                    ||!explicitOldMetadataPin(selectedMetadata)
+                    ||!digest.equalsIgnoreCase(archiveSha256(selected))){
+                Logger.warn("[bta73] explicit override refused: no unique verified installed old archive");
+                return false;
+            }
+            Path cfgDir=FabricPaths.gameDir().resolve("config");
+            Path file=cfgDir.resolve("fabric_loader_dependencies.json");
+            if(Files.isSymbolicLink(file))return false;
+            byte[] previous=Files.exists(file)?Files.readAllBytes(file):null;
+            Map<String,Object> root=new LinkedHashMap<>();
+            Map<String,Object> overrides=new LinkedHashMap<>();
+            if(previous!=null){
+                Object parsed=MiniJson.parse(new String(previous,java.nio.charset.StandardCharsets.UTF_8));
+                if(!(parsed instanceof Map<?,?> m)||!(m.get("version") instanceof Number v)||v.doubleValue()!=1.0
+                        ||!(m.get("overrides") instanceof Map<?,?> current)){
+                    Logger.warn("[bta73] explicit override refused: existing user file is not a valid override object");
+                    return false;
                 }
-            } catch (Throwable ignored) {
+                for(var entry:m.entrySet())root.put(String.valueOf(entry.getKey()),entry.getValue());
+                for(var entry:current.entrySet())overrides.put(String.valueOf(entry.getKey()),entry.getValue());
+            }else root.put("version",1);
+            if(overrides.containsKey(id)){
+                Logger.warn("[bta73] explicit override refused: existing user entry for "+id+" kept unchanged");
+                return false;
             }
-            boolean changed = false;
-            for (String id : want) {
-                if (overrides.containsKey(id)) continue;                   
-                Map<String, Object> dep = new LinkedHashMap<String, Object>();
-                dep.put("minecraft", "*");
-                Map<String, Object> ent = new LinkedHashMap<String, Object>();
-                ent.put("depends", dep);
-                overrides.put(id, ent);
-                changed = true;
-            }
-            root.put("overrides", overrides);
-            if (!changed && Files.exists(f)) return;                        
-            String out = miniJsonSerialize(root);
-            String prev = Files.exists(f)
-                            ? new String(Files.readAllBytes(f), "UTF-8") : null;
-            if (out.equals(prev)) return;
+            Map<String,Object> entry=new LinkedHashMap<>();
+            entry.put("-depends",Map.of("minecraft","*"));
+            entry.put("+depends",Map.of("minecraft","8.0.1"));
+            overrides.put(id,entry);root.put("overrides",overrides);
             Files.createDirectories(cfgDir);
-            Files.write(f, out.getBytes("UTF-8"));
-            Logger.info("[bta73] config/fabric_loader_dependencies.json written - minecraft 7.x"
-                            + " pins relaxed for " + want + " (effective next launch for new mods)");
-        } catch (Throwable t) {
-            Logger.warn("[bta73] writeDependencyOverrides failed: " + t);
+            Path temp=Files.createTempFile(cfgDir,"legacybridge-dependencies-",".tmp");
+            try{
+                Files.writeString(temp,MiniJson.write(root),java.nio.charset.StandardCharsets.UTF_8);
+
+                if(Files.isSymbolicLink(file)||!digest.equalsIgnoreCase(archiveSha256(selected))
+                        ||(previous==null?Files.exists(file):!Files.exists(file)||!java.util.Arrays.equals(previous,Files.readAllBytes(file))))
+                    return false;
+                Files.move(temp,file,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
+            }finally{Files.deleteIfExists(temp);}
+            Logger.info("[bta73] explicitly prepared only minecraft 8.0.1 override for "+id+
+                    "; remove that mod-ID entry before replacing this archive");
+            return true;
+        }catch(Exception|LinkageError failure){
+            Logger.warn("[bta73] explicit dependency override refused; user file retained: "+failure);
+            return false;
         }
     }
 
-                                                                                   
-    private static String miniJsonSerialize(Object o) {
-        StringBuilder sb = new StringBuilder();
-        miniJsonWrite(sb, o);
-        return sb.toString();
+    private static void reportBroadDependencyOverrides(){
+        try{
+            Path file=FabricPaths.gameDir().resolve("config").resolve("fabric_loader_dependencies.json");
+            if(!Files.isRegularFile(file)||Files.isSymbolicLink(file))return;
+            Object parsed=MiniJson.parse(Files.readString(file,java.nio.charset.StandardCharsets.UTF_8));
+            if(!(parsed instanceof Map<?,?> root)||!(root.get("overrides") instanceof Map<?,?> overrides))return;
+            List<String> unsafe=new ArrayList<>();
+            for(var item:overrides.entrySet()){
+                if(item.getValue() instanceof Map<?,?> row&&row.get("depends") instanceof Map<?,?> deps
+                        &&deps.size()==1&&"*".equals(deps.get("minecraft")))unsafe.add(String.valueOf(item.getKey()));
+            }
+            if(!unsafe.isEmpty())Logger.warn("[bta73] existing ID-only minecraft wildcard replacements discard all other dependencies: "+
+                    unsafe+"; user file unchanged, review these entries before upgrading mods");
+        }catch(Exception|LinkageError ignored){}
     }
 
-    @SuppressWarnings("unchecked")
-    private static void miniJsonWrite(StringBuilder sb, Object o) {
-        if (o instanceof String) {
-            sb.append('"');
-            for (int i = 0; i < ((String) o).length(); i++) {
-                char c = ((String) o).charAt(i);
-                if (c == '"' || c == '\\') sb.append('\\').append(c);
-                else if (c == '\n') sb.append("\\n");
-                else sb.append(c);
-            }
-            sb.append('"');
-        } else if (o instanceof Map) {
-            sb.append('{');
-            boolean first = true;
-            for (Map.Entry<String, Object> e : ((Map<String, Object>) o).entrySet()) {
-                if (!first) sb.append(',');
-                first = false;
-                miniJsonWrite(sb, e.getKey());
-                sb.append(':');
-                miniJsonWrite(sb, e.getValue());
-            }
-            sb.append('}');
-        } else if (o instanceof List) {
-            sb.append('[');
-            boolean first = true;
-            for (Object v : (List<?>) o) {
-                if (!first) sb.append(',');
-                first = false;
-                miniJsonWrite(sb, v);
-            }
-            sb.append(']');
-        } else {
-            sb.append(String.valueOf(o));
-        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    private static boolean currentHalpLibePin(Object value){
+        var versions=specs(value);
+        if(versions.isEmpty())return false;
+        try{
+            for(String spec:versions)net.fabricmc.loader.api.metadata.version.VersionPredicate.parse(spec);
+            if(!acceptsVersion(versions,"6.2.0+8.0.1"))return false;
+            for(String old:List.of("5.0.0","5.1.0","5.1.1","5.2.0","5.2.1","5.3.0","5.4.0","5.5.0","5.9.9"))if(acceptsVersion(versions,old))return false;
+            return true;
+        }catch(Throwable ignored){return false;}
+    }
+    private static boolean softenOldNativeConfig(Map<?,?> metadata) {
+        Object id=metadata.get("id");
+        if(!(id instanceof String name)||!isNative801Mod(name))return false;
+        String version=String.valueOf(metadata.get("version"));
+        Map<?,?> deps=metadata.get("depends") instanceof Map<?,?> m?m:Map.of();
+        Object minecraft=deps.get("minecraft"),halplibe=deps.get("halplibe");
+        if(NATIVE_BTA_RELEASE.matcher(version).find()||specs(minecraft).stream().anyMatch(s->CURRENT_BTA_PIN.matcher(s).find())
+                ||currentHalpLibePin(halplibe))return false;
+        if(explicitOldMetadataPin(metadata))return true;
+        Map<?,?> entrypoints=metadata.get("entrypoints") instanceof Map<?,?> m?m:Map.of();
+        int oldHooks=0;for(String hook:new String[]{"beforeGameStart","afterGameStart","initModels","recipesReady","beforeClientStart","afterClientStart"})if(entrypoints.containsKey(hook))oldHooks++;
+        boolean oldJava=false;try{var javaVersions=specs(deps.get("java"));for(String spec:javaVersions)net.fabricmc.loader.api.metadata.version.VersionPredicate.parse(spec);oldJava=acceptsVersion(javaVersions,"8");}catch(Throwable ignored){}
+        return oldHooks>=3&&(oldJava||oldHalpLibePin(halplibe));
     }
 
-                                                                                
-
-       
-                                                                            
-                                                                         
-                                                           
-      
-                                                                        
-                                                                            
-                                                                         
-                                                                          
-                                                                        
-                                                                            
-                                                                         
-                                                                   
-       
-       
-                                                                            
-                                                                               
-                                                                             
-                                                                    
-                                                                   
-                                                                         
-                                                                           
-                                                                      
-                                                                          
-                                                                     
-                                                                      
-                                                 
-       
     public static void softenNativeMixinConfigs() {
         try {
             Set<String> configs = new HashSet<String>();
@@ -567,10 +606,10 @@ public final class LegacyBTA73Bridge {
                             if (!(rootObj instanceof Map)) continue;
                             Object id = ((Map<?, ?>) rootObj).get("id");
                             if (!(id instanceof String)) continue;
-                                                                                 
-                                                                               
-                                                                              
-                                                
+
+
+
+
                             boolean ours = false;
                             Object custom = ((Map<?, ?>) rootObj).get("custom");
                             if (custom instanceof Map) {
@@ -579,7 +618,7 @@ public final class LegacyBTA73Bridge {
                                                 ((Map<?, ?>) lb).get("patched")))) ours = true;
                             }
                             if (ours) continue;
-                            if (!NATIVE_801_WHITELIST.contains(((String) id).toLowerCase(Locale.ROOT))) continue;
+                            if (!softenOldNativeConfig((Map<?,?>)rootObj)) continue;
                             Object mixins = ((Map<?, ?>) rootObj).get("mixins");
                             if (!(mixins instanceof List)) continue;
                             for (Object e : (List<?>) mixins) {
@@ -626,7 +665,7 @@ public final class LegacyBTA73Bridge {
                         }
                     }
                     if (!match) continue;
-                                                                                
+
                     Object raw = e;
                     try {
                         Method get = e.getClass().getDeclaredMethod("get");
@@ -649,11 +688,11 @@ public final class LegacyBTA73Bridge {
                     if (reqF.getBoolean(raw)) {
                         reqF.setBoolean(raw, false);
                     }
-                                                                           
-                                                                               
-                                                                    
-                                                                            
-                                                                          
+
+
+
+
+
                     try {
                         java.lang.reflect.Field injF = null;
                         Class<?> c2 = raw.getClass();
@@ -697,10 +736,8 @@ public final class LegacyBTA73Bridge {
     }
 
     public static void preLaunchHook() {
-                                                                            
-                                                                         
-                                                                      
-                                          
+
+
         writeDependencyOverrides();
         try {
             Map<String, ClaimedMod> mods = claimedMods();
@@ -715,6 +752,17 @@ public final class LegacyBTA73Bridge {
             if (!(urlLoader instanceof java.net.URLClassLoader)) return;
             java.net.URL[] urls = ((java.net.URLClassLoader) urlLoader).getURLs();
             java.lang.reflect.Constructor<?> ctor = null;
+            boolean needsOldGuava=false;
+            for(ClaimedMod cm:mods.values())if(Legacy73NestedLibraries.referencesGuava(cm.jar)){needsOldGuava=true;break;}
+            if(needsOldGuava){
+                var libs=com.legacybridge.LegacyBabricLibraries.prepareGuava(knot);
+                if(!libs.isEmpty()){
+                    var expanded=java.util.Arrays.copyOf(urls,urls.length+libs.size());
+                    for(int n=0;n<libs.size();n++)expanded[urls.length+n]=libs.get(n).toURI().toURL();
+                    ctor=urlLoader.getClass().getDeclaredConstructor(java.net.URL[].class);ctor.setAccessible(true);
+                    fl.set(knot,ctor.newInstance((Object)expanded));urls=expanded;
+                }
+            }
             for (ClaimedMod cm : mods.values()) {
                 try {
                     if (fabricActive.contains(cm.id)) continue;
@@ -725,7 +773,27 @@ public final class LegacyBTA73Bridge {
                         String p = urlPath(urls[i]);
                         if (p != null && p.endsWith(want)) { idx = i; break; }
                     }
-                    if (idx < 0) {                                                    
+                    if(idx<0 && cm.fromInbox) {
+                        File cache=buildRemappedJar(cm);
+                        List<java.net.URL> nestedLibraries=Legacy73NestedLibraries.forInbox(cm,knot);
+                        java.net.URL[] newUrls=java.util.Arrays.copyOf(urls,urls.length+1+nestedLibraries.size());
+                        newUrls[urls.length]=cache.toURI().toURL();
+                        for(int i=0;i<nestedLibraries.size();i++)newUrls[urls.length+1+i]=nestedLibraries.get(i);
+                        if(ctor==null) {
+                            ctor=urlLoader.getClass().getDeclaredConstructor(java.net.URL[].class);
+                            ctor.setAccessible(true);
+                        }
+                        fl.set(knot,ctor.newInstance((Object)newUrls));
+                        urls=newUrls;
+
+
+
+                        reRegisterMixinConfigs(cm,knot,cache);
+                        earlyInbox.add(cm.id);
+                        Logger.info("[bta73] "+cm.id+": inbox remap staged before game classes");
+                        continue;
+                    }
+                    if (idx < 0) {
                         if (Boolean.getBoolean("legacybridge.debug")) {
                             StringBuilder sb = new StringBuilder("[bta73] " + cm.id
                                             + ": not on knot URLs (loader has "
@@ -751,12 +819,12 @@ public final class LegacyBTA73Bridge {
                     fabricActive.add(cm.id);
                     Logger.info("[bta73] " + cm.id + ": fabric classpath entry swapped to remapped "
                                     + cache.getName() + " (" + cm.lastClassCount + " classes) - same-launch load");
-                                                                                    
-                                                                               
-                                                                                 
-                                                                                   
-                                                                                  
-                                                                                  
+
+
+
+
+
+
                     reRegisterMixinConfigs(cm, knot, cache);
                 } catch (Throwable t) {
                     StringBuilder sb = new StringBuilder("[bta73] " + cm.id
@@ -780,16 +848,16 @@ public final class LegacyBTA73Bridge {
             if (!fabricActive.isEmpty()) {
                 Logger.info("[bta73] fabric-active (remapped in place, fabric-native load): " + fabricActive);
             }
-                                                                        
-                                                                            
-                                                                           
-                                                                        
-                                                                         
-                                                                          
-                                                                          
-                                                                        
-                                                                           
-                                                                        
+
+
+
+
+
+
+
+
+
+
             try {
                 boolean agentPresent = false;
                 try {
@@ -822,8 +890,8 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                                  
-                                                                                
+
+
     private static final String[] MINIMAL_CLASSES = {
             "net/minecraft/core/block/BlockLogic",
             "net/minecraft/core/world/biome/Biome",
@@ -861,13 +929,13 @@ public final class LegacyBTA73Bridge {
                 } else {
                     ZipEntry e = ownJar.getEntry(resource);
                     if (e == null) {
-                        if (staged.isEmpty()) return null;                                            
+                        if (staged.isEmpty()) return null;
                         throw new java.io.IOException("Partial built-in engine patch: " + name);
                     }
                     if (e.getSize() < 4 || e.getSize() > 400000L)
                         throw new java.io.IOException("Unexpected built-in class size: " + name);
                     try (InputStream in = ownJar.getInputStream(e)) {
-                                                                                  
+
                         ByteArrayOutputStream out = new ByteArrayOutputStream();
                         byte[] buffer = new byte[8192];
                         for (int n; (n = in.read(buffer)) != -1;) {
@@ -903,9 +971,9 @@ public final class LegacyBTA73Bridge {
     }
 
 
-                                                                          
-                                                                          
-                                         
+
+
+
     private static String urlPath(java.net.URL u) {
         try {
             return new java.net.URI(u.toString()).getPath();
@@ -914,25 +982,25 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-       
-                                                                              
-                                                                          
-                                                                             
-                                                            
-                                                                              
-                                                                             
-                                                            
-       
-                                                                            
-                                                               
-                                                                            
-                                                                      
-                                                                     
-                                                                            
-                                                                          
-                                                                            
-                                                                            
-                                                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     @SuppressWarnings("unchecked")
     private static void sanitizeLateMixinConfig(String cfgName, ClassLoader knot, File remappedJar) {
         try {
@@ -949,8 +1017,8 @@ public final class LegacyBTA73Bridge {
                     mconfCls.getDeclaredField("mixinClassesServer")
             };
             for (Field f : listFields) f.setAccessible(true);
-                                                                             
-                                                                                    
+
+
             Object tracker = Class.forName("org.spongepowered.asm.service.MixinService", true, knot)
                             .getMethod("getService").invoke(null)
                             .getClass().getMethod("getClassTracker").invoke(
@@ -958,7 +1026,7 @@ public final class LegacyBTA73Bridge {
                                                             .getMethod("getService").invoke(null));
             java.lang.reflect.Method isLoaded = tracker.getClass().getMethod("isClassLoaded", String.class);
 
-                                                            
+
             Map<String, byte[]> jarClasses = new HashMap<String, byte[]>();
             try {
                 ZipFile zf = new ZipFile(remappedJar);
@@ -985,10 +1053,10 @@ public final class LegacyBTA73Bridge {
             if (target == null) return;
             Object mconf = mconfF.get(target);
             if (mconf == null) return;
-                                                                       
-                                                                      
-                                                                          
-                                                                    
+
+
+
+
             String pkg = String.valueOf(pkgF.get(mconf));
             if (pkg != null && pkg.endsWith(".")) {
                 pkg = pkg.substring(0, pkg.length() - 1);
@@ -1021,24 +1089,24 @@ public final class LegacyBTA73Bridge {
                                 dropWhy = "target " + tn + " already loaded";
                                 break;
                             }
-                                                                                  
-                                                                               
-                                                                                   
-                                                                                
-                                                                               
-                                                                               
-                                                                                 
-                                                                                    
+
+
+
+
+
+
+
+
                             Set<String> members = null;
-                                                                              
-                                                                             
-                                                                           
-                                                                             
-                                                                          
-                                                                      
-                                                                             
-                                                                              
-                                                                 
+
+
+
+
+
+
+
+
+
                             Set<String> declaredMembers = null;
                             try {
                                 members = collectHierarchyMembers(knot, t);
@@ -1070,20 +1138,20 @@ public final class LegacyBTA73Bridge {
                                     }
                                 }
                             } catch (Throwable ex) {
-                                                                                       
+
                             }
-                                                                           
-                                                                                
-                                                                                   
-                                                                                   
-                                                                                  
-                                                                      
-                                                                              
-                                                                                    
-                                                                                  
-                                                                                 
-                                                                                  
-                                                                                    
+
+
+
+
+
+
+
+
+
+
+
+
                             if (!drop && members != null) {
                                 for (Object fo : cn.fields) {
                                     org.objectweb.asm.tree.FieldNode fn = (org.objectweb.asm.tree.FieldNode) fo;
@@ -1092,11 +1160,11 @@ public final class LegacyBTA73Bridge {
                                     if (!shadowF && !accessorF) continue;
                                     String nm = fn.name.startsWith("shadow$") ? fn.name.substring(7) : fn.name;
                                     if (shadowF) {
-                                                                                 
-                                                                                
-                                                                                    
-                                                                                    
-                                                                                 
+
+
+
+
+
                                         if (!members.contains("f" + nm + ":" + fn.desc)) {
                                             drop = true;
                                             dropWhy = "@Shadow field " + nm + " " + fn.desc
@@ -1104,7 +1172,7 @@ public final class LegacyBTA73Bridge {
                                             break;
                                         }
                                     } else if (accessorF) {
-                                                                                     
+
                                         boolean found = false;
                                         for (String mbr : members) {
                                             if (mbr.startsWith("f" + nm + ":")) { found = true; break; }
@@ -1133,9 +1201,9 @@ public final class LegacyBTA73Bridge {
                                                 break;
                                             }
                                         } else {
-                                                                                    
-                                                                                 
-                                                                                 
+
+
+
                                             String accName = accessorName(mn3);
                                             if (accName != null) {
                                                 boolean accFound = false;
@@ -1154,16 +1222,16 @@ public final class LegacyBTA73Bridge {
                                     }
                                 }
                             }
-                                                                               
-                                                                               
-                                                                               
-                                                                          
-                                                                                
-                                                                                  
-                                                                                 
-                                                                                  
-                                                                             
-                                                               
+
+
+
+
+
+
+
+
+
+
                             if (!drop && members != null) {
                                 for (Object mo3 : cn.methods) {
                                     org.objectweb.asm.tree.MethodNode mn4 = (org.objectweb.asm.tree.MethodNode) mo3;
@@ -1175,15 +1243,15 @@ public final class LegacyBTA73Bridge {
                                     }
                                 }
                             }
-                                                                              
-                                                                                 
-                                                                                  
-                                                                              
-                                                                                  
-                                                                                 
-                                                                                   
-                                                                                  
-                                                                          
+
+
+
+
+
+
+
+
+
                             if (!drop && members != null) {
                                 for (Object mo4 : cn.methods) {
                                     org.objectweb.asm.tree.MethodNode mn5 = (org.objectweb.asm.tree.MethodNode) mo4;
@@ -1195,29 +1263,29 @@ public final class LegacyBTA73Bridge {
                                     }
                                 }
                             }
-                                                                                 
-                                                                       
-                                                                          
-                                                                       
-                                                                          
-                                                                           
-                                                                       
-                                                                      
-                                                                     
-                                                                          
-                                                                          
-                                                                           
-                                                                       
-                                                                   
-                                                        
-                                                                    
-                                                                           
-                                                                             
-                                                                          
-                                                                            
-                                                                           
-                                                                            
-                                                                          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                             if (!drop && members != null) {
                                 for (Object mo5 : cn.methods) {
                                     org.objectweb.asm.tree.MethodNode mn6 = (org.objectweb.asm.tree.MethodNode) mo5;
@@ -1229,13 +1297,13 @@ public final class LegacyBTA73Bridge {
                                     }
                                 }
                             }
-                                                                                 
-                                                                               
-                                                                              
-                                                                                  
-                                                                                
-                                                                           
-                                                                                
+
+
+
+
+
+
+
                             if (!drop) {
                                 try {
                                     java.io.InputStream tin = knot.getResourceAsStream(t + ".class");
@@ -1248,7 +1316,7 @@ public final class LegacyBTA73Bridge {
                                         }
                                         org.objectweb.asm.tree.ClassNode tcn = new org.objectweb.asm.tree.ClassNode();
                                         new org.objectweb.asm.ClassReader(tdata).accept(tcn, 0);
-                                                                                           
+
                                         Set<String> targetInvokes = new HashSet<String>();
                                         for (Object mo : tcn.methods) {
                                             org.objectweb.asm.tree.MethodNode tmn = (org.objectweb.asm.tree.MethodNode) mo;
@@ -1259,7 +1327,7 @@ public final class LegacyBTA73Bridge {
                                                 }
                                             }
                                         }
-                                                                                                     
+
                                         for (Object mo : cn.methods) {
                                             org.objectweb.asm.tree.MethodNode mmn = (org.objectweb.asm.tree.MethodNode) mo;
                                             for (org.objectweb.asm.tree.AnnotationNode aan : annosOf(mmn)) {
@@ -1275,7 +1343,7 @@ public final class LegacyBTA73Bridge {
                                         }
                                     }
                                 } catch (Throwable ex) {
-                                                                                
+
                                 }
                             }
                             if (drop) break;
@@ -1299,7 +1367,7 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                            
+
     private static List<org.objectweb.asm.tree.AnnotationNode> annosOf(org.objectweb.asm.tree.MethodNode mn) {
         List<org.objectweb.asm.tree.AnnotationNode> out = new ArrayList<org.objectweb.asm.tree.AnnotationNode>();
         if (mn.visibleAnnotations != null) out.addAll(mn.visibleAnnotations);
@@ -1307,7 +1375,7 @@ public final class LegacyBTA73Bridge {
         return out;
     }
 
-                                                                       
+
     private static boolean annoHasDesc(List<org.objectweb.asm.tree.AnnotationNode> annos, String desc) {
         if (annos == null) return false;
         for (org.objectweb.asm.tree.AnnotationNode an : annos) {
@@ -1316,21 +1384,21 @@ public final class LegacyBTA73Bridge {
         return false;
     }
 
-                                                                         
+
     private static boolean fieldHasAnno(org.objectweb.asm.tree.FieldNode fn, String desc) {
         return annoHasDesc(fn.visibleAnnotations, desc) || annoHasDesc(fn.invisibleAnnotations, desc);
     }
 
-                                                                       
-                                                                         
-                                                                              
-                                                                       
-                               
+
+
+
+
+
     private static String findMissingMethodSelector(List<org.objectweb.asm.tree.AnnotationNode> annos, Set<String> members) {
         if (annos == null) return null;
         for (org.objectweb.asm.tree.AnnotationNode an : annos) {
-                                                                                     
-                                                                          
+
+
             boolean injector = an.desc.contains("org/spongepowered/asm/mixin/injection")
                             || an.desc.contains("com/llamalad7/mixinextras");
             if (!injector || an.values == null) continue;
@@ -1348,10 +1416,10 @@ public final class LegacyBTA73Bridge {
                         desc = sel.substring(paren);
                         name = sel.substring(0, paren);
                     }
-                                                  
+
                     int semi = name.lastIndexOf(';');
                     if (semi >= 0) name = name.substring(semi + 1);
-                                               
+
                     int dot = name.lastIndexOf('.');
                     if (dot >= 0) name = name.substring(dot + 1);
                     if (name.isEmpty()) continue;
@@ -1370,11 +1438,11 @@ public final class LegacyBTA73Bridge {
         return null;
     }
 
-                                                                         
-                                                                        
-                                                                         
-                                                                         
-                                                                     
+
+
+
+
+
     private static String findBadInjectDescriptor(List<org.objectweb.asm.tree.AnnotationNode> annos,
                     org.objectweb.asm.tree.MethodNode mn, Set<String> members) {
         for (org.objectweb.asm.tree.AnnotationNode an : annos) {
@@ -1384,7 +1452,7 @@ public final class LegacyBTA73Bridge {
                 if ("method".equals(an.values.get(i))) { mv = an.values.get(i + 1); break; }
             }
             if (mv == null) continue;
-                                                                           
+
             int paren = mn.desc.indexOf('(');
             int cparen = mn.desc.lastIndexOf(')');
             if (paren < 0 || cparen < 0) continue;
@@ -1396,7 +1464,7 @@ public final class LegacyBTA73Bridge {
                     break;
                 }
             }
-            if (ciIdx <= 0) continue;                                                          
+            if (ciIdx <= 0) continue;
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < ciIdx; i++) sb.append(hparams.get(i));
             String captured = sb.toString();
@@ -1432,21 +1500,21 @@ public final class LegacyBTA73Bridge {
         return null;
     }
 
-                                                                         
-                                                                  
-                                                                         
-                                                                          
-                                                                        
-                                                                           
-                                                                    
-                                                                 
-                                                                         
-                                                                       
-                                                                    
-                                                                          
-                                                                         
-                                                                          
-                                                             
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     private static String findBadModHandlerDescriptor(List<org.objectweb.asm.tree.AnnotationNode> annos,
                     org.objectweb.asm.tree.MethodNode mn, Set<String> members) {
         if (annos == null) return null;
@@ -1458,15 +1526,15 @@ public final class LegacyBTA73Bridge {
             else if (an.desc.endsWith("injection/ModifyArg;")) kind = "ModifyArg";
             else if (an.desc.endsWith("injection/ModifyArgs;")) kind = "ModifyArgs";
             else if (an.desc.endsWith("injection/ModifyConstant;")) kind = "ModifyConstant";
-                                                                    
-                                                                                  
-                                                                            
-                                                                             
+
+
+
+
             else if (an.desc.contains("mixinextras/injector/ModifyExpressionValue;")) kind = "ModifyExpressionValue";
             else if (an.desc.contains("mixinextras/injector/ModifyReturnValue;")) kind = "ModifyReturnValue";
             else if (an.desc.contains("mixinextras/injector/WrapOperation;")) { kind = "WrapOperation"; afterOperation = true; }
             if (kind == null) continue;
-                                                                           
+
             for (int i = 0; i < an.values.size() - 1; i += 2) {
                 if (!"require".equals(an.values.get(i))) continue;
                 Object rv = an.values.get(i + 1);
@@ -1476,7 +1544,7 @@ public final class LegacyBTA73Bridge {
             for (int i = 0; i < an.values.size() - 1; i += 2) {
                 if ("method".equals(an.values.get(i))) { mv = an.values.get(i + 1); break; }
             }
-            if (mv == null) continue;                                                                       
+            if (mv == null) continue;
             int paren = mn.desc.indexOf('(');
             int cparen = mn.desc.lastIndexOf(')');
             if (paren < 0 || cparen < 0) continue;
@@ -1490,20 +1558,20 @@ public final class LegacyBTA73Bridge {
                         break;
                     }
                 }
-                if (startIdx < 0) continue;                                                   
+                if (startIdx < 0) continue;
             } else {
-                startIdx = 1;                                   
+                startIdx = 1;
             }
-                                                                            
+
             if (hparams.size() <= startIdx) continue;
-                                                                                
-                                                                              
-                                                                              
-                                                                               
-                                                                              
-                                                                                  
-                                                                              
-                                                                                   
+
+
+
+
+
+
+
+
             if (hasSugarParamAnnotations(mn)) continue;
             StringBuilder sb = new StringBuilder();
             for (int i = startIdx; i < hparams.size(); i++) sb.append(hparams.get(i));
@@ -1541,8 +1609,8 @@ public final class LegacyBTA73Bridge {
         return null;
     }
 
-                                                                          
-                                 
+
+
     private static List<String> splitParams(String desc) {
         List<String> out = new ArrayList<String>();
         int i = 0;
@@ -1573,12 +1641,12 @@ public final class LegacyBTA73Bridge {
         return out;
     }
 
-                                                                               
-                                                                              
-                                                                             
-                                                  
+
+
+
+
     private static boolean hasSugarParamAnnotations(org.objectweb.asm.tree.MethodNode mn) {
-                                                               
+
         if (mn.visibleParameterAnnotations != null) {
             for (List<org.objectweb.asm.tree.AnnotationNode> one : mn.visibleParameterAnnotations) {
                 if (one == null) continue;
@@ -1598,8 +1666,8 @@ public final class LegacyBTA73Bridge {
         return false;
     }
 
-                                                                             
-                                                                           
+
+
     private static String accessorName(org.objectweb.asm.tree.MethodNode mn) {
         List<org.objectweb.asm.tree.AnnotationNode> annos = annosOf(mn);
         if (annos != null) {
@@ -1625,9 +1693,9 @@ public final class LegacyBTA73Bridge {
         return null;
     }
 
-                                                                            
-                                                                              
-                                                                            
+
+
+
     @SuppressWarnings("unchecked")
     private static String findMissingAtInvoke(Object annoObj, Set<String> invokeSet) {
         if (!(annoObj instanceof org.objectweb.asm.tree.AnnotationNode)) return null;
@@ -1637,7 +1705,7 @@ public final class LegacyBTA73Bridge {
                 String key = String.valueOf(an.values.get(i));
                 Object val = an.values.get(i + 1);
                 if ("value".equals(key)) {
-                                                                                  
+
                         if ("INVOKE".equals(val) && an.desc != null
                                         && an.desc.endsWith("injection/At;")) {
                                 for (int j = 0; j < an.values.size() - 1; j += 2) {
@@ -1654,7 +1722,7 @@ public final class LegacyBTA73Bridge {
                         }
                         continue;
                 }
-                                                                              
+
                 if (val instanceof org.objectweb.asm.tree.AnnotationNode) {
                         String m = findMissingAtInvoke(val, invokeSet);
                         if (m != null) return m;
@@ -1670,8 +1738,8 @@ public final class LegacyBTA73Bridge {
         return null;
     }
 
-                                                                          
-                                                                              
+
+
     private static String parseAtInvokeRef(String s) {
         if (s == null || !s.startsWith("L")) return null;
         int semi = s.indexOf(';');
@@ -1682,16 +1750,16 @@ public final class LegacyBTA73Bridge {
         return owner + "." + rest;
     }
 
-                                                                           
-                                                                            
-                         
+
+
+
     private static Set<String> collectHierarchyMembers(ClassLoader knot, String internalName) {
         return collectHierarchyMembers(knot, internalName, false);
     }
 
-                                                                            
-                                                                            
-                                                                        
+
+
+
     private static Set<String> collectHierarchyMembers(ClassLoader knot, String internalName, boolean declaredOnly) {
         try {
             Set<String> out = new HashSet<String>();
@@ -1725,17 +1793,17 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                           
-                                                                              
-                                                                             
-                                                                          
-                                                                         
-                                                                       
-                                                                            
-                                                                          
-                                                                             
-                                                                          
-                                        
+
+
+
+
+
+
+
+
+
+
+
     static void forceMixinReselect(ClassLoader knot) {
         try {
             Object service = Class.forName("org.spongepowered.asm.service.MixinService", true, knot)
@@ -1798,10 +1866,10 @@ public final class LegacyBTA73Bridge {
 
             Set<Object> liveConfigs = (Set<Object>) mixinsCls.getMethod("getConfigs").invoke(null);
 
-                                                                                  
-                                                                                
-                                                                               
-                                                                
+
+
+
+
             List<Object> processorConfigs = null;
             List<Object> processorPending = null;
             try {
@@ -1836,16 +1904,16 @@ public final class LegacyBTA73Bridge {
                         allConfigs.remove(cfgName);
                         Object mconf = mconfF.get(stale);
                         if (mconf != null) {
-                                                                               
-                                                                                 
+
+
                             if (processorConfigs != null) processorConfigs.remove(mconf);
                             if (processorPending != null) processorPending.remove(mconf);
                             String pkg = String.valueOf(mixinPackageF.get(mconf));
-                                                                   
-                                                                       
-                                                                         
-                                                                         
-                                                                          
+
+
+
+
+
                             if (pkg != null && pkg.endsWith(".")) {
                                 pkg = pkg.substring(0, pkg.length() - 1);
                             }
@@ -1859,31 +1927,31 @@ public final class LegacyBTA73Bridge {
                                     String fqn = (pkg == null || "null".equals(pkg) || pkg.isEmpty())
                                                     ? String.valueOf(n) : pkg + "." + n;
                                     globalList.remove(fqn);
-                                                                               
-                                                                          
-                                                                              
-                                                                          
-                                                                              
-                                                                               
-                                                                            
-                                                                               
-                                                        
+
+
+
+
+
+
+
+
+
                                     cinfoCache.remove(fqn);
                                     cinfoCache.remove(fqn.replace('.', '/'));
                                 }
                             }
                         }
                     }
-                                                                         
-                                                                          
-                                                           
-                                                                          
-                                                                         
-                                                                            
-                                                                            
-                                                                     
-                                                                          
-                                                                           
+
+
+
+
+
+
+
+
+
+
                     try {
                         Field regConfigsF = mixinsCls.getDeclaredField("registeredConfigs");
                         regConfigsF.setAccessible(true);
@@ -1896,42 +1964,42 @@ public final class LegacyBTA73Bridge {
                         Logger.warn("[bta73] " + cm.id + ": registeredConfigs purge failed (" + t
                                         + ") - re-registration may be silently skipped!");
                     }
-                                                                             
-                                                             
+
+
                     mixinsCls.getMethod("addConfiguration", String.class).invoke(null, cfgName);
-                                                                             
-                                                                                
+
+
                     boolean queued = false;
                     for (Object c : liveConfigs) {
                         if (String.valueOf(c).contains(cfgName)) { queued = true; break; }
                     }
                     Logger.info("[bta73] " + cm.id + ": mixin config re-registered post-swap: " + cfgName
                                     + (queued ? " (queued)" : " (NOT QUEUED - registerConfiguration dropped it!)"));
-                                                                             
-                                                                             
-                                                                          
-                                                                          
-                                                                         
-                                                                             
-                                                                            
-                                                                             
-                                                                         
+
+
+
+
+
+
+
+
+
                     sanitizeLateMixinConfig(cfgName, knot, remappedJar);
                 } catch (Throwable t) {
                     Logger.warn("[bta73] " + cm.id + ": re-register " + cfgName + " failed: " + t);
                 }
             }
-                                                                             
-                                                                                
+
+
             forceMixinReselect(knot);
         } catch (Throwable t) {
             Logger.warn("[bta73] " + cm.id + ": mixin config re-registration setup failed: " + t);
         }
     }
 
-                                                                           
-                                                                             
-                                                                     
+
+
+
     private static void tryMoveToInbox(ClaimedMod cm) {
         if (cm.fromInbox || fabricActive.contains(cm.id)) return;
         try {
@@ -1943,19 +2011,19 @@ public final class LegacyBTA73Bridge {
             cm.jar = to.toFile();
             Logger.info("[bta73] moved 7.3x mod " + to.getFileName() + " -> mods/legacy73/");
         } catch (Throwable t) {
-                                                                             
-                                                                        
+
+
             Logger.warn("[bta73] could not move " + cm.jar.getName() + " to legacy73/: " + t);
         }
     }
 
-                                                                 
-                                                                           
-                                                                         
-                                                                         
-                                                                 
-                                                                        
-                                                                           
+
+
+
+
+
+
+
     private static byte[] readAllFabricModJson(ZipFile zf) {
         byte[] best = null;
         try {
@@ -1976,7 +2044,7 @@ public final class LegacyBTA73Bridge {
         return best;
     }
 
-                                                         
+
     private static int fabricJsonScore(byte[] raw) {
         try {
             Object o = MiniJson.parse(new String(raw, "UTF-8"));
@@ -1994,7 +2062,7 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                                      
+
     private static ClaimedMod inspectInbox(File jar) {
         try {
             ZipFile zf = new ZipFile(jar);
@@ -2005,7 +2073,8 @@ public final class LegacyBTA73Bridge {
                 ClaimedMod cm = new ClaimedMod();
                 cm.jar = jar;
                 parseFabricModJson(meta, cm);
-                if (cm.id == null) return null;
+                if (cm.id == null || "legacybridge".equalsIgnoreCase(cm.id)) return null;
+                cm.sourceGeneration=LegacyBTASourceLabels.label(cm.sourceMinecraftPin,cm.sourceVersion,LegacyBTAEarlyGeneration.inspect(zf),false);
                 cm.fromInbox = true;
                 return cm;
             } finally {
@@ -2016,11 +2085,11 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                                 
+
     private static ClaimedMod inspect(File jar) {
-                                                                              
-                                                                             
-                                                                           
+
+
+
         try {
             if (com.legacybridge.bridge.BabricBridge.isBabric(jar.getName())) return null;
         } catch (Throwable ignored) {
@@ -2029,7 +2098,7 @@ public final class LegacyBTA73Bridge {
             ZipFile zf = new ZipFile(jar);
             try {
                 byte[] rich = readAllFabricModJson(zf);
-                if (rich == null) return null;                                  
+                if (rich == null) return null;
                 String meta = new String(rich, "UTF-8");
                 boolean is73 = false;
                 String why = null;
@@ -2038,28 +2107,37 @@ public final class LegacyBTA73Bridge {
                     if (rootProbe instanceof Map) {
                         Map<?, ?> metadata = (Map<?, ?>) rootProbe;
                         Object id = metadata.get("id");
-                        if ("ironfurnaces".equals(id) && "1.5.4".equals(metadata.get("version"))) {
+                        if (id instanceof String && "legacybridge".equalsIgnoreCase((String) id)) return null;
+                        if ("shieldmod".equals(id) && Legacy73RinTrackerCompat.matchesRootReady(jar)) {
+                            is73 = true;
+                            why = "exact Rin 1.1.7 root-ready metadata variant";
+                        } else if ("ironfurnaces".equals(id) && "1.5.4".equals(metadata.get("version"))) {
                             is73 = true;
                             why = "Iron Furnaces 1.5.4 uses the legacy HalpLibe API";
                         } else if (id instanceof String && isNative801Mod((String) id)) {
-                            return null;
+                            if (softenOldNativeConfig(metadata)) {
+                                is73 = true;
+                                why = "prior-generation BTA lifecycle and dependency metadata";
+                            } else {
+                                return null;
+                            }
                         }
                     }
                 } catch (Throwable ignored) {
                 }
-                                                                               
-                                                                           
-                                                                           
+
+
+
                 try {
                     Object rootObj = MiniJson.parse(meta);
                     if (rootObj instanceof Map) {
                         Object deps = ((Map<?, ?>) rootObj).get("depends");
                         if (deps instanceof Map) {
                             Object mc = ((Map<?, ?>) deps).get("minecraft");
-                            if (mc != null && mentions73(mc)) {
-                                                                              
-                                                                            
-                                                                        
+                            if (mc != null && explicitOldMetadataPin((Map<?,?>)rootObj)) {
+
+
+
                                 if (com.legacybridge.bridge.BabricBridge.isBabric(jar.getName())) {
                                     return null;
                                 }
@@ -2077,62 +2155,56 @@ public final class LegacyBTA73Bridge {
                     ZipEntry e = en.nextElement();
                     String nm = e.getName();
                     if (!nm.endsWith(".class") && !nm.endsWith(".json")) continue;
-                    byte[] data = readAll(zf.getInputStream(e));
-                    for (String m : marks) {
-                        if (indexOf(data, m) >= 0) {
-                            is73 = true;
-                            why = "7.3x-only class " + m;
+                    byte[] data;
+                    try (InputStream input=zf.getInputStream(e)) {
+                        data=readAll(input);
+                    }
+                    boolean classFile=nm.endsWith(".class");
+                    List<String> values;
+                    try {
+                        values=classFile?classUtf8(data):List.of(new String(data,java.nio.charset.StandardCharsets.UTF_8));
+                    } catch(IOException malformedClass) {
+                        continue;
+                    }
+                    for(String value:values){
+                        String marker=firstMissingMarker(value,marks,zf);
+                        if(marker!=null){
+                            is73=true;
+                            why="7.3x-only class "+marker;
                             break;
                         }
-                    }
-                    if (!is73 && nm.endsWith(".class")) {
-                                                                                
-                        int i = 0;
-                        while (true) {
-                            int j = indexOf(data, "Lnet/minecraft/", i);
-                            if (j < 0) break;
-                            int k = j + 1;            
-                            while (k < data.length) {
-                                char c = (char) (data[k] & 0xFF);
-                                boolean ok = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
-                                                || (c >= '0' && c <= '9') || c == '_' || c == '$' || c == '/';
-                                if (!ok) break;
-                                k++;
-                            }
-                            if (k > j + 16 && k < data.length && data[k] == ';') {
-                                mcRefs.add(new String(data, j + 1, k - j - 1,
-                                                java.nio.charset.StandardCharsets.US_ASCII));
-                            }
-                            i = j + 14;
+                        if(classFile){
+                            var descriptors=ENGINE_DESCRIPTOR.matcher(value);
+                            while(descriptors.find())mcRefs.add(descriptors.group(1));
                         }
                     }
                 }
-                                                                               
-                                                                              
-                                                                              
-                                                            
-                                                                                
-                                                                             
-                                                                           
-                                                               
-                                                                            
-                                                                         
-                                                                             
-                                                      
+
+
+
+
+
+
+
+
+
+
+
+
                 boolean anySrc = false;
                 for (String r : mcRefs) {
-                    if (r.startsWith("net/minecraft/src/")) { anySrc = true; break; }
+                    if (r.startsWith("net/minecraft/src/")&&!suppliesClass(zf,r)) { anySrc = true; break; }
                 }
                 if (anySrc) {
-                    return null;                                            
+                    return null;
                 }
                 if (!is73 && !mcRefs.isEmpty() && !Boolean.getBoolean("legacybridge.bta73.noprobe")) {
                     int probed = 0;
                     for (String r : mcRefs) {
-                        if (probed++ > 400) break;                     
                         if (r.startsWith("net/minecraft/server/")) continue;
                         if (isServerEnvironment() && r.startsWith("net/minecraft/client/")) continue;
-                        if (classRenames.containsKey(r)) continue;                  
+                        if (classRenames.containsKey(r) || suppliesClass(zf,r)) continue;
+                        if (probed++ > 400) break;
                         if (readEngineClass(r) == null) {
                             is73 = true;
                             why = "engine class missing: " + r;
@@ -2141,10 +2213,15 @@ public final class LegacyBTA73Bridge {
                     }
                 }
                 if (!is73) return null;
+                var earlyEvidence=LegacyBTAEarlyGeneration.inspect(zf);
+                if(earlyEvidence.present())Logger.warn("[bta-early] "+jar.getName()+": pre-7.3 engine ABI evidence "+earlyEvidence.candidates()+" ("+earlyEvidence.markers().size()+" exact early engine references); compatibility not established by the 7.3 bridge");
                 ClaimedMod cm = new ClaimedMod();
                 cm.jar = jar;
                 parseFabricModJson(meta, cm);
                 if (cm.id == null) return null;
+                if ("shieldmod".equals(cm.id)&&Legacy73RinTrackerCompat.matchesRootReady(jar))
+                    cm.sourceMinecraftPin="~7.3";
+                cm.sourceGeneration=LegacyBTASourceLabels.label(cm.sourceMinecraftPin,cm.sourceVersion,earlyEvidence,true);
                 Logger.info("[bta73] " + cm.id + " claimed (" + why + ")");
                 return cm;
             } finally {
@@ -2155,7 +2232,7 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                               
+
     private static void parseFabricModJson(String meta, ClaimedMod cm) {
         try {
             Object rootObj = MiniJson.parse(meta);
@@ -2163,6 +2240,9 @@ public final class LegacyBTA73Bridge {
             Map<?, ?> root = (Map<?, ?>) rootObj;
             Object id = root.get("id");
             if (id instanceof String) cm.id = (String) id;
+            if(root.get("name") instanceof String name&&!name.isBlank())cm.sourceName=name;
+            if(root.get("version") instanceof String version&&!version.isBlank())cm.sourceVersion=version;
+            if(root.get("depends") instanceof Map<?,?> deps)cm.sourceMinecraftPin=deps.get("minecraft");
             Object eps = root.get("entrypoints");
             if (eps instanceof Map) {
                 for (Map.Entry<?, ?> e : ((Map<?, ?>) eps).entrySet()) {
@@ -2180,19 +2260,19 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                          
-                                                                               
+
+
     private static final Set<String> STILL_IN_801 = new HashSet<String>(java.util.Arrays.asList(
                     "net/minecraft/client/render/tessellator/Tessellator"));
 
-                                                 
+
     private static Set<String> markers() {
         Set<String> m = markers;
         if (m != null) return m;
         synchronized (LegacyBTA73Bridge.class) {
             if (markers != null) return markers;
             Set<String> out = new HashSet<String>();
-                                                              
+
             out.add("net/minecraft/client/entity/particle/");
             out.add("net/minecraft/client/gui/createworld/");
             out.add("net/minecraft/client/render/EntityRenderDispatcher");
@@ -2206,10 +2286,10 @@ public final class LegacyBTA73Bridge {
             out.add("net/minecraft/client/gui/ScreenHudDesigner");
             out.add("net/minecraft/client/gui/ScreenSelectServer");
             out.add("net/minecraft/client/MinecraftApplet");
-                                                                            
-                                                                             
-                                                                              
-                                                                          
+
+
+
+
             for (String k : classRenames.keySet()) {
                     if (STILL_IN_801.contains(k)) continue;
                     out.add(k);
@@ -2219,43 +2299,90 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                                    
-    private static int indexOf(byte[] data, String ascii) {
-        return indexOf(data, ascii, 0);
-    }
+    private static final Pattern INTERNAL_REFERENCE=Pattern.compile("L(net/minecraft/[A-Za-z0-9_$/]+)(?=[;<])|(?<![A-Za-z0-9_$/])(?:L)?(net/minecraft/[A-Za-z0-9_$/]+)");
+    private static final Pattern ENGINE_DESCRIPTOR=Pattern.compile("L(net/minecraft/[A-Za-z0-9_$/]+);");
 
-                                                              
-    private static int indexOf(byte[] data, String ascii, int from) {
-        byte[] pat = ascii.getBytes(java.nio.charset.StandardCharsets.US_ASCII);
-        outer: for (int i = from; i <= data.length - pat.length; i++) {
-            for (int j = 0; j < pat.length; j++) {
-                if (data[i + j] != pat[j]) continue outer;
+
+
+
+    private static List<String> classUtf8(byte[] data)throws IOException {
+        var values=new ArrayList<String>();
+        try(var in=new DataInputStream(new ByteArrayInputStream(data))){
+            if(in.readInt()!=0xcafebabe)throw new IOException("invalid class");
+            in.skipNBytes(4);
+            int count=in.readUnsignedShort();
+            for(int i=1;i<count;i++){
+                switch(in.readUnsignedByte()){
+                    case 1->values.add(in.readUTF());
+                    case 3,4,9,10,11,12,17,18->in.skipNBytes(4);
+                    case 5,6->{in.skipNBytes(8);i++;}
+                    case 7,8,16,19,20->in.skipNBytes(2);
+                    case 15->in.skipNBytes(3);
+                    default->throw new IOException("unknown class constant");
+                }
             }
-            return i;
         }
-        return -1;
+        return values;
     }
 
-                                                                             
+    private static boolean suppliesClass(ZipFile archive,String name){
+        ZipEntry entry=archive.getEntry(name+".class");
+        return entry!=null&&!entry.isDirectory();
+    }
 
-       
-                                                                       
-                                                                             
-                                                                          
-       
+    private static String firstMissingMarker(String value,Set<String> marks,ZipFile archive){
+        var refs=INTERNAL_REFERENCE.matcher(value);
+        while(refs.find()){
+            String name=refs.group(1)!=null?refs.group(1):refs.group(2);
+            if(suppliesClass(archive,name))continue;
+            if(marks.contains(name))return name;
+
+
+            for(int i=name.indexOf('/');i>=0;i=name.indexOf('/',i+1)){
+                if(marks.contains(name.substring(0,i+1)))return name;
+            }
+            for(int i=name.indexOf('$');i>=0;i=name.indexOf('$',i+1)){
+                if(marks.contains(name.substring(0,i)))return name;
+            }
+        }
+        return null;
+    }
+
+
+
+
+
+
+
+
     public static boolean blockCandidate(Object candidate) {
         try {
             Map<String, ClaimedMod> c = claimedMods();
             if (c.isEmpty()) return false;
             Class<?> k = candidate.getClass();
             String id = null;
-                                                                           
-                                            
+
+
             try {
                 id = (String) k.getMethod("getId").invoke(candidate);
             } catch (NoSuchMethodException e) {
                 Object info = k.getMethod("getInfo").invoke(candidate);
                 id = (String) info.getClass().getMethod("getId").invoke(info);
+            }
+
+
+
+            if ("shieldmod".equals(id) && c.containsKey(id)) {
+                ClaimedMod mod=c.get(id);
+                if (!mod.fromInbox && Legacy73RinTrackerCompat.matches(mod.jar)) {
+                    try {
+                        Object origins=k.getMethod("getOriginPaths").invoke(candidate);
+                        if (origins instanceof List<?> paths && paths.size()==1 && paths.get(0) instanceof Path path
+                                && Files.isSameFile(path,mod.jar.toPath())) return false;
+                    } catch (ReflectiveOperationException | IOException ignored) {
+
+                    }
+                }
             }
             boolean block = id != null && c.containsKey(id);
             if (block) {
@@ -2268,25 +2395,25 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                            
 
-       
-                                                                             
-                                                                       
-                                                                        
-                                                                
-      
-                                                                        
-                                                                                
-                                                                     
-                                        
-                                                                      
-                                                            
-                                                                              
-                                                 
-                                                                            
-                                                                              
-       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     public static java.io.InputStream rewriteCandidateJson(java.io.InputStream in, String origin) {
         byte[] out = null;
         try {
@@ -2303,7 +2430,7 @@ public final class LegacyBTA73Bridge {
         return new java.io.ByteArrayInputStream(out);
     }
 
-                                                                             
+
     private static byte[] relax73Pins(byte[] raw, String origin) {
         try {
             Object rootObj = MiniJson.parse(new String(raw, "UTF-8"));
@@ -2314,12 +2441,15 @@ public final class LegacyBTA73Bridge {
             Object depO = root.get("depends");
             if (!(depO instanceof Map)) return null;
             Map<String, Object> deps = (Map<String, Object>) depO;
+            if (!(idO instanceof String)||"legacybridge".equalsIgnoreCase(id)) return null;
             boolean changed = false;
             Object mc = deps.get("minecraft");
-            if (mc != null && mentions73(mc)) {
-                deps.put("minecraft", "*");
-                changed = true;
-                Logger.info("[bta73] " + id + ": minecraft pin " + mc + " relaxed to * (7.3x mod)");
+            boolean oldPin=explicitOldMetadataPin(root);
+            if(!oldPin&&!mappedOldOrigin(raw,root,origin))return null;
+            if(oldPin){
+                deps.put("minecraft","8.0.1");
+                changed=true;
+                Logger.info("[bta73] "+id+": verified old minecraft pin "+mc+" mapped to 8.0.1");
             }
             Object df = deps.remove("dragonfly");
             if (df != null) {
@@ -2328,11 +2458,11 @@ public final class LegacyBTA73Bridge {
                                 + " dependency REMOVED (merged into BTA 8.0.1)");
             }
             Object hl = deps.get("halplibe");
-            if (hl != null && eraLt6(hl)) {
-                deps.put("halplibe", "*");
+            if (hl != null && oldHalpLibePin(hl)) {
+                deps.put("halplibe", "6.2.0+8.0.1");
                 changed = true;
-                Logger.info("[bta73] " + id + ": halplibe pin " + hl
-                                + " relaxed to * (7.3-era; the 8.0.1 build provides it)");
+                Logger.info("[bta73] " + id + ": verified old HalpLibe pin " + hl
+                                + " mapped to 6.2.0+8.0.1");
             }
             for (String lib : new String[] {"catalyst", "stationapi", "betalib"}) {
                 Object pin = deps.get(lib);
@@ -2351,47 +2481,130 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                             
-    private static boolean mentions73(Object v) {
-        String s = String.valueOf(v);
-        return s.contains("7.3") || s.contains("7.2");
+    private static final Pattern OLD_BTA_PIN=Pattern.compile("(?<![A-Za-z0-9._+\\-])7\\.[23](?![A-Za-z0-9])");
+    private static final Pattern OLD_BTA_RELEASE=Pattern.compile("[-+]7\\.[23](?:_\\d+|\\.\\d+)?$");
+    private static final Pattern NATIVE_BTA_RELEASE=Pattern.compile("[-+]8\\.\\d+(?:\\.\\d+)?(?:[_-][A-Za-z0-9._-]+)?$");
+    private static final Pattern BETA_PIN=Pattern.compile("(?i)(?:beta[.-]7[.-]3|(?:^|[^0-9.])(?:b)?1\\.7\\.3(?:$|[^0-9.]))");
+    private static final Pattern CURRENT_BTA_PIN=Pattern.compile("(?<![A-Za-z0-9._+\\-])8\\.0(?:\\.1)?(?![A-Za-z0-9])");
+    private static final List<String> OLD_BTA_VERSIONS=List.of(
+        "7.2","7.2.0","7.2.1","7.2.2","7.2.3","7.2.4","7.2_01","7.2_02","7.2_03","7.2_04",
+        "7.3","7.3.0","7.3.1","7.3.2","7.3.3","7.3.4","7.3_01","7.3_02","7.3_03","7.3_04");
+    private static List<String> specs(Object value){
+        if(value instanceof String s&&!s.isBlank())return List.of(s);
+        if(value instanceof List<?> list&&!list.isEmpty()){
+            var out=new ArrayList<String>();
+            for(Object part:list){if(!(part instanceof String s)||s.isBlank())return List.of();out.add(s);}
+            return out;
+        }
+        return List.of();
+    }
+    private static boolean acceptsVersion(List<String> specs,String version)throws Exception{
+        var v=net.fabricmc.loader.api.Version.parse(version);
+        for(String spec:specs){
+            if(net.fabricmc.loader.api.metadata.version.VersionPredicate.parse(spec).test(v))return true;
+        }
+        return false;
     }
 
-                                                                              
-    private static boolean eraLt6(Object v) {
-        String s = String.valueOf(v);
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\d+").matcher(s);
-        return m.find() && Integer.parseInt(m.group()) < 6;
+
+
+
+
+    private static boolean mentions73(Object value) {
+        var specs=specs(value);
+        if(specs.stream().noneMatch(s->OLD_BTA_PIN.matcher(s).find())||specs.stream().anyMatch(s->BETA_PIN.matcher(s).find()))return false;
+        try{
+            if(acceptsVersion(specs,"8.0.1"))return false;
+
+            for(String spec:specs)net.fabricmc.loader.api.metadata.version.VersionPredicate.parse(spec);
+            for(String old:OLD_BTA_VERSIONS)if(acceptsVersion(specs,old))return true;
+        }catch(Throwable ignored){}
+        return false;
+    }
+    private static boolean explicitOldMetadataPin(Map<?,?> metadata){
+        Object version=metadata.get("version");
+        if(version instanceof String s&&NATIVE_BTA_RELEASE.matcher(s).find())return false;
+        Object dep=metadata.get("depends");
+        return dep instanceof Map<?,?> m&&mentions73(m.get("minecraft"));
+    }
+    private static boolean oldHalpLibePin(Object value){
+        var specs=specs(value);
+        if(specs.isEmpty())return false;
+        try{
+            if(acceptsVersion(specs,"6.2.0+8.0.1"))return false;
+            for(String spec:specs)net.fabricmc.loader.api.metadata.version.VersionPredicate.parse(spec);
+            for(String old:List.of("5.0.0","5.1.0","5.1.1","5.2.0","5.2.1","5.3.0","5.4.0","5.5.0","5.9.9"))
+                if(acceptsVersion(specs,old))return true;
+        }catch(Throwable ignored){}
+        return false;
     }
 
-                                                                     
-                                                                              
-                                                                       
-                                                                       
-                                                                         
+
+
+
+    private static boolean mappedOldOrigin(byte[] raw,Map<String,Object> metadata,String origin){
+        if(!(metadata.get("version") instanceof String ver)||!OLD_BTA_RELEASE.matcher(ver).find()
+                ||origin==null||origin.isBlank())return false;
+        Object dep=metadata.get("depends");Object mc=dep instanceof Map<?,?> m?m.get("minecraft"):null;
+        var pins=specs(mc);
+        if(pins.stream().anyMatch(s->BETA_PIN.matcher(s).find()||CURRENT_BTA_PIN.matcher(s).find()))return false;
+        try{
+            Path root=FabricPaths.gameDir().resolve("mods").toAbsolutePath().normalize();
+            Path jar=origin.startsWith("file:")?Path.of(java.net.URI.create(origin)):Path.of(origin);
+            if(jar.getNameCount()==1&&!jar.isAbsolute())jar=root.resolve(jar);
+            jar=jar.toAbsolutePath().normalize();
+            if(!jar.startsWith(root)||!Files.isRegularFile(jar))return false;
+            try(ZipFile archive=new ZipFile(jar.toFile())){
+                ZipEntry meta=archive.getEntry("fabric.mod.json");
+                if(meta==null)return false;
+                try(InputStream input=archive.getInputStream(meta)){
+                    if(!java.util.Arrays.equals(raw,readAll(input)))return false;
+                }
+                var marks=markers();
+                var entries=archive.entries();
+                boolean found=false,src=false,core=false;
+                while(entries.hasMoreElements()){
+                    var e=entries.nextElement();String name=e.getName();
+                    if(!name.endsWith(".class"))continue;
+                    byte[] data;
+                    try(InputStream input=archive.getInputStream(e)){data=readAll(input);}
+                    List<String> values;
+                    try{values=classUtf8(data);}
+                    catch(IOException malformed){continue;}
+                    for(String value:values){
+                        if(value.contains("net/minecraft/src/"))src=true;
+                        if(value.contains("net/minecraft/core/"))core=true;
+                        if(!found&&firstMissingMarker(value,marks,archive)!=null)found=true;
+                    }
+                }
+                return found&&(!src||core);
+            }
+        }catch(Throwable ignored){return false;}
+    }
+
+
+
+
+
+
     public static void loadAll() {
         Map<String, ClaimedMod> mods = claimedMods();
         if (mods.isEmpty()) return;
         ClassLoader knot = knotClassLoader();
         for (ClaimedMod cm : mods.values()) {
             if (fabricActive.contains(cm.id)) {
-                                                                              
-                                                                        
-                                                                            
-                                                                             
-                                                                           
-                                                                           
-                                                                          
-                                                                      
-                                                                              
+
+
+
+
                 Logger.info("[bta73] " + cm.id + ": fabric-active (preLaunch swap) - "
-                                + "bridge dispatches entrypoints (fabric saw the stripped json)");
+                                + "checking exact entrypoint ownership");
                 if (knot != null) {
                     modLoaders.put(cm.id, knot);
                     deferred.add(new Object[] {cm, knot});
                     deferredRecipes.add(new Object[] {cm, knot});
                     invokeEntrypoint(cm, knot, "main", "onInitialize", new Class<?>[0]);
-                    invokeEntrypoint(cm, knot, "client", "onInitializeClient", new Class<?>[0]);
+                    invokeClientEntrypoints(cm, knot);
                     invokeEntrypoint(cm, knot, "preLaunch", "onPreLaunch", new Class<?>[0]);
                 }
                 continue;
@@ -2401,31 +2614,31 @@ public final class LegacyBTA73Bridge {
             } catch (Throwable t) {
                 Logger.error("[bta73] failed to load " + cm.id + " (" + cm.jar.getName() + ")", t);
             }
-                                                                             
-                                                                              
-                                                               
+
+
+
             tryMoveToInbox(cm);
         }
-                                                                  
-                                                                          
-                                                                         
-                                                                    
-                                                                      
-                                                                      
-                                                                          
-                                                                        
-                                                                            
-                                                                           
+
+
+
+
+
+
+
+
+
+
         dispatchInitPhase();
-                                                                            
-                                                                          
-                                                                            
+
+
+
         applyLightningConductorVisibility();
     }
 
-                                                                          
-                                                                         
-                                                                         
+
+
+
     static volatile boolean conductorPassDone = false;
 
     public static void firstTickConductorPass() {
@@ -2434,15 +2647,15 @@ public final class LegacyBTA73Bridge {
         applyLightningConductorVisibility();
     }
 
-                                                                        
-                                                                   
-                                                               
-                                                                        
-                                                                           
-                                                             
-                                                                      
-                                                                     
-                                                                   
+
+
+
+
+
+
+
+
+
     private static void applyLightningConductorVisibility() {
         try {
             java.util.Set<String> modNses = new java.util.HashSet<String>();
@@ -2462,7 +2675,7 @@ public final class LegacyBTA73Bridge {
                     String ns = String.valueOf(blk.namespaceId());
                     int colon = ns.indexOf(':');
                     String nsOnly = colon > 0 ? ns.substring(0, colon) : ns;
-                    if (!modNses.contains(nsOnly)) continue;                           
+                    if (!modNses.contains(nsOnly)) continue;
                     Object mat = blk.getMaterial();
                     int cond = (Integer) mat.getClass().getMethod("getConductivity").invoke(mat);
                     int id = blk.id();
@@ -2483,14 +2696,14 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                               
+
     private static boolean initPhaseDone = false;
 
-                                                                          
-                                                                          
-                                                                           
-                                                                         
-                                  
+
+
+
+
+
     private static void dispatchInitPhase() {
         if (initPhaseDone) return;
         initPhaseDone = true;
@@ -2500,37 +2713,37 @@ public final class LegacyBTA73Bridge {
             for (ClaimedMod cm : mods.values()) {
                 ClassLoader loader = modLoaders.get(cm.id);
                 if (loader == null) continue;
-                                                                        
-                                                               
+
+
                 invokeEntrypoint(cm, loader, key, key, new Class<?>[0]);
             }
         }
-                                                                           
-                                                                          
-                                                                      
-                                                                           
-                                                                           
-                                                          
+
+
+
+
+
+
     }
 
-                                                                       
+
     private static final java.util.List<Object[]> deferred =
                     new java.util.concurrent.CopyOnWriteArrayList<Object[]>();
 
-                                                                              
-                                                                            
-                                                                          
-                                                                            
-                                                                            
-                                         
+
+
+
+
+
+
     private static final java.util.Map<String, ClassLoader> modLoaders =
                     new java.util.concurrent.ConcurrentHashMap<String, ClassLoader>();
 
-                                                                         
-                                                                           
-                                                                            
-                                                                       
-                                                                    
+
+
+
+
+
     public static void dispatchBeforeGameStart() {
         boolean client = !isServerEnvironment();
         try {
@@ -2542,8 +2755,8 @@ public final class LegacyBTA73Bridge {
         for (ClaimedMod cm : mods.values()) {
             ClassLoader loader = modLoaders.get(cm.id);
             if (loader == null) continue;
-                                                                          
-                                                     
+
+
             invokeEntrypoint(cm, loader, "beforeGameStart", "beforeGameStart", new Class<?>[0]);
             if (client) {
                 invokeEntrypoint(cm, loader, "beforeClientStart", "beforeClientStart", new Class<?>[0]);
@@ -2551,11 +2764,11 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                             
-                                                                         
-                                                                          
-                                                                            
-                                                    
+
+
+
+
+
     public static void dispatchAfterGameStart() {
         com.legacybridge.LegacyAdvancedSurvivalCompat.initialize();
         boolean client = !isServerEnvironment();
@@ -2564,7 +2777,7 @@ public final class LegacyBTA73Bridge {
             for (ClaimedMod cm : mods.values()) {
                 ClassLoader loader = modLoaders.get(cm.id);
                 if (loader == null) continue;
-                                                                
+
                 invokeEntrypoint(cm, loader, "afterGameStart", "afterGameStart", new Class<?>[0]);
                 if (client) {
                     invokeEntrypoint(cm, loader, "afterClientStart", "afterClientStart", new Class<?>[0]);
@@ -2579,19 +2792,19 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                          
-                                                                            
-                                                                              
-                                                                          
-                                                                          
-                                                                         
+
+
+
+
+
+
     private static final java.util.List<Object[]> deferredRecipes =
                     new java.util.concurrent.CopyOnWriteArrayList<Object[]>();
 
-                                                                             
-                                                                    
-                                                                             
-                                              
+
+
+
+
     public static void runDeferredModelInits() {
         for (Object[] d : deferred) {
             try {
@@ -2602,22 +2815,26 @@ public final class LegacyBTA73Bridge {
         }
         deferred.clear();
         runDeferredRecipes();
-                                                                              
-                                                         
-        try {
+
+
+        if(!isServerEnvironment()&&net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("halplibe"))try {
             Halplibe53Bridge.replayDeferredModels();
         } catch (Throwable t) {
             Logger.warn("[bta73] deferred model replay failed: " + t);
         }
+        if(!isServerEnvironment())try{
+            Class.forName("com.legacybridge.client.LegacyEarlyIconApi").getMethod("installModels").invoke(null);
+        }catch(ReflectiveOperationException|LinkageError failure){Logger.warn("[bta-early] icon model installation failed: "+failure);}
     }
 
     public static void runDeferredRecipes() {
         com.legacybridge.SteelUnifier.refresh();
-                                                                          
-                                                                               
-                                                                     
-                                                                           
-                                                                   
+        boolean registeredWave=!deferredRecipes.isEmpty();
+
+
+
+
+
         for (Object[] d : deferredRecipes) {
             ClassLoader loader = (ClassLoader) d[1];
             invokeEntrypoint((ClaimedMod) d[0], loader, "recipesReady", "initNamespaces", new Class<?>[0]);
@@ -2627,8 +2844,16 @@ public final class LegacyBTA73Bridge {
             invokeEntrypoint((ClaimedMod) d[0], loader, "recipesReady", "onRecipesReady", new Class<?>[0]);
             invokeEntrypoint((ClaimedMod) d[0], loader, "tagsReady", "onTagsReady", new Class<?>[0]);
         }
+        for(Object[] d:deferredRecipes){ClaimedMod mod=(ClaimedMod)d[0];if(mod.entrypoints.containsKey("recipesReady"))registeredWave|=Legacy73AuthoredCraftingRecipes.replay(mod.jar,mod.id);}
         deferredRecipes.clear();
+        registeredWave|=LegacyEarlyItemApi.flushRecipes();
         com.legacybridge.SteelUnifier.refresh();
+
+
+
+
+        if(registeredWave&&net.minecraft.core.data.registry.Registries.RECIPES!=null)
+            net.minecraft.core.data.registry.Registries.RECIPES.invalidateCaches();
     }
 
     private static void loadOne(ClaimedMod cm) throws Exception {
@@ -2639,12 +2864,13 @@ public final class LegacyBTA73Bridge {
         File outJar = buildRemappedJar(cm, assetDirs);
         int classCount = cm.lastClassCount;
 
-                                                                               
-                                                                             
-                                                                   
+
+
+
         ClassLoader knot = knotClassLoader();
-        boolean viaKnot = false;
-        if (knot != null) {
+        boolean staged=earlyInbox.contains(cm.id);
+        boolean viaKnot = staged && knot!=null;
+        if (knot != null && !staged) {
             try {
                 Method addUrl = knot.getClass().getMethod("addUrlFwd", java.net.URL.class);
                 addUrl.setAccessible(true);
@@ -2658,19 +2884,19 @@ public final class LegacyBTA73Bridge {
             }
         }
 
-                                                                             
-                                                                           
-        if (viaKnot) {
+
+
+        if (viaKnot && !staged) {
             for (String cfg : cm.mixinConfigs) {
                 try {
-                                                                             
-                                                                               
-                                                                               
-                                                                            
-                                                                           
-                                                                
-                                                                               
-                                    
+
+
+
+
+
+
+
+
                     Class<?> mixinsCls = Class.forName("org.spongepowered.asm.mixin.Mixins", true, knot);
                     Logger.info("[bta73] " + cm.id + ": Mixins service from "
                                     + mixinsCls.getClassLoader());
@@ -2689,22 +2915,22 @@ public final class LegacyBTA73Bridge {
         ClassLoader loader = viaKnot ? knot
                         : new BridgeClassLoader(toDotted(readCacheClasses(outJar)),
                                         Thread.currentThread().getContextClassLoader());
-                                                                              
-                                                                        
+
+
         modLoaders.put(cm.id, loader);
-                                                          
+
         invokeEntrypoint(cm, loader, "main", "onInitialize", new Class<?>[0]);
-                                                                          
-                                                                            
-                                                                           
-                                                                            
-                                  
-        invokeEntrypoint(cm, loader, "onInitializeClient", "onInitializeClient", new Class<?>[0]);
-                                                                    
-                                                                             
-                                                                            
-                                                                            
-                                                                           
+
+
+
+
+
+        invokeClientEntrypoints(cm, loader);
+
+
+
+
+
         deferred.add(new Object[] {cm, loader});
         deferredRecipes.add(new Object[] {cm, loader});
         Logger.info("[bta73] " + cm.id + " loaded: " + classCount + " classes, "
@@ -2712,17 +2938,17 @@ public final class LegacyBTA73Bridge {
                         + (cm.mixinConfigs.isEmpty() ? "" : ", mixins: " + cm.mixinConfigs));
     }
 
-       
-                                                                          
-                                                                       
-                                                             
-                                                       
-                                                                 
-                                                            
-                                      
-                                                                                  
-                                                                       
-       
+
+
+
+
+
+
+
+
+
+
+
     private static File buildRemappedJar(ClaimedMod cm) throws Exception {
         return buildRemappedJar(cm, new HashSet<String>());
     }
@@ -2740,15 +2966,64 @@ public final class LegacyBTA73Bridge {
             digest = LegacyBTA73Cache.transformFingerprint(LegacyBTA73Bridge.class, new String[]{
                     "/com/legacybridge/bridge/LegacyBTA73Cache.class",
                     "/com/legacybridge/bridge/LegacyBTA73Bridge.class",
+                    "/com/legacybridge/bridge/Legacy73BattleTowerData.class",
+                    "/com/legacybridge/bridge/LegacyEarlyElevatorCompat.class",
+                    "/com/legacybridge/bridge/Legacy73DaybreakerCompat.class",
+                    "/com/legacybridge/bridge/Legacy73CarryCakeCompat.class",
+                    "/com/legacybridge/bridge/Legacy73ColorCompat.class",
+                    "/com/legacybridge/bridge/Legacy73EdibleMossCompat.class",
+                    "/com/legacybridge/bridge/Legacy73RinTrackerCompat.class",
+                    "/com/legacybridge/bridge/Legacy73RunningCompat.class",
+                    "/com/legacybridge/bridge/Legacy73RunningCompat$1.class",
+                    "/com/legacybridge/bridge/Legacy73RunningNetwork.class",
+                    "/com/legacybridge/bridge/Legacy73RunningNetwork$Server.class",
+                    "/com/legacybridge/bridge/Legacy73RunningNetwork$Client.class",
+                    "/com/legacybridge/client/Legacy73RunningClient.class",
+                    "/com/legacybridge/bridge/Legacy73NoFoodStackCompat.class",
+                    "/com/legacybridge/bridge/Legacy73AutoRefillCompat.class",
+                    "/com/legacybridge/bridge/Legacy73BitByBitCompat.class",
+                    "/com/legacybridge/client/Legacy73AutoRefillClientCompat.class",
                     "/com/legacybridge/bridge/Enchanting73Compat.class",
                     "/com/legacybridge/bridge/TileCoordinates73.class",
                     "/com/legacybridge/bridge/MixinRemap73.class",
                     "/com/legacybridge/bridge/MixinRemap73$1.class",
+                    "/com/legacybridge/bridge/Legacy73WatchRemap.class",
+                    "/com/legacybridge/bridge/Legacy73WatchRemap$Use.class",
+                    "/com/legacybridge/bridge/Legacy73WatchRemap$Info.class",
+                    "/com/legacybridge/bridge/Legacy73HudSkin.class",
+                    "/com/legacybridge/bridge/Legacy73HudSkin$Spec.class",
+                    "/com/legacybridge/bridge/Legacy73HeadAttachment.class",
+                    "/com/legacybridge/bridge/Legacy73HeadAttachment$Spec.class",
+                    "/com/legacybridge/bridge/Legacy73UnusedShadow.class",
+                    "/com/legacybridge/bridge/Legacy73UnusedShadow$Sig.class",
+                    "/com/legacybridge/bridge/Legacy73UnusedShadow$Actual.class",
+                    "/com/legacybridge/bridge/Legacy73UnusedCapture.class",
+                    "/com/legacybridge/bridge/Legacy73UnusedCapture$Ref.class",
+                    "/com/legacybridge/bridge/Legacy73UnusedCapture$Scan.class",
                     "/com/legacybridge/bridge/DeepItemModels73.class",
+                    "/com/legacybridge/bridge/LegacyRendererAbi73.class",
                     "/com/legacybridge/bridge/MoonSteelRewinderCompat.class",
                     "/com/legacybridge/bridge/LegacyMobEffects73.class",
                     "/com/legacybridge/bridge/Legacy73Calls.class",
+                    "/com/legacybridge/bridge/Legacy73FuelStack.class",
                     "/com/legacybridge/bridge/LegacyBTA73Bridge$Remapper73.class",
+                    "/com/legacybridge/bridge/LegacyBTAEarlyGeneration.class",
+                    "/com/legacybridge/bridge/LegacyEarlyBlockRewrite.class",
+                    "/com/legacybridge/bridge/LegacyEarlyBlockApi.class",
+                    "/com/legacybridge/bridge/LegacyEarlyEntityRewrite.class",
+                    "/com/legacybridge/bridge/LegacyEarlyTerrainRewrite.class",
+                    "/com/legacybridge/bridge/LegacyEarlyPostRewrite.class",
+                    "/com/legacybridge/bridge/LegacyEarlySound.class",
+                    "/com/legacybridge/bridge/LegacyEarlyRenderPassRewrite.class",
+                    "/com/legacybridge/bridge/LegacyEarlySwimRewrite.class",
+                    "/com/legacybridge/bridge/Legacy73NestedLibraries.class",
+                    "/com/legacybridge/bridge/LegacyBTAEarlyChat.class",
+                    "/com/legacybridge/bridge/LegacyBTAEarlyItems.class",
+                    "/com/legacybridge/bridge/LegacyBTAEarlyIcons.class",
+                    "/com/legacybridge/bridge/LegacyBTAEarlyStockMixins.class",
+                    "/assets/legacybridge/mappings/early-bta-item-constructors.tsv",
+                    "/com/legacybridge/bridge/LegacyBTAEarlyGeneration$Evidence.class",
+                    "/assets/legacybridge/mappings/bta-early-class-generations.tsv",
                     "/com/legacybridge/bridge/Legacy73Hits.class",
                     "/com/legacybridge/bridge/Legacy73Hits$HitType.class",
                     "/assets/legacybridge/mappings/bta73-to-bta801.json",
@@ -2766,6 +3041,32 @@ public final class LegacyBTA73Bridge {
         Path folder = FabricPaths.gameDir().resolve("config").resolve("legacybridge").resolve("cache73-content");
         LegacyBTA73Cache cache = LegacyBTA73Cache.open(folder, cm.id, cm.jar.toPath(), cachePipeline());
         File outJar = cache.jar.toFile();
+        Map<String,String> ownSupers = new HashMap<String,String>();
+
+
+
+        {
+            ZipFile szf = new ZipFile(cm.jar);
+            try {
+                Enumeration<? extends ZipEntry> sen = szf.entries();
+                while (sen.hasMoreElements()) {
+                    ZipEntry se = sen.nextElement();
+                    String sn = se.getName();
+                    if (!sn.endsWith(".class")) continue;
+                    try {
+                        org.objectweb.asm.tree.ClassNode scn = new org.objectweb.asm.tree.ClassNode();
+                        new org.objectweb.asm.ClassReader(readAll(szf.getInputStream(se))).accept(scn, org.objectweb.asm.ClassReader.SKIP_CODE|org.objectweb.asm.ClassReader.SKIP_DEBUG|org.objectweb.asm.ClassReader.SKIP_FRAMES);
+                        MixinRemap73.registerSuper(sn.substring(0, sn.length() - 6), scn.superName);
+                        LegacyRendererAbi73.registerSourceClass(scn);
+                        if(scn.superName!=null) ownSupers.put(classRenames.getOrDefault(scn.name,scn.name),
+                                classRenames.getOrDefault(scn.superName,scn.superName));
+                    } catch (Throwable ignored) {
+                    }
+                }
+            } finally {
+                szf.close();
+            }
+        }
         if (cache.isHit()) {
             long t0 = System.currentTimeMillis();
             try {
@@ -2784,6 +3085,10 @@ public final class LegacyBTA73Bridge {
                         }
                     }
                     cm.lastClassCount = nClasses;
+                    ZipEntry skin=czf.getEntry(Legacy73HudSkin.METADATA);
+                    if(skin!=null)Legacy73HudSkin.registerMetadata(cm.id,readAll(czf.getInputStream(skin)));
+                    ZipEntry head=czf.getEntry(Legacy73HeadAttachment.METADATA);
+                    if(head!=null)Legacy73HeadAttachment.registerMetadata(cm.id,readAll(czf.getInputStream(head)));
                 } finally {
                     czf.close();
                 }
@@ -2795,32 +3100,53 @@ public final class LegacyBTA73Bridge {
                 Logger.warn("[bta73] " + cm.id + ": cache jar unreadable (" + t + ") - remapping");
             }
         }
+        Map<String,String> earlyAliases,earlyOtherAliases;boolean earlyItemAbi;boolean oldItemHelper=false;
+        try(ZipFile original=new ZipFile(cm.jar)){
+            var earlyEvidence=LegacyBTAEarlyGeneration.inspect(original);
+            earlyItemAbi=earlyEvidence.present()&&!earlyEvidence.conflicting();
+            earlyAliases=LegacyBTAEarlyGeneration.guiAliases(original,earlyEvidence);
+            earlyOtherAliases=LegacyBTAEarlyGeneration.otherAliases(original,earlyEvidence);
+            if(earlyEvidence.present())Logger.warn("[bta-early] "+cm.id+": source candidates "+earlyEvidence.candidates()+", experimental source aliases "+earlyAliases.keySet()+" + "+earlyOtherAliases.keySet()+"; remaining early ABIs unverified");
+        }
+        if(!earlyOtherAliases.isEmpty())ownSupers.replaceAll((klass,parent)->earlyOtherAliases.getOrDefault(parent,parent));
+        Map<String,String> classRenames=LegacyBTA73Bridge.classRenames;
+        if(!earlyAliases.isEmpty()){
+            classRenames=new HashMap<>(classRenames);classRenames.putAll(earlyAliases);
+        }
         Map<String, byte[]> classes = new LinkedHashMap<String, byte[]>();
         Map<String, byte[]> resources = new LinkedHashMap<String, byte[]>();
-                                                                                
-                                                                              
-                                                                
-        {
-            ZipFile szf = new ZipFile(cm.jar);
-            try {
-                Enumeration<? extends ZipEntry> sen = szf.entries();
-                while (sen.hasMoreElements()) {
-                    ZipEntry se = sen.nextElement();
-                    String sn = se.getName();
-                    if (!sn.endsWith(".class")) continue;
-                    try {
-                        org.objectweb.asm.tree.ClassNode scn = new org.objectweb.asm.tree.ClassNode();
-                        new org.objectweb.asm.ClassReader(readAll(szf.getInputStream(se))).accept(scn, 0);
-                        MixinRemap73.registerSuper(sn.substring(0, sn.length() - 6), scn.superName);
-                    } catch (Throwable ignored) {
-                    }
-                }
-            } finally {
-                szf.close();
+
+
+        Legacy73UnusedCapture.Scan captureScan = new Legacy73UnusedCapture.Scan();
+        try (ZipFile source = new ZipFile(cm.jar)) {
+            var entries = source.entries();
+            while (entries.hasMoreElements()) {
+                var entry = entries.nextElement();
+                if (!entry.getName().endsWith(".class")) continue;
+                try {
+                    var original = new org.objectweb.asm.tree.ClassNode();
+                    new org.objectweb.asm.ClassReader(readAll(source.getInputStream(entry))).accept(original, 0);
+                    if (earlyItemAbi) for (var method: original.methods) for (var insn: method.instructions)
+                        if (insn instanceof org.objectweb.asm.tree.MethodInsnNode call
+                            && call.owner.equals("turniplabs/halplibe/helper/ItemHelper") && call.name.equals("createItem")) oldItemHelper = true;
+                    captureScan.accept(original);
+                } catch (Exception | LinkageError malformed) { captureScan.invalidate(); }
             }
         }
+        Map<String,byte[]> captureOverrides = captureScan.finish(cm.id);
+        boolean exactBattleTowers=Legacy73NestedLibraries.verified(cm);
         ZipFile zf = new ZipFile(cm.jar);
-                                                                                
+        boolean exactBitByBit="bitbybit".equals(cm.id)&&Legacy73BitByBitCompat.matches(cm.jar);
+        boolean exactAutoRefill="auto_refill".equals(cm.id)&&Legacy73AutoRefillCompat.matches(cm.jar);
+        boolean exactNoFoodStack="nofoodstack".equals(cm.id)&&Legacy73NoFoodStackCompat.matches(cm.jar);
+        boolean exactRunning="staminamod".equals(cm.id)&&Legacy73RunningCompat.matches(cm.jar);
+        boolean exactRinTracker="shieldmod".equals(cm.id)&&Legacy73RinTrackerCompat.matches(cm.jar);
+        boolean exactEdibleMoss="ediblemoss".equals(cm.id)&&Legacy73EdibleMossCompat.matches(cm.jar);
+        boolean exactColor="color".equals(cm.id)&&Legacy73ColorCompat.matches(cm.jar);
+        boolean exactCarryCake="carrycakeandpie".equals(cm.id)&&Legacy73CarryCakeCompat.matches(cm.jar);
+        boolean exactDaybreaker="btadaybreaker".equals(cm.id)&&Legacy73DaybreakerCompat.matches(cm.jar);
+        boolean exactEarlyElevator="elevatorsmod".equals(cm.id)&&LegacyEarlyElevatorCompat.matches(cm.jar);
+
         byte[] richJson = readAllFabricModJson(zf);
         try {
             Enumeration<? extends ZipEntry> en = zf.entries();
@@ -2828,36 +3154,58 @@ public final class LegacyBTA73Bridge {
                 ZipEntry e = en.nextElement();
                 String n = e.getName();
                 if (n.endsWith(".class")) {
-                    byte[] raw = readAll(zf.getInputStream(e));
+                    byte[] raw = captureOverrides.get(n.substring(0,n.length()-6));
+                    if (raw == null) raw = readAll(zf.getInputStream(e));
+                    if(exactBattleTowers)raw=Legacy73BattleTowerData.transform(n, raw);
+                    if(exactEarlyElevator)raw=LegacyEarlyElevatorCompat.rewrite(n,raw);
+                    if(exactDaybreaker)raw=Legacy73DaybreakerCompat.rewrite(n,raw);
+                    if(exactColor)raw=Legacy73ColorCompat.rewrite(n,raw);
+                    if(exactCarryCake)raw=Legacy73CarryCakeCompat.rewrite(n,raw);
+                    if(exactEdibleMoss)raw=Legacy73EdibleMossCompat.rewrite(n,raw);
+                    if(exactRinTracker)raw=Legacy73RinTrackerCompat.rewrite(n,raw);
+                    if(exactRunning)raw=Legacy73RunningCompat.rewrite(n,raw,isServerEnvironment());
+                    if(exactNoFoodStack)raw=Legacy73NoFoodStackCompat.rewrite(n,raw);
+                    if(exactAutoRefill)raw=Legacy73AutoRefillCompat.rewrite(n,raw,isServerEnvironment());
+                    if(exactBitByBit)raw=Legacy73BitByBitCompat.rewrite(n,raw);
+                    if(!earlyAliases.isEmpty())raw=LegacyBTAEarlyChat.rewrite(raw);
+                    raw=LegacyBTAEarlyGeneration.rewriteGuiCalls(raw,earlyAliases);
+                    raw=LegacyBTAEarlyGeneration.normalizeOtherTypes(raw,earlyOtherAliases);
+                    if(earlyItemAbi)raw=LegacyEarlySound.rewrite(LegacyEarlyEntityRewrite.rewrite(LegacyEarlyTerrainRewrite.rewrite(LegacyEarlyBlockRewrite.rewrite(raw,ownSupers))),cm.id,zf);
+                    if(earlyItemAbi)raw=LegacyEarlySwimRewrite.rewrite(LegacyEarlyRenderPassRewrite.rewrite(LegacyBTAEarlyStockMixins.rewrite(raw)));
+                    if(earlyItemAbi)raw=LegacyBTAEarlyItems.rewrite(raw,cm.id,ownSupers,oldItemHelper);
+                    if(earlyItemAbi)raw=LegacyBTAEarlyIcons.rewriteCaseSpriteRefs(LegacyBTAEarlyIcons.rewrite(raw),cm.id,zf);
+                    if(earlyItemAbi)raw=LegacyBTAEarlyIcons.replayConstructorAssignments(raw);
                     byte[] bridged;
                     try {
                         bridged = MixinRemap73.bridgeCallSites(raw, classRenames);
                     } catch (Throwable tb) {
-                                                                               
-                                                                                
-                                                                           
+
+
+
                         Logger.warn("[bta73] " + cm.id + ": bridgeCallSites failed on "
                                         + n + " (" + tb + ") - keeping unbridged bytes");
                         bridged = raw;
                     }
-                    Remapper73 rm = new Remapper73();
+                    Remapper73 rm = new Remapper73(classRenames);
                     byte[] remapped = remap(bridged, rm);
                     byte[] processed = MixinRemap73.processMixin(remapped, classRenames);
-                                                                            
-                                                                             
-                                                                          
-                                                                                
-                                                                             
-                                                                     
-                                                                          
+
+
+
+
+
+
+
                     try {
                         processed = MixinRemap73.adaptOverrides(processed, classRenames);
                     } catch (Throwable t) {
                         com.legacybridge.Logger.warn("[bta73] adaptOverrides failed for "
                                         + n + " - keeping un-adapted class: " + t);
                     }
+                    if(earlyItemAbi)processed=LegacyEarlyPostRewrite.rewrite(LegacyBTAEarlyGeneration.adaptRendererCallback(processed,ownSupers),ownSupers);
                     processed = MixinRemap73.fixInterfaceDefaultSupers(processed);
-                    processed = MixinRemap73.redirectFinalOverrides(processed);
+                    processed = MixinRemap73.fixBemiComparisonHash(processed);
+                    processed = MixinRemap73.redirectFinalOverrides(processed, ownSupers);
                     processed = MoonSteelRewinderCompat.repair(n, processed);
                     processed = MixinRemap73.neutralizeBrokenModelOverrides(processed);
                     if ("betterwithenchanting".equals(cm.id)) {
@@ -2865,36 +3213,48 @@ public final class LegacyBTA73Bridge {
                     }
                     String outName = rm.mapType(n.substring(0, n.length() - 6));
                     classes.put(outName, processed);
+                    if(earlyItemAbi&&"better_with_aquatic".equals(cm.id)&&n.endsWith("/ModelPlayerMixin.class")){byte[] pose=LegacyEarlySwimRewrite.pose(raw);if(pose!=null)classes.put(new org.objectweb.asm.ClassReader(pose).getClassName(),pose);}
                 } else if (n.startsWith("assets/") && !n.endsWith("/")) {
-                    extractAsset(cm, n, zf.getInputStream(e));
-                    resources.put(n, readAll(zf.getInputStream(e)));
+                    byte[] asset=readAll(zf.getInputStream(e));
+                    if(exactBattleTowers)asset=Legacy73BattleTowerData.resource(n,asset);
+                    extractAsset(cm, n, new ByteArrayInputStream(asset));
+                    resources.put(n, asset);
                     assetDirs.add(n);
+                    if(earlyItemAbi){String relocated=LegacyBTAEarlyIcons.relocateAsset(cm.id,n);if(relocated!=null&&zf.getEntry(relocated)==null&&!resources.containsKey(relocated)){
+                        byte[] bytes=resources.get(n);resources.put(relocated,bytes);assetDirs.add(relocated);extractAsset(cm,relocated,new ByteArrayInputStream(bytes));
+                    }}
                 } else if (!n.endsWith("/")) {
-                                                                       
-                    resources.put(n, readAll(zf.getInputStream(e)));
+
+                    byte[] resource=readAll(zf.getInputStream(e));
+                    if(exactAutoRefill)resource=Legacy73AutoRefillCompat.resource(n,resource);
+                    if(exactBitByBit)resource=Legacy73BitByBitCompat.resource(n,resource);
+                    if(exactRunning&&"staminamod.mixins.json".equals(n))resource=Legacy73RunningCompat.config(resource);
+                    if(earlyItemAbi&&"better_with_aquatic".equals(cm.id)&&"better_with_aquatic.mixins.json".equals(n))resource=LegacyEarlySwimRewrite.config(resource);
+                    resources.put(n, resource);
                     if (n.endsWith(".mixins.json") || n.equals("mixins.json")) {
                         cm.mixinConfigs.add(n);
                     }
-                                                                               
-                                                                               
-                                                                           
-                                                                               
-                                                                              
+
+
+
+
+
                     if (n.startsWith("lang/") && n.endsWith(".lang")) {
                         String[] parts = n.split("/");
-                                                                                                  
+                        if(earlyItemAbi&&parts.length>=3&&parts[1].equalsIgnoreCase(cm.id))parts[1]=cm.id;
+
                         if (parts.length == 4) {
                             String relocated = "assets/" + parts[1] + "/lang/" + parts[2] + "/" + parts[3];
-                            if (!resources.containsKey(relocated)) {
+                            if (!resources.containsKey(relocated)&&(!earlyItemAbi||zf.getEntry(relocated)==null)) {
                                 resources.put(relocated, resources.get(n));
                                 Logger.info("[bta73] " + cm.id + ": lang relocated " + n + " -> " + relocated);
                             }
                         } else if (parts.length == 3 && parts[2].endsWith(".lang")) {
-                                                                               
-                                                                                
+
+
                             String locale = parts[2].substring(0, parts[2].length() - 5);
                             String relocated = "assets/" + parts[1] + "/lang/" + locale + "/" + parts[2];
-                            if (!resources.containsKey(relocated)) {
+                            if (!resources.containsKey(relocated)&&(!earlyItemAbi||zf.getEntry(relocated)==null)) {
                                 resources.put(relocated, resources.get(n));
                                 Logger.info("[bta73] " + cm.id + ": lang relocated " + n + " -> " + relocated);
                             }
@@ -2905,15 +3265,34 @@ public final class LegacyBTA73Bridge {
         } finally {
             zf.close();
         }
+        if(earlyItemAbi)LegacyEarlySound.resources(cm.id,resources);
+        Map<String,byte[]> hudSkin=Legacy73HudSkin.prepare(cm.id,cm.jar,resources);
+        for(var e:hudSkin.entrySet()){
+            resources.put(e.getKey(),e.getValue());
+            if(e.getKey().startsWith("assets/")){
+                extractAsset(cm,e.getKey(),new java.io.ByteArrayInputStream(e.getValue()));
+                assetDirs.add(e.getKey());
+            }
+        }
+        resources.remove(Legacy73HeadAttachment.METADATA);
+        if(!cm.mixinConfigs.isEmpty()){
+            byte[] head=Legacy73HeadAttachment.prepare(cm.id,cm.jar);
+            if(head!=null)resources.put(Legacy73HeadAttachment.METADATA,head);
+        }
         TileCoordinates73.adapt(classes);
         cm.lastClassCount = classes.size();
 
-                                                                     
-                                                                       
-                                                                              
-                                                                             
-                                                                             
-                                                                      
+
+
+
+
+
+        Legacy73WatchRemap.apply(cm.id,classes);
+        Legacy73UnusedShadow.apply(cm.id,classes);
+
+
+
+
         if (richJson != null) {
             resources.put("fabric.mod.json", richJson);
         }
@@ -2922,20 +3301,20 @@ public final class LegacyBTA73Bridge {
                             relaxDeps(new String(resources.get("fabric.mod.json"), "UTF-8")));
         }
 
-                                                                 
-                                                                        
-                                                                         
-                                                                           
-                                                                      
+
+
+
+
+
         for (Map.Entry<String, byte[]> re : new java.util.ArrayList<Map.Entry<String, byte[]>>(resources.entrySet())) {
             String rn = re.getKey();
             if (!rn.endsWith(".mixins.json") && !rn.equals("mixins.json")) continue;
             try {
                 String txt = new String(re.getValue(), "UTF-8");
                 String out = txt;
-                                                        
+
                 out = out.replaceAll("(\"required\"\\s*:\\s*)true", "$1false");
-                                                                                
+
                 out = out.replaceAll("(\"defaultRequire\"\\s*:\\s*)[1-9]\\d*", "$1" + "0");
                 if (!out.equals(txt)) {
                     resources.put(rn, out.getBytes("UTF-8"));
@@ -2946,14 +3325,14 @@ public final class LegacyBTA73Bridge {
             }
         }
 
-                                                                         
-                                                                          
-                                                                          
-                                                                 
-                                                                            
-                                                                        
-                                                                           
-                                                                          
+
+
+
+
+
+
+
+
         {
             int wrapped = 0;
             for (List<String> eps : cm.entrypoints.values()) {
@@ -2974,23 +3353,23 @@ public final class LegacyBTA73Bridge {
             }
         }
 
-                                                                            
-                                                                            
-                                                                            
-                                                                          
-                                                                          
-                                                                           
-                                                                         
-                                                                          
-                                                                   
-                                                                         
-                                                                           
-                                                                
-                                                                     
-                                                                          
-                                                                        
-                                                                           
-                                                                          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         for (String rn : new HashSet<String>(resources.keySet())) {
             if (!rn.endsWith("-refmap.json")) continue;
             byte[] raw = resources.get(rn);
@@ -3014,12 +3393,12 @@ public final class LegacyBTA73Bridge {
         Path staging = cache.stagingFile();
         try {
             try (ZipOutputStream zos = new ZipOutputStream(Files.newOutputStream(staging))) {
-                                                                                  
-                                                                                   
-                                                                              
-                                                                             
-                                                                             
-                                                                      
+
+
+
+
+
+
                 Set<String> dirs = new java.util.LinkedHashSet<String>();
                 for (String n : classes.keySet()) {
                     for (int i = n.indexOf('/'); i >= 0; i = n.indexOf('/', i + 1)) {
@@ -3053,7 +3432,7 @@ public final class LegacyBTA73Bridge {
         return outJar;
     }
 
-                                                                      
+
     private static Map<String, byte[]> readCacheClasses(File jar) throws Exception {
         Map<String, byte[]> out = new LinkedHashMap<String, byte[]>();
         ZipFile zf = new ZipFile(jar);
@@ -3072,19 +3451,19 @@ public final class LegacyBTA73Bridge {
         return out;
     }
 
-                                                                    
+
     private static byte[] relaxDeps(String json) {
         try {
             StringBuilder sb = new StringBuilder(json);
-                                                                                
-                                                                            
+
+
             String[] pins = {"\"minecraft\"", "\"halplibe\"", "\"catalyst\"", "\"dragonfly\"",
                             "\"stationapi\"", "\"betalib\""};
             for (String pin : pins) {
                 int i = sb.indexOf(pin);
                 if (i < 0) continue;
-                                                                               
-                                                                             
+
+
                 int c = sb.indexOf(":", i + pin.length());
                 if (c < 0) continue;
                 int v1 = sb.indexOf("\"", c);
@@ -3107,10 +3486,10 @@ public final class LegacyBTA73Bridge {
         return out;
     }
 
-                                                                                          
+
     private static ClassLoader knotClassLoader() {
         ClassLoader cl = LegacyBTA73Bridge.class.getClassLoader();
-                                                                                
+
         while (cl != null) {
             if (cl.getClass().getName().endsWith("KnotClassLoader")) return cl;
             cl = cl.getParent();
@@ -3123,12 +3502,12 @@ public final class LegacyBTA73Bridge {
         return null;
     }
 
-                                                                           
-                                                                    
+
+
     static byte[] readEngineClass(String internalName) throws Exception {
-                                                                                
-                                                                              
-                                                                            
+
+
+
         InputStream in = LegacyBTA73Bridge.class.getClassLoader()
                         .getResourceAsStream(internalName + ".class");
         if (in == null) {
@@ -3145,16 +3524,16 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                            
-                                                                           
-                                                                             
+
+
+
     public static ClassLoader readEngineClassCL() {
         ClassLoader knot = knotClassLoader();
         if (knot != null) return knot;
         return LegacyBTA73Bridge.class.getClassLoader();
     }
 
-                                                                                
+
     private static void invokeModelish(ClaimedMod cm, ClassLoader loader, String key) {
         List<String> eps = cm.entrypoints.get(key);
         if (eps == null || eps.isEmpty()) return;
@@ -3165,11 +3544,13 @@ public final class LegacyBTA73Bridge {
             }
             try {
                 Class<?> c = Class.forName(cn, true, loader);
-                                                                                   
-                                                                                                  
+
+
                 tryInvoke(c, "initBlockModels", "net.minecraft.client.render.block.model.BlockModelDispatcher");
                 tryInvoke(c, "initItemModels", "net.minecraft.client.render.item.model.ItemModelDispatcher");
                 tryInvoke(c, "initEntityModels", "net.minecraft.client.render.EntityRendererDispatcher");
+                tryInvoke(c, "initTileEntityModels", "net.minecraft.client.render.TileEntityRenderDispatcher");
+                tryInvoke(c, "initBlockColors", "net.minecraft.client.render.block.color.BlockColorDispatcher");
                 Logger.info("[bta73] " + cm.id + ": " + key + " -> " + cn);
             } catch (Throwable t) {
                 Logger.warn("[bta73] " + cm.id + ": " + key + " failed on " + cn + ": " + t
@@ -3201,34 +3582,60 @@ public final class LegacyBTA73Bridge {
                 } catch (Throwable ignored) {
                 }
             }
+            if (arg == null) {
+                try {
+                    java.lang.reflect.Field f = dc.getField("instance");
+                    arg = f.get(null);
+                } catch (Throwable ignored) {
+                }
+            }
+            if (arg == null || !m.getParameterTypes()[0].isInstance(arg)) {
+                Logger.warn("[bta73] " + c.getName() + "." + method + ": native dispatcher not available");
+                return;
+            }
             m.invoke(c.newInstance(), arg);
         } catch (Throwable t) {
             Logger.warn("[bta73] " + c.getName() + "." + method + " failed: " + t);
         }
     }
 
+    private static void invokeClientEntrypoints(ClaimedMod cm,ClassLoader loader){
+        if(isServerEnvironment())return;
+        Set<String> providers=new java.util.LinkedHashSet<>();
+        List<String> standard=cm.entrypoints.get("client"),oldAlias=cm.entrypoints.get("onInitializeClient");
+        if(standard!=null)providers.addAll(standard);
+        if(oldAlias!=null)providers.addAll(oldAlias);
+        invokeEntrypointList(cm,loader,"client","onInitializeClient",new Class<?>[0],new ArrayList<>(providers));
+    }
+
     private static void invokeEntrypoint(ClaimedMod cm, ClassLoader loader,
                     String key, String method, Class<?>[] argTypes) {
         if ("client".equals(key) && "onInitializeClient".equals(method)
-                && net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()
-                        == net.fabricmc.api.EnvType.SERVER) return;
-        List<String> eps = cm.entrypoints.get(key);
+                && isServerEnvironment()) return;
+        invokeEntrypointList(cm,loader,key,method,argTypes,cm.entrypoints.get(key));
+    }
+
+    private static void invokeEntrypointList(ClaimedMod cm,ClassLoader loader,String key,String method,Class<?>[] argTypes,List<String> eps){
         if (eps == null || eps.isEmpty()) return;
         for (String cn : eps) {
-            if ("main".equals(key) && "onInitialize".equals(method) && fabricActive.contains(cm.id)
-                    && LegacyNativeModelEntrypoints.ownsFabricMain(cm.id, cn)) {
-                Logger.info("[bta73] Fabric owns main/onInitialize: " + cm.id + " -> " + cn);
+            if (fabricActive.contains(cm.id)
+                    && LegacyNativeModelEntrypoints.ownsFabricLifecycle(key, method, cm.id, cn)) {
+                Logger.info("[bta73] Fabric owns " + key + "/" + method + ": " + cm.id + " -> " + cn);
                 continue;
             }
-                                                                            
-                                                                          
-                                                                                
-                                                                                 
-                                                                              
+
+
+
+
+
             if (("recipesReady".equals(key)
-                    || ("ironfurnaces".equals(cm.id) && fabricActive.contains(cm.id)
-                        && ("beforeGameStart".equals(key) || "afterGameStart".equals(key)))
-                    || ("afterItemInit".equals(key) && "afterItemInit".equals(method)))
+                    || (fabricActive.contains(cm.id) && (
+                        ("beforeGameStart".equals(key) && "beforeGameStart".equals(method))
+                        || ("afterGameStart".equals(key) && "afterGameStart".equals(method))
+                        || ("beforeClientStart".equals(key) && "beforeClientStart".equals(method))
+                        || ("afterClientStart".equals(key) && "afterClientStart".equals(method))))
+                    || ("afterItemInit".equals(key) && "afterItemInit".equals(method))
+                    || ("afterBlockInit".equals(key) && "afterBlockInit".equals(method)))
                     && LegacyNativeModelEntrypoints.owns(key, cm.id, cn)) {
                 Logger.info("[bta73] native provider owns " + key + "/" + method + ": " + cm.id + " -> " + cn);
                 continue;
@@ -3258,13 +3665,16 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                             
 
-                                                          
+
+
     static class Remapper73 extends Remapper {
+        private final Map<String,String> names;
+        Remapper73(){this(classRenames);}
+        Remapper73(Map<String,String> names){this.names=names;}
         @Override
         public String map(String internalName) {
-            String m = classRenames.get(internalName);
+            String m = names.get(internalName);
             return m != null ? m : internalName;
         }
 
@@ -3277,20 +3687,28 @@ public final class LegacyBTA73Bridge {
     }
 
     static byte[] remap(byte[] raw, Remapper73 rm) {
-        ClassReader cr = new ClassReader(raw);
+        ClassReader cr = new ClassReader(Legacy73FuelStack.rewrite(raw));
         ClassWriter cw = new ClassWriter(0);
         org.objectweb.asm.ClassVisitor chain = new ClassRemapper(cw, rm);
-                                                                             
-                                                                             
-                                                                        
-                                                                            
-                                          
+
+
+
+
+
         if (!fieldRedirects.isEmpty()) {
             chain = new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9, chain) {
                 public org.objectweb.asm.MethodVisitor visitMethod(int acc, String n, String d, String s2, String[] ex) {
                     org.objectweb.asm.MethodVisitor mv = super.visitMethod(acc, n, d, s2, ex);
                     return new org.objectweb.asm.MethodVisitor(org.objectweb.asm.Opcodes.ASM9, mv) {
                         public void visitFieldInsn(int op, String owner, String name, String desc) {
+                            if (op == org.objectweb.asm.Opcodes.GETFIELD
+                                            && "net/minecraft/core/world/World".equals(owner)
+                                            && "seasonManager".equals(name)
+                                            && "Lnet/minecraft/core/world/season/SeasonManager;".equals(desc)) {
+                                super.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKEVIRTUAL,
+                                                owner, "getSeasonManager", "()" + desc, false);
+                                return;
+                            }
                             if (op == org.objectweb.asm.Opcodes.GETFIELD
                                             && "net/minecraft/core/util/phys/HitResult".equals(owner)) {
                                 String bridgeMethod = null;
@@ -3300,6 +3718,11 @@ public final class LegacyBTA73Bridge {
                                 } else if ("entity".equals(name)
                                                 && "Lnet/minecraft/core/entity/Entity;".equals(desc)) {
                                     bridgeMethod = "entity";
+                                } else if ("side".equals(name)
+                                                && "Lnet/minecraft/core/util/helper/Side;".equals(desc)) {
+                                    bridgeMethod = "side";
+                                } else if ("I".equals(desc) && ("x".equals(name)||"y".equals(name)||"z".equals(name))) {
+                                    bridgeMethod = name;
                                 }
                                 if (bridgeMethod != null) {
                                     super.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,
@@ -3310,17 +3733,17 @@ public final class LegacyBTA73Bridge {
                             }
                             String to = fieldRedirects.get(owner + "\t" + name + "\t" + desc);
                             if (to != null && to.startsWith("getter\t")) {
-                                                                                
-                                                                               
-                                                                                 
-                                                                             
-                                                                        
+
+
+
+
+
                                 String[] g = to.split("\t");
                                 if (op == org.objectweb.asm.Opcodes.GETFIELD) {
                                     super.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKEVIRTUAL,
                                                     owner, g[1], g[2], false);
                                 } else {
-                                                                              
+
                                     super.visitInsn(org.objectweb.asm.Opcodes.POP2);
                                 }
                                 return;
@@ -3329,13 +3752,13 @@ public final class LegacyBTA73Bridge {
                                 int t1 = to.indexOf('\t');
                                 int t2 = to.indexOf('\t', t1 + 1);
                                 if (t2 < 0) {
-                                                                                  
+
                                     super.visitFieldInsn(op, to.substring(0, t1), to.substring(t1 + 1), desc);
                                     return;
                                 }
-                                                                                           
-                                                                                                
-                                                                                            
+
+
+
                                 super.visitFieldInsn(op, to.substring(0, t1),
                                                 to.substring(t1 + 1, t2), to.substring(t2 + 1));
                                 return;
@@ -3350,9 +3773,9 @@ public final class LegacyBTA73Bridge {
         return cw.toByteArray();
     }
 
-                                                                             
 
-                                                                      
+
+
     private static void extractAsset(ClaimedMod cm, String entry, InputStream in) {
         try {
             Path out = FabricPaths.gameDir().resolve("legacybridge").resolve(entry);
@@ -3378,7 +3801,7 @@ public final class LegacyBTA73Bridge {
         return bos.toByteArray();
     }
 
-                                                                     
+
     static class BridgeClassLoader extends ClassLoader {
         private final Map<String, byte[]> classes;
 
@@ -3411,32 +3834,32 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                               
-                                                                              
-                                                     
-                                                                               
-                                                                            
-                                                                             
-                                                                              
-                                                                               
-                                                             
+
+
+
+
+
+
+
+
+
 
     private static final Map<Object, Object> RENDERER_MODELS = new java.util.IdentityHashMap<Object, Object>();
 
-                                                                         
-                                                    
-                                                                 
-                                                                             
-                                                                         
-                                                           
+
+
+
+
+
+
     private static final java.util.Set<String> REPORTED_HANDLER_FAILURES =
                     java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
 
     public static void mixinHandlerFailed(String handler, Throwable t) {
-                                                                            
+
         String key = handler + ":" + String.valueOf(t);
         if (!REPORTED_HANDLER_FAILURES.add(key)) return;
-        if (REPORTED_HANDLER_FAILURES.size() > 512) return;                 
+        if (REPORTED_HANDLER_FAILURES.size() > 512) return;
         Logger.warn("[bta73] mixin handler " + handler + " failed: " + t
                         + " - feature disabled, game continues");
     }
@@ -3453,9 +3876,9 @@ public final class LegacyBTA73Bridge {
                 + " -> " + renderer.getClass().getSimpleName());
     }
 
-                                                                               
-                                                                               
-                                                                          
+
+
+
     private static final Map<Class<?>, String> ENTITY_TEX73 = new HashMap<Class<?>, String>();
 
     public static void noteEntityTex73(Class<?> entityClass, String basePath) {
@@ -3464,9 +3887,9 @@ public final class LegacyBTA73Bridge {
         Logger.info("[bta73-model] texture path " + entityClass.getSimpleName() + " -> " + basePath);
     }
 
-                                                                           
-                                                                        
-                                                                          
+
+
+
     public static void applyEntityTex73ForProbe(net.minecraft.core.entity.Mob mob) {
         applyEntityTex73(mob);
     }
@@ -3479,14 +3902,14 @@ public final class LegacyBTA73Bridge {
             java.lang.reflect.Field f = net.minecraft.core.entity.Mob.class.getDeclaredField("basePath");
             f.setAccessible(true);
             if (!base.equals(f.get(mob))) {
-                                                                       
-                                                                           
-                                                                         
+
+
+
                 f.set(mob, base);
                 java.lang.reflect.Field dt = net.minecraft.core.entity.Mob.class.getDeclaredField("defaultTexture");
                 dt.setAccessible(true);
                 dt.set(mob, base + "0.png");
-                                                                               
+
                 if (mob.getClass().getClassLoader().getResource(
                         (base + "variants.json").substring(1)) != null) {
                     java.lang.reflect.Field vj = net.minecraft.core.entity.Mob.class.getDeclaredField("variantJsonPath");
@@ -3501,12 +3924,12 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                               
-                                                                              
-                                                                                
-                                                                           
-                                                                             
-                                                 
+
+
+
+
+
+
     public static void registerModParticle73(Object dispatcher, String key, Object value) {
         if (key == null || value == null) return;
         try {
@@ -3514,9 +3937,9 @@ public final class LegacyBTA73Bridge {
             if (value instanceof Class) {
                 entry = makeParticleEntry73((Class<?>) value);
             }
-                                                                          
-                                                                               
-                                             
+
+
+
             Object disp = Class.forName("net.minecraft.client.render.particle.ParticleDispatcher", true,
                     readEngineClassCL()).getMethod("getInstance").invoke(null);
             disp.getClass().getMethod("addDispatch", Object.class, Object.class)
@@ -3531,7 +3954,7 @@ public final class LegacyBTA73Bridge {
     private static Object makeParticleEntry73(final Class<?> pc) throws Throwable {
         final Class<?> entryIface = Class.forName(
                 "net.minecraft.client.render.particle.ParticleEntry", true, readEngineClassCL());
-                                                                                    
+
         java.lang.reflect.Constructor<?> ctor = null;
         boolean withInt = false;
         for (java.lang.reflect.Constructor<?> c : pc.getDeclaredConstructors()) {
@@ -3550,7 +3973,7 @@ public final class LegacyBTA73Bridge {
                         String n = m.getName();
                         if ("enabled".equals(n)) return Boolean.TRUE;
                         if ("newParticle".equals(n)) {
-                                                                       
+
                             Object w = a[0];
                             Object p;
                             if (fint) {
@@ -3568,15 +3991,31 @@ public final class LegacyBTA73Bridge {
                 });
     }
 
-                                                                             
-                                                                                    
+
+
     public static final class ClientRendering {
         private ClientRendering() {}
+        private static final Map<Object,Legacy73ModelAdapter> PASS_MODELS=new java.util.IdentityHashMap<>();
+        private static final ThreadLocal<String> PASS_TEXTURE=new ThreadLocal<>();
+        public static void bindPassModel(Object renderer,net.minecraft.client.render.model.ModelBase model){PASS_MODELS.put(renderer,new Legacy73ModelAdapter(model));}
+        public static void passTexture(Object renderer,String texture){PASS_TEXTURE.set(texture);}
+        public static void renderPass(Object renderer,net.minecraft.core.entity.Mob mob,float partial){
+            Legacy73ModelAdapter adapter=PASS_MODELS.get(renderer);if(adapter==null)return;
+            com.legacybridge.gl.LegacyGL11.glPushAttrib(0x000fffff);
+            try{
+                var method=renderer.getClass().getDeclaredMethod("shouldRenderPass",net.minecraft.core.entity.Mob.class,int.class,float.class);
+                method.setAccessible(true);
+                if(Boolean.TRUE.equals(method.invoke(renderer,mob,0,partial))){
+                    adapter.prepare(mob,partial);adapter.textureOverride=PASS_TEXTURE.get();adapter.render();
+                }
+            }catch(ReflectiveOperationException e){throw new IllegalStateException("Legacy render pass failed",e);}
+            finally{adapter.textureOverride=null;PASS_TEXTURE.remove();com.legacybridge.gl.LegacyGL11.glPopAttrib();}
+        }
         private static final Map<Object, Legacy73ModelAdapter> RENDERER_ADAPTERS =
                 new java.util.IdentityHashMap<Object, Legacy73ModelAdapter>();
-                                                                                  
-                                                                              
-                                                                                 
+
+
+
         public static org.useless.dragonfly.models.entity.StaticEntityModel legacyModelLayer(
                 Object renderer, net.minecraft.core.entity.Mob mob, float f1, float f2, int layer) {
             if (layer != 0) return Legacy73ModelAdapter.NOOP;
@@ -3598,7 +4037,7 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                           
+
     private static org.joml.Matrix4fStack debugModelStack() {
         try {
             java.lang.reflect.Method m = com.legacybridge.gl.LegacyGL11.class
@@ -3619,20 +4058,20 @@ public final class LegacyBTA73Bridge {
         }
     }
 
-                                                                              
-                                                                            
-                                                                             
-                                                                          
-                                                                            
-                                  
+
+
+
+
+
+
     public static int PRE_CALLS = 0;
     public static void legacyPreRender(Object self, net.minecraft.core.entity.Mob mob,
             double x, double y, double z, float f1, float f2) {
         if (mob == null) return;
         PRE_CALLS++;
         if (PRE_CALLS == 3) {
-                                                                             
-                                                                     
+
+
             try {
                 org.joml.Matrix4fStack our = debugModelStack();
                 Object glr = null;
@@ -3657,11 +4096,11 @@ public final class LegacyBTA73Bridge {
         }
         com.legacybridge.gl.LegacyGL11.glTranslatef((float) x, (float) y, (float) z);
         com.legacybridge.gl.LegacyGL11.glDisable(com.legacybridge.gl.LegacyGL11.GL_CULL_FACE);
-                                                           
+
         float bodyYaw = com.legacybridge.bridge.LegacyEntityBridge.getBodyYaw(mob, f1);
         com.legacybridge.gl.LegacyGL11.glRotatef(180.0F - bodyYaw, 0.0F, 1.0F, 0.0F);
-                                                                           
-                                                           
+
+
         if (mob.deathTime > 0) {
             float death = ((float) mob.deathTime + f1 - 1.0F) / 20.0F * 1.6F;
             if (death < 0.0F) death = 0.0F;
@@ -3673,31 +4112,31 @@ public final class LegacyBTA73Bridge {
         com.legacybridge.gl.LegacyGL11.glTranslatef(0.0F, -24F * 0.0625F - 0.0078125F, 0.0F);
     }
 
-                                                                             
-                                                               
+
+
     public static final class Legacy73ModelAdapter implements org.useless.dragonfly.models.entity.StaticEntityModel {
         public static final Legacy73ModelAdapter NOOP = new Legacy73ModelAdapter(null);
         private static final org.joml.primitives.AABBd BOUNDS =
                 new org.joml.primitives.AABBd(-2.0, -2.0, -2.0, 2.0, 2.0, 2.0);
-                                                                         
-                                                                       
-                                                                  
+
+
+
         public static final java.util.concurrent.atomic.AtomicLong RENDER_CALLS =
                         new java.util.concurrent.atomic.AtomicLong();
         public static volatile long LAST_GL_VERTICES = -1;
 
-                                                                         
-                                                                        
-                                                                    
-                                                                          
-                                                                            
-                                                                   
-                                                                             
-                                                                     
-                                                                         
-                                                                        
-                                                                     
-                                                                            
+
+
+
+
+
+
+
+
+
+
+
+
         private static net.minecraft.client.render.tessellator.TessellatorGeneral tess() {
             try {
                 return net.minecraft.client.render.renderer.GLRenderer.getTessellator();
@@ -3706,15 +4145,15 @@ public final class LegacyBTA73Bridge {
             }
         }
 
-                                                                            
-                                                                        
-                                                                             
-                                                                       
-                                                         
+
+
+
+
+
         private static java.lang.reflect.Method mGetEntityTex;
         private static java.lang.reflect.Method mLoadTexture;
         private static java.lang.reflect.Field fTextureManager;
-        private static void bindMobTexture(net.minecraft.core.entity.Mob mob) {
+        private static void bindMobTexture(net.minecraft.core.entity.Mob mob,String override) {
             try {
                 if (mGetEntityTex == null || !mGetEntityTex.getDeclaringClass().isInstance(mob)) {
                     mGetEntityTex = null;
@@ -3725,7 +4164,7 @@ public final class LegacyBTA73Bridge {
                     }
                 }
                 if (mGetEntityTex == null) return;
-                Object tex = mGetEntityTex.invoke(mob);
+                Object tex = override==null?mGetEntityTex.invoke(mob):override;
                 if (!(tex instanceof String)) return;
                 Object mc = net.minecraft.client.Minecraft.getMinecraft();
                 if (fTextureManager == null) {
@@ -3744,10 +4183,11 @@ public final class LegacyBTA73Bridge {
             }
         }
 
-        private final Object model;                                                        
+        private final Object model;
         private net.minecraft.core.entity.Mob mob;
         private float partialTick;
         private boolean warned;
+        private String textureOverride;
 
         Legacy73ModelAdapter(Object model) {
             this.model = model;
@@ -3764,12 +4204,12 @@ public final class LegacyBTA73Bridge {
             if (model == null || mob == null) return;
             RENDER_CALLS.incrementAndGet();
             long v0 = com.legacybridge.gl.LegacyGL11.vertexCount();
-                                                                       
-                                                                            
-                                               
+
+
+
             net.minecraft.client.render.tessellator.TessellatorGeneral tess = tess();
             if (tess != null) {
-                bindMobTexture(mob);
+                bindMobTexture(mob,textureOverride);
                 byte light = 15;
                 try {
                     light = mob.getLightIndex(partialTick);
@@ -3781,21 +4221,21 @@ public final class LegacyBTA73Bridge {
                 net.minecraft.client.render.model.ModelBase mb =
                         (net.minecraft.client.render.model.ModelBase) model;
                 float pt = partialTick;
-                                                                   
-                                                                            
-                                                                               
-                                                                 
-                                                                               
-                                                                        
-                                                              
-                                                        
-                                                
-                                                                  
-                                                                            
-                                                                      
-                                                                          
-                                                                        
-                                                           
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                 float swingAmount = com.legacybridge.bridge.LegacyEntityBridge.getLimbYaw(mob, pt);
                 if (swingAmount > 1.0F) swingAmount = 1.0F;
                 float swingPos = com.legacybridge.bridge.LegacyEntityBridge.getLimbSwing(mob, pt);
@@ -3843,9 +4283,9 @@ public final class LegacyBTA73Bridge {
         }
     }
 }
-                                                                              
-                                                                            
-                                                             
+
+
+
 final class MiniJson {
         private final String s;
         private int i;
@@ -3883,7 +4323,7 @@ final class MiniJson {
                 ws();
                 String k = str();
                 ws();
-                i++;       
+                i++;
                 ws();
                 m.put(k, value());
                 ws();
@@ -3909,7 +4349,7 @@ final class MiniJson {
 
         private String str() {
             StringBuilder b = new StringBuilder();
-            i++;                 
+            i++;
             while (i < s.length()) {
                 char c = s.charAt(i++);
                 if (c == '"') break;
@@ -3958,9 +4398,9 @@ final class MiniJson {
             }
         }
 
-                                                                             
-                                                                          
-                                                                                    
+
+
+
         static String write(Object v) {
             StringBuilder b = new StringBuilder();
             writeValue(b, v);
@@ -3974,7 +4414,7 @@ final class MiniJson {
             if (v instanceof Double) {
                 double d = (Double) v;
                 if (d == Math.floor(d) && !Double.isInfinite(d) && Math.abs(d) < 1e15) {
-                    b.append((long) d);                                 
+                    b.append((long) d);
                 } else {
                     b.append(d);
                 }

@@ -7,9 +7,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import javax.imageio.ImageIO;
 
-                                                                        
-                                                                            
-                                                                                 
+
+
+
 public final class LegacyMineFactoryTextures {
     private static final String DIR="/feanorith/MineFactory/";
     private static final Map<Integer,BufferedImage> STRIPS=new LinkedHashMap<>();

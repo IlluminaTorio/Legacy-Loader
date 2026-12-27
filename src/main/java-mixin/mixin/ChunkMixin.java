@@ -12,33 +12,33 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import java.util.ArrayList;
 import java.util.List;
 
-   
-                                                  
-                                                                             
-  
-                                                                         
-                                                                       
-                                                                         
-                                                                           
-                                                                              
-                                                                             
-                                                                           
-                                                 
-  
-                                                                             
-                                                                        
-                                                                       
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 @Mixin(Chunk.class)
 public class ChunkMixin {
 
-           
-                                                                     
-                                                                              
-                                                                               
-                                                                             
-                                                                     
-           
+
+
+
+
+
+
+
         @Unique
         public int lb$chunkX() {
                 return ((Chunk) (Object) this).pos.x;
@@ -52,6 +52,29 @@ public class ChunkMixin {
         @Unique
         private final List<TileEntity> legacybridge$deferredInvalidates = new ArrayList<TileEntity>();
 
+        @Unique
+        private boolean legacybridge$unloadingTiles;
+
+        @Inject(method = "onUnload", at = @At("HEAD"))
+        private void legacybridge$beginTileUnload(CallbackInfo ci) {
+                this.legacybridge$unloadingTiles = true;
+        }
+
+        @Inject(method = "onLoad", at = @At("HEAD"))
+        private void legacybridge$beginTileLoad(CallbackInfo ci) {
+                this.legacybridge$unloadingTiles = false;
+        }
+
+        @Redirect(method = "getTileEntity(Lnet/minecraft/core/world/pos/ChunkTilePosc;)Lnet/minecraft/core/block/entity/TileEntity;",
+                        at = @At(value = "INVOKE",
+                                        target = "Lnet/minecraft/core/block/Block;onBlockPlacedByWorld(Lnet/minecraft/core/world/World;III)V"))
+        private void legacybridge$guardLazyTileCreation(net.minecraft.core.block.Block<?> block,
+                        net.minecraft.core.world.World world, int x, int y, int z) {
+                if (!this.legacybridge$unloadingTiles)
+                        block.onBlockPlacedByWorld(world, x, y, z);
+        }
+
+
         @Redirect(method = "onUnload",
                         at = @At(value = "INVOKE",
                                         target = "Lnet/minecraft/core/block/entity/TileEntity;invalidate()V"))
@@ -61,16 +84,18 @@ public class ChunkMixin {
 
         @Inject(method = "onUnload", at = @At("RETURN"))
         private void legacybridge$runDeferredInvalidates(CallbackInfo ci) {
-                if (this.legacybridge$deferredInvalidates.isEmpty()) return;
-                for (TileEntity te : this.legacybridge$deferredInvalidates) {
-                        try {
-                                te.invalidate();
-                        } catch (Throwable t) {
-                                                                                      
-                                com.legacybridge.Logger.debug("[chunk] deferred invalidate failed for "
-                                                + (te == null ? "?" : te.getClass().getName()) + ": " + t);
+                try {
+                        for (TileEntity te : this.legacybridge$deferredInvalidates) {
+                                try {
+                                        te.invalidate();
+                                } catch (Throwable t) {
+                                        com.legacybridge.Logger.debug("[chunk] deferred invalidate failed for "
+                                                        + (te == null ? "?" : te.getClass().getName()) + ": " + t);
+                                }
                         }
+                } finally {
+                        this.legacybridge$deferredInvalidates.clear();
+                        this.legacybridge$unloadingTiles = false;
                 }
-                this.legacybridge$deferredInvalidates.clear();
         }
 }

@@ -5,9 +5,9 @@ import org.objectweb.asm.tree.*;
 import java.util.*;
 import java.security.MessageDigest;
 
-                                                                                  
-                                                                               
-                                                                      
+
+
+
 public final class LegacyModMenuCompat {
  private LegacyModMenuCompat(){}
  public static byte[] remapOriginal(byte[] b){

@@ -2,8 +2,8 @@ package com.legacybridge;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.enums.HumanArmorShape;
 
-                                                                        
-                                                                              
+
+
 public final class LegacySlimeBootsCompat {
  private static Object boots;
  private static boolean scanned;

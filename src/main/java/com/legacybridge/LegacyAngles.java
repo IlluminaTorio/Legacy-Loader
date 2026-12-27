@@ -7,8 +7,8 @@ public final class LegacyAngles {
         if (!Float.isFinite(previous) || !Float.isFinite(current) || !Float.isFinite(fraction)) {
             return Float.isFinite(supplied) ? supplied : 0.0F;
         }
-                                                                              
-                                                                            
+
+
         double raw = (double) current - previous;
         double delta = raw % 360.0;
         if (delta > 180.0) delta -= 360.0;
@@ -40,7 +40,7 @@ public final class LegacyAngles {
     public static float stepToward(float from, float to, float cap) {
         if (!Float.isFinite(to)) return Float.isFinite(from) ? from : 0.0F;
         if (!Float.isFinite(from)) return (float) wrap(to);
-                                                                                                     
+
         if (Math.abs(from) > 65536.0F) from = (float) wrap(from);
         float max = Float.isFinite(cap) ? Math.max(0.0F, cap) : 0.0F;
         float delta = shortestDelta(from, to);

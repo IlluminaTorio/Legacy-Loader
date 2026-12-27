@@ -5,8 +5,8 @@ import org.objectweb.asm.tree.*;
 import java.util.HexFormat;
 import java.security.MessageDigest;
 
-                                                                             
-                                                                                
+
+
 final class LegacyHeavyArmorCompat {
     static byte[] remapOriginal(byte[] raw) {
         try {

@@ -12,7 +12,7 @@ public final class LegacyRedPowerCompat {
             "5f9da34d45c87ce1891b4ba86a3cc566a2ea8496b2daec7800513d6ebd80e7b0";
 
     private LegacyRedPowerCompat() {}
-                                                                         
+
     public static final String[][] RAW_SHEETS={
         {"redpowerarray","/eloraam/array/array1.png","legacy_render_array1_"},
         {"redpowerlogic","/eloraam/intred/intred1.png","legacy_render_intred1_"},
@@ -55,18 +55,18 @@ public final class LegacyRedPowerCompat {
                 && block.isSolidRender() && block.isCubeShaped();
     }
 
-                                                                      
-                                                                           
-                                                                          
+
+
+
     public static boolean nativeRedstoneBlock(Object access,int x,int y,int z){
         return access instanceof net.minecraft.core.world.WorldSource source
                 &&source.getBlockType(new TilePos(x,y,z))==net.minecraft.core.block.Blocks.BLOCK_REDSTONE;
     }
 
-                                                                               
-                                                                          
-                                                                              
-                                                                     
+
+
+
+
     public static boolean notifyNativeNeighbor(Object access,int x,int y,int z,int legacySource){
         if (!(access instanceof World world)) return false;
         TilePos pos=new TilePos(x,y,z);
@@ -98,10 +98,10 @@ public final class LegacyRedPowerCompat {
         reader.accept(new ClassVisitor(Opcodes.ASM9,writer) {
             @Override public void visitEnd(){
                 if(extended){
-                                                                           
-                                                                             
-                                                                         
-                                                                           
+
+
+
+
                     MethodVisitor mv=super.visitMethod(Opcodes.ACC_PUBLIC,"isCubeShaped","()Z",null,null);
                     mv.visitCode();mv.visitInsn(Opcodes.ICONST_0);mv.visitInsn(Opcodes.IRETURN);mv.visitMaxs(1,1);mv.visitEnd();
                 }
@@ -138,9 +138,9 @@ public final class LegacyRedPowerCompat {
                             visitLabel(original);visitFrame(Opcodes.F_SAME,0,null,0,null);
                         }
                     };
-                                                                            
-                                                                              
-                                                                                
+
+
+
                     if("getTileOrRedstoneCurrentStrength".equals(name)&&"(Lfd;IIIII)I".equals(desc))return new MethodVisitor(Opcodes.ASM9,mv){
                         @Override public void visitMethodInsn(int opcode,String owner,String method,String descriptor,boolean itf){
                             super.visitMethodInsn(opcode,owner,method,descriptor,itf);

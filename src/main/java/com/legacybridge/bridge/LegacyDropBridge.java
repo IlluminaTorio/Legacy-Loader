@@ -1,24 +1,24 @@
 package com.legacybridge.bridge;
 
-   
-                                                                
-                                                                    
-                                                                       
-                                                       
-  
-                                                                         
-                                                                           
-                           
-   
+
+
+
+
+
+
+
+
+
+
 public final class LegacyDropBridge {
 
     private LegacyDropBridge() {
     }
 
-                                                                       
-                                                                           
-                                                                            
-                                                            
+
+
+
+
     public static int translateCallerScoped(int legacyId) {
         if (legacyId < 0) legacyId += 256;
         if (legacyId <= 0) return -1;
@@ -32,42 +32,42 @@ public final class LegacyDropBridge {
         }
     }
 
-                                                                     
+
     public static int translate(int legacyId) {
-        if (legacyId < 0) legacyId += 256;                             
+        if (legacyId < 0) legacyId += 256;
         if (legacyId <= 0) return -1;
         try {
-                                                                            
-                                                                         
-                                                                         
-                                                                            
-                                                                           
-                                                                         
-                                          
+
+
+
+
+
+
+
             String modId = callerModId();
             if (modId != null) {
                 Object own = com.legacybridge.LegacyIdMap.itemById(modId, legacyId);
                 int os = slotOf(own);
                 if (os > 0) return os;
             }
-                                                                        
+
             Object vanilla = com.legacybridge.VanillaItems.resolve(legacyId);
             int vs = slotOf(vanilla);
             if (vs > 0) return vs;
-                                                                          
-                                                               
+
+
             Object mod = com.legacybridge.LegacyIdMap.itemById(legacyId);
             int ms = slotOf(mod);
             if (ms > 0) return ms;
-                                                                           
+
             if (live(legacyId)) return legacyId;
         } catch (Throwable ignored) {
         }
         return -1;
     }
 
-                                                                           
-                                                                               
+
+
     private static String callerModId() {
         try {
             StackTraceElement[] st = new Throwable().getStackTrace();
@@ -81,8 +81,8 @@ public final class LegacyDropBridge {
                     ClassLoader cl = lc.classLoader;
                     if (cl == null) continue;
                     try {
-                                                                              
-                                                                            
+
+
                         Class<?> c = Class.forName(cn, false, cl);
                         if (c.getClassLoader() == cl) return lc.id;
                     } catch (Throwable ignored) {

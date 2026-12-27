@@ -7,8 +7,8 @@ import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.block.Block;
 
-                                                                           
-                                                                       
+
+
 public final class LegacyPlayerBases {
     private LegacyPlayerBases(){}
     public interface Access{
@@ -32,8 +32,8 @@ public final class LegacyPlayerBases {
         if(container!=null)BridgeRuntime.pushOwner(container);
         try{return method.invoke(base,args);}finally{if(container!=null)BridgeRuntime.popOwner();}
     }
-                                                                                     
-                                                                               
+
+
     public static void initialize(Player p){
         if(!(p instanceof Access a))return;
         LinkedHashSet<Class<?>> types=new LinkedHashSet<>();
@@ -62,10 +62,10 @@ public final class LegacyPlayerBases {
         }
     }
     private static boolean eligible(Object base,String hook){
-                                                                                 
-                                                                               
-                                                                             
-                                                                               
+
+
+
+
         return !("PlayerBaseSAPI".equals(base.getClass().getName())&&("onLivingUpdate".equals(hook)||"respawn".equals(hook)));
     }
     public static boolean override(Player p,String hook,Class<?>[] sig,Object... args){
@@ -79,6 +79,18 @@ public final class LegacyPlayerBases {
             catch(Throwable e){warn(base.getClass().getName()+"."+hook,e);}
         }
         return handled;
+    }
+
+    public static void notify(Player p,String hook,Class<?>[] sig,Object... args){
+        for(Object base:List.copyOf(bases(p)))try{
+            Method m=base.getClass().getMethod(hook,sig);invokeOwned(base,m,args);
+        }catch(NoSuchMethodException ignored){}catch(Throwable e){warn(base.getClass().getName()+"."+hook,e);}
+    }
+    public static boolean booleanValue(Player p,String hook,boolean value){
+        for(Object base:List.copyOf(bases(p)))try{
+            Method m=base.getClass().getMethod(hook,boolean.class);Object result=invokeOwned(base,m,value);if(result instanceof Boolean b)value=b;
+        }catch(NoSuchMethodException ignored){}catch(Throwable e){warn(base.getClass().getName()+"."+hook,e);}
+        return value;
     }
     public static void tick(Player p){initialize(p);override(p,"onLivingUpdate",new Class<?>[0]);}
     public static boolean heal(Player p,int amount){return override(p,"heal",new Class<?>[]{int.class},amount);}
@@ -111,9 +123,20 @@ public final class LegacyPlayerBases {
         }catch(NoSuchMethodException ignored){}catch(Throwable e){warn(base.getClass().getName()+".isInWater",e);}
         return value;
     }
+
+
+
+
+    private static final ClassValue<Method> DISTANCE_METHOD = new ClassValue<>(){
+        @Override protected Method computeValue(Class<?> type){
+            try{return type.getMethod("getDistanceSq",double.class,double.class,double.class,double.class);}
+            catch(NoSuchMethodException absent){return null;}
+        }
+    };
+    static Method distanceMethod(Class<?> type){return DISTANCE_METHOD.get(type);}
     public static double distance(Player p,double x,double y,double z,double value){
         for(Object base:List.copyOf(bases(p)))try{
-            Method m=base.getClass().getMethod("getDistanceSq",double.class,double.class,double.class,double.class);
+            Method m=distanceMethod(base.getClass());if(m==null)continue;
             Object result=invokeOwned(base,m,x,y,z,value);if(result instanceof Number n)value=n.doubleValue();
         }catch(NoSuchMethodException ignored){}catch(Throwable e){warn(base.getClass().getName()+".distance",e);}
         return value;

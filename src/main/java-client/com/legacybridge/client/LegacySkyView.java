@@ -8,7 +8,7 @@ import net.minecraft.core.entity.Mob;
 import net.minecraft.core.world.World;
 import net.minecraft.src.Vec3D;
 
-                                                                           
+
 public final class LegacySkyView {
     private LegacySkyView(){}
     public static Vec3D sky(World world, Entity entity, float partialTick) {
@@ -17,7 +17,7 @@ public final class LegacySkyView {
         var color=client.getSkyColor(camera,partialTick);
         return new Vec3D(color.x(),color.y(),color.z());
     }
-                                                                              
+
     private static final class PositionCamera implements ICamera {
         private final World world;
         private final Entity entity;

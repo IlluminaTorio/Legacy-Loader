@@ -6,12 +6,12 @@ import net.minecraft.core.item.tool.ItemToolShears;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePosc;
 
-   
-                                                                                
-                                                                                
-                                                                            
-                                                                              
-   
+
+
+
+
+
+
 public final class LegacyHarvestCallbacks {
     private LegacyHarvestCallbacks(){}
     private static final ClassValue<Boolean> OVERRIDE=new ClassValue<>() {
@@ -52,9 +52,9 @@ public final class LegacyHarvestCallbacks {
         var owner=BridgeRuntime.ownerOfClass(legacy.getClass().getName());
         if(owner!=null)BridgeRuntime.pushOwner(owner);
         try{
-            legacy.harvestBlock(world,player,pos.x(),pos.y(),pos.z(),meta);
+            legacy.harvestBlock(world,player,pos.x(),pos.y(),pos.z(),LegacyOreHostCompat.legacyData(handle,meta));
         }catch(RuntimeException|LinkageError failure){
-                                                                                  
+
             Logger.warn("[harvest] "+legacy.getClass().getName()+": "+failure);
         }finally{
             if(owner!=null)BridgeRuntime.popOwner();

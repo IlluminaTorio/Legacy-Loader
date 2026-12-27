@@ -351,7 +351,7 @@ description = "A solid block of uranium."
 legacyName = "*"
 matchName = "Water Mill"
 matchMeta = 2
-description = "Produces electricity from moving water."
+description = "Produces electricity from water."
 
 [[blocks]]
 # Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
@@ -715,7 +715,7 @@ description = "A solid block of uranium."
 legacyName = "*"
 matchName = "Water Mill"
 matchMeta = 2
-description = "Produces electricity from moving water."
+description = "Produces electricity from water."
 
 [[items]]
 # Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
@@ -885,7 +885,7 @@ description = "Tin embedded in stone."
 # Source: native ic2, 336:mod_IC2.java:449
 legacyName = "*"
 matchName = "Uranium Ore"
-description = "A chunk of uranium extracted from the ground."
+description = "Uranium embedded in stone."
 
 [[items]]
 # Source: native ic2, 336:mod_IC2.java:528
@@ -1230,6 +1230,12 @@ matchName = "itemNanoSaber"
 description = "An energy blade that is switched off."
 
 [[items]]
+# Original IC2 1.00: the off identity has the same localized display name.
+legacyName = "item_nano_saber_29892"
+matchName = "Nano Saber"
+description = "An energy blade that is switched off."
+
+[[items]]
 # Source: native ic2
 legacyName = "*"
 matchName = "itemToolPainter"
@@ -1323,7 +1329,7 @@ description = "A more advanced scanner for valuable ores."
 # Source: native ic2, 336:mod_IC2.java:599
 legacyName = "*"
 matchName = "Painter"
-description = "A tool for colouring blocks."
+description = "Can be loaded with dye and used to color electrical cables."
 
 [[items]]
 # Source: native ic2, 336:mod_IC2.java:535
@@ -1335,25 +1341,25 @@ description = "A ball of plant matter ready for compression."
 # Source: native ic2, 336:mod_IC2.java:596
 legacyName = "*"
 matchName = "QuantumSuit Bodyarmor"
-description = "A Quantumsuit chestplate."
+description = "Extinguishes fire. When charged, reduces energy use of worn electric armor."
 
 [[items]]
 # Source: native ic2, 336:mod_IC2.java:598
 legacyName = "*"
 matchName = "QuantumSuit Boots"
-description = "A pair of Quantumsuit boots."
+description = "Boosts jumps using the suit activation key. Charged boots absorb falls."
 
 [[items]]
 # Source: native ic2, 336:mod_IC2.java:595
 legacyName = "*"
 matchName = "QuantumSuit Helmet"
-description = "A Quantumsuit helmet."
+description = "Replenishes air while charged."
 
 [[items]]
 # Source: native ic2, 336:mod_IC2.java:597
 legacyName = "*"
 matchName = "QuantumSuit Leggings"
-description = "A pair of Quantumsuit leggings."
+description = "Boosts running and swimming while charged using the suit activation key."
 
 [[items]]
 # Source: native ic2, 336:mod_IC2.java:601
@@ -1513,7 +1519,7 @@ description = "A cell of fuel for a nuclear reactor."
 
 [[items]]
 # Source: native ic2, 336:mod_IC2.java:449
-legacyName = "*"
+legacyName = "ic2.ItemIC2"
 matchName = "Uranium Ore"
 description = "A chunk of uranium extracted from the ground."
 
@@ -1647,7 +1653,7 @@ description = "Generates electricity from lava."
 # Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
 legacyName = "ic2.ItemGenerator"
 matchMeta = 2
-description = "Produces electricity from moving water."
+description = "Produces electricity from water."
 
 [[items]]
 # Source: IC2 mod_IC2.AddLocalization and ItemGenerator.a(ItemStack) switch
@@ -2029,3 +2035,129 @@ armor = { combat = 25.5, blast = 25.5, fire = 30.0, fall = 30.0 }
 legacyName = "ic2.ItemArmorQuantumSuit"
 matchName = "itemArmorQuantumBoots"
 armor = { combat = 12.75, blast = 12.75, fire = 15.0, fall = 15.0 }
+
+[[blocks]]
+# Exact original internal block representation; intentionally hidden from Creative.
+legacyName = "ic2.BlockResin"
+matchName = "Block Harz"
+description = "A spot of sticky resin."
+
+[[blocks]]
+# Exact original internal block representation; intentionally hidden from Creative.
+legacyName = "ic2.BlockDynamite"
+matchName = "Block Dynamite"
+description = "A stick of dynamite ready to go off."
+
+[[blocks]]
+# Exact original internal block representation; intentionally hidden from Creative.
+legacyName = "ic2.BlockDynamite"
+matchName = "Block Dynamite Remote"
+description = "A stick of dynamite waiting for a remote signal."
+
+[[blocks]]
+# Exact original internal block representation; intentionally hidden from Creative.
+legacyName = "ic2.BlockIC2Door"
+matchName = "Block Door Alloy"
+description = "Part of a reinforced door."
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Black Painter"
+description = "Loaded with black dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Red Painter"
+description = "Loaded with red dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Green Painter"
+description = "Loaded with green dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Brown Painter"
+description = "Loaded with brown dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Blue Painter"
+description = "Loaded with blue dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Purple Painter"
+description = "Loaded with purple dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Cyan Painter"
+description = "Loaded with cyan dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Light Gray Painter"
+description = "Loaded with light gray dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Gray Painter"
+description = "Loaded with gray dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Pink Painter"
+description = "Loaded with pink dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Lime Painter"
+description = "Loaded with lime dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Yellow Painter"
+description = "Loaded with yellow dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Light Blue Painter"
+description = "Loaded with light blue dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Magenta Painter"
+description = "Loaded with magenta dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "Orange Painter"
+description = "Loaded with orange dye and ready to color cables!"
+
+[[items]]
+# Exact original ItemToolPainter.color identity.
+legacyName = "ic2.ItemToolPainter"
+matchName = "White Painter"
+description = "Loaded with white dye and ready to color cables!"
+
+[[items]]
+# Source ItemBatteryDischarged, separate item identity sharing itemBatRE.
+legacyName = "ic2.ItemBatteryDischarged"
+matchName = "RE-Battery"
+description = "A discharged rechargeable battery."

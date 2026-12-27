@@ -20,12 +20,12 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
-   
-                                                                        
-                                                                         
-                                                                          
-                                                                   
-   
+
+
+
+
+
+
 public interface LegacyRemapper {
 
     boolean available();
@@ -34,25 +34,38 @@ public interface LegacyRemapper {
 
     File remapJar(File jar, File outDir) throws Exception;
 
-       
-                                                                        
-                                                                          
-                                                                            
-                                                                       
-                                                                              
-                                                                               
-                                                                                
-                                                         
-       
+
+
+
+
+
+
+
+
+
+
     File remapJar(File jar, File outDir, String classRoot) throws Exception;
 
-       
-                                                                             
-                                                                             
-                                                                              
-                                                                             
-                                                                        
-       
+
+    default File remapJar(File jar, File outDir, String classRoot, File sourceDistribution) throws Exception {
+        return remapJar(jar,outDir,classRoot);
+    }
+
+    default File remapJar(File jar, File outDir, String classRoot, File sourceDistribution, Set<String> stationListeners) throws Exception {
+        return remapJar(jar,outDir,classRoot,sourceDistribution);
+    }
+    default File remapJar(File jar,File outDir,String classRoot,File sourceDistribution,Set<String> stationListeners,boolean verifiedFuture)throws Exception {
+        return remapJar(jar,outDir,classRoot,sourceDistribution,stationListeners);
+    }
+
+
+
+
+
+
+
+
+
     default void preScanHierarchy(File jar, String classRoot) {
     }
 
@@ -96,15 +109,15 @@ public interface LegacyRemapper {
         private final TinyMappings mappings;
         private final Remapper remapper;
         private Map<String, List<String>> hierarchy = new HashMap<String, List<String>>();
-                                                                                                  
+
         private final ThreadLocal<String> currentClass = new ThreadLocal<String>();
-                                                                                                     
+
         private final ThreadLocal<Long> instrCounter = new ThreadLocal<Long>() {
             protected Long initialValue() { return Long.valueOf(0); }
         };
-                                                                         
+
         private final ThreadLocal<Object[]> pendingMethodDesc = new ThreadLocal<Object[]>();
-                                                                        
+
         private final ThreadLocal<Object[]> pendingFieldDesc = new ThreadLocal<Object[]>();
 
         private long nextInstr() {
@@ -115,6 +128,11 @@ public interface LegacyRemapper {
 
         AsmTinyRemapper(final TinyMappings m) {
             this.mappings = m;
+            hierarchy.put("cpw/mods/fml/client/FMLTextureFX",List.of("aw"));
+            hierarchy.put("ModTextureStatic",List.of("aw"));
+            hierarchy.put("net/minecraft/src/ModTextureStatic",List.of("aw"));
+            hierarchy.put("net/minecraft/src/FutureFenceGate",List.of("uu"));
+            hierarchy.put("net/minecraft/src/FutureFence",List.of("uu"));
             this.remapper = new Remapper() {
                 public String map(String internalName) {
                     String gl = mapLwjgl(internalName);
@@ -126,11 +144,11 @@ public interface LegacyRemapper {
                     String mapped = m.mapMember(owner, name, desc, true, hierarchy);
                     pendingMethodDesc.remove();
                     pendingFieldDesc.remove();
-                                                                               
-                                                                                
-                                                                           
-                                                                               
-                    if (!isDeclaration(owner)) {
+
+
+
+
+                    if (!isDeclaration(owner) && !authoredMethod(owner,name,desc)) {
                         String generic = m.remapDescriptor(desc);
                         String actual = m.reconcileMethod(owner, name, desc, mapped, hierarchy);
                         if (actual != null && !actual.equals(generic)) {
@@ -144,7 +162,7 @@ public interface LegacyRemapper {
                     String mapped = m.mapMember(owner, name, desc, false, hierarchy);
                     pendingMethodDesc.remove();
                     pendingFieldDesc.remove();
-                    if (!isDeclaration(owner)) {
+                    if (!isDeclaration(owner) && !authoredField(owner,name,desc)) {
                         String generic = m.remapDescriptor(desc);
                         String actual = m.reconcileField(owner, name, desc, mapped, hierarchy);
                         if (actual != null && !actual.equals(generic)) {
@@ -200,12 +218,12 @@ public interface LegacyRemapper {
             return true;
         }
 
-           
-                                                                               
-                                                                            
-                                                                             
-                                                                   
-           
+
+
+
+
+
+
         static String mapLwjgl(String internalName) {
             if (internalName.equals("org/lwjgl/opengl/GL11")
                     || internalName.equals("org/lwjgl/opengl/GL12")
@@ -221,7 +239,7 @@ public interface LegacyRemapper {
                     + mappings.members.size() + " members, ASM)";
         }
 
-                                                                                               
+
         private boolean isDeclaration(String owner) {
             String cur = currentClass.get();
             return cur != null && cur.equals(owner);
@@ -231,9 +249,9 @@ public interface LegacyRemapper {
             return remapJar(jar, outDir, "");
         }
 
-                                                                           
-                                                                             
-                                                   
+
+
+
         private static boolean isVanillaTileEntityName(String t) {
             if (t.contains("Renderer")) return false;
             if (t.startsWith("net/minecraft/core/block/entity/TileEntity")) {
@@ -250,20 +268,49 @@ public interface LegacyRemapper {
             String n = LegacyArchiveLayout.normalize(path);
             if (LegacyArchiveLayout.ignored(n) || LegacyArchiveLayout.otherBuild(n)) return true;
             if (n.startsWith("META-INF/") && (n.endsWith(".SF") || n.endsWith(".RSA") || n.endsWith(".DSA")))
-                return true;                                                               
+                return true;
             return n.endsWith(".class") && classRoot != null && !classRoot.isEmpty() && !n.startsWith(classRoot);
         }
 
-                                                                               
-                                                                                
-                                                                   
-        private static boolean include(ZipFile zip, ZipEntry entry, String name, String root) {
+
+
+
+        private static Set<String> normalizedRootAliases(ZipFile zip, String root) {
+            Set<String> aliases = new HashSet<>();
+            if (root == null || root.isEmpty()) return aliases;
+            for (var entries = zip.entries(); entries.hasMoreElements();) {
+                ZipEntry entry = entries.nextElement();
+                String raw = entry.getName();
+                if (entry.isDirectory() || (raw.indexOf('\\') < 0 && !raw.startsWith("./"))) continue;
+                String name = LegacyArchiveLayout.normalize(raw);
+                if (name.startsWith(root) && name.endsWith(".class") && !skipRemapEntry(name, root)) aliases.add(name);
+            }
+            return aliases;
+        }
+
+        private static boolean include(ZipFile zip, ZipEntry entry, String name, String root,
+                                       Set<String> aliases) {
             if (entry.isDirectory()) return false;
+
+
+
+
+            if (LegacyArchiveLayout.otherBuild(name)) {
+                String selected = root == null ? "" : root;
+                if (!name.endsWith(".class") || LegacyArchiveLayout.ignored(name)
+                        || LegacyArchiveLayout.otherBuild(selected)) return false;
+                try {
+                    String binary = new ClassReader(LegacyArchiveLayout.readClass(zip, entry)).getClassName();
+                    return name.equals(selected + binary + ".class");
+                } catch (RuntimeException | java.io.IOException e) {
+                    return false;
+                }
+            }
             if (!skipRemapEntry(name, root)) return true;
             if (root == null || root.isEmpty() || !name.endsWith(".class") || name.startsWith(root)
                     || LegacyArchiveLayout.ignored(name) || LegacyArchiveLayout.otherBuild(name)
                     || name.substring(name.lastIndexOf('/') + 1).startsWith("mod_")
-                    || zip.getEntry(root + name) != null) return false;
+                    || zip.getEntry(root + name) != null || aliases.contains(root + name)) return false;
             try {
                 String binary = new ClassReader(LegacyArchiveLayout.readClass(zip, entry)).getClassName();
                 return name.equals(binary + ".class");
@@ -273,6 +320,17 @@ public interface LegacyRemapper {
         }
 
         public File remapJar(File jar, File outDir, String classRoot) throws Exception {
+            return remapJar(jar,outDir,classRoot,null);
+        }
+
+        public File remapJar(File jar, File outDir, String classRoot, File sourceDistribution) throws Exception {
+            return remapJar(jar,outDir,classRoot,sourceDistribution,Set.of());
+        }
+
+        public File remapJar(File jar, File outDir, String classRoot, File sourceDistribution, Set<String> stationListeners) throws Exception {
+            return remapJar(jar,outDir,classRoot,sourceDistribution,stationListeners,false);
+        }
+        @Override public File remapJar(File jar, File outDir, String classRoot, File sourceDistribution, Set<String> stationListeners, boolean verifiedFuture) throws Exception {
             Files.createDirectories(outDir.toPath());
             buildHierarchy(jar, classRoot);
             File target = new File(outDir, jar.getName());
@@ -280,6 +338,21 @@ public interface LegacyRemapper {
             try (ZipFile zf = LegacyArchiveLayout.open(jar);
                  ZipOutputStream zos = new ZipOutputStream(new java.io.BufferedOutputStream(
                          Files.newOutputStream(target.toPath())))) {
+                boolean exactRetroConsole=net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()==net.fabricmc.api.EnvType.SERVER
+                        &&com.legacybridge.bridge.LegacyRetroConsoleTransform.verified(sourceDistribution);
+                boolean stationRecipeCalls=!stationListeners.isEmpty()||com.legacybridge.bridge.BabricBridge.isBabric(sourceDistribution);
+                boolean exactOldStation=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==34199301L&&"1f4ae19a037a0d004768d2c718fc589d0d118ef5c7f09549246f4448dcd2a5de".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()));
+                boolean exactMostlyModern=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==21891L&&"0865ddf55b44bf5c70bde5b75d71c32ad82ea093f788d546cfaf441276712841".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()))&&com.legacybridge.bridge.LegacyMostlyModernRecipesCompat.verifiedDependencies();
+                boolean exactStationPlacement=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==32652740L&&"2f398b25df588026bc9a53d3fcca7e55a449e5aeda670023f3ccd6acab2a1978".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()));
+                boolean exactRetroFurnace=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==57080L&&"0bc2a610e7ad995f36bad88cf0d98f292b128d7f55dfd3972a08c55d87306704".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()))&&com.legacybridge.bridge.LegacyRetroFurnaceCompat.verifiedStationPresent();
+                boolean exactRetroTemplates=exactStationPlacement&&com.legacybridge.bridge.LegacyRetroFurnaceCompat.verifiedRetroPresent();
+                boolean exactLittleMaid=jar.length()==132304L&&"a571eeae03a9c643d3c69c1ca6e21277598640e3975da3c158f52bb5d04a774c".equals(LegacyArchiveCache.fingerprint(jar.toPath()));
+                boolean exactForestryBatch=LegacyForestryBatchCompat.verified(sourceDistribution);
+                boolean exactReleaseLoot=verifiedFuture&&LegacyIC2ReleaseLoot.verified(sourceDistribution);
+                boolean exactTrapcraft=jar.length()==16598L&&"83f2c3f04a4194d40ccdee72862e9b7e37db874426616083afec2bbdbe447d86".equals(LegacyArchiveCache.fingerprint(jar.toPath()));
+                boolean exactPaxels=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==30702L&&"6e950869c16b06052edcae3595acd1766e2a31adffcf3b50c13c8665abb46098".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()));
+                boolean exactBhCreative=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==100319L&&"b98173892b37f235b5a7db0ece1cd43508b42757fdb259bbddad7a03ca04dab0".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()));
+                boolean exactPortableSource=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==59485L&&"58e276941b7cb3ce198f9663d96fc6539757c86f48e6d7266d5ad14dee98092c".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()));
                 boolean btw264 = jar.length() == 303960L
                         && zf.getEntry("MINECRAFT-JAR/mod_FCBetterThanWolves.class") != null
                         && "3794d76f2b17006db8982bf52d8f6c7fb287ea6b091ccf50ae2d422a2c4c6379"
@@ -287,6 +360,13 @@ public interface LegacyRemapper {
                 boolean e22=jar.length()==888199L&&zf.getEntry("mod_ExpandInv.class")!=null
                         && "f5b63a9b91b43f8884b503a33a8deb408a1840dcb63c344ed92da21c71cda529".equals(LegacyArchiveCache.fingerprint(jar.toPath()));
                 boolean exactOAReplicator = LegacyOAReplicatorCompat.verified(jar);
+                boolean exactPlasticExtractor=LegacyPlasticExtractorCompat.verified(jar);
+                boolean exactNetherFurnace=LegacyNetherFurnaceCompat.verified(jar);
+                boolean exactPeacefulPack = LegacyPeacefulPackCompat.verified(jar,zf,classRoot);
+                boolean exactIC2ArmorCharge = LegacyIC2ArmorChargeCompat.verified(jar);
+                boolean exactStableMillenaire = LegacyMillenaireChildCompat.verified(jar,sourceDistribution);
+                boolean exactMillenaireFurnace = LegacyMillenaireFurnaceCompat.verified(jar,sourceDistribution);
+                boolean exactMillenaireGeneration = exactStableMillenaire || LegacyMillenaireGenerationCompat.verifiedPatch(jar);
                 LegacyToolMaterials tools = LegacyToolMaterials.read(zf, classRoot);
                 LegacyArrowsArchive arrows=LegacyArrowsArchive.read(zf);
                 LegacyHiddenDoorsArchive hiddenDoors=LegacyHiddenDoorsArchive.read(zf);
@@ -298,6 +378,7 @@ public interface LegacyRemapper {
                 boolean moonArmor=LegacyMoonArmorCompat.verified(zf,classRoot);
                 boolean emeraldTools=LegacyEmeraldToolsCompat.verified(zf,classRoot);
                 boolean makeshiftTools=jar.length()==30292L && "b32b6c15761fd7d60dea2a217f4d8bd1f22499eef4b87ffc819a392c431147dc".equals(LegacyArchiveCache.fingerprint(jar.toPath())) && LegacyMakeshiftCompat.verified(zf,classRoot);
+                Set<String> aliases = normalizedRootAliases(zf, classRoot);
                 Set<String> written = new HashSet<>();
                 long remaining = 1L << 30;
                 byte[] buffer = new byte[16384];
@@ -305,15 +386,49 @@ public interface LegacyRemapper {
                 while (en.hasMoreElements()) {
                     ZipEntry e = en.nextElement();
                     String name = LegacyArchiveLayout.normalize(e.getName());
-                    if ((moonArmor&&!LegacyMoonArmorCompat.includeClass(name,classRoot)) || !include(zf, e, name, classRoot) || !written.add(name)) {
+                    String peacefulApi=exactPeacefulPack?LegacyPeacefulPackCompat.outputName(name):null;
+                    if ((moonArmor&&!LegacyMoonArmorCompat.includeClass(name,classRoot)) || (peacefulApi==null&&!include(zf, e, name, classRoot, aliases)) || !written.add(peacefulApi==null?name:peacefulApi)) {
                         if (name.endsWith(".class")) skippedClasses++;
                         continue;
                     }
-                    ZipEntry translated = new ZipEntry(dirtArmor?LegacyDirtArmorCompat.outputName(name):e22?LegacyE22Archive.name(name):playerModel?LegacyPlayerModelArchive.name(name):plants?LegacyPlantsArchive.name(name):noBiomes?LegacyNoBiomesArchive.name(name):namekSky?LegacyNamekSkyArchive.name(name):hiddenDoors!=null?hiddenDoors.outputName(name):arrows==null?name:arrows.outputName(name));
+                    ZipEntry translated = new ZipEntry(peacefulApi!=null?peacefulApi:dirtArmor?LegacyDirtArmorCompat.outputName(name):e22?LegacyE22Archive.name(name):playerModel?LegacyPlayerModelArchive.name(name):plants?LegacyPlantsArchive.name(name):noBiomes?LegacyNoBiomesArchive.name(name):namekSky?LegacyNamekSkyArchive.name(name):hiddenDoors!=null?hiddenDoors.outputName(name):arrows==null?name:arrows.outputName(name));
                     translated.setTimeLocal(java.time.LocalDateTime.of(2000, 1, 1, 0, 0));
                     zos.putNextEntry(translated);
                     if (name.endsWith(".class")) {
                         byte[] data = LegacyExternalPatches.classBytes(jar,zf,e);
+                        boolean exactGrill=e22&&LegacyE22GrillCompat.matches(data);
+                        boolean exactSmeltingPack=e22&&LegacyE22SmeltingPackCompat.matches(data);
+                        boolean exactMining=exactIC2ArmorCharge&&LegacyIC2MiningCompat.matches(data);
+                        boolean exactTerraform=exactIC2ArmorCharge&&LegacyIC2TerraformCompat.matches(data);
+                        boolean exactGeneratorBucket=exactIC2ArmorCharge&&LegacyIC2GeneratorBucketCompat.matches(data);
+                        boolean exactStoragePhysical=exactIC2ArmorCharge&&LegacyIC2StoragePhysicalCompat.matches(data);
+                        boolean exactMinerNative=exactIC2ArmorCharge&&LegacyIC2MinerNativeCompat.matches(data);
+                        boolean exactPump=exactIC2ArmorCharge&&LegacyIC2PumpCompat.matches(data);
+                        boolean exactExtractor=exactPlasticExtractor&&LegacyPlasticExtractorCompat.matches(data);
+                        boolean exactMicrowave=exactPlasticExtractor&&LegacyPlasticMicrowaveCompat.matches(data);
+                        boolean exactNFurnace=exactNetherFurnace&&LegacyNetherFurnaceCompat.matches(data);
+                        boolean exactMagnetizer=exactIC2ArmorCharge&&LegacyIC2MagnetizerCompat.matches(data);
+                        boolean exactTrade=exactIC2ArmorCharge&&LegacyIC2TradeCompat.matches(data);
+                        boolean exactPersonalSafe=exactIC2ArmorCharge&&LegacyIC2PersonalSafeCompat.matches(data);
+                        boolean exactLuminator=exactIC2ArmorCharge&&LegacyIC2LuminatorCompat.matches(data);
+                        boolean exactTeleporter=exactIC2ArmorCharge&&LegacyIC2TeleporterCompat.matches(data);
+                        boolean exactREBattery=exactIC2ArmorCharge&&LegacyIC2REBatteryCompat.matches(data);
+                        if(name.equals("mod_IC2.class")||name.endsWith("/mod_IC2.class"))data=LegacyIC2QuietGui.remapOriginal(data);
+                        if(exactIC2ArmorCharge)data=LegacyIC2ArmorChargeCompat.remapOriginal(data);
+                        if(exactIC2ArmorCharge)data=LegacyIC2ToolChargeCompat.remapOriginal(data);
+                        if(exactREBattery)data=LegacyIC2REBatteryCompat.remapVerified(data);
+                        if(exactStableMillenaire)data=LegacyMillenaireChildCompat.remapOriginal(data);
+                        if(exactMillenaireGeneration && (name.equals("MLEntityVillager.class")||name.endsWith("/MLEntityVillager.class")))
+                            data=LegacyMillenaireRouteProgress.remapOriginal(data);
+                        if(exactMillenaireGeneration && (name.equals("MLBuildingPlan$BuildingBlock.class")||name.endsWith("/MLBuildingPlan$BuildingBlock.class")))
+                            data=LegacyMillenaireGroundFill.remapOriginal(data);
+                        if(exactMillenaireFurnace)data=LegacyMillenaireFurnaceCompat.remapOriginal(data);
+                        if(exactMillenaireFurnace)data=LegacyMillenaireFoodProductionCompat.remapOriginal(data);
+                        if(exactMillenaireGeneration && (name.equals("MLWorldGenVillage.class")||name.endsWith("/MLWorldGenVillage.class"))){
+                            boolean exactWorldGenerator=LegacyMillenaireWorldScope.sourceGenerator(data);
+                            data=LegacyMillenaireGenerationCompat.remapOriginal(data);
+                            if(exactWorldGenerator)data=LegacyMillenaireWorldScope.generator(data);
+                        }
                         if(arrows!=null)data=arrows.transform(data);
                         if(hiddenDoors!=null)data=hiddenDoors.transform(data);
                         if(namekSky)data=LegacyNamekSkyArchive.transform(data);
@@ -326,8 +441,53 @@ public interface LegacyRemapper {
                         if(makeshiftTools)data=LegacyMakeshiftCompat.transform(data);
                         if ((remaining -= data.length) < 0) throw new java.io.IOException("Archive size limit: " + name);
                         try {
-                            byte[] mapped=tools.bind(remapClass(data,btw264,exactOAReplicator));
-                            zos.write(e22?LegacyE22Archive.transform(mapped):mapped);
+                            boolean exactMaidEntity=exactLittleMaid&&LegacyLittleMaidCompat.matches(data);
+                            boolean exactMaidIff=exactLittleMaid&&LegacyLittleMaidCompat.matchesIff(data);
+                            boolean exactMaidInventory=exactLittleMaid&&LegacyLittleMaidCompat.matchesInventory(data);
+                            boolean exactMaidAvatar=exactLittleMaid&&LegacyLittleMaidCompat.matchesAvatar(data);
+                            boolean exactStickyGravel=exactTrapcraft&&LegacyTrapcraftCompat.matches(data);
+                            byte[] mapped=tools.bind(remapClass(data,btw264,exactOAReplicator,exactMillenaireFurnace));
+                            if(verifiedFuture){mapped=FutureInventoryTiles.remap(mapped);mapped=FutureOpenAL.remap(mapped);mapped=FutureForgeAbi.remap(mapped);mapped=FutureLegacyMenus.remap(mapped);}
+                            if(exactForestryBatch)mapped=LegacyForestryBatchCompat.remapMapped(mapped);
+                            if(exactReleaseLoot)mapped=LegacyIC2ReleaseLoot.remapMapped(mapped);
+
+                            if(exactMaidEntity)mapped=LegacyLittleMaidCompat.remapMapped(mapped);
+                            if(exactMaidIff)mapped=LegacyLittleMaidCompat.remapIff(mapped);
+                            if(exactMaidInventory)mapped=LegacyLittleMaidCompat.remapInventory(mapped);
+                            if(exactMaidAvatar)mapped=LegacyLittleMaidCompat.remapAvatar(mapped);
+                            if(exactStickyGravel)mapped=LegacyTrapcraftCompat.remapMapped(mapped);
+                            mapped=LegacyStackBlockDiscrimination.transform(mapped);
+                            if(exactRetroConsole)mapped=com.legacybridge.bridge.LegacyRetroConsoleTransform.transform(mapped);
+                            mapped=com.legacybridge.bridge.LegacyStationLookup.transform(mapped,stationListeners);
+                            if(exactOldStation)mapped=com.legacybridge.bridge.LegacyStationOldFields.transform(mapped);
+                            if(exactMostlyModern)mapped=com.legacybridge.bridge.LegacyMostlyModernRecipesCompat.transform(mapped);
+                            mapped=com.legacybridge.bridge.LegacyStationContentTransform.transform(mapped);
+                            if(exactPaxels)mapped=com.legacybridge.bridge.LegacyPaxelsCompat.transform(mapped);
+                            if(exactBhCreative)mapped=com.legacybridge.bridge.LegacyBhCreativeLogger.transform(mapped);
+                            if(stationRecipeCalls)mapped=com.legacybridge.bridge.LegacyStationStateTransform.transform(mapped);
+                            if(exactStationPlacement)mapped=com.legacybridge.bridge.LegacyStationPlacementCompat.transform(mapped);
+                            if(exactRetroTemplates||exactRetroFurnace)mapped=com.legacybridge.bridge.LegacyRetroFurnaceCompat.transform(mapped,exactRetroTemplates,exactRetroFurnace);
+                            if(stationRecipeCalls)mapped=com.legacybridge.bridge.LegacyStationRecipeRemap.transform(mapped);
+                            if(exactPortableSource)mapped=com.legacybridge.bridge.LegacySourcePortableCrafting.transform(mapped);
+                            if(exactTeleporter)mapped=LegacyIC2TeleporterCompat.remapMapped(mapped);
+                            if(exactLuminator)mapped=LegacyIC2LuminatorCompat.remapMapped(mapped);
+                            if(exactPersonalSafe)mapped=LegacyIC2PersonalSafeCompat.remapMapped(mapped);
+                            if(exactTrade)mapped=LegacyIC2TradeCompat.remapMapped(mapped);
+                            if(exactMining)mapped=LegacyIC2MiningCompat.remapMapped(mapped);
+                            if(exactTerraform)mapped=LegacyIC2TerraformCompat.remapMapped(mapped);
+                            if(exactGeneratorBucket)mapped=LegacyIC2GeneratorBucketCompat.remapMapped(mapped);
+                            if(exactStoragePhysical)mapped=LegacyIC2StoragePhysicalCompat.remapMapped(mapped);
+                            if(exactMinerNative)mapped=LegacyIC2MinerNativeCompat.remapMapped(mapped);
+                            if(exactPump)mapped=LegacyIC2PumpCompat.remapMapped(mapped);
+                            if(exactExtractor)mapped=LegacyPlasticExtractorCompat.remapMapped(mapped);
+                            if(exactMicrowave)mapped=LegacyPlasticMicrowaveCompat.remapMapped(mapped);
+                            if(exactNFurnace)mapped=LegacyNetherFurnaceCompat.remapMapped(mapped);
+                            if(exactMagnetizer)mapped=LegacyIC2MagnetizerCompat.remapMapped(mapped);
+                            if(e22)mapped=LegacyE22Archive.transform(mapped);
+                            if(exactGrill)mapped=LegacyE22GrillCompat.remapMapped(mapped);
+                            if(exactSmeltingPack)mapped=LegacyE22SmeltingPackCompat.remapMapped(mapped);
+                            mapped=LegacyEarlyMobWatcherHealth.remap(mapped);
+                            zos.write(mapped);
                         } finally {
                             currentClass.remove();
                             pendingFieldDesc.remove();
@@ -353,12 +513,12 @@ public interface LegacyRemapper {
             return target;
         }
 
-                                                                                
-                                                                                
-                                                                            
-                                                                                
-                                                                           
-                                                                       
+
+
+
+
+
+
         public void preScanHierarchy(File jar, String classRoot) {
             try {
                 buildHierarchy(jar, classRoot == null ? "" : classRoot);
@@ -370,10 +530,72 @@ public interface LegacyRemapper {
         private final Set<String> scanned = new HashSet<>();
         private final Map<String,Set<String>> originalFields = new HashMap<>();
 
-                                                                               
-                                                                            
-                                                                            
-                                                                             
+
+
+        private final Map<String,Set<String>> originalMethods = new HashMap<>();
+        private boolean authoredMethod(String owner,String name,String desc) {
+            if (!originalMethods.containsKey(owner)) return false;
+            String sig=name+desc;
+            java.util.ArrayDeque<String> pending=new java.util.ArrayDeque<>();
+            pending.add(owner);
+            Set<String> visited=new HashSet<>();
+            while(!pending.isEmpty()) {
+                String type=pending.removeFirst();
+                if (!visited.add(type) || !originalMethods.containsKey(type)) continue;
+                if (originalMethods.get(type).contains(sig)) return true;
+                if (!name.equals("<init>")) pending.addAll(hierarchy.getOrDefault(type,List.of()));
+            }
+            return false;
+        }
+
+
+        private boolean authoredField(String owner,String name,String desc) {
+            String sig=name+"\t"+desc;
+            java.util.ArrayDeque<String> pending=new java.util.ArrayDeque<>();
+            pending.add(owner);
+            Set<String> visited=new HashSet<>();
+            while(!pending.isEmpty()) {
+                String type=pending.removeFirst();
+                if(!visited.add(type)||mappings.classes.containsKey(type)||!originalFields.containsKey(type))continue;
+                if(originalFields.get(type).contains(sig))return true;
+                pending.addAll(hierarchy.getOrDefault(type,List.of()));
+            }
+            return false;
+        }
+        private final Set<String> originalLootCallbacks = new HashSet<>();
+
+
+
+
+        private boolean hasOriginalLootCallback(String owner){
+            String cur=owner;
+            Set<String> visited=new HashSet<>();
+            while(cur!=null&&visited.add(cur)&&!mappings.classes.containsKey(cur)&&originalFields.containsKey(cur)){
+                if(originalLootCallbacks.contains(cur))return true;
+                List<String> parents=hierarchy.get(cur);
+                cur=parents==null||parents.isEmpty()?null:parents.get(0);
+            }
+            return false;
+        }
+
+        private boolean originalRideField(String owner,String name,String desc){
+            String cur=owner;
+            Set<String> visited=new HashSet<>();
+            while(cur!=null&&visited.add(cur)){
+                if("sn".equals(cur))return true;
+                Set<String> local=originalFields.get(cur);
+                if(local!=null&&local.contains(name+"\t"+desc))return false;
+                List<String> parents=hierarchy.get(cur);
+                if(parents==null)parents=mappings.obfHierarchy.get(cur);
+                cur=parents==null||parents.isEmpty()?null:parents.get(0);
+            }
+            return false;
+        }
+
+
+
+
+
         private String inheritedFieldOwner(String owner,String name,String desc) {
             if(!originalFields.containsKey(owner)||mappings.classes.containsKey(owner))return owner;
             String mapped=mappings.mapMember(owner,name,desc,false,hierarchy);
@@ -419,33 +641,41 @@ public interface LegacyRemapper {
                 boolean plants=LegacyPlantsArchive.verified(zf);
                 boolean dirtArmor=LegacyDirtArmorCompat.verified(zf);
                 boolean playerModel=LegacyPlayerModelArchive.verified(zf);
+                boolean exactPeacefulPack=LegacyPeacefulPackCompat.verified(jar,zf,classRoot);
+                Set<String> aliases = normalizedRootAliases(zf, classRoot);
                 Enumeration<? extends ZipEntry> en = zf.entries();
                 while (en.hasMoreElements()) {
                     ZipEntry e = en.nextElement();
                     if (!e.getName().endsWith(".class")) continue;
-                    if (!include(zf, e, LegacyArchiveLayout.normalize(e.getName()), classRoot)) continue;
+                    if (!include(zf, e, LegacyArchiveLayout.normalize(e.getName()), classRoot, aliases) && !(exactPeacefulPack&&LegacyPeacefulPackCompat.outputName(LegacyArchiveLayout.normalize(e.getName()))!=null)) continue;
                     try {
                         byte[] original=LegacyExternalPatches.classBytes(jar,zf,e);
                         ClassReader r = new ClassReader(playerModel?LegacyPlayerModelArchive.transform(original):plants?LegacyPlantsArchive.transform(original):noBiomes?LegacyNoBiomesArchive.transform(original):namekSky?LegacyNamekSkyArchive.transform(original):hiddenDoors!=null?hiddenDoors.transform(original):arrows==null?original:arrows.transform(original));
                         jarClasses.add(r.getClassName());
                         List<String> parents = new ArrayList<String>(2);
                         if (r.getSuperName() != null) parents.add(r.getSuperName());
-                                                                        
-                                                                          
-                                                                            
+
+
+
                         if(hiddenDoors!=null&&"LegacyHiddenDoorBlock".equals(r.getClassName())){
                             parents.add("le");parents.add("uu");
                         }
                         for (String i : r.getInterfaces()) parents.add(i);
-                                                                               
-                                                                              
+
+
                         if (!hierarchy.containsKey(r.getClassName())) {
                             hierarchy.put(r.getClassName(), parents);
-                            Set<String> fields=new HashSet<>();
+                            Set<String> fields=new HashSet<>(),methods=new HashSet<>();
                             r.accept(new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9){
                                 @Override public org.objectweb.asm.FieldVisitor visitField(int acc,String n,String d,String sig,Object v){fields.add(n+"\t"+d);return null;}
+                                @Override public org.objectweb.asm.MethodVisitor visitMethod(int acc,String n,String d,String sig,String[] exceptions){
+                                    methods.add(n+d);
+                                    if("j".equals(n)&&"()I".equals(d)&&(acc&(org.objectweb.asm.Opcodes.ACC_STATIC|org.objectweb.asm.Opcodes.ACC_PRIVATE))==0)originalLootCallbacks.add(r.getClassName());
+                                    return null;
+                                }
                             },ClassReader.SKIP_CODE|ClassReader.SKIP_DEBUG|ClassReader.SKIP_FRAMES);
                             originalFields.put(r.getClassName(),fields);
+                            originalMethods.put(r.getClassName(),methods);
                         }
                     } catch (Throwable ignored) {
                     }
@@ -454,9 +684,9 @@ public interface LegacyRemapper {
                 zf.close();
             }
             scanned.add(source);
-                                                                       
-                                                                                                       
-                                                                                              
+
+
+
             for (Map.Entry<String, List<String>> en2 : hierarchy.entrySet()) {
                 List<String> ps = en2.getValue();
                 List<String> add = new ArrayList<String>();
@@ -466,7 +696,7 @@ public interface LegacyRemapper {
                     if (t == null) continue;
                     String o = mappings.reverse.get(t);
                     if (o != null && !o.equals(p)) add.add(o);
-                                                                                  
+
                     String shimSuper = mappings.SHIM_SUPER.get(t);
                     if (shimSuper == null && t.startsWith("net/minecraft/src/Item") && !t.equals("net/minecraft/src/Item")) {
                         shimSuper = "net/minecraft/src/Item";
@@ -483,13 +713,13 @@ public interface LegacyRemapper {
                 }
                 for (String parent : add) if (!ps.contains(parent)) ps.add(parent);
             }
-                                                                        
-                                                                      
-                                                                            
-                                                                
-                                                                             
-                                                                      
-                                
+
+
+
+
+
+
+
             if (!mappings.obfHierarchy.isEmpty()) {
                 boolean grown = true;
                 int guard = 0;
@@ -512,15 +742,15 @@ public interface LegacyRemapper {
         }
 
         byte[] remapClass(byte[] bytes) {
-            return remapClass(bytes, false,false);
+            return remapClass(bytes, false,false,false);
         }
 
-                                                                      
-                                                                     
-                                                                        
-                                                                     
-                                                                          
-                                                                 
+
+
+
+
+
+
         private byte[] restoreDirectFlowerAllocations(byte[] bytes) {
             ClassReader reader = new ClassReader(bytes);
             org.objectweb.asm.tree.ClassNode node = new org.objectweb.asm.tree.ClassNode();
@@ -553,7 +783,102 @@ public interface LegacyRemapper {
             return writer.toByteArray();
         }
 
-        private byte[] remapClass(byte[] bytes, boolean btw264, boolean exactOAReplicator) {
+        private boolean originalTypeIs(String owner,String base){
+            Set<String> seen=new HashSet<>();
+            for(String cur=owner;cur!=null&&seen.add(cur);){
+                if(base.equals(cur))return true;
+                List<String> parents=hierarchy.get(cur);
+                if(parents==null)parents=mappings.obfHierarchy.get(cur);
+                cur=parents==null||parents.isEmpty()?null:parents.get(0);
+            }
+            return false;
+        }
+
+        private static org.objectweb.asm.tree.AbstractInsnNode priorOpcode(org.objectweb.asm.tree.AbstractInsnNode n){
+            if(n!=null)n=n.getPrevious();
+            while(n!=null&&n.getOpcode()<0)n=n.getPrevious();
+            return n;
+        }
+
+        private static boolean originalPlayerCoordinate(org.objectweb.asm.tree.AbstractInsnNode n,String name){
+            return n instanceof org.objectweb.asm.tree.FieldInsnNode f
+                    &&f.getOpcode()==org.objectweb.asm.Opcodes.GETFIELD
+                    &&"gs".equals(f.owner)&&name.equals(f.name)&&"D".equals(f.desc);
+        }
+
+        private static boolean originalPlayerArgument(org.objectweb.asm.tree.AbstractInsnNode n){
+            return n instanceof org.objectweb.asm.tree.VarInsnNode v
+                    &&v.getOpcode()==org.objectweb.asm.Opcodes.ALOAD&&v.var==3;
+        }
+
+        private byte[] restoreDirectLegacyItemEntityPlayerOrigins(byte[] bytes){
+            ClassReader reader=new ClassReader(bytes);
+            if(!originalTypeIs(reader.getClassName(),"gm"))return bytes;
+            Set<String> playerFields=originalFields.get("gs");
+            if(playerFields!=null&&(playerFields.contains("aM\tD")||playerFields.contains("aN\tD")||playerFields.contains("aO\tD")))return bytes;
+            org.objectweb.asm.tree.ClassNode node=new org.objectweb.asm.tree.ClassNode();
+            reader.accept(node,0);
+            int changed=0;
+            for(org.objectweb.asm.tree.MethodNode method:node.methods){
+                if(!"a".equals(method.name)||!"(Liz;Lfd;Lgs;)Liz;".equals(method.desc)
+                        ||(method.access&org.objectweb.asm.Opcodes.ACC_STATIC)!=0)continue;
+                for(org.objectweb.asm.tree.AbstractInsnNode insn:method.instructions.toArray()){
+                    if(!(insn instanceof org.objectweb.asm.tree.MethodInsnNode call)
+                            ||call.getOpcode()!=org.objectweb.asm.Opcodes.INVOKEVIRTUAL
+                            ||!"e".equals(call.name)||!"(DDD)V".equals(call.desc)
+                            ||mappings.classes.containsKey(call.owner)||!originalFields.containsKey(call.owner)
+                            ||!originalTypeIs(call.owner,"sn")||originalTypeIs(call.owner,"gs")
+                            ||!"setPos".equals(mappings.mapMember(call.owner,call.name,call.desc,true,hierarchy)))continue;
+                    var z=priorOpcode(call);var pz=priorOpcode(z);
+                    var y=priorOpcode(pz);var py=priorOpcode(y);
+                    var x=priorOpcode(py);var px=priorOpcode(x);
+                    var receiver=priorOpcode(px);
+                    if(!originalPlayerCoordinate(z,"aO")||!originalPlayerArgument(pz)
+                            ||!originalPlayerCoordinate(y,"aN")||!originalPlayerArgument(py)
+                            ||!originalPlayerCoordinate(x,"aM")||!originalPlayerArgument(px)
+                            ||!(receiver instanceof org.objectweb.asm.tree.VarInsnNode rv)
+                            ||rv.getOpcode()!=org.objectweb.asm.Opcodes.ALOAD||rv.var==3)continue;
+                    method.instructions.set(y,new org.objectweb.asm.tree.MethodInsnNode(
+                            org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/bridge/LegacyEntityBridge",
+                            "legacyPlayerOriginY","(Lnet/minecraft/core/entity/Entity;)D",false));
+                    changed++;
+                }
+            }
+            if(changed==0)return bytes;
+            ClassWriter writer=new ClassWriter(0);
+            node.accept(writer);
+            Logger.info("[remap] restored "+changed+" exact Beta player origin copy(s) in legacy item "+reader.getClassName());
+            return writer.toByteArray();
+        }
+
+        private byte[] remapClass(byte[] bytes, boolean btw264, boolean exactOAReplicator, boolean exactMillenaire) {
+
+
+
+            final boolean exactBeehiveFlower=LegacyPortalOriginCompat.sourceClass(bytes,"14216e12ae174042ed292c68c2678f1be101d8ffd1034d0f0c84ca9b3a3598ce");
+            bytes=LegacyMangoMFRTreesCompat.remapOriginal(bytes);
+            bytes=LegacyMangoAdvancedCompat.remapOriginal(bytes);
+            boolean exactMangoFisherIce=LegacyMangoFishingCompat.source(bytes);
+            boolean exactMillenaireBuilder=exactMillenaire&&LegacyMillenaireBuilderCompat.source(bytes);
+            boolean exactMillenaireVillagePrices=exactMillenaire&&LegacyMillenaireVillagePrices.source(bytes);
+            String exactMillenaireWorldScope=exactMillenaire?LegacyMillenaireWorldScope.source(bytes):null;
+            boolean exactMillenairePickup=exactMillenaire&&LegacyMillenairePickupCompat.source(bytes);
+            String exactMillenaireMoney=LegacyMillenaireMoney.source(bytes);
+            boolean exactMillenairePhysicalTrade=exactMillenaire&&"MLGuiTrade".equals(exactMillenaireMoney);
+            String exactMillenaireLogistics=exactMillenaire?LegacyMillenaireLogisticsCompat.source(bytes):null;
+            String exactMillenaireAnimalGoods=exactMillenaire?LegacyMillenaireAnimalGoodsCompat.source(bytes):null;
+            String exactMillenaireMerchantTransit=exactMillenaire?LegacyMillenaireMerchantTransitCompat.source(bytes):null;
+            if(exactMillenaire)bytes=LegacyMillenaireHouseholdScope.remapOriginal(bytes);
+            if(exactMillenaire)bytes=LegacyMillenaireHouseholdDeficit.remapOriginal(bytes);
+            if(exactMillenaire)bytes=LegacyMillenaireTapestryProduction.remapOriginal(bytes);
+            if(exactMillenaireVillagePrices)bytes=LegacyMillenaireVillagePrices.remapVerified(bytes);
+            bytes=LegacyBuildCraftConfigMigration.remapOriginal(bytes);
+            bytes=LegacyMillenaireSaplingCompat.remapOriginal(bytes);
+            if(exactMillenairePickup)bytes=LegacyMillenairePickupCompat.remapVerified(bytes);
+            if(exactMillenaireLogistics!=null)bytes=LegacyMillenaireLogisticsCompat.remapVerified(bytes,exactMillenaireLogistics);
+            if(exactMillenaireAnimalGoods!=null)bytes=LegacyMillenaireAnimalGoodsCompat.remapVerified(bytes,exactMillenaireAnimalGoods);
+            if(exactMillenaireMerchantTransit!=null)bytes=LegacyMillenaireMerchantTransitCompat.remapVerified(bytes,exactMillenaireMerchantTransit);
+            bytes=LegacyMillenaireText.remapOriginal(bytes);
             String pfaeffClass=LegacyPfaeffCompat.match(bytes);
             String washingClass=LegacyWashingCompat.match(bytes);
             String machineCraftClass=LegacyMachineCraftCompat.match(bytes);
@@ -563,9 +888,20 @@ public interface LegacyRemapper {
             bytes=LegacyDeepStorageCompat.remapOriginal(bytes);
             String quantumClass=LegacyMagicChestQuantumCompat.match(bytes);
             final boolean exactAppleTree=LegacyAppleTreeCompat.matches(bytes);
+            final boolean exactRareMiner=LegacyRareMinerCompat.matches(bytes);
             final String exactCocoa=LegacyCocoaTreesCompat.match(bytes);
             final String exactZLK=LegacyZLKFoodCompat.match(bytes);
             bytes=LegacyMagicChestFurnaceCompat.remapOriginal(bytes);
+            bytes=LegacyMagicChestMiningCompat.remapOriginal(bytes);
+            boolean exactMultiuseDoorTexture=LegacyMultiuseDoorTextureCompat.matchesDoor(bytes);
+            bytes=LegacyMultiuseDoorHeightCompat.remapOriginal(bytes);
+            bytes=LegacyAetherPortalHeightCompat.remapOriginal(bytes);
+            bytes=LegacyMultiuseDoorTextureCompat.remapOriginal(bytes,exactMultiuseDoorTexture);
+            bytes=LegacyBuildCraftTankHeightCompat.remapOriginal(bytes);
+            bytes=LegacyBuildCraftApiProxyCompat.remapOriginal(bytes);
+            bytes=LegacyEasyHarvestCompat.remapOriginal(bytes);
+            bytes=LegacyBaconCompat.remapOriginal(bytes);
+            bytes=LegacyWildCraftCompat.remapOriginal(bytes);
             boolean exactMagicChest=LegacyMagicChestTypeCompat.matches(bytes);
             if(exactMagicChest) bytes=LegacyMagicChestTypeCompat.remapOriginal(bytes);
             bytes = LegacyApothecariumCompat.remapOriginal(bytes);
@@ -573,7 +909,23 @@ public interface LegacyRemapper {
             final boolean originalHedge=LegacyHedgeCompat.matches(bytes);
             final boolean originalArmorStand=LegacyArmorStandRemap.matches(bytes);
             final boolean originalFlatLandPortal=LegacyFlatLandDimension.originalPortalItem(bytes);
+            final boolean originalPortalBall=LegacyPortalOriginCompat.sourceClass(bytes,"2b0034bd8ed5b0f83666c4b8af09b8a934989d5fdac96bb08f9a7cb5e94b8eff");
+            final boolean originalPortalBlock=LegacyPortalOriginCompat.sourceClass(bytes,"bb62d25161ea15f3cffbae354fc5cea3ea5a42040b5bf7913f6f02cda524be21");
+            final boolean originalMiniCloud=LegacyPortalOriginCompat.sourceClass(bytes,"7f479957a4b60e0d4dc3622a2a6254b1f625c88e0723b20eaeddb3603fb82651");
             bytes = LegacyMoCreaturesTextureCompat.remapOriginal(bytes);
+            bytes = LegacyIC2NanoSaberCompat.remapOriginal(bytes);
+            bytes = LegacyFlipFlopTorchCompat.remapOriginal(bytes);
+            bytes = LegacyIC2MinerCompat.remapOriginal(bytes);
+            bytes = LegacyIC2CableToolIdentity.remapOriginal(bytes);
+            bytes = LegacyIC2PhysicalToolTarget.remapOriginal(bytes);
+            bytes = LegacyBuildCraftPhysicalTarget.remapOriginal(bytes);
+            bytes = LegacyBuildCraftOilTarget.remapOriginal(bytes);
+            bytes = LegacyBuildCraftMiningTarget.remapOriginal(bytes);
+            bytes = LegacyBuildCraftFillerMaterial.remapOriginal(bytes);
+            bytes = LegacyBuildCraftBuilderMaterial.remapOriginal(bytes);
+            bytes = LegacyBuildCraftDiamondFilter.remapOriginal(bytes);
+            bytes = LegacyBuildCraftPipeChest.remapOriginal(bytes);
+            bytes = LegacyBuildCraftAutoWorkbench.remapOriginal(bytes);
             bytes = LegacyEarlyAnimalCompat.remapOriginal(bytes);
             bytes = LegacyAetherMoaCompat.remapOriginal(bytes);
             bytes = LegacyEarlyUtilityCompat.remapOriginal(bytes);
@@ -703,21 +1055,25 @@ public interface LegacyRemapper {
             bytes = LegacyRedPowerCompat.remapOriginal(bytes);
             bytes = LegacyEquivalentExchangeCompat.remapOriginal(bytes);
             bytes = restoreDirectFlowerAllocations(bytes);
+            boolean mangoBlorp=LegacyMangoCompat.blorpSource(bytes);
+            boolean mangoMoon=LegacyMangoCompat.mangoMoonArrays(bytes);
             String fossilClass = LegacyFossilCompat.match(bytes);
             bytes = LegacyFossilCompat.remapOriginal(bytes, fossilClass);
+            bytes = LegacyMangoCompat.remapOriginal(bytes);
+            bytes = restoreDirectLegacyItemEntityPlayerOrigins(bytes);
             if (!mappings.SUPER_REWRITE.isEmpty()) {
-                                                                              
-                                                                               
-                                                                             
-                                                                               
-                                                                              
-                                                                                 
-                                                                        
+
+
+
+
+
+
+
                 final String[] superSwap = new String[3];
                 ClassReader rS = new ClassReader(bytes);
-                                                                         
-                                                                            
-                                                                      
+
+
+
                 boolean hasOriginalLogCtor=false, hasOtherBaseCtor=false;
                 if ("vg".equals(rS.getSuperName())) {
                     org.objectweb.asm.tree.ClassNode logNode=new org.objectweb.asm.tree.ClassNode();
@@ -745,12 +1101,12 @@ public interface LegacyRemapper {
                         }
                         String t = mappings.classes.get(superName);
                         ownerTarget = t;
-                                                                              
-                                                                                  
-                                                                                
-                                                                                  
-                                                                               
-                                                                
+
+
+
+
+
+
                         if (t != null && !name.startsWith("net/minecraft/src/")) {
                             try {
                                 com.legacybridge.LegacyShapeRegistry.noteSuper(name, superName);
@@ -759,9 +1115,12 @@ public interface LegacyRemapper {
                         }
                         String shim = t == null ? null : mappings.SUPER_REWRITE.get(t);
                         String mode = "direct";
-                        if ("wb".equals(superName)) {
-                                                                                              
-                                                                                              
+                        if ("fd".equals(superName) && "Zeppelin/BlockGrid".equals(name)) {
+                            shim = "com/legacybridge/LegacyIsolatedGridWorld";
+                            mode = "direct";
+                        } else if ("wb".equals(superName)) {
+
+
                             shim = "net/minecraft/src/BlockFlower";
                             mode = "aggressive";
                         } else if ("vg".equals(superName) && originalLogChain) {
@@ -794,13 +1153,13 @@ public interface LegacyRemapper {
                             shim = "net/minecraft/src/MillenaireBlocks$PanelTile";
                             mode = "aggressive";
                         }
-                        if (shim == null && t != null && isVanillaTileEntityName(t)) {
-                                                                                
-                                                                                    
-                                                                                      
-                                                                           
-                                                                               
-                                                                           
+                        if (shim == null && t != null && isVanillaTileEntityName(t) && !"cy".equals(superName)) {
+
+
+
+
+
+
                             shim = "net/minecraft/src/hook/TileEntityHook";
                             mode = "aggressive";
                             Logger.info("[remap] TE subclass re-root: " + name + " extends "
@@ -816,12 +1175,12 @@ public interface LegacyRemapper {
                     }
                     @Override
                     public org.objectweb.asm.MethodVisitor visitMethod(int acc, String n, String d, String s, String[] ex) {
-                                                                                        
-                                                                                     
-                                                                                    
-                                                                                    
-                                                                               
-                                                                                
+
+
+
+
+
+
                         if (ownerTarget != null && !ownerName.startsWith("net/minecraft/src/")) {
                             String remappedDesc = mappings.remapDescriptor(d);
                             String mappedName = mappings.mapMember(ownerName, n, d, true, hierarchy);
@@ -839,24 +1198,30 @@ public interface LegacyRemapper {
                             mv = new org.objectweb.asm.MethodVisitor(org.objectweb.asm.Opcodes.ASM9, fm) {
                                 @Override
                                 public void visitMethodInsn(int op, String owner, String name, String desc, boolean itf) {
-                                                                                                  
-                                                                                               
-                                                                                              
-                                                                                         
-                                                                                          
-                                                                                        
-                                                                                      
+
+
+
+
+
+
+
+                                    if ("Zeppelin/BlockGrid".equals(ownerName) && "()J".equals(d)
+                                            && "fd".equals(owner) && "t".equals(name) && "()J".equals(desc)) {
+                                        fm.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,
+                                            "com/legacybridge/LegacyIsolatedGridWorld","gridTime","(Lnet/minecraft/core/world/World;)J",false);
+                                        return;
+                                    }
                                     if (op == org.objectweb.asm.Opcodes.INVOKESPECIAL
                                             && owner.equals(origSuper)) {
                                         if (name.equals("<init>")) {
                                             owner = newSuper;
                                         } else if (aggressive) {
-                                                                                                
-                                                                                             
-                                                                                               
-                                                                                    
-                                                                                               
-                                                              
+
+
+
+
+
+
                                             String mappedName = mappings.mapMember(origSuper, name, desc, true, hierarchy);
                                             if (mappedName != null && !mappedName.equals(name)) {
                                                 name = mappedName;
@@ -874,9 +1239,9 @@ public interface LegacyRemapper {
                 bytes = wS.toByteArray();
             }
             if (!mappings.methodRedirects.isEmpty()) {
-                                                                             
-                                                                                 
-                                                        
+
+
+
                 ClassReader r0 = new ClassReader(bytes);
                 final boolean originalAetherEntrypoint = "mod_Aether".equals(r0.getClassName()) || "ItemBiospherePortal".equals(r0.getClassName()) || "ItemLabyrinthPortal".equals(r0.getClassName()) || originalFlatLandPortal;
                 ClassWriter w0 = new ClassWriter(r0, ClassWriter.COMPUTE_MAXS);
@@ -884,20 +1249,214 @@ public interface LegacyRemapper {
                     public org.objectweb.asm.MethodVisitor visitMethod(int acc, String n, String d, String s, String[] ex) {
                         final org.objectweb.asm.MethodVisitor mv = super.visitMethod(acc, n, d, s, ex);
                         return new org.objectweb.asm.MethodVisitor(org.objectweb.asm.Opcodes.ASM9, mv) {
+                            @Override public void visitTypeInsn(int opcode,String type){
+
+
+
+
+                                if(opcode==org.objectweb.asm.Opcodes.INSTANCEOF&&"wb".equals(type)&&("MangoZeppelin".equals(r0.getClassName())||(exactBeehiveFlower&&"TileEntityBeehiveBee".equals(r0.getClassName())&&"getSpeed".equals(n)))){
+                                    mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/LegacyIsolatedGridWorld","isLegacyFlower","(Ljava/lang/Object;)Z",false);return;
+                                }
+                                if(opcode==org.objectweb.asm.Opcodes.INSTANCEOF&&"mm".equals(type)){
+                                    super.visitTypeInsn(opcode,"net/minecraft/client/world/WorldClientMP");return;
+                                }
+                                super.visitTypeInsn(opcode,type);
+                            }
+                            @Override public void visitLdcInsn(Object value){
+
+
+
+                                if("mod_Aether".equals(r0.getClassName())&&"OnTickInGame".equals(n)&&value instanceof Double height&&height==127d){
+                                    mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/client/LegacyAetherTravel","voidReturnY","()D",false);
+                                    return;
+                                }
+                                if("MinecartSpeedRecorderGui".equals(r0.getClassName())&&value instanceof Double number){
+                                    if("drawOverlay".equals(n)&&number==0.5d){super.visitLdcInsn(0.25d);return;}
+                                    if("drawGaugeNoShadow".equals(n)&&number==0.4d){super.visitLdcInsn(0.8d);return;}
+                                }
+                                super.visitLdcInsn(value);
+                            }
+                            @Override public void visitFieldInsn(int op, String owner, String name, String desc) {
+                                if(op==org.objectweb.asm.Opcodes.GETSTATIC && "Zeppelin/MasterCraftEntity".equals(r0.getClassName()) && owner.equals("Zeppelin/MasterCraftEntity") && name.equals("Y_LIMIT") && desc.equals("I")){
+                                    mv.visitVarInsn(org.objectweb.asm.Opcodes.ALOAD,0);
+                                    mv.visitFieldInsn(org.objectweb.asm.Opcodes.GETFIELD,"Zeppelin/MasterCraftEntity","aI","Lfd;");
+                                    mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKEVIRTUAL,"fd","getHeightBlocks","()I",false);return;
+                                }
+
+
+                                if("ls".equals(owner)&&"ah".equals(name)&&"Z".equals(desc)){
+                                    if(op==org.objectweb.asm.Opcodes.GETFIELD){mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/bridge/LegacyEntityBridge","legacyDead","(Lnet/minecraft/core/entity/Mob;)Z",false);return;}
+                                    if(op==org.objectweb.asm.Opcodes.PUTFIELD){mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/bridge/LegacyEntityBridge","legacyDead","(Lnet/minecraft/core/entity/Mob;Z)V",false);return;}
+                                }
+
+
+                                if("qv".equals(owner)&&"e".equals(name)&&"Liq;".equals(desc)){
+                                    if(op==org.objectweb.asm.Opcodes.PUTFIELD){
+                                        mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/LegacyPaintingCompat","setArt","(Lnet/minecraft/core/entity/EntityPainting;Ljava/lang/Object;)V",false);return;
+                                    }
+                                    if(op==org.objectweb.asm.Opcodes.GETFIELD){
+                                        mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/LegacyPaintingCompat","getArt","(Lnet/minecraft/core/entity/EntityPainting;)Ljava/lang/Object;",false);
+                                        mv.visitTypeInsn(org.objectweb.asm.Opcodes.CHECKCAST,"net/minecraft/src/EnumArt");return;
+                                    }
+                                }
+
+
+                                if("MinecartSpeedRecorder".equals(r0.getClassName())&&"onCartTickUpdate".equals(n)&&op==org.objectweb.asm.Opcodes.GETFIELD&&"uo".equals(owner)&&"e".equals(name)&&"Z".equals(desc)){
+                                    mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/client/LegacyMinecartRecorderHud","recordInput","(Ljava/lang/Object;)Z",false);return;
+                                }
+                                if("MinecartSpeedRecorderGui".equals(r0.getClassName())&&"drawGaugeNoShadow".equals(n)&&op==org.objectweb.asm.Opcodes.GETSTATIC&&"MinecartSpeedRecorder$Speed".equals(owner)&&"maxSpeedDiag".equals(name)&&"D".equals(desc)){
+                                    super.visitFieldInsn(op,owner,name,desc);super.visitLdcInsn(2.0d);super.visitInsn(org.objectweb.asm.Opcodes.DMUL);return;
+                                }
+                                if(originalMiniCloud&&"getTargetPos".equals(n)&&"()V".equals(d)&&op==org.objectweb.asm.Opcodes.GETFIELD&&"ls".equals(owner)&&"aN".equals(name)&&"D".equals(desc)){
+                                    mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/bridge/LegacyEntityBridge","legacyPlayerOriginY","(Lnet/minecraft/core/entity/Entity;)D",false);return;
+                                }
+                                if (originalPortalBall && "<init>".equals(n) && "(Lfd;Lsn;I)V".equals(d)
+                                        && op==org.objectweb.asm.Opcodes.GETFIELD && "sn".equals(owner)
+                                        && "aN".equals(name) && "D".equals(desc)) {
+                                    mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/bridge/LegacyEntityBridge","legacyPlayerOriginY","(Lnet/minecraft/core/entity/Entity;)D",false);return;
+                                }
+                                if (op == org.objectweb.asm.Opcodes.GETFIELD &&
+                                        "moveEntityWithHeading".equals(mappings.mapMember(r0.getClassName(), n, d, true, hierarchy)) &&
+                                        "(FF)V".equals(d)) {
+                                    String targetOwner = mappings.mapClass(owner);
+                                    String field = mappings.mapMember(owner, name, desc, false, hierarchy);
+                                    if (("net/minecraft/core/entity/Entity".equals(targetOwner) || "net/minecraft/core/entity/player/Player".equals(targetOwner)) &&
+                                            "D".equals(desc) && ("xd".equals(field) || "zd".equals(field))) {
+                                        mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC, "com/legacybridge/bridge/LegacyEntityBridge", "xd".equals(field) ? "legacyRiderMotionX" : "legacyRiderMotionZ", "(Lnet/minecraft/core/entity/Entity;)D", false);
+                                        return;
+                                    }
+                                    if (("net/minecraft/core/entity/player/Player".equals(targetOwner) || "net/minecraft/core/entity/Mob".equals(targetOwner)) &&
+                                            "Z".equals(desc) && "isJumping".equals(field)) {
+                                        mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC, "com/legacybridge/bridge/LegacyEntityBridge", "legacyRiderJumping", "(Lnet/minecraft/core/entity/Mob;)Z", false);
+                                        return;
+                                    }
+                                }
+                                mv.visitFieldInsn(op, owner, name, desc);
+                            }
+                            @Override public void visitInvokeDynamicInsn(String name,String desc,
+                                    org.objectweb.asm.Handle bootstrap,Object... args) {
+
+
+
+
+                                if ("get".equals(name)
+                                        && bootstrap.getTag()==org.objectweb.asm.Opcodes.H_INVOKESTATIC
+                                        && "java/lang/invoke/LambdaMetafactory".equals(bootstrap.getOwner())
+                                        && "metafactory".equals(bootstrap.getName())
+                                        && args.length==3
+                                        && args[0] instanceof org.objectweb.asm.Type sam
+                                        && "()Ljava/lang/Object;".equals(sam.getDescriptor())
+                                        && args[1] instanceof org.objectweb.asm.Handle impl
+                                        && "asItem".equals(impl.getName()) && "()Lgm;".equals(impl.getDesc())
+                                        && args[2] instanceof org.objectweb.asm.Type instantiated
+                                        && "()Lgm;".equals(instantiated.getDescriptor())
+                                        && "Ljava/util/function/Supplier;".equals(org.objectweb.asm.Type.getReturnType(desc).getDescriptor())) {
+                                    org.objectweb.asm.Type[] captured=org.objectweb.asm.Type.getArgumentTypes(desc);
+                                    boolean sourceInterface=impl.getTag()==org.objectweb.asm.Opcodes.H_INVOKEINTERFACE
+                                            && impl.isInterface() && "net/modificationstation/stationapi/api/block/StationFlatteningBlock".equals(impl.getOwner());
+                                    Class<?> sourceOwner=impl.getTag()==org.objectweb.asm.Opcodes.H_INVOKEVIRTUAL
+                                            ?TinyMappings.loadTarget(mappings.resolveTargetOwner(impl.getOwner(),hierarchy)):null;
+                                    if(captured.length==1 && captured[0].getSort()==org.objectweb.asm.Type.OBJECT
+                                            && (sourceInterface || sourceOwner!=null&&net.minecraft.src.Block.class.isAssignableFrom(sourceOwner))) {
+                                        Class<?> receiver=TinyMappings.loadTarget(mappings.resolveTargetOwner(captured[0].getInternalName(),hierarchy));
+                                        if(receiver!=null&&net.minecraft.src.Block.class.isAssignableFrom(receiver)) {
+                                            Object[] copy=args.clone();
+                                            copy[1]=new org.objectweb.asm.Handle(org.objectweb.asm.Opcodes.H_INVOKESTATIC,
+                                                    "net/minecraft/src/Block","lb$asItem",
+                                                    "(Lnet/minecraft/src/Block;)Lnet/minecraft/src/Item;",false);
+                                            super.visitInvokeDynamicInsn(name,"(Lnet/minecraft/src/Block;)Ljava/util/function/Supplier;",bootstrap,copy);
+                                            return;
+                                        }
+                                    }
+                                }
+                                super.visitInvokeDynamicInsn(name,desc,bootstrap,args);
+                            }
                             public void visitMethodInsn(int op, String owner, String name, String desc, boolean itf) {
-                                                                                           
-                                                                                           
+
+
+                                if(op==org.objectweb.asm.Opcodes.INVOKEVIRTUAL&&"sn".equals(owner)&&"b".equals(name)&&"(F)V".equals(desc)){
+                                    mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/bridge/LegacyEntityBridge","legacyFall","(Lnet/minecraft/core/entity/Entity;F)V",false);return;
+                                }
+
+
+                                if(op==org.objectweb.asm.Opcodes.INVOKESPECIAL&&"qv".equals(owner)&&"<init>".equals(name)&&"(Lfd;IIII)V".equals(desc)){
+                                    mv.visitInsn(org.objectweb.asm.Opcodes.ACONST_NULL);
+                                    mv.visitMethodInsn(op,"net/minecraft/core/entity/EntityPainting","<init>","(Lnet/minecraft/core/world/World;IIIILjava/lang/String;)V",false);return;
+                                }
+
+
+
+
+                                if(op==org.objectweb.asm.Opcodes.INVOKEINTERFACE
+                                        && "net/fabricmc/loader/api/FabricLoader".equals(owner)
+                                        && "getEntrypointContainers".equals(name)
+                                        && "(Ljava/lang/String;Ljava/lang/Class;)Ljava/util/List;".equals(desc)) {
+                                    mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,
+                                            "com/legacybridge/bridge/LegacyBabricEntrypoints","getEntrypointContainers",
+                                            "(Lnet/fabricmc/loader/api/FabricLoader;Ljava/lang/String;Ljava/lang/Class;)Ljava/util/List;",false);
+                                    return;
+                                }
+
+
+
+
+
+                                if (op==org.objectweb.asm.Opcodes.INVOKEVIRTUAL && "asItem".equals(name)
+                                        && "()Lgm;".equals(desc)) {
+                                    Class<?> receiver=TinyMappings.loadTarget(mappings.resolveTargetOwner(owner,hierarchy));
+                                    if(receiver!=null&&net.minecraft.src.Block.class.isAssignableFrom(receiver)) {
+                                        mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"net/minecraft/src/Block","lb$asItem",
+                                                "(Lnet/minecraft/src/Block;)Lnet/minecraft/src/Item;",false);
+                                        return;
+                                    }
+                                }
+
+                                if(op==org.objectweb.asm.Opcodes.INVOKEVIRTUAL&&"mod_MinecartSpeedRecorder".equals(r0.getClassName())&&"MinecartSpeedRecorderGui".equals(owner)&&"drawOverlay".equals(name)&&"(Lqq;ZZ)V".equals(desc)){
+                                    mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/client/LegacyMinecartRecorderHud","schedule","(Ljava/lang/Object;Lnet/minecraft/src/ScaledResolution;ZZ)V",false);return;
+                                }
+
+
+                                if(op==org.objectweb.asm.Opcodes.INVOKEVIRTUAL&&"MinecartSpeedRecorder".equals(r0.getClassName())&&"yl".equals(owner)&&"setRecorder".equals(name)&&"(LMinecartSpeedRecorder;)V".equals(desc)){
+                                    mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/bridge/LegacyMinecartRecorderBridge","attach","(Lnet/minecraft/core/entity/vehicle/EntityMinecart;Ljava/lang/Object;)V",false);return;
+                                }
+
+
+                                if(op==org.objectweb.asm.Opcodes.INVOKESTATIC&&owner.equals("net/minecraft/move/SmartMoving")&&name.equals("AddRenderer")&&desc.equals("(Lds;)Z")){
+                                    mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/client/LegacySmartMovingPose","register","(Ljava/lang/Object;)Z",false);return;
+                                }
+                                if(originalPortalBlock && "(Lfd;IIILsn;)V".equals(d)
+                                        && op==org.objectweb.asm.Opcodes.INVOKEVIRTUAL && "sn".equals(owner)
+                                        && "e".equals(name) && "(DDD)V".equals(desc)){
+                                    mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/bridge/LegacyEntityBridge","setLegacyPlayerOriginPos","(Lnet/minecraft/core/entity/Entity;DDD)V",false);return;
+                                }
+                                if (op == org.objectweb.asm.Opcodes.INVOKEVIRTUAL &&
+                                        "findPlayerToAttack".equals(mappings.mapMember(r0.getClassName(), n, d, true, hierarchy)) &&
+                                        "()Lnet/minecraft/core/entity/Entity;".equals(mappings.remapDescriptor(d)) &&
+                                        "net/minecraft/core/world/World".equals(mappings.mapClass(owner))) {
+                                    String method = mappings.mapMember(owner, name, desc, true, hierarchy);
+                                    String signature = mappings.remapDescriptor(desc);
+                                    if ("getClosestPlayerToEntity".equals(method) && "(Lnet/minecraft/core/entity/Entity;D)Lnet/minecraft/core/entity/player/Player;".equals(signature)) {
+                                        mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC, "com/legacybridge/bridge/LegacyEntityBridge", "getClosestHostilePlayer", "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/entity/Entity;D)Lnet/minecraft/core/entity/player/Player;", false);
+                                        return;
+                                    }
+                                    if ("getClosestPlayer".equals(method) && "(DDDD)Lnet/minecraft/core/entity/player/Player;".equals(signature)) {
+                                        mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC, "com/legacybridge/bridge/LegacyEntityBridge", "getClosestHostilePlayer", "(Lnet/minecraft/core/world/World;DDDD)Lnet/minecraft/core/entity/player/Player;", false);
+                                        return;
+                                    }
+                                }
+
+
                                 if(op==org.objectweb.asm.Opcodes.INVOKEVIRTUAL&&"java/lang/Class".equals(owner)&&
                                    (("getResource".equals(name)&&"(Ljava/lang/String;)Ljava/net/URL;".equals(desc))||
                                     ("getResourceAsStream".equals(name)&&"(Ljava/lang/String;)Ljava/io/InputStream;".equals(desc)))){
                                     mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/LegacyClassResources",name,
                                         "(Ljava/lang/Class;"+desc.substring(1),false);return;
                                 }
-                                                                                       
-                                                                                       
-                                                                                       
-                                                                                       
-                                                                                         
+
+
+
+
+
                                 if(op==org.objectweb.asm.Opcodes.INVOKESPECIAL&&"<init>".equals(name)&&"sl".equals(owner)){
                                     if("(Lfd;Lls;)V".equals(desc)){
                                         mv.visitInsn(org.objectweb.asm.Opcodes.DUP);
@@ -910,10 +1469,10 @@ public interface LegacyRemapper {
                                         mv.visitMethodInsn(op,owner,name,"(Lfd;DDDI)V",false);return;
                                     }
                                 }
-                                                                                       
-                                                                                         
-                                                                                        
-                                                                                       
+
+
+
+
                                 if(op==org.objectweb.asm.Opcodes.INVOKEVIRTUAL&&"()V".equals(d)
                                       &&("l_".equals(n)||"positionRider".equals(n)||"updateRiderPosition".equals(n))
                                       &&"sn".equals(owner)&&"I".equals(name)&&"()D".equals(desc)){
@@ -940,20 +1499,20 @@ public interface LegacyRemapper {
                                 }
                                 String key = owner + "\t" + name + "\t" + (desc == null ? "" : desc);
                                 String red = mappings.methodRedirects.get(key);
-                                                                                    
-                                                                                       
-                                                                                      
-                                                                                      
-                                                                                        
-                                                                                        
-                                                                        
+
+
+
+
+
+
+
                                 String redOwner = owner;
                                 if (red == null && owner.equals("gs") && name.equals("G")) {
                                     Logger.warn("pass0 probe gs.G: key=" + key.replace("\t", "|")
                                             + " direct=" + mappings.methodRedirects.get("gs\tG\t()Liz;"));
                                 }
                                 if (red == null && !name.startsWith("<")) {
-                                                                                
+
                                     Set<String> seen = new HashSet<String>();
                                     List<String> stack = new ArrayList<String>();
                                     List<String> ps = hierarchy.get(owner);
@@ -969,16 +1528,70 @@ public interface LegacyRemapper {
                                         if (pp != null) stack.addAll(pp);
                                     }
                                 }
+
+
+
+
+
+                                if (red != null && "gz".equals(redOwner) && "g_".equals(name)
+                                        && "()Lsn;".equals(desc) && op != org.objectweb.asm.Opcodes.INVOKESTATIC) {
+                                    mv.visitMethodInsn(op, owner, name, desc, itf);
+                                    return;
+                                }
+
+
+
+
+
+
+
+
+                                if (red != null && "ls".equals(redOwner) && "a".equals(name)
+                                        && "(Lsn;F)V".equals(desc)
+                                        && ((op == org.objectweb.asm.Opcodes.INVOKEVIRTUAL && owner.equals(r0.getClassName()))
+                                            || op == org.objectweb.asm.Opcodes.INVOKESPECIAL)
+                                        && "attackEntity".equals(mappings.mapMember(owner,name,desc,true,hierarchy))) {
+                                    Class<?> receiverBase=TinyMappings.loadTarget(mappings.resolveTargetOwner(owner,hierarchy));
+                                    Class<?> callerBase=TinyMappings.loadTarget(mappings.resolveTargetOwner(r0.getClassName(),hierarchy));
+                                    if(receiverBase!=null&&callerBase!=null
+                                            &&net.minecraft.core.entity.MobPathfinder.class.isAssignableFrom(receiverBase)
+                                            &&net.minecraft.core.entity.MobPathfinder.class.isAssignableFrom(callerBase)){
+                                        mv.visitMethodInsn(op,owner,name,desc,itf);
+                                        return;
+                                    }
+                                }
+
+
+
+
+
+
+
+                                if (red != null && "ls".equals(redOwner) && "j".equals(name)
+                                        && "()I".equals(desc)
+                                        && ((op == org.objectweb.asm.Opcodes.INVOKEVIRTUAL && owner.equals(r0.getClassName()))
+                                            || op == org.objectweb.asm.Opcodes.INVOKESPECIAL)
+                                        && "getDropItemId".equals(mappings.mapMember(owner,name,desc,true,hierarchy))
+                                        && hasOriginalLootCallback(owner)) {
+                                    Class<?> receiverBase=TinyMappings.loadTarget(mappings.resolveTargetOwner(owner,hierarchy));
+                                    Class<?> callerBase=TinyMappings.loadTarget(mappings.resolveTargetOwner(r0.getClassName(),hierarchy));
+                                    if(receiverBase!=null&&callerBase!=null
+                                            &&net.minecraft.core.entity.Mob.class.isAssignableFrom(receiverBase)
+                                            &&net.minecraft.core.entity.Mob.class.isAssignableFrom(callerBase)){
+                                        mv.visitMethodInsn(op,owner,name,desc,itf);
+                                        return;
+                                    }
+                                }
                                 if (red != null) {
                                     String[] parts = red.split("\t");
                                     if (parts.length >= 3 && "static".equals(parts[2])) {
-                                                                                                  
-                                                                                             
-                                                                                               
-                                                                                             
-                                                                                             
-                                                                                             
-                                                          
+
+
+
+
+
+
+
                                         String newDesc = op == org.objectweb.asm.Opcodes.INVOKESTATIC
                                                         ? desc : "(L" + (parts.length > 3 ? parts[3] : redOwner) + ";" + desc.substring(1);
                                         mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,
@@ -998,10 +1611,10 @@ public interface LegacyRemapper {
                 bytes = w0.toByteArray();
             }
             if (!mappings.fieldGetters.isEmpty()) {
-                                                                             
-                                                                                
-                                                                             
-                                                          
+
+
+
+
                 ClassReader r1 = new ClassReader(bytes);
                 ClassWriter w1 = new ClassWriter(r1, 0);
                 r1.accept(new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9, w1) {
@@ -1009,20 +1622,20 @@ public interface LegacyRemapper {
                         final org.objectweb.asm.MethodVisitor mv = super.visitMethod(acc, n, d, s, ex);
                         return new org.objectweb.asm.MethodVisitor(org.objectweb.asm.Opcodes.ASM9, mv) {
                             public void visitFieldInsn(int op, String owner, String name, String dsc) {
-                                                                                              
-                                                                                            
-                                                                                    
+
+
+
                                 if(op==org.objectweb.asm.Opcodes.GETFIELD&&("gs".equals(owner)||"dc".equals(owner))&&
                                    "Ldw;".equals(dsc)&&("d".equals(name)||"e".equals(name))&&
                                    !java.util.Set.of("mod_Aether","PlayerBaseAether","AetherExtendedPlayer","PlayerBaseKeepItems","spc_PlayerBase").contains(r1.getClassName())){
                                     mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/bridge/LegacyNativeMenuViews",
                                         "d".equals(name)?"player":"current","(Lnet/minecraft/core/entity/player/Player;)Lnet/minecraft/src/Container;",false);return;
                                 }
-                                                                                             
-                                                                                   
-                                                                                       
-                                                                                         
-                                                                         
+
+
+
+
+
                                 if (op == org.objectweb.asm.Opcodes.GETFIELD
                                                 && "isClientSide".equals(name) && "Z".equals(dsc)
                                                 && "net/minecraft/core/world/World".equals(owner)) {
@@ -1031,22 +1644,25 @@ public interface LegacyRemapper {
                                                     "spIsRemote", "(Lnet/minecraft/core/world/World;)Z", false);
                                     return;
                                 }
-                                                                                            
-                                                                                                 
-                                                                                                
+
+
+
                                 if((op==org.objectweb.asm.Opcodes.GETFIELD||op==org.objectweb.asm.Opcodes.PUTFIELD)
                                     &&(("skillInv".equals(name)&&"LskillsMod/InventorySkills;".equals(dsc))||("skillSlots".equals(name)&&"LskillsMod/ContainerSkills;".equals(dsc)))) {
                                     mv.visitFieldInsn(op,owner,name,"Ljava/lang/Object;");
                                     if(op==org.objectweb.asm.Opcodes.GETFIELD)mv.visitTypeInsn(org.objectweb.asm.Opcodes.CHECKCAST,dsc.substring(1,dsc.length()-1));
                                     return;
                                 }
+                                if("Lsn;".equals(dsc)&&("aG".equals(name)||"aH".equals(name))&&!originalRideField(owner,name,dsc)){
+                                    mv.visitFieldInsn(op,owner,name,dsc);return;
+                                }
                                 String spec = mappings.fieldGetters.get(owner + "\t" + name + "\t" + dsc);
                                 if (spec == null) {
-                                                                                    
-                                                                             
-                                                                            
-                                                                                 
-                                                                             
+
+
+
+
+
                                     Set<String> fSeen = new HashSet<String>();
                                     List<String> fStack = new ArrayList<String>();
                                     List<String> fps = hierarchy.get(owner);
@@ -1090,7 +1706,7 @@ public interface LegacyRemapper {
                                     mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,p[1],p.length>=6?p[5]:p[2],p[4],false);
                                 } else if (op == org.objectweb.asm.Opcodes.GETSTATIC
                                                 && "static".equals(p[0]) && p[3].startsWith("()")) {
-                                                                                             
+
                                     mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC, p[1], p[2], p[3], false);
                                 } else {
                                     mv.visitFieldInsn(op, owner, name, dsc);
@@ -1104,13 +1720,13 @@ public interface LegacyRemapper {
             ClassReader reader = new ClassReader(bytes);
             ClassWriter writer = new ClassWriter(0);
             currentClass.set(reader.getClassName());
-                                                                              
-                                                                            
-                                                                            
-                                                                           
-                                                                          
-                                                                          
-                                           
+
+
+
+
+
+
+
             final java.util.Map<String, String> fieldRenames = new HashMap<String, String>();
             try {
                 final String cls = reader.getClassName();
@@ -1129,7 +1745,7 @@ public interface LegacyRemapper {
                     String mappedDesc = remapper.mapDesc(f[1]);
                     String key = mappedName + "\t" + mappedDesc;
                     if (taken.containsKey(key)) {
-                                                                                          
+
                         String base = mappedName;
                         String cand = null;
                         for (int i = 1; i < 64; i++) {
@@ -1137,7 +1753,7 @@ public interface LegacyRemapper {
                             if (!taken.containsKey(cand + "\t" + mappedDesc)) break;
                             cand = null;
                         }
-                        if (cand == null) continue;                                       
+                        if (cand == null) continue;
                         fieldRenames.put(f[0] + "\t" + f[1], cand);
                         taken.put(cand + "\t" + mappedDesc, f[0]);
                         any = true;
@@ -1148,7 +1764,7 @@ public interface LegacyRemapper {
                     }
                 }
                 if (any) {
-                                                                                      
+
                     reader = new ClassReader(bytes);
                 }
             } catch (Throwable t) {
@@ -1180,9 +1796,9 @@ public interface LegacyRemapper {
             reader.accept(adapter, 0);
             currentClass.remove();
             bytes = writer.toByteArray();
-                                                                               
-                                                                             
-                                                             
+
+
+
             String dumpDir = System.getProperty("legacybridge.dumpremapped");
             if (dumpDir != null && dumpDir.length() > 0) {
                 try {
@@ -1205,6 +1821,7 @@ public interface LegacyRemapper {
             bytes = LegacyAetherBossRemap.remap(bytes);
             bytes = LegacyNbtFieldCompat.remap(bytes);
             bytes = LegacySaveReflection.remap(bytes);
+            if(exactMangoFisherIce)bytes=LegacyMangoFishingCompat.mapped(bytes);
             if(exactMagicChest) bytes=LegacyMagicChestTypeCompat.remapMapped(bytes);
             if(quantumClass!=null) bytes=LegacyMagicChestQuantumCompat.remapMapped(bytes,quantumClass);
             if(washingClass!=null) bytes=LegacyWashingCompat.remapMapped(bytes,washingClass);
@@ -1217,6 +1834,7 @@ public interface LegacyRemapper {
             if(originalEntApi)bytes=LegacyEntApiCompat.remapMapped(bytes);
             if(originalHedge)bytes=LegacyHedgeCompat.remapMapped(bytes);
             if(exactAppleTree)bytes=LegacyAppleTreeCompat.remapMapped(bytes);
+            if(exactRareMiner)bytes=LegacyRareMinerCompat.remapMapped(bytes);
             if(exactCocoa!=null)bytes=LegacyCocoaTreesCompat.mapped(bytes,exactCocoa);
             if(exactZLK!=null)bytes=LegacyZLKFoodCompat.mapped(bytes,exactZLK);
             if(originalArmorStand)bytes=LegacyArmorStandRemap.remapMapped(bytes);
@@ -1225,10 +1843,19 @@ public interface LegacyRemapper {
             bytes = LegacyMillenaireHeights.remap(bytes);
             bytes = LegacyMillenaireBiome.remap(bytes);
             bytes = retainRecipeViewerNativeFuels(bytes);
+            bytes = LegacyRecipeDisplayCopies.remap(bytes);
+            bytes = LegacyRecipeFilterIdentity.remap(bytes);
             bytes = LegacyMillenaireTiles.remap(bytes);
+            if(exactMillenaireWorldScope!=null)bytes=LegacyMillenaireWorldScope.mapped(bytes,exactMillenaireWorldScope);
+            if(exactMillenaireBuilder)bytes=LegacyMillenaireBuilderCompat.mapped(bytes);
+            if(exactMillenaireMerchantTransit!=null)bytes=LegacyMillenaireMerchantNightCompat.mapped(bytes,exactMillenaireMerchantTransit);
+            bytes = LegacyMillenaireMoney.mapped(bytes,exactMillenaireMoney);
+            if(exactMillenairePhysicalTrade)bytes=LegacyMillenairePhysicalTrade.mapped(bytes);
             bytes = com.legacybridge.bridge.LegacyBuildCraftCompat.remap(bytes);
             if (btw264) bytes = com.legacybridge.bridge.LegacyBtwEntityCompat.remap(bytes);
-            return LegacyDropProvenance.remap(LegacyMobInitialHealth.remap(NetherCraftRemap.mapped(LegacyClayCompat.remapMapped(LegacyFossilCompat.remapMapped(com.legacybridge.bridge.LegacyIC2FurnaceCompat.remap(bytes), fossilClass),clayClass))));
+            byte[] result=LegacyDropProvenance.remap(LegacyMobInitialHealth.remap(NetherCraftRemap.mapped(LegacyClayCompat.remapMapped(LegacyFossilCompat.remapMapped(com.legacybridge.bridge.LegacyRecipeInputCompat.remap(com.legacybridge.bridge.LegacyIC2FurnaceCompat.remap(bytes)), fossilClass),clayClass))));
+            if(mangoMoon)result=LegacyMangoCompat.moonArrays(result);
+            return mangoBlorp?LegacyMangoCompat.blorpFrames(result):result;
         }
 
         private byte[] retainRecipeViewerNativeFuels(byte[] bytes){
@@ -1247,7 +1874,7 @@ public interface LegacyRemapper {
             if(changed==0)return bytes;ClassWriter w=new ClassWriter(ClassWriter.COMPUTE_MAXS);c.accept(w);return w.toByteArray();
         }
 
-                                                                                   
+
         private byte[] fixNativeChunkLoadedField(byte[] bytes) {
             ClassReader reader=new ClassReader(bytes);
             org.objectweb.asm.tree.ClassNode node=new org.objectweb.asm.tree.ClassNode();
@@ -1356,15 +1983,15 @@ public interface LegacyRemapper {
             return writer.toByteArray();
         }
 
-           
-                                                                          
-                                                                               
-                                                                            
-                                                                         
-                                                                       
-                                                                           
-                                                   
-           
+
+
+
+
+
+
+
+
+
         private byte[] appendLegacySapiCompat(byte[] bytes) {
             try {
                 ClassReader probe = new ClassReader(bytes);
@@ -1395,29 +2022,29 @@ public interface LegacyRemapper {
             }
         }
 
-           
-                                                                            
-                                                                              
-                                                                             
-                                                                         
-                                                                                 
-                                                                             
-                                                                      
-                                                                                
-                                                                             
-                                                                 
-           
+
+
+
+
+
+
+
+
+
+
+
+
         private byte[] fixCallDescs(byte[] bytes) {
             ClassReader r = new ClassReader(bytes);
             ClassWriter w = new ClassWriter(r, 0);
             r.accept(new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9, w) {
                 public org.objectweb.asm.MethodVisitor visitMethod(int acc, String n, String d, String s, String[] ex) {
-                                                                                
-                                                                               
-                                                                        
-                                                                            
-                                                                              
-                                                                               
+
+
+
+
+
+
                     if (n.equals("lb$getBlockEntityShim")
                                     && d.equals("()Lnet/minecraft/src/TileEntity;")) {
                         d = "()Lnet/minecraft/core/block/entity/TileEntity;";
@@ -1426,11 +2053,23 @@ public interface LegacyRemapper {
                     return new org.objectweb.asm.MethodVisitor(org.objectweb.asm.Opcodes.ASM9,
                                     super.visitMethod(acc, n, md, s, ex)) {
                         public void visitMethodInsn(int op, String owner, String name, String desc, boolean itf) {
+                            if (op == org.objectweb.asm.Opcodes.INVOKEVIRTUAL && owner.equals("net/minecraft/core/world/World")
+                                    && name.equals("entityJoinedWorld") && desc.equals("(Lnet/minecraft/core/entity/Entity;)Z")) {
+                                mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/bridge/LegacyWorldBridge","joinLegacySpawn",
+                                        "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/entity/Entity;)Z",false);
+                                return;
+                            }
+                            if (op==org.objectweb.asm.Opcodes.INVOKESTATIC && r.getClassName().equals("mod_BTWPeaceful")
+                                    && n.equals("AddRenderer") && owner.equals("mod_HowManyItems")
+                                    && name.equals("getTabs") && desc.equals("()Ljava/util/ArrayList;")) {
+                                mv.visitMethodInsn(op,"com/legacybridge/LegacyOptionalViewer","hmiTabs",desc,false);
+                                return;
+                            }
                             String to = TinyMappings.CALL_DESC_FIXUPS.get(owner + "\t" + name + "\t" + desc);
                             if (to == null && name.equals("lb$getBlockEntityShim")
                                             && desc.equals("()Lnet/minecraft/src/TileEntity;")) {
-                                                                               
-                                                                   
+
+
                                 to = "()Lnet/minecraft/core/block/entity/TileEntity;";
                             }
                             if (to != null) {
@@ -1441,10 +2080,16 @@ public interface LegacyRemapper {
                         }
 
                         public void visitFieldInsn(int op, String owner, String name, String desc) {
-                                                                            
-                                                                                
-                                                                                
-                                                                           
+                            if(op==org.objectweb.asm.Opcodes.GETSTATIC&&owner.equals("net/minecraft/core/entity/EntityDispatcher")
+                                    &&name.equals("stringToClassMapping")&&desc.equals("Ljava/util/Map;")){
+                                mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/LegacyEntityNameMap",
+                                        "view","()Ljava/util/Map;",false);
+                                return;
+                            }
+
+
+
+
                             String[] to = TinyMappings.FIELD_STATIC_FIXUPS.get(owner + "\t" + name + "\t" + desc);
                             if (to != null && op == org.objectweb.asm.Opcodes.GETFIELD) {
                                 mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,
@@ -1456,18 +2101,18 @@ public interface LegacyRemapper {
                     };
                 }
             }, 0);
-                                                                        
-                                                                               
-                                                                           
-                                                                            
-                                                                               
-                                                             
+
+
+
+
+
+
             bytes = patchJetpackCeilings(w.toByteArray());
             return bytes;
         }
 
-                                                                             
-                                                                           
+
+
         private byte[] patchJetpackCeilings(byte[] bytes) {
             try {
                 ClassReader r = new ClassReader(bytes);
@@ -1517,22 +2162,26 @@ public interface LegacyRemapper {
                             "()I", false);
         }
 
-           
-                                                                              
-                                                                
-                                                                             
-                                                                    
-                                                                             
-                                                                            
-                                                                              
-                                                                  
-           
+
+
+
+
+
+
+
+
+
+
+        private static boolean heldItemReturnBridge(String name,String params,String ret,String inherited){
+            return name.equals("getHeldItem")&&params.equals("()")&&ret.equals("Lnet/minecraft/src/ItemStack;")&&inherited.equals("Lnet/minecraft/core/item/ItemStack;");
+        }
+
         private byte[] addCovariantBridges(byte[] bytes) {
             try {
                 ClassReader cr = new ClassReader(bytes);
                 final String className = cr.getClassName();
                 final String superName = cr.getSuperName();
-                                                         
+
                 final java.util.Set<String> declared = new HashSet<String>();
                 final java.util.List<String[]> methods = new ArrayList<String[]>();
                 cr.accept(new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9) {
@@ -1543,9 +2192,9 @@ public interface LegacyRemapper {
                         return null;
                     }
                 }, 0);
-                                                                               
-                                                                       
-                                                                         
+
+
+
                 java.util.Map<String, String> inheritedReturn = new HashMap<String, String>();
                 ClassLoader cl = LegacyRemapper.class.getClassLoader();
                 String cur = superName;
@@ -1566,7 +2215,7 @@ public interface LegacyRemapper {
                     cur = sup == null ? null : sup.getName().replace('.', '/');
                 }
                 if (inheritedReturn.isEmpty()) return bytes;
-                                                           
+
                 java.util.List<String[]> bridges = new ArrayList<String[]>();
                 for (String[] m : methods) {
                     String name = m[0];
@@ -1577,17 +2226,17 @@ public interface LegacyRemapper {
                     String inhRet = inheritedReturn.get(name + params);
                     if (inhRet == null || inhRet.equals(ret)) continue;
                     if (inhRet.equals("V")) continue;
-                                                                    
+
                     if (inhRet.length() == 1 || ret.length() == 1) continue;
                     {
-                                                                          
-                                                                          
-                                                                             
-                                                                               
-                                                                         
-                                                 
+
+
+
+
+
+
                         if (inhRet.length() > 1 && ret.length() > 1
-                                        && !isAssignable(ret, inhRet)) {
+                                        && !isAssignable(ret, inhRet) && !heldItemReturnBridge(name,params,ret,inhRet)) {
                             Logger.warn("[remap] skipping covariant bridge " + className + "."
                                             + name + params + ": " + ret + " is not assignable to "
                                             + inhRet + " (unrelated remap targets)");
@@ -1597,7 +2246,7 @@ public interface LegacyRemapper {
                     }
                 }
                 if (bridges.isEmpty()) return bytes;
-                                                         
+
                 ClassReader cr2 = new ClassReader(bytes);
                 ClassWriter cw2 = new ClassWriter(cr2, org.objectweb.asm.ClassWriter.COMPUTE_MAXS);
                 cr2.accept(new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM9, cw2) {
@@ -1614,7 +2263,7 @@ public interface LegacyRemapper {
                             org.objectweb.asm.Opcodes.ACC_PUBLIC | org.objectweb.asm.Opcodes.ACC_SYNTHETIC | org.objectweb.asm.Opcodes.ACC_BRIDGE,
                             name, bridgeDesc, null, null);
                     mv.visitCode();
-                                                                                
+
                     mv.visitVarInsn(org.objectweb.asm.Opcodes.ALOAD, 0);
                     int slot = 1;
                     for (org.objectweb.asm.Type t : org.objectweb.asm.Type.getArgumentTypes(params)) {
@@ -1622,6 +2271,7 @@ public interface LegacyRemapper {
                         slot += t.getSize();
                     }
                     mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKEVIRTUAL, className, name, params + ret, false);
+                    if(heldItemReturnBridge(name,params,ret,inhRet))mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC,"com/legacybridge/LegacyHeldItem","nativeStack","(Lnet/minecraft/src/ItemStack;)Lnet/minecraft/core/item/ItemStack;",false);
                     if (inhRet.equals("V")) {
                         mv.visitInsn(org.objectweb.asm.Opcodes.RETURN);
                     } else {
@@ -1643,14 +2293,14 @@ public interface LegacyRemapper {
             }
         }
 
-           
-                                                                               
-                                                                          
-                                                                           
-                                                                            
-                                                                           
-                                                                            
-           
+
+
+
+
+
+
+
+
         private byte[] dedupMethodSigs(byte[] bytes) {
             try {
                 ClassReader cr = new ClassReader(bytes);
@@ -1660,12 +2310,12 @@ public interface LegacyRemapper {
                     public org.objectweb.asm.MethodVisitor visitMethod(int acc, String n, String d, String s, String[] ex) {
                         String sig = n + "\t" + d;
                         if (!dupNames.containsKey(sig)) {
-                            dupNames.put(sig, null);                                 
+                            dupNames.put(sig, null);
                             return null;
                         }
                         java.util.List<String> l = dupNames.get(sig);
                         if (l == null) l = new ArrayList<String>();
-                                                                
+
                         int i = 0;
                         String cand;
                         do { cand = n + "$lbdup" + (i++); }
@@ -1735,26 +2385,26 @@ public interface LegacyRemapper {
             return desc.substring(0, desc.indexOf(')') + 1);
         }
 
-           
-                                                                             
-                                                                          
-                                                                        
-                                                                               
-                                                                              
-                                                                             
-                                                                              
-                                                                            
-                                                                        
-                                                                    
-                                                        
-           
+
+
+
+
+
+
+
+
+
+
+
+
+
         private byte[] widenOverriddenAccess(byte[] bytes) {
             try {
                 ClassReader cr = new ClassReader(bytes);
                 final String className = cr.getClassName();
                 final String superName = cr.getSuperName();
                 if (superName == null || superName.equals("java/lang/Object")) return bytes;
-                                                                            
+
                 ClassLoader cl = LegacyRemapper.class.getClassLoader();
                 java.util.Set<String> publicSigs = new HashSet<String>();
                 try {
@@ -1762,13 +2412,13 @@ public interface LegacyRemapper {
                     int guard = 0;
                     while (sup != null && guard++ < 24) {
                         for (java.lang.reflect.Method m : sup.getMethods()) {
-                                                                                   
+
                             publicSigs.add(m.getName() + "\t" + descOf(m));
                         }
                         sup = sup.getSuperclass();
                     }
                 } catch (Throwable t) {
-                    return bytes;                                               
+                    return bytes;
                 }
                 if (publicSigs.isEmpty()) return bytes;
                 final java.util.Set<String> widen = new HashSet<String>();
@@ -1794,7 +2444,7 @@ public interface LegacyRemapper {
                     public org.objectweb.asm.MethodVisitor visitMethod(int acc, String n, String d, String s, String[] ex) {
                         String sig = n + "\t" + d;
                         if (widen.contains(sig) && !passed.contains(sig)) {
-                            passed.add(sig);                                
+                            passed.add(sig);
                             acc = (acc & ~0x0006) | 0x0001;
                             Logger.info("[remap] access widened to public: " + className + "." + n + d);
                         }
@@ -1812,12 +2462,12 @@ public interface LegacyRemapper {
             return desc.substring(desc.indexOf(')') + 1);
         }
 
-           
-                                                                        
-                                                                             
-                                                                        
-                                                                            
-           
+
+
+
+
+
+
         private static boolean isAssignable(String fromDesc, String toDesc) {
             ClassLoader cl = LegacyRemapper.class.getClassLoader();
             Class<?> from = loadDesc(fromDesc, cl);
@@ -1826,7 +2476,7 @@ public interface LegacyRemapper {
             return to.isAssignableFrom(from);
         }
 
-                                                                            
+
         private static Class<?> loadDesc(String desc, ClassLoader cl) {
             try {
                 if (desc.startsWith("L") && desc.endsWith(";")) {
@@ -1841,7 +2491,7 @@ public interface LegacyRemapper {
             }
         }
 
-                                                                                             
+
         private boolean inheritsFromTileEntity(String owner) {
             Set<String> seen = new HashSet<String>();
             java.util.ArrayDeque<String> stack = new java.util.ArrayDeque<String>();
@@ -1858,14 +2508,14 @@ public interface LegacyRemapper {
 
     }
 
-                                                                             
+
     final class TinyMappings {
 
         final Map<String, String> classes = new HashMap<String, String>();
 
         static final Map<String, String> DEFAULT_PKG_RENAMES = new HashMap<String, String>();
         static {
-                                                                                                         
+
             DEFAULT_PKG_RENAMES.put("ModLoader", "net/minecraft/src/ModLoader");
             DEFAULT_PKG_RENAMES.put("BaseMod", "net/minecraft/src/BaseMod");
             DEFAULT_PKG_RENAMES.put("BaseModMp", "net/minecraft/src/BaseModMp");
@@ -1876,47 +2526,47 @@ public interface LegacyRemapper {
             DEFAULT_PKG_RENAMES.put("ModLoaderMp", "net/minecraft/src/ModLoaderMp");
             DEFAULT_PKG_RENAMES.put("AudioMod", "net/minecraft/src/AudioMod");
         }
-                                                            
+
         final Map<String, String> members = new HashMap<String, String>();
-                                                                                    
+
         final Map<String, String> fieldRewrites = new HashMap<String, String>();
-                                                             
+
         final Map<String, Map<String, String>> ownerFieldRewrites = new HashMap<String, Map<String, String>>();
-                                                                                                                                  
+
         final Map<String, String> methodRedirects = new HashMap<String, String>();
-                                                                                                                          
+
         final Map<String, String> fieldGetters = new HashMap<String, String>();
-                                                                               
-                                                                                
-                                                             
+
+
+
         static final Map<String, String> CALL_DESC_FIXUPS = new HashMap<String, String>();
         static {
-                                                                              
+
             CALL_DESC_FIXUPS.put("net/minecraft/core/world/World\tsetBlockTileEntity\t(IIILnet/minecraft/src/TileEntity;)V",
                     "(IIILnet/minecraft/core/block/entity/TileEntity;)V");
-                                                                                 
-                                                                             
-                                                                        
+
+
+
             CALL_DESC_FIXUPS.put("com/legacybridge/bridge/LegacyEngineBridge\tsetBlockTileEntity\t(Lnet/minecraft/core/world/World;IIILnet/minecraft/src/TileEntity;)V",
                     "(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/block/entity/TileEntity;)V");
-                                                                                     
-                                                                                   
+
+
             CALL_DESC_FIXUPS.put("com/legacybridge/bridge/LegacyEntityBridge\tsetLegacyPath\t(Lnet/minecraft/src/EntityCreature;Lnet/minecraft/src/PathEntity;)V",
                     "(Lnet/minecraft/core/entity/Entity;Lnet/minecraft/src/PathEntity;)V");
-                                                                               
-                                                                                
-                                                                            
-                                                                   
-                                                                              
+
+
+
+
+
             CALL_DESC_FIXUPS.put("com/legacybridge/bridge/LegacyWorldBridge\tcanRespawnHere\t(Lnet/minecraft/src/WorldProvider;)Z",
                     "(Ljava/lang/Object;)Z");
         }
-                                                                              
-                                                                               
-                                                                              
-                                                                           
-                                                                             
-                                                     
+
+
+
+
+
+
         static final Map<String, String[]> FIELD_STATIC_FIXUPS = new HashMap<String, String[]>();
         static {
             FIELD_STATIC_FIXUPS.put("net/minecraft/src/WorldProvider\tisNether\tZ",
@@ -1924,24 +2574,24 @@ public interface LegacyRemapper {
             FIELD_STATIC_FIXUPS.put("net/minecraft/src/WorldProvider\tisHellWorld\tZ",
                     new String[]{"com/legacybridge/bridge/LegacyWorldBridge", "isHellWorld", "(Ljava/lang/Object;)Z"});
         }
-                                                                                                                 
+
         static final Map<String, String> SUPER_REWRITE = new HashMap<String, String>();
         static {
-                                                                          
-                                                                                  
-                                                                                  
-                                                                               
+
+
+
+
             SUPER_REWRITE.put("net/minecraft/core/block/entity/TileEntity", "net/minecraft/src/hook/TileEntityHook");
             SUPER_REWRITE.put("net/minecraft/src/TileEntity", "net/minecraft/src/hook/TileEntityHook");
             SUPER_REWRITE.put("net/minecraft/core/entity/Entity", "net/minecraft/src/hook/EntityHook");
             SUPER_REWRITE.put("net/minecraft/core/entity/Mob", "net/minecraft/src/hook/EntityLivingHook");
         }
-                                                                               
+
         final Map<String, String> targetSuper = new HashMap<String, String>();
-                                                                   
+
         final Map<String, List<String>> targetToObfs = new HashMap<String, List<String>>();
-                                                                                 
-                                                                                       
+
+
         final Map<String, List<String>> obfHierarchy = new HashMap<String, List<String>>();
 
         static final Map<String, String> REVERSE_CANONICAL = new HashMap<String, String>();
@@ -1963,7 +2613,7 @@ public interface LegacyRemapper {
                 }
                 break;
             }
-                                           
+
             for (String path : candidates) {
                 String specPath = path.replace("b173-to-bta.tiny", "bridge_spec.json");
                 InputStream in = LegacyBridge.class.getClassLoader().getResourceAsStream(specPath);
@@ -1976,7 +2626,7 @@ public interface LegacyRemapper {
                 }
                 break;
             }
-                                    
+
             for (String path : candidates) {
                 String fgPath = path.replace("b173-to-bta.tiny", "field_getters.json");
                 InputStream in = LegacyBridge.class.getClassLoader().getResourceAsStream(fgPath);
@@ -1989,7 +2639,7 @@ public interface LegacyRemapper {
                 }
                 break;
             }
-                                                
+
             for (String path : candidates) {
                 String fmPath = path.replace("b173-to-bta.tiny", "final_methods.json");
                 InputStream in = LegacyBridge.class.getClassLoader().getResourceAsStream(fmPath);
@@ -2002,7 +2652,7 @@ public interface LegacyRemapper {
                 }
                 break;
             }
-                                    
+
             for (String path : candidates) {
                 String supPath = path.replace("b173-to-bta.tiny", "bta-super.json");
                 InputStream in = LegacyBridge.class.getClassLoader().getResourceAsStream(supPath);
@@ -2015,11 +2665,11 @@ public interface LegacyRemapper {
                 }
                 break;
             }
-                                                                           
-                                                                                
-                                                                             
-                                                                           
-                                                                  
+
+
+
+
+
             for (String path : candidates) {
                 String hierPath = path.replace("b173-to-bta.tiny", "obf-hierarchy.tsv");
                 InputStream in = LegacyBridge.class.getClassLoader().getResourceAsStream(hierPath);
@@ -2059,7 +2709,7 @@ public interface LegacyRemapper {
         void parseFieldGetters(InputStream in) throws Exception {
             byte[] b = readAllBytes(in);
             String s = new String(b, "UTF-8");
-                                                                         
+
             int fg = s.indexOf("field_getters");
             if (fg < 0) return;
             java.util.regex.Matcher om = java.util.regex.Pattern.compile("\\{[^{}]*\\}").matcher(s.substring(fg));
@@ -2075,20 +2725,20 @@ public interface LegacyRemapper {
             }
         }
 
-                                                          
+
         final Map<String, List<String[]>> finalMethods = new HashMap<String, List<String[]>>();
 
         void parseFinalMethods(InputStream in) throws Exception {
             byte[] b = readAllBytes(in);
             String s = new String(b, "UTF-8");
-                                                                                        
-                                                                                
-                                                                             
-                                                                           
-                                                                               
-                                                                           
-                                                                              
-                                                                   
+
+
+
+
+
+
+
+
             java.util.regex.Pattern clsPat = java.util.regex.Pattern
                     .compile("\"(net/[^\"]+)\"\\s*:\\s*\\[");
             java.util.regex.Matcher om = clsPat.matcher(s);
@@ -2104,9 +2754,9 @@ public interface LegacyRemapper {
                 int from = marks.get(i)[1];
                 int to = i + 1 < marks.size() ? marks.get(i + 1)[0] : s.length();
                 String seg = s.substring(from, to);
-                                                                              
-                                                                            
-                                                          
+
+
+
                 java.util.List<String[]> lst = new ArrayList<String[]>();
                 java.util.regex.Matcher mm = pairPat.matcher(seg);
                 while (mm.find()) {
@@ -2121,7 +2771,7 @@ public interface LegacyRemapper {
             }
         }
 
-                                                                                    
+
         boolean isFinalOnChain(String target, String name, String remappedDesc) {
             int guard = 0;
             String cur = target;
@@ -2147,9 +2797,9 @@ public interface LegacyRemapper {
             }
         }
 
-                                                                  
+
         final Map<String, String> reverse = new HashMap<String, String>();
-                                                             
+
         static final Map<String, String> SHIM_SUPER = new HashMap<String, String>();
         static {
             SHIM_SUPER.put("net/minecraft/src/BlockContainer", "net/minecraft/src/Block");
@@ -2163,7 +2813,7 @@ public interface LegacyRemapper {
             SHIM_SUPER.put("net/minecraft/src/ItemArmor", "net/minecraft/src/Item");
             SHIM_SUPER.put("net/minecraft/src/ItemShears", "net/minecraft/src/Item");
             SHIM_SUPER.put("net/minecraft/src/BaseModMp", "net/minecraft/src/BaseMod");
-                                                                          
+
             SHIM_SUPER.put("net/minecraft/src/hook/ItemHook", "net/minecraft/src/Item");
             SHIM_SUPER.put("net/minecraft/src/hook/ItemToolHook", "net/minecraft/src/hook/ItemHook");
             SHIM_SUPER.put("net/minecraft/src/hook/ItemPickaxeHook", "net/minecraft/src/hook/ItemToolHook");
@@ -2210,7 +2860,7 @@ public interface LegacyRemapper {
                         if (!reverse.containsKey(t)) reverse.put(t, o);
                     }
                 } else if (p[0].equals("m") || p[0].equals("f")) {
-                                                   
+
                     if (p.length >= 5) {
                         String owner = p[1].replace('.', '/');
                         String desc = p[2] == null ? "" : p[2];
@@ -2219,15 +2869,15 @@ public interface LegacyRemapper {
                 }
             }
             sc.close();
-                                                                       
+
             for (Map.Entry<String, String> ec : REVERSE_CANONICAL.entrySet()) {
                 if (classes.containsKey(ec.getValue())) reverse.put(ec.getKey(), ec.getValue());
             }
         }
 
-                                                                                                   
+
         static {
-                                                                                       
+
             REVERSE_CANONICAL.put("net/minecraft/src/Block", "uu");
             REVERSE_CANONICAL.put("net/minecraft/src/Item", "gm");
             REVERSE_CANONICAL.put("net/minecraft/src/ItemStack", "iz");
@@ -2241,7 +2891,7 @@ public interface LegacyRemapper {
         void parseBridgeSpec(InputStream in) throws Exception {
             byte[] b = readAllBytes(in);
             String s = new String(b, "UTF-8");
-                                     
+
             int fr = s.indexOf("\"field_rewrites\"");
             if (fr >= 0) {
                 int ob = s.indexOf('{', fr);
@@ -2264,7 +2914,7 @@ public interface LegacyRemapper {
                     }
                 }
             }
-                                                                                         
+
             int mr = s.indexOf("\"method_redirects\"");
             if (mr >= 0) {
                 java.util.regex.Matcher om = java.util.regex.Pattern.compile("\\{[^{}]*\\}").matcher(s.substring(mr));
@@ -2275,7 +2925,7 @@ public interface LegacyRemapper {
                     String receiver = jsonStr(o, "receiver");
                     String st = jsonStr(o, "static");
                     if (st == null) {
-                                                                                   
+
                         java.util.regex.Matcher bm = java.util.regex.Pattern
                                 .compile("\"static\"\\s*:\\s*true").matcher(o);
                         if (bm.find()) st = "true";
@@ -2306,11 +2956,11 @@ public interface LegacyRemapper {
             return bos.toByteArray();
         }
 
-                                                                                                
-                                                                               
-                                                                              
-                                                                               
-                                                                                
+
+
+
+
+
         final Map<String, String> reconcileCache = new HashMap<String, String>();
         final Map<String, String> reconcileFieldCache = new HashMap<String, String>();
 
@@ -2339,7 +2989,7 @@ public interface LegacyRemapper {
         static Class<?> loadTarget(String internal) {
             if (internal == null) return null;
             String dot = internal.replace('/', '.');
-            if (!dot.startsWith("net.minecraft.")) return null;                          
+            if (!dot.startsWith("net.minecraft.")) return null;
             try {
                 return Class.forName(dot, false, LegacyBridge.class.getClassLoader());
             } catch (Throwable t) {
@@ -2385,17 +3035,17 @@ public interface LegacyRemapper {
             return sb.toString();
         }
 
-           
-                                                                               
-                                                                                 
-           
+
+
+
+
         String reconcileMethod(String owner, String name, String obfDesc, String newName,
                                Map<String, List<String>> hierarchy) {
             if (newName == null || obfDesc == null || !obfDesc.startsWith("(")) return null;
-                                                                            
-                                                                           
-                                                                             
-                                                                           
+
+
+
+
             if (owner != null && owner.startsWith("com/legacybridge/")) return null;
             String key = owner + "\t" + name + "\t" + obfDesc;
             String cached = reconcileCache.get(key);
@@ -2407,9 +3057,9 @@ public interface LegacyRemapper {
                 if (k != null) {
                     int argc = argcOf(obfDesc);
                     String generic = remapDescriptor(obfDesc);
-                                                                                     
+                    boolean exact = false;
+
                     for (Class<?> c = k; c != null && c != Object.class; c = c.getSuperclass()) {
-                        boolean exact = false;
                         for (java.lang.reflect.Method mm : c.getDeclaredMethods()) {
                             if (mm.getName().equals(newName) && typeDescOf(mm.getParameterTypes(), mm.getReturnType()).equals(generic)) {
                                 exact = true;
@@ -2417,12 +3067,12 @@ public interface LegacyRemapper {
                             }
                         }
                         if (exact) {
-                            result = null;                                      
+                            result = null;
                             break;
                         }
                     }
-                                                                                    
-                    if (result == null) {
+
+                    if (!exact) {
                         boolean stop = false;
                         for (Class<?> c = k; c != null && c != Object.class && result == null && !stop; c = c.getSuperclass()) {
                             java.lang.reflect.Method hit = null;
@@ -2436,7 +3086,7 @@ public interface LegacyRemapper {
                             if (matches == 1) {
                                 result = typeDescOf(hit.getParameterTypes(), hit.getReturnType());
                             } else if (matches > 1) {
-                                stop = true;                                          
+                                stop = true;
                             }
                         }
                     }
@@ -2447,7 +3097,7 @@ public interface LegacyRemapper {
             return result;
         }
 
-                                                                                          
+
         String reconcileField(String owner, String name, String obfDesc, String newName,
                               Map<String, List<String>> hierarchy) {
             if (newName == null || obfDesc == null) return null;
@@ -2498,12 +3148,12 @@ public interface LegacyRemapper {
 
         String mapMember(String owner, String name, String desc, boolean isMethod,
                          Map<String, List<String>> hierarchy) {
-                                                                                 
-                                                                                         
+
+
             String key = owner + "\t" + name + "\t" + (desc == null ? "" : desc) + "\t" + (isMethod ? "m" : "f");
             String to = members.get(key);
             if (to != null) return to;
-                                                                          
+
             String target = classes.get(owner);
             if (target != null) {
                 List<String> aliases = targetToObfs.get(target);
@@ -2515,8 +3165,8 @@ public interface LegacyRemapper {
                     }
                 }
             }
-                                                                                 
-                                                                                 
+
+
             if (classes.containsKey(owner)) {
                 String t = classes.get(owner);
                 int guard = 0;
@@ -2534,16 +3184,16 @@ public interface LegacyRemapper {
                 }
             }
             if (hierarchy != null && !classes.containsKey(owner) == false) {
-                                                                               
-                                                                               
-                                                    
+
+
+
             }
-                                                                                
-                                                                                
-                                                                                  
-                                                                            
-                                                                            
-                                                                             
+
+
+
+
+
+
             {
                 List<String> ps = hierarchy != null ? hierarchy.get(owner) : null;
                 if (ps == null) ps = obfHierarchy.get(owner);
@@ -2569,17 +3219,17 @@ public interface LegacyRemapper {
                 }
             }
             if (!isMethod && !classes.containsKey(owner) && name.length() <= 2) {
-                                                                                 
-                                                                        
-                                                                         
-                                                                            
-                                                             
+
+
+
+
+
                 if (owner.indexOf('/') < 0) {
                     String key2 = owner + "\t" + name;
-                                                                              
-                                                                          
-                                                                           
-                                                             
+
+
+
+
                     Logger.debug("unmapped field: " + owner + " . " + name + " " + desc
                             + " chain=" + hierarchyChainOf(owner, hierarchy));
                 }

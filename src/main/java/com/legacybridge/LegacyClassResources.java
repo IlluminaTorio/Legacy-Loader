@@ -3,10 +3,10 @@ package com.legacybridge;
 import java.io.InputStream;
 import java.net.URL;
 
-                                                                        
-                                                                          
-                                                                             
-                                                                    
+
+
+
+
 public final class LegacyClassResources {
     private LegacyClassResources(){}
     public static URL getResource(Class<?> anchor,String request){

@@ -7,24 +7,24 @@ import net.minecraft.core.block.BlockLogic;
 import org.useless.dragonfly.data.block.BlockModelData;
 import org.useless.dragonfly.models.block.StaticBlockModel;
 
-   
-                                                           
-  
-                                                          
-                                                            
-                                                                          
-                                                                      
-                                                                        
-                                                                        
-                                                                         
-  
-                                                                      
-                                               
-                                                                      
-                                                                          
-                                                                        
-                                                             
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class LegacyBlockModelMulti<T extends BlockLogic> extends BlockModelGeneric<T> {
 
     private final StaticBlockModel[] models = new StaticBlockModel[16];
@@ -71,9 +71,9 @@ public class LegacyBlockModelMulti<T extends BlockLogic> extends BlockModelGener
         return ic2WorldModels[meta][facing][active];
     }
 
-                                                                              
-                                                                             
-                                               
+
+
+
     private synchronized void resolve() {
         if (resolved) return;
         resolved = true;

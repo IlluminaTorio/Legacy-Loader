@@ -1,9 +1,9 @@
-  
-                             
-   
-                                        
-                                   
-   
+
+
+
+
+
+
 package com.legacybridge;
 
 import com.legacybridge.LegacyModManager;
@@ -13,7 +13,7 @@ import net.fabricmc.api.ModInitializer;
 public class LegacyBridge
 implements ModInitializer {
     public static final String MOD_ID = "legacybridge";
-    public static final String VERSION = "alpha-0.0.1";
+    public static final String VERSION = "alpha-0.0.1-build717";
     private static LegacyBridge instance;
     private final LegacyModManager modManager = new LegacyModManager();
 
@@ -27,6 +27,7 @@ implements ModInitializer {
 
     public void onInitialize() {
         instance = this;
+        LegacyMenuPreferences.initialize();
         Logger.info("LegacyBridge " + VERSION + " initializing...");
         corepatchProbe();
         try {
@@ -35,9 +36,9 @@ implements ModInitializer {
         catch (Throwable throwable) {
             Logger.error("Fatal error during legacy mod loading", throwable);
         }
-                                                                            
-                                                                            
-                                                         
+
+
+
         try {
             com.legacybridge.bridge.LegacyBTA73Bridge.loadAll();
         } catch (Throwable t) {
@@ -48,7 +49,7 @@ implements ModInitializer {
         Logger.info("LegacyBridge initialized. Loaded legacy mods: " + this.modManager.getLoadedCount());
     }
 
-                                                                             
+
     private static void corepatchProbe() {
         try {
             Class<?> w = Class.forName("net.minecraft.core.world.World", false,

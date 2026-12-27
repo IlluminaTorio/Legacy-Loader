@@ -5,14 +5,15 @@ import java.lang.reflect.Modifier;
 import java.util.HashMap;
 import java.util.Map;
 
-   
-                                                                   
-                                                                      
-   
+
+
+
+
 public final class VanillaItems {
 
     private static final Map<Integer, String> ID_TO_FIELD = new HashMap<Integer, String>();
     private static final Map<Integer, Object> RESOLVED = new HashMap<Integer, Object>();
+    private static final java.util.IdentityHashMap<Object,Integer> REVERSE_RESOLVED = new java.util.IdentityHashMap<>();
     private static boolean initialized;
 
     static {
@@ -86,7 +87,7 @@ public final class VanillaItems {
         ID_TO_FIELD.put(323, "SIGN");
         ID_TO_FIELD.put(324, "DOOR_OAK");
         ID_TO_FIELD.put(325, "BUCKET_IRON");
-                                                                                       
+
         ID_TO_FIELD.put(326, "BUCKET_IRON");
         ID_TO_FIELD.put(327, "BUCKET_IRON");
         ID_TO_FIELD.put(328, "MINECART");
@@ -121,7 +122,7 @@ public final class VanillaItems {
         ID_TO_FIELD.put(357, "FOOD_COOKIE");
         ID_TO_FIELD.put(358, "MAP");
         ID_TO_FIELD.put(359, "TOOL_SHEARS");
-                                                    
+
         ID_TO_FIELD.put(2258, "RECORD_BLOCKS");
         ID_TO_FIELD.put(2259, "RECORD_CHIRP");
         ID_TO_FIELD.put(2260, "RECORD_FAR");
@@ -143,17 +144,17 @@ public final class VanillaItems {
         try {
             Class<?> itemCls = ReflectionHelper.classForName("net.minecraft.core.item.Item");
             if (itemCls == null) return;
-                                                                               
-                                                                               
-                                                                              
-                                                                               
-                                                                          
-                                                                            
-                                                                               
-                                                                             
-                                                       
-                                                                              
-                                                                           
+
+
+
+
+
+
+
+
+
+
+
             int mapped = 0;
             Class<?> items = ReflectionHelper.classForName("net.minecraft.core.item.Items");
             if (items != null) {
@@ -166,7 +167,7 @@ public final class VanillaItems {
                             mapped++;
                         }
                     } catch (Throwable missed) {
-                                                                               
+
                     }
                 }
             }
@@ -175,38 +176,40 @@ public final class VanillaItems {
                     + " b1.7.3 vanilla items mapped to BTA registry fields");
         } catch (Throwable t) {
             Logger.warn("VanillaItems init failed: " + t);
+        } finally {
+            REVERSE_RESOLVED.clear();
+            for (Map.Entry<Integer,Object> e : RESOLVED.entrySet())
+                REVERSE_RESOLVED.putIfAbsent(e.getValue(), e.getKey());
         }
     }
 
-                                                                                  
+
     public static synchronized boolean ready() {
         if (!initialized) init();
         return initialized;
     }
 
-                                                                      
+
     public static synchronized Object byLegacyId(int legacyId) {
         if (!initialized) init();
         return RESOLVED.get(legacyId);
     }
 
-                                                    
+
     public static synchronized Object resolve(int legacyId) {
         return byLegacyId(legacyId);
     }
 
-                                                              
+
     public static synchronized boolean isVanillaItem(int legacyId) {
         return ID_TO_FIELD.containsKey(legacyId);
     }
 
-                                                                              
+
         public static synchronized int legacyIdOf(Object btaItem) {
                 if (!initialized) init();
                 if (btaItem == null) return -1;
-                for (Map.Entry<Integer, Object> e : RESOLVED.entrySet()) {
-                        if (e.getValue() == btaItem) return e.getKey();
-                }
-                return -1;
+                Integer legacyId = REVERSE_RESOLVED.get(btaItem);
+                return legacyId == null ? -1 : legacyId;
         }
 }

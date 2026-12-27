@@ -1,6 +1,6 @@
 package net.minecraft.src;
 
-                                                                               
+
 public class FontRenderer {
         public FontRenderer(Object core) {
                 this.core = core;

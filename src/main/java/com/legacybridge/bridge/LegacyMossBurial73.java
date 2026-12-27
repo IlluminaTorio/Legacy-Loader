@@ -1,15 +1,15 @@
 package com.legacybridge.bridge;
 
-                                                                             
+
 public final class LegacyMossBurial73 {
     private LegacyMossBurial73() {}
 
-                                                                                    
+
     public static boolean isBuried73(net.minecraft.core.world.World world, int x, int y, int z) {
         return buriedByNeighbors(world, x, y, z);
     }
 
-                                                                                     
+
     public static boolean isBuried73(Object target, net.minecraft.core.world.World world, int x, int y, int z) {
         return isBuried73(world, x, y, z);
     }

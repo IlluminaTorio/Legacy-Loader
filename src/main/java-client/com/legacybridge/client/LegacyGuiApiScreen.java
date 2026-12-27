@@ -11,7 +11,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 
-                                                                                                        
+
 public final class LegacyGuiApiScreen extends Screen {
     private static final int PANEL_MAX = 370, ROW_H = 24;
     private static final int TEXT = 0xffe6eadf, MUTED = 0xff9aa99e, ACCENT = 0xffdecc94;
@@ -28,7 +28,7 @@ public final class LegacyGuiApiScreen extends Screen {
 
     public static void display(Screen owner, Screen target) {
         try {
-                                                                                                       
+
             Object client = owner.mc;
             client.getClass().getMethod("displayScreen", Screen.class).invoke(client, target);
         } catch (ReflectiveOperationException e) {

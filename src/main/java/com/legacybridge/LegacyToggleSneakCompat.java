@@ -5,8 +5,8 @@ import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                            
-                                                                                    
+
+
 public final class LegacyToggleSneakCompat {
  private LegacyToggleSneakCompat(){}
  public static boolean tick(net.minecraft.client.Minecraft m,boolean toggled){

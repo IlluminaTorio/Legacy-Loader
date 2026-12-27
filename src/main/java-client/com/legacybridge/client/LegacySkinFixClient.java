@@ -4,8 +4,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.entity.player.Player;
 import java.net.URI;
 
-                                                                            
-                                                                         
+
+
 public final class LegacySkinFixClient{
  private static boolean warned;
  private static boolean configured(String base){

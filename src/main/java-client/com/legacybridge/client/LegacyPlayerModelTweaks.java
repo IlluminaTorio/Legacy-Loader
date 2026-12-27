@@ -7,7 +7,7 @@ import net.minecraft.src.ModelBase;
 import org.useless.dragonfly.models.entity.BoneTransform;
 import org.useless.dragonfly.models.entity.StaticEntityModel;
 
-                                                                                                
+
 public final class LegacyPlayerModelTweaks {
     private static Class<?> config, source;
     private static ModelBase pose;
@@ -26,7 +26,7 @@ public final class LegacyPlayerModelTweaks {
     private static ModelPart part(String n)throws Exception{return (ModelPart)source.getField("lb$pose$"+n).get(pose);}
     private static void bone(StaticEntityModel model,String n,ModelPart part,double baseX,double baseY,double baseZ){
         BoneTransform t=model.getTransform(n);if(t==null)return;
-                                                                                                  
+
         t.rotX=-part.rotateAngleX;t.rotY=part.rotateAngleY;t.rotZ=-part.rotateAngleZ;
         t.posX=part.rotationPointX-baseX;
         t.posY=baseY-part.rotationPointY;
@@ -48,7 +48,7 @@ public final class LegacyPlayerModelTweaks {
             float yaw=(p.yRotO+(p.yRot-p.yRotO)*pt)-(p.yBodyRotO+(p.yBodyRot-p.yBodyRotO)*pt);
             float pitch=p.xRotO+(p.xRot-p.xRotO)*pt;
             pose.setRotationAngles(walk,amp,p.tickCount+pt,yaw,pitch,0.0625f);
-                                                                                                 
+
             ModelPart torso=part("c"),right=part("d"),left=part("e");
             bone(model,"torso",torso,0,0,0);
             bone(model,"head",part("a"),0,0,0);

@@ -7,10 +7,10 @@ import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.world.World;
 import net.minecraft.core.block.Block;
 
-                                                                           
-                                                                            
-                                                                        
-                                                                        
+
+
+
+
 public final class LegacyWillyCompat {
  private static final Set<String> CRATES=Set.of("BlockZombie","BlockCreeper","BlockChicken","BlockSheep","BlockCow","BlockGhast","BlockPig","BlockPigZombie","BlockSkeleton","BlockSlime","BlockSpider","BlockSquid","BlockWolf","BlockEmpty");
  public static ItemStack[] drops(net.minecraft.src.Block shim,World world,int meta){

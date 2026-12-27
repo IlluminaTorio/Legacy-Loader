@@ -6,8 +6,8 @@ import net.minecraft.core.block.*;
 import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
 import net.minecraft.core.util.helper.Side;
-                                                                          
-                                                                         
+
+
 public final class LegacyBlockModelE22Marker<T extends BlockLogic> extends BlockModelStandard<T> {
     private final String base;
     public LegacyBlockModelE22Marker(Block<T> block,String base){super(block);this.base=base;setAllTextures(base);}

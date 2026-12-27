@@ -3,18 +3,18 @@ package net.minecraft.src;
 import net.minecraft.core.achievement.stat.Stat;
 import net.minecraft.core.util.collection.NamespaceID;
 
-   
-                                                                           
-                                                                           
-                                                                           
-                     
-   
+
+
+
+
+
+
 public class StatisticList {
 
-                                                                         
+
     public static final Stat[] C = new Stat[32768];
 
-                                                                   
+
     public static final Stat[] E = new Stat[32768];
 
     private static Stat make(String kind, int id) {

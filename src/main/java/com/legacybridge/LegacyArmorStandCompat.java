@@ -13,9 +13,9 @@ import net.minecraft.core.player.inventory.container.Container;
 import net.minecraft.core.player.inventory.slot.Slot;
 import net.minecraft.src.IInventory;
 
-                                                                            
-                                                                            
-                                                                         
+
+
+
 public final class LegacyArmorStandCompat {
  private record Exact(Block<?> block,Class<?> tile,Class<?> menu){}
  private static final IdentityHashMap<Object,Exact> exact=new IdentityHashMap<>();
@@ -46,7 +46,7 @@ public final class LegacyArmorStandCompat {
   return null;
  }
  public static boolean ownsBlock(Object shim){return resolve(shim)!=null;}
-                                                    
+
  public static Boolean openServer(Object shim, World world, TilePosc pos, Player player) {
   if(world==null||world.isClientSide||player==null)return null;
   var e=resolve(shim);if(e==null)return null;
@@ -62,7 +62,7 @@ public final class LegacyArmorStandCompat {
    server.getMethod("displayContainerScreen",Container.class).invoke(player,nativeInv);
    var menu=player.containerMenu;
    if(menu==null||menu.slots.size()!=45)return false;
-                                                                                
+
    for(int i=0;i<9;i++){
     var old=menu.getSlot(i);if(old==null||old.getContainer()!=nativeInv)return false;
     final int index=i;

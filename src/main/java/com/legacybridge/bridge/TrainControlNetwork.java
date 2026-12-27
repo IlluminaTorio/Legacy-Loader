@@ -1,6 +1,6 @@
-  
-                             
-   
+
+
+
 package com.legacybridge.bridge;
 
 import com.legacybridge.Logger;
@@ -20,11 +20,11 @@ public final class TrainControlNetwork {
     private TrainControlNetwork() {
     }
 
-      
-                                       
-                                            
-                                               
-       
+
+
+
+
+
     public static boolean receive(PlayerServer playerServer, PacketCustomPayload packetCustomPayload) {
         boolean bl = "LB73:TrainHello".equals(packetCustomPayload.channel);
         if (!bl && !"LB73:TrainInput".equals(packetCustomPayload.channel)) {

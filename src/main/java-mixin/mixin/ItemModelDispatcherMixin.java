@@ -7,19 +7,19 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-   
-                                                                          
-                                                                        
-                                                                      
-                                                                        
-                                                                            
-                                                                            
-                                                                           
-                                                         
-  
-                                                                          
-                                                 
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
 @Mixin(ItemModelDispatcher.class)
 public class ItemModelDispatcherMixin {
 
@@ -38,7 +38,11 @@ public class ItemModelDispatcherMixin {
                         try {
                                 com.legacybridge.LegacyClientHooks.reapplyItemModels();
                         } catch (RuntimeException | LinkageError ignored) {
-                                                                                                    
+
+                        }
+                        try {
+                                com.legacybridge.client.LegacyEarlyIconApi.installModels((ItemModelDispatcher)(Object)this);
+                        } catch (RuntimeException | LinkageError ignored) {
                         }
                 });
         }

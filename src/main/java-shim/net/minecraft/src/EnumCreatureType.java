@@ -1,10 +1,10 @@
 package net.minecraft.src;
 
-   
-                                                                           
-                                                                            
-                                                   
-   
+
+
+
+
+
 public final class EnumCreatureType {
 
     public static final EnumCreatureType MONSTER = new EnumCreatureType("monster");
@@ -26,13 +26,13 @@ public final class EnumCreatureType {
         return name;
     }
 
-                                     
 
-                                  
+
+
         public static final EnumCreatureType monster = new EnumCreatureType("monster");
-                                   
+
         public static final EnumCreatureType creature = new EnumCreatureType("creature");
-                                        
+
         public static final EnumCreatureType waterCreature = new EnumCreatureType("waterCreature");
 
 }

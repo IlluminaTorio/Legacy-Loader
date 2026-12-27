@@ -11,7 +11,7 @@ public final class LegacySubmarineClient {
   try{
    if(key==null){
     key=GameSettings.getKeyBinding("key.divinghelm.dive");
-    if(key==null){int defaultCode=46;                                        
+    if(key==null){int defaultCode=46;
      java.util.Set<Integer> used=new java.util.HashSet<>();for(KeyBinding k:GameSettings.getAllKeys())if(k.getInputDevice()==InputDevice.keyboard)used.add(k.getKeyCode());
      if(used.contains(defaultCode))for(int candidate:new int[]{47,45,21,34,35,36,37,49,50,64,65})if(!used.contains(candidate)){defaultCode=candidate;break;}
      key=GameSettings.register(new KeyBinding("key.divinghelm.dive").setDefault(InputDevice.keyboard,defaultCode));

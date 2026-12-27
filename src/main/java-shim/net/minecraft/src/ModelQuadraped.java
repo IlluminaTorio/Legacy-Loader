@@ -2,12 +2,12 @@ package net.minecraft.src;
 
 import net.minecraft.client.model.ModelPart;
 
-   
-                                                                      
-                                                                           
-                                                                         
-                                                           
-   
+
+
+
+
+
+
 public class ModelQuadraped extends ModelBase {
 
         public ModelPart head;

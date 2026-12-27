@@ -1,7 +1,7 @@
 package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import org.objectweb.asm.*;import org.objectweb.asm.tree.*;
-                                                                          
-                                                                     
+
+
 public final class LegacyGarageCompat {
  private LegacyGarageCompat(){}
  public static byte[] remapOriginal(byte[] b){var r=new ClassReader(b);if(!r.getClassName().equals("BlockGarage"))return b;

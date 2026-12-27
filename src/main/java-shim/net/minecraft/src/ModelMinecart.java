@@ -2,8 +2,8 @@ package net.minecraft.src;
 
 import net.minecraft.client.model.ModelPart;
 
-                                                                            
-                                                                          
+
+
 public class ModelMinecart extends ModelBase {
     public ModelPart[] sideModels = new ModelPart[7];
     public ModelMinecart() {

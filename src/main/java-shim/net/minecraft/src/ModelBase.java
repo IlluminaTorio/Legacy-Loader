@@ -5,24 +5,24 @@ import java.util.List;
 
 import net.minecraft.client.model.ModelPart;
 
-   
-                                                                        
-                                                                 
-   
+
+
+
+
 public class ModelBase {
-                                                                                
+
         public float onGround;
-                                                
+
         public boolean isRiding;
 
-                                                                           
+
         public final List<ModelPart> boxList = new ArrayList<ModelPart>();
 
         public void setLivingAnimations(net.minecraft.core.entity.Mob mob, float limbSwing,
                                         float limbYaw, float partialTick) {
         }
 
-                                                                                
+
         public void render(float f1, float f2, float f3, float f4, float f5, float f6) {
                 setRotationAngles(f1, f2, f3, f4, f5, f6);
                 for (ModelPart part : boxList) {
@@ -30,10 +30,14 @@ public class ModelBase {
                 }
         }
 
-                                                                           
+
         public void setRotationAngles(float f1, float f2, float f3, float f4, float f5, float f6) {
         }
 
-                                                                
+
         public net.minecraft.client.model.ModelPart bipedRightArm;
+
+        public void render(net.minecraft.core.entity.Entity entity,float a,float b,float c,float d,float e,float scale) {
+                render(a,b,c,d,e,scale);
+        }
 }

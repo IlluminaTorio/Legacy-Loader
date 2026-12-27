@@ -1,7 +1,7 @@
 package net.minecraft.src;
 import net.minecraft.core.world.World;
-                                                                           
-                                                                                 
+
+
 public class EntityPortalFX extends EntityFX {
     private final float initialScale;
     private final double originX,originY,originZ;

@@ -8,8 +8,8 @@ import net.minecraft.core.util.phys.HitResult;
 import net.minecraft.core.util.helper.Side;
 import java.util.*;
 
-                                                                              
-                                                                  
+
+
 public final class LegacyMultiMineClient{
  private static World world;
  private static Class<?> mod,settings,entry;

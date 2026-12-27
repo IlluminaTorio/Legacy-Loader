@@ -3,7 +3,7 @@ package com.legacybridge.mixin;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
-                                                     
+
 @Mixin(net.minecraft.core.block.entity.TileEntity.class)
 public class TileEntityMixin {
 

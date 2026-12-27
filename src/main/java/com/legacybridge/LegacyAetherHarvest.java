@@ -6,8 +6,8 @@ import net.minecraft.core.block.Block;
 import net.minecraft.core.world.World;
 import net.minecraft.core.enums.EnumDropCause;
 import java.util.Set;
-                                                                           
-                                                                  
+
+
 public final class LegacyAetherHarvest{
  private static final Set<String> SOURCES=Set.of("BlockAetherDirt","BlockAetherGrass","BlockAetherLog","BlockAmbrosiumOre","BlockHolystone","BlockQuicksoil","BlockIcestone");
  private static final ThreadLocal<Player> ACTIVE=new ThreadLocal<>();
@@ -24,10 +24,10 @@ public final class LegacyAetherHarvest{
   }catch(ReflectiveOperationException|LinkageError absent){}
   return false;
  }
-                                                                         
-                                                                           
-                                                                       
-                                                                         
+
+
+
+
  public static ItemStack[] logDrops(String cls,Block<?> block,World world,int meta,EnumDropCause cause){
   Player p=ACTIVE.get();
   if(!"BlockAetherLog".equals(cls)||p==null||cause!=EnumDropCause.PROPER_TOOL)return null;
@@ -43,10 +43,10 @@ public final class LegacyAetherHarvest{
   return new ItemStack[]{logs};
  }
 
-                                                                         
-                                                                           
-                                                                          
-                                                                    
+
+
+
+
  public static int icestoneBlockId(World world,int x,int y,int z){
   int legacy=com.legacybridge.bridge.LegacyEngineBridge.getBlockId(world,x,y,z);
   if((legacy==8||legacy==10)&&world.getBlockData(new net.minecraft.core.world.pos.TilePos(x,y,z))==0)return legacy+1;

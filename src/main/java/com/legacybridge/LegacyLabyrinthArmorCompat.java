@@ -2,9 +2,9 @@ package com.legacybridge;
 import net.minecraft.core.entity.Entity;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                           
-                                                                           
-                                                                           
+
+
+
 public final class LegacyLabyrinthArmorCompat {
     private LegacyLabyrinthArmorCompat(){}
     public static boolean jumpPressed(int originalKey){
@@ -25,7 +25,7 @@ public final class LegacyLabyrinthArmorCompat {
                 method.instructions.set(call,new MethodInsnNode(Opcodes.INVOKESTATIC,"com/legacybridge/LegacyAetherCloudBottleCompat","jump","(Lnet/minecraft/core/entity/player/Player;)V",false));nativeJumps++;
             }
             if(insn instanceof FieldInsnNode f&&f.getOpcode()==Opcodes.PUTFIELD&&f.owner.equals("sl")&&f.name.equals("a")&&f.desc.equals("Z")){
-                                                                                
+
                 method.instructions.set(f,new MethodInsnNode(Opcodes.INVOKEVIRTUAL,"net/minecraft/core/entity/projectile/ProjectileArrow","setDoesArrowBelongToPlayer","(Z)V",false));arrows++;
             }
             if(insn instanceof FieldInsnNode f&&f.getOpcode()==Opcodes.PUTFIELD&&f.owner.equals("dc")&&f.name.equals("bz")&&f.desc.equals("I")){

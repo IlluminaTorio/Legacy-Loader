@@ -14,8 +14,8 @@ public final class LegacyMoreItemsRocksCompat{
    }
    if(count!=23){Logger.warn("[MoreRocks] unexpected original constructor sites "+count);return b;}
   }else{
-                                                                       
-                                                                        
+
+
    for(var m:c.methods)for(var i:m.instructions.toArray())if(i instanceof FieldInsnNode f&&f.getOpcode()==Opcodes.GETSTATIC&&f.owner.equals(n)&&f.name.equals("blackshears")){
     for(AbstractInsnNode a=i.getNext();a!=null;a=a.getNext()){
      if(a instanceof MethodInsnNode call&&call.owner.equals("ModLoader")&&call.name.equals("AddShapelessRecipe"))break;

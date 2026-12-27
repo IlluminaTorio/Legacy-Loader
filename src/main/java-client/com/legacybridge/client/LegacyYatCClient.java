@@ -6,7 +6,7 @@ import net.minecraft.client.option.GameSettings;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.gui.Gui;
 import java.util.*;
-                                                                                              
+
 public final class LegacyYatCClient {
  private static Object owner;
  private static final Map<String,KeyBinding> KEYS=new HashMap<>();

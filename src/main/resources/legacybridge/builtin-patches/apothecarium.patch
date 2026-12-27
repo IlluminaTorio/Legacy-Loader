@@ -32,6 +32,38 @@ legacyName = "*"
 matchName = "alchemyCaldronT3"
 description = "Brews potions using up to four reagents, fuel and empty vials."
 
+# Current native block aliases preserve original display spacing. Keep the
+# same source-authored descriptions for active and idle representation.
+[[blocks]]
+legacyName = "*"
+matchName = "Alchemy Caldron T1"
+description = "Brews potions using two reagents, fuel and empty vials."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Alchemy Caldron T2"
+description = "Brews potions using up to three reagents, fuel and empty vials."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Alchemy Caldron T3"
+description = "Brews potions using up to four reagents, fuel and empty vials."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Block Bounce Gel"
+description = "A gel that bounces entities upwards."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Block Speed Gel"
+description = "A gel that speeds up entities moving across it."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Block Sun Gel"
+description = "A luminous gel that burns undead creatures."
+
 [[blocks]]
 legacyName = "*"
 matchName = "Vial Dispenser"

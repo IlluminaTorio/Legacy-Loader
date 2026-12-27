@@ -5,9 +5,9 @@ import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                         
-                                                                            
-                                                                               
+
+
+
 public final class LegacySpawnerBlockCompat {
  public static byte[] remapOriginal(byte[] b){
   ClassReader r=new ClassReader(b);if(!r.getClassName().equals("GuiSpawnerBlock"))return b;

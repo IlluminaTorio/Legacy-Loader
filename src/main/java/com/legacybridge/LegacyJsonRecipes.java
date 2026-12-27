@@ -11,7 +11,7 @@ import net.minecraft.core.data.registry.recipe.RecipeEntryBase;
 import net.minecraft.core.data.registry.recipe.RecipeRegistry;
 import net.minecraft.core.util.collection.NamespaceID;
 
-                                                                                            
+
 public final class LegacyJsonRecipes {
     private static final ThreadLocal<Scope> CURRENT = new ThreadLocal<Scope>();
     private static final ThreadLocal<String> SKIPPED = new ThreadLocal<String>();
@@ -37,7 +37,7 @@ public final class LegacyJsonRecipes {
         try {
             T decoded = gson.fromJson(recipe, target);
             if (scope == null || scope.invalidStack == null) return decoded;
-                                                                                                        
+
             skip = true;
             return null;
         } catch (RuntimeException e) {
@@ -64,12 +64,12 @@ public final class LegacyJsonRecipes {
         if (!skipped || recipe != null) registry.addCustomRecipe(key, recipe);
     }
 
-                                                                                                   
+
     public static JsonObject healStack(JsonElement source) {
         Scope scope = CURRENT.get();
         if (scope == null || source == null || !source.isJsonObject()) return null;
         JsonObject stack = source.getAsJsonObject();
-        if (stack.has("key")) return null;                                                 
+        if (stack.has("key")) return null;
         JsonElement idValue = stack.get("id");
         if (idValue == null || !idValue.isJsonPrimitive() || !idValue.getAsJsonPrimitive().isString()) return null;
         String id = idValue.getAsString();

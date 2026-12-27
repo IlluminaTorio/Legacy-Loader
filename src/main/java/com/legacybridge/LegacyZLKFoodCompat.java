@@ -13,8 +13,8 @@ import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
 import org.joml.primitives.AABBd;
 import org.joml.primitives.AABBdc;
-                                                                          
-                                                                                  
+
+
 public final class LegacyZLKFoodCompat {
  private static final String MOD="8c11eac395e3e4ddbc1a9c40cfae30f76b935aa19e33a9cbe083a0fb590266c2",CAKE="02d3b20ff23d59a91153eeb4e7daafa2c93b9018b59f8768f714703cc5476a8f";
  private static final String OUTER="b9ed00816a6b0f5d764bcb99214f8bc708516a5a57b83531f64668efedef303b",INNER="aabbf919c8077f1b5a94dd392239b8d4dcfa5689fbec7cb4822bc66aea57bac4",PROPS="5e079dfdd8029032f095ee495d6c7864226679621e286f47781c8baaa1bd8912";

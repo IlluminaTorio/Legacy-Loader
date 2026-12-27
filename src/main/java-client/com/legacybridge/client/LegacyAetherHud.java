@@ -7,8 +7,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.renderer.GLRenderer;
 import net.minecraft.core.world.World;
 
-                                                                          
-                                                                          
+
+
 public final class LegacyAetherHud{
     private static Object mod;
     private static LegacyModContainer owner,extendedOwner;
@@ -78,7 +78,7 @@ public final class LegacyAetherHud{
         if(!resolve()||m.currentWorld==null||m.thePlayer==null||!m.thePlayer.isAlive())return;
         if(effects&&shieldWorld!=m.currentWorld&&currentPoison()==0)return;
         if(!effects&&m.currentScreen!=null)return;
-                                                                                     
+
         boolean lsBlend=LegacyGL11.glIsEnabled(LegacyGL11.GL_BLEND),lsAlpha=LegacyGL11.glIsEnabled(LegacyGL11.GL_ALPHA_TEST),lsTexture=LegacyGL11.glIsEnabled(LegacyGL11.GL_TEXTURE_2D);
         var nativeColor=GLRenderer.getColor();var nativeShader=GLRenderer.getShader();int oldUnit=org.lwjgl.opengl.GL11.glGetInteger(org.lwjgl.opengl.GL13.GL_ACTIVE_TEXTURE);
         org.lwjgl.opengl.GL13.glActiveTexture(org.lwjgl.opengl.GL13.GL_TEXTURE0);
@@ -122,8 +122,8 @@ public final class LegacyAetherHud{
         if(extendedOwner!=null)BridgeRuntime.pushOwner(extendedOwner);
         try{invoke(method,extended);}finally{if(extendedOwner!=null)BridgeRuntime.popOwner();}
     }
-                                                                             
-                                                                               
+
+
     public static void drawMountSafeRect(Object target,int x,int y,int u,int v,int w,int h){
         Minecraft m=drawing.get();
         if(m!=null&&m.thePlayer.vehicle instanceof net.minecraft.core.entity.Mob mob){
@@ -136,14 +136,14 @@ public final class LegacyAetherHud{
                 int low=flipped?Math.min(0,(10-n)*8):0,high=flipped?9*8+9:Math.max(0,n-1)*8+9;
                 int left=vertical?vx:vx+Math.round(low*scale),right=vertical?vx+Math.round(9*scale):vx+Math.round(high*scale);
                 int top=vertical?vy+Math.round(low*scale):vy,bottom=vertical?vy+Math.round(high*scale):vy+Math.round(9*scale);
-                                                                                              
+
                 if(y<bottom&&y+h>top&&right>sw/2-92&&left<sw/2+92)y=top-h-2;
             }
         }
         try{invoke(target==extended?extendedRect:rect,target,x,y,u,v,w,h);}catch(ReflectiveOperationException error){warn(error);}
     }
-                                                                         
-                                                                    
+
+
     public static void drawBossSafeRect(Object target,int x,int y,int u,int v,int w,int h){
         try{invoke(target==extended?extendedRect:rect,target,x,y+bossYOffset(),u,v,w,h);}
         catch(ReflectiveOperationException error){warn(error);}

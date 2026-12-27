@@ -4,39 +4,39 @@ import com.legacybridge.LegacyArmorBridge;
 import com.legacybridge.LegacyModContainer;
 
 
-   
-                                                                     
-  
-                                                                         
-                                                                            
-                                                             
-  
-                                                                             
-                                                                           
-                                                                            
-                                                                             
-                                                 
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class ItemArmor extends Item implements net.minecraft.core.item.IArmorItem {
-                                                                         
+
         private static int damageReduce(int slot) { return switch(slot) { case 1 -> 8; case 2 -> 6; default -> 3; }; }
-                                                                
+
         private static int damageBase(int slot) { return switch(slot) { case 0 -> 11; case 1 -> 16; case 2 -> 15; default -> 13; }; }
 
         protected EnumArmorMaterial material;
         protected final int armorType;
         protected final int renderIndex;
 
-                                                                                  
-                                                        
-                                                                                
-                                                                             
-                                                                     
-                             
-                                                                                  
-                                                                   
-                                                                               
-                                                                   
+
+
+
+
+
+
+
+
+
+
         public ItemArmor(int legacyId, int armorLevel, int renderIndex, int armorType) {
                 super(legacyId);
                 this.armorType = clamp(armorType, 0, 3);
@@ -46,9 +46,9 @@ public class ItemArmor extends Item implements net.minecraft.core.item.IArmorIte
                 try { super.setMaxStackSize(1); } catch (Throwable ignored) {}
         }
 
-                                                                                   
-                                                                              
-                                                                  
+
+
+
         public ItemArmor(int legacyId, EnumArmorMaterial material, int renderIndex, int armorType) {
                 this(legacyId, material != null ? 0 : 0, renderIndex, armorType);
                 this.material = material;
@@ -58,7 +58,7 @@ public class ItemArmor extends Item implements net.minecraft.core.item.IArmorIte
                 }
         }
 
-                                                                  
+
         public ItemArmor(int legacyId, EnumArmorMaterial material) {
                 this(legacyId, material, 0, 0);
         }
@@ -79,16 +79,16 @@ public class ItemArmor extends Item implements net.minecraft.core.item.IArmorIte
                 return this.renderIndex;
         }
 
-                                     
 
-                                                                             
-                                                                                 
+
+
+
         public int damageReduceAmount;
 
-                                                   
+
 
         @Override
-        public net.minecraft.core.item.Item asItem() {
+        public net.minecraft.src.Item asItem() {
                 return this;
         }
 
@@ -96,7 +96,7 @@ public class ItemArmor extends Item implements net.minecraft.core.item.IArmorIte
         public net.minecraft.core.enums.IArmorShape getArmorShape() {
                 try {
                         net.minecraft.core.enums.HumanArmorShape[] v = net.minecraft.core.enums.HumanArmorShape.values();
-                                                                              
+
                         int idx = this.armorType >= 0 && this.armorType < v.length ? this.armorType : 3;
                         return v[idx];
                 } catch (Throwable t) {
@@ -106,15 +106,17 @@ public class ItemArmor extends Item implements net.minecraft.core.item.IArmorIte
 
         @Override
         public net.minecraft.core.item.material.ArmorMaterial getArmorMaterial() {
-                                                                             
-                                                                           
-                                                             
-                                                                             
-                                                                              
-                                                                         
-                                                                            
-                                                         
+
+
+
+
+
+
+
+
                 try {
+                        var ic2=com.legacybridge.LegacyIc2ContentCompat.material(this,owningMod());
+                        if(ic2!=null)return ic2;
                         var special=com.legacybridge.LegacySpecialArmorCompat.material(this,owningMod());
                         if(special!=null)return special;
                         var power=com.legacybridge.LegacyPowerArmorCompat.material(this,owningMod());
@@ -125,14 +127,14 @@ public class ItemArmor extends Item implements net.minecraft.core.item.IArmorIte
                         if(foodArmor!=null)return foodArmor;
                         var emeraldTools=com.legacybridge.LegacyEmeraldToolsCompat.material(this,owningMod());
                         if(emeraldTools!=null)return emeraldTools;
-                        return LegacyArmorBridge.materialFor(this.renderIndex, this.damageReduceAmount, owningMod());
+                        return LegacyArmorBridge.forgeTextureMaterial(this, owningMod(), LegacyArmorBridge.materialFor(this.renderIndex, this.damageReduceAmount, owningMod()));
                 } catch (Throwable t) {
                         return net.minecraft.core.item.material.ArmorMaterial.IRON;
                 }
         }
 
-                                                                                
-                                                                       
+
+
         private LegacyModContainer owningMod() {
                 try {
                         String modId = null;
@@ -150,14 +152,14 @@ public class ItemArmor extends Item implements net.minecraft.core.item.IArmorIte
         }
 
 
-        
-                                                                             
-                                                                      
-                                                                     
-                                                                             
-                                                                        
-                                                                            
-                                                         
+
+
+
+
+
+
+
+
         private com.legacybridge.LegacyConfigManager.ArmorStats patchedArmorStats() {
                 try {
                         com.legacybridge.LegacyModContainer owner = owningMod();
@@ -172,6 +174,7 @@ public class ItemArmor extends Item implements net.minecraft.core.item.IArmorIte
         public int armorPieceProtection() {
                 com.legacybridge.LegacyConfigManager.ArmorStats st = patchedArmorStats();
                 if (st != null) return st.points;
+                if(com.legacybridge.LegacyIc2ContentCompat.nativeWeight(this,owningMod()))return getArmorShape().getProtectionValue();
                 return this.damageReduceAmount;
         }
 
@@ -179,6 +182,7 @@ public class ItemArmor extends Item implements net.minecraft.core.item.IArmorIte
         public float getArmorPieceProtectionPercentage() {
                 com.legacybridge.LegacyConfigManager.ArmorStats st = patchedArmorStats();
                 if (st != null && st.absorptionPercent > 0) return st.absorptionPercent / 100.0F;
+                if(st==null&&com.legacybridge.LegacyIc2ContentCompat.nativeWeight(this,owningMod()))return getArmorShape().getProtectionValue()/20.0F;
                 if(st==null&&com.legacybridge.LegacyCobbleArmorCompat.directWeight(this,owningMod()))return this.damageReduceAmount/20.0F;
                 if(st==null&&com.legacybridge.LegacyRedsArmorCompat.directWeight(this,owningMod()))return this.damageReduceAmount/20.0F;
                 if(st==null&&com.legacybridge.LegacyDirtArmorCompat.directWeight(this,owningMod()))return this.damageReduceAmount/20.0F;
@@ -195,9 +199,9 @@ public class ItemArmor extends Item implements net.minecraft.core.item.IArmorIte
                 return this.damageReduceAmount * 0.04F;
         }
 
-                                                                          
+
         public int legacyUnpatchedMaxDamage(){return super.getMaxDamage();}
-                                                
+
         @Override
         public int getMaxDamage() {
                 com.legacybridge.LegacyConfigManager.ArmorStats st = patchedArmorStats();
@@ -205,7 +209,7 @@ public class ItemArmor extends Item implements net.minecraft.core.item.IArmorIte
                 return super.getMaxDamage();
         }
 
-                                                                                          
+
     public Item a(String name) {
         setItemName(name);
         return this;

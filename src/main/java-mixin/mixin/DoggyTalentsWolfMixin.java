@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
-                                                                      
+
 @Mixin(MobWolf.class)
 public abstract class DoggyTalentsWolfMixin implements IVehicle {
     @org.spongepowered.asm.mixin.Unique private MobWolf doggy$self(){return (MobWolf)(Object)this;}

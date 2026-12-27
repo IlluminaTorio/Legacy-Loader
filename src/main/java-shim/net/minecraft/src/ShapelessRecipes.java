@@ -1,12 +1,12 @@
 package net.minecraft.src;
 
-   
-                                         
-  
-                                                                          
-                                                                 
-                                                  
-   
+
+
+
+
+
+
+
 public class ShapelessRecipes implements IRecipe {
         public ItemStack recipeOutput;
         public java.util.List<Object> recipeItems;
@@ -21,7 +21,7 @@ public class ShapelessRecipes implements IRecipe {
         }
 
         public boolean matches(InventoryCrafting inventory) {
-                return false;                                                        
+                return false;
         }
 
         public ItemStack getCraftingResult(InventoryCrafting inventory) {

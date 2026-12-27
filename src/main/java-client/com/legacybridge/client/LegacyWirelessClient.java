@@ -3,7 +3,7 @@ import com.legacybridge.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.renderer.GLRenderer;
 import net.minecraft.core.block.entity.TileEntity;
-                                                                               
+
 public final class LegacyWirelessClient{
  private static boolean warned,animationWarned,snifferWarned;
  private static int snifferFrames;
@@ -17,7 +17,7 @@ public final class LegacyWirelessClient{
   if(owner==null||!owner.active()||owner.baseMods.stream().noneMatch(o->o.getClass().getName().equals("mod_WirelessTriangulator")))return;
   try{
    var cls=Class.forName("mod_WirelessTriangulator",false,owner.classLoader);var fx=(net.minecraft.src.TextureFX)cls.getField("tex").get(null);if(fx==null)return;
-                                                                     
+
    fx.onTick();
    var item=LegacyContentRegistry.itemOf(cls.getField("itemTriang").get(null));if(item==null||!item.registered)return;
    var icon=net.minecraft.client.render.texture.stitcher.TextureRegistry.getTexture(item.modId+":item/"+item.slug);
@@ -25,16 +25,9 @@ public final class LegacyWirelessClient{
    var atlas=icon.parentAtlas;var tex=atlas.layerTextureMap.get("color");if(tex==null||!tex.isGenerated())return;
    var image=atlas.layerImageMap.get("color");if(image==null)return;
    byte[] rgba=fx.imageData;if(rgba==null||rgba.length!=1024)return;
-   int[] argb=new int[icon.width*icon.height];boolean changed=lastIcon!=icon||!java.util.Arrays.equals(lastFrame,rgba);
-   for(int y=0;y<icon.height;y++)for(int x=0;x<icon.width;x++){
-    int q=((y*16/icon.height)*16+x*16/icon.width)*4;
-    argb[y*icon.width+x]=((rgba[q+3]&255)<<24)|((rgba[q]&255)<<16)|((rgba[q+1]&255)<<8)|(rgba[q+2]&255);
-   }
-   if(!changed){
-                                                                    
-    changed=image.getRGB(icon.iconX,icon.iconY)!=argb[0]||image.getRGB(icon.iconX+icon.width/2,icon.iconY+icon.height/2)!=argb[icon.width*(icon.height/2)+icon.width/2];
-   }
-   if(!changed)return;
+   boolean changed=lastIcon!=icon||!java.util.Arrays.equals(lastFrame,rgba);
+   if(!changed&&!LegacyAnimationPixels.stale(image,icon.iconX,icon.iconY,icon.width,icon.height,rgba,false))return;
+   int[] argb=LegacyAnimationPixels.convert(icon.width,icon.height,rgba,false);
    int bytes=argb.length*4;if(frameBuffer.capacity()<bytes)frameBuffer=java.nio.ByteBuffer.allocateDirect(bytes);
    frameBuffer.clear();for(int p:argb){frameBuffer.put((byte)(p>>16));frameBuffer.put((byte)(p>>8));frameBuffer.put((byte)p);frameBuffer.put((byte)(p>>24));}frameBuffer.flip();
    image.setRGB(icon.iconX,icon.iconY,icon.width,icon.height,argb,0,icon.width);
@@ -45,7 +38,7 @@ public final class LegacyWirelessClient{
   }catch(Exception|LinkageError failure){if(!animationWarned){animationWarned=true;Logger.warn("[wireless] native triangulator sprite "+failure);}}
  }
 
-                                                                                        
+
  public static void drawFrequencies(int originX,int originY){
   try{
    var owner=BridgeRuntime.ownerOfClass("RedstoneEther");if(owner==null)return;

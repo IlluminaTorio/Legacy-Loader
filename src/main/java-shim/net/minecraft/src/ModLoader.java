@@ -7,16 +7,16 @@ import net.minecraft.core.entity.player.Player;
 
 import java.lang.reflect.Field;
 
-   
-                                                                              
-                                    
-  
-                                                                               
-                                                                        
-                                                                    
-                                                                          
-               
-   
+
+
+
+
+
+
+
+
+
+
 public final class ModLoader {
 
     public static final String VERSION = "ModLoader Beta 1.7.3";
@@ -34,7 +34,7 @@ public final class ModLoader {
     private ModLoader() {
     }
 
-                                                                                
+
 
     public static void AddName(Object instance, String name) {
         BridgeRuntime.shimAddName(ModLoader.class.getClassLoader(), instance, name);
@@ -53,32 +53,32 @@ public final class ModLoader {
         RegisterBlock(block);
     }
 
-                                                                        
-                                                                        
-                                                                            
-                                                                           
-                                                                            
-                                                                            
-                                                                          
-                                                              
+
+
+
+
+
+
+
+
     private static void createDefaultItemBlock(net.minecraft.src.Block block) {
         try {
             if (block == null) return;
-                                                                                 
-                                                                                        
+
+
             if(com.legacybridge.LegacyLampCompat.kind(block)!=0)return;
             if(com.legacybridge.LegacyLightModCompat.exactBlock(block))return;
             if(com.legacybridge.LegacyLightSensorCompat.exactBlock(block))return;
             int blockId = block.blockID;
             if (blockId <= 0 || blockId >= Item.itemsList.length) return;
-            if (Item.itemsList[blockId] != null) return;                             
+            if (Item.itemsList[blockId] != null) return;
             new ItemBlock(blockId - 256);
         } catch (Throwable ignored) {
         }
     }
 
     public static void RegisterBlock(net.minecraft.src.Block block, Class itemClass) {
-                                                                               
+
         com.legacybridge.LegacyContentRegistry.noteBlockItemClass(block, itemClass);
         BridgeRuntime.shimRegisterBlock(ModLoader.class.getClassLoader(), block);
     }
@@ -87,8 +87,8 @@ public final class ModLoader {
         RegisterBlock(block, itemClass);
     }
 
-                                                                             
-                                                                                  
+
+
     public static void AddRenderer(Class entityClass, Object render) {
         BridgeRuntime.shimAddRenderer(ModLoader.class.getClassLoader(), entityClass, render);
     }
@@ -97,9 +97,9 @@ public final class ModLoader {
         AddRenderer(entityClass, render);
     }
 
-                                                                         
-                                                                            
-                                                               
+
+
+
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static void AddRenderer(java.util.Map renderers) {
         if (renderers == null) return;
@@ -170,7 +170,7 @@ public final class ModLoader {
         AddSpawn(entityClass, weightedProb, min, max, type);
     }
 
-                                                                                
+
 
     public static int AddOverride(String file, String texture) {
         return BridgeRuntime.shimAddOverride(ModLoader.class.getClassLoader(), file, texture);
@@ -180,8 +180,8 @@ public final class ModLoader {
         return AddOverride(file, texture);
     }
 
-                                                                            
-                                                                                              
+
+
     public static void addOverride(String file, String texture, int index) {
         BridgeRuntime.shimAddOverrideAt(ModLoader.class.getClassLoader(), file, texture, index);
     }
@@ -194,7 +194,7 @@ public final class ModLoader {
         addOverride(file, texture, index);
     }
 
-                                                                               
+
 
     private static final java.util.Map<String, String> LOCALIZATIONS =
             new java.util.HashMap<String, String>();
@@ -208,10 +208,10 @@ public final class ModLoader {
         com.legacybridge.Logger.info("[AddLocalization] " + key + " = \"" + value + "\"");
         LOCALIZATIONS.put(key, value);
         StringTranslate.getInstance().put(key, value);
-                                                                          
-                                                                        
-                                                                           
-                                                   
+
+
+
+
         com.legacybridge.LegacyContentRegistry.addLocalization(key, value);
     }
 
@@ -223,7 +223,7 @@ public final class ModLoader {
         return LOCALIZATIONS.get(key);
     }
 
-                                                                              
+
     public static String getRawLocalization(String key) {
         return LOCALIZATIONS.get(key);
     }
@@ -237,8 +237,8 @@ public final class ModLoader {
     }
 
     public static int AddArmor(String texture) {
-                                                                              
-                                                                           
+
+
         return com.legacybridge.LegacyArmorBridge.addArmor(texture);
     }
 
@@ -255,7 +255,7 @@ public final class ModLoader {
         OpenGUI(player, screen);
     }
 
-                                                                                  
+
     public static void openGUI(Player player, int guiId, TileEntity tileEntity, GuiScreen screen) {
         com.legacybridge.LegacyGuiBridge.openGui(player, tileEntity, screen);
     }
@@ -265,9 +265,9 @@ public final class ModLoader {
     }
 
     public static void RegisterKey(BaseMod mod, KeyBinding binding, boolean allowRepeat) {
-                                                                        
-                                                                         
-                                                       
+
+
+
         com.legacybridge.bridge.LegacyInputBridge.registerKey(mod, binding, allowRepeat);
     }
 
@@ -281,11 +281,11 @@ public final class ModLoader {
 
     public static int getUniqueBlockModelID(BaseMod mod, boolean full3D) {
         int id = modelIdCounter++;
-                                                                             
-                                                                            
-                                                                       
-                                                                            
-        com.legacybridge.LegacyShapeRegistry.noteCustomModel(id, mod);
+
+
+
+
+        com.legacybridge.LegacyShapeRegistry.noteCustomModel(id, mod, full3D);
         return id;
     }
 
@@ -293,10 +293,10 @@ public final class ModLoader {
         return getUniqueBlockModelID(mod, full3D);
     }
 
-                                                                               
+
     private static int nextEntityId = 3000;
 
-                                                                     
+
     private static final java.util.logging.Logger LEGACY_LOG =
             java.util.logging.Logger.getLogger("ModLoader");
 
@@ -316,24 +316,24 @@ public final class ModLoader {
         return getUniqueEntityId();
     }
 
-                                                                             
-                                                                          
-                                                                  
-                                                                          
+
+
+
+
     public static boolean[] usedItemSprites = com.legacybridge.LegacyTextureBridge.originalSlots("/gui/items.png");
     public static boolean[] usedTerrainSprites = com.legacybridge.LegacyTextureBridge.originalSlots("/terrain.png");
 
-                                                                                     
+
     public static Object getPrivateValue(Class<?> clazz, Object instance, int index) {
         if(clazz==net.minecraft.core.world.World.class&&(instance==null||instance instanceof net.minecraft.core.world.World)&&index==22)
             return com.legacybridge.bridge.LegacyWorldBridge.getAutosavePeriod((net.minecraft.core.world.World)instance);
-                                                                          
-                                                                                              
+
+
         if(clazz==CraftingManager.class&&instance==CraftingManager.getInstance()&&index==1)
             return CraftingManager.getInstance().getRecipeList();
         if(clazz==net.minecraft.src.SoundManager.class&&instance instanceof net.minecraft.src.SoundManager){
-                                                                             
-                                                                          
+
+
             if(index==0)try{return net.minecraft.client.sound.SoundEngine.class.getMethod("getSoundSystem").invoke(null);}catch(ReflectiveOperationException|LinkageError unavailable){return null;}
             if(index==1)return new net.minecraft.src.SoundPool();
         }
@@ -352,8 +352,8 @@ public final class ModLoader {
     public static Object getPrivateValue(Class<?> clazz, Object instance, String field) {
         if(clazz==net.minecraft.core.world.World.class&&(instance==null||instance instanceof net.minecraft.core.world.World)&&("p".equals(field)||"autosavePeriod".equals(field)))
             return com.legacybridge.bridge.LegacyWorldBridge.getAutosavePeriod((net.minecraft.core.world.World)instance);
-                                                                             
-                                                                                          
+
+
         if(clazz==CraftingManager.class && instance==CraftingManager.getInstance() && ("b".equals(field)||"recipes".equals(field)))return CraftingManager.getInstance().getRecipeList();
         if(clazz==ModLoader.class&&instance==null){
             if("usedItemSprites".equals(field))return BridgeRuntime.textures().usedSlots(BridgeRuntime.owner(ModLoader.class.getClassLoader()),"/gui/items.png");
@@ -361,7 +361,7 @@ public final class ModLoader {
         }
         if(clazz!=null&&instance==null&&clazz.getName().equals("net.minecraft.core.entity.EntityDispatcher")&&
                 java.util.Set.of("a","stringToClassMapping","field_1611_a").contains(field)){
-                                                                                     
+
             return new java.util.AbstractMap<String,Class<?>>() {
                 @Override public Class<?> get(Object key){
                     return key instanceof String name?com.legacybridge.LegacyEntityRegistry.byLegacyName(name):null;
@@ -384,8 +384,8 @@ public final class ModLoader {
         }
     }
 
-                                                                        
-                                                                              
+
+
     public static boolean DispenseEntity(net.minecraft.core.world.World world,
             double x, double y, double z, int xVel, int zVel, ItemStack item) {
         for (Object candidate : java.util.List.copyOf(BridgeRuntime.REGISTERED_MODS)) {
@@ -412,14 +412,14 @@ public final class ModLoader {
         return BridgeRuntime.REGISTERED_MODS;
     }
 
-                                                         
+
     static void registerMod(BaseMod mod) {
         BridgeRuntime.registerMod(mod, ModLoader.class.getClassLoader());
     }
 
-                                                                               
 
-                                                                                      
+
+
     public static void AddAchievementDesc(net.minecraft.src.Achievement ach, String name, String desc) {
         if (ach != null) {
             ach.achievementDescription = desc != null ? desc : name;
@@ -466,7 +466,7 @@ public final class ModLoader {
         RemoveSpawn(name, type, biomes);
     }
 
-                                                                                       
+
     public static void AddSpawn(Class entityClass, int weightedProb, EnumCreatureType type) {
         BridgeRuntime.shimAddSpawn(ModLoader.class.getClassLoader(), entityClass, weightedProb,
                         1, 4, type, null);
@@ -476,7 +476,7 @@ public final class ModLoader {
         AddSpawn(entityClass, weightedProb, type);
     }
 
-                                                                           
+
     public static void AddSpawn(Class entityClass, int weightedProb, EnumCreatureType type, BiomeGenBase... biomes) {
         BridgeRuntime.shimAddSpawnBiomes(ModLoader.class.getClassLoader(), entityClass, weightedProb, type, biomes);
     }
@@ -485,7 +485,7 @@ public final class ModLoader {
         AddSpawn(entityClass, weightedProb, type, biomes);
     }
 
-                                                         
+
     public static void RemoveSpawn(Class entityClass, EnumCreatureType type) {
         BridgeRuntime.shimRemoveSpawn(ModLoader.class.getClassLoader(), entityClass, type, null);
     }
@@ -495,7 +495,7 @@ public final class ModLoader {
     }
 
 
-                                                             
+
     public static void RemoveSpawn(Class entityClass, EnumCreatureType type, BiomeGenBase... biomes) {
         BridgeRuntime.shimRemoveSpawn(ModLoader.class.getClassLoader(), entityClass, type, biomes);
     }
@@ -504,7 +504,7 @@ public final class ModLoader {
         RemoveSpawn(entityClass, type, biomes);
     }
 
-                                                                                        
+
     public static void SetInGUIHook(BaseMod mod, boolean enable, boolean clock) {
         BridgeRuntime.shimSetHook(ModLoader.class.getClassLoader(), mod, enable, false);
     }
@@ -513,7 +513,7 @@ public final class ModLoader {
         SetInGUIHook(mod, enable, clock);
     }
 
-                                                      
+
     public static void ThrowException(String message, Throwable t) {
         Logger.error(message, t);
         throw new RuntimeException(message, t);
@@ -523,20 +523,20 @@ public final class ModLoader {
         ThrowException(message, t);
     }
 
-                                            
+
     public static void addAnimation(net.minecraft.src.TextureFX anim) {
         BridgeRuntime.shimAddAnimation(ModLoader.class.getClassLoader(), anim);
     }
 
-                                     
+
     public static boolean isGUIOpen(Class screenClass) {
         return BridgeRuntime.shimIsGuiOpen(ModLoader.class.getClassLoader(), screenClass);
     }
 
-                                                                              
-                                                                        
-                                                                   
-                                                                                 
+
+
+
+
     public static void setPrivateValue(Class clazz, Object instance, int index, Object value) {
         if(clazz==net.minecraft.core.world.World.class&&(instance==null||instance instanceof net.minecraft.core.world.World)&&index==22&&value instanceof Number n){
             com.legacybridge.bridge.LegacyWorldBridge.setAutosavePeriod((net.minecraft.core.world.World)instance,n.intValue());return;
@@ -545,8 +545,8 @@ public final class ModLoader {
             Field f = com.legacybridge.LegacyMemberAccess.field(clazz, index);
             if (java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
                 if (instance != null) {
-                                                                            
-                                                                        
+
+
                 }
                 f.setAccessible(true);
                 f.set(null, value);
@@ -564,7 +564,7 @@ public final class ModLoader {
         }
     }
 
-                                                                                  
+
     public static void setPrivateValue(Class clazz, Object instance, String name, Object value) {
         if(clazz==net.minecraft.core.world.World.class&&(instance==null||instance instanceof net.minecraft.core.world.World)&&("p".equals(name)||"autosavePeriod".equals(name))&&value instanceof Number n){
             com.legacybridge.bridge.LegacyWorldBridge.setAutosavePeriod((net.minecraft.core.world.World)instance,n.intValue());return;
@@ -579,7 +579,7 @@ public final class ModLoader {
         }
     }
 
-                                                                                 
+
     public static void RegisterTileEntity(Class tileEntityClass, String id,
                     net.minecraft.src.TileEntitySpecialRenderer renderer) {
         RegisterTileEntity(tileEntityClass, id);
@@ -593,7 +593,7 @@ public final class ModLoader {
         RegisterTileEntity(tileEntityClass, id, renderer);
     }
 
-                                                              
+
     public static void RegisterAllTextureOverrides(RenderEngine engine) {
         BridgeRuntime.shimRegisterAllTextureOverrides(ModLoader.class.getClassLoader(), engine);
     }
@@ -602,7 +602,7 @@ public final class ModLoader {
         RegisterAllTextureOverrides(engine);
     }
 
-                                                                        
+
     public static void OpenGUI(net.minecraft.core.entity.player.Player player, int guiId,
                     IInventory inventory, Container container) {
         if (container != null) {
@@ -610,19 +610,68 @@ public final class ModLoader {
         }
     }
 
-                                                                
+
     public static boolean SetInGameHook2(BaseMod mod, boolean enable, boolean clock) {
         SetInGameHook(mod, enable, clock);
         return true;
     }
 
-                                                              
+
     public static Object getMinecraftServerInstance() {
         return BridgeRuntime.shimMinecraftServer();
     }
 
-                                                                                
+
     public static void setPrivateValue2(Class clazz, Object instance, String name, Object value) {
         setPrivateValue(clazz, instance, name, value);
     }
+
+
+    public static final boolean DEBUG = false;
+    public static void registerKey(BaseMod mod, KeyBinding binding, boolean repeat) {
+        RegisterKey(mod,binding,repeat);
+    }
+    public static void addName(Object subject,String language,String value) {
+        if (useLanguage(language)) AddName(subject,value);
+    }
+    public static void addLocalization(String key,String language,String value) {
+        if (useLanguage(language)) AddLocalization(key,value);
+    }
+    private static boolean useLanguage(String code) {
+        if (code==null || code.isEmpty() || code.equalsIgnoreCase("en_US")) return true;
+        return code.equalsIgnoreCase(java.util.Locale.getDefault().toString());
+    }
+    public static void addAchievementDesc(Achievement achievement,String title,String description) {
+        AddAchievementDesc(achievement,title,description);
+    }
+    public static void addSpawn(Class type,int weight,int min,int max,EnumCreatureType category,BiomeGenBase... biomes) {
+        AddSpawn(type,weight,min,max,category,biomes);
+    }
+    public static void AddSpawn(String name,int weight,int min,int max,EnumCreatureType category,BiomeGenBase... biomes) {
+        Class<?> type=com.legacybridge.LegacyEntityRegistry.byLegacyName(name);
+        if (type!=null) AddSpawn(type,weight,min,max,category,biomes);
+    }
+    public static void addSpawn(String name,int weight,int min,int max,EnumCreatureType category,BiomeGenBase... biomes) {
+        AddSpawn(name,weight,min,max,category,biomes);
+    }
+    public static void AddSpawn(String name,int weight,int min,int max,EnumCreatureType category) {
+        AddSpawn(name,weight,min,max,category,(BiomeGenBase[])null);
+    }
+    public static void addSpawn(String name,int weight,int min,int max,EnumCreatureType category) {
+        AddSpawn(name,weight,min,max,category);
+    }
+    public static void registerEntityID(Class type,String name,int id,int baseColor,int spotColor) {
+        RegisterEntityID(type,name,id);
+    }
+    public static boolean dispenseEntity(net.minecraft.core.world.World world, double x,double y,double z,
+                                        int dx,int dz,ItemStack stack) {
+        return DispenseEntity(world,x,y,z,dx,dz,stack);
+    }
+    public static boolean renderBlockIsItemFull3D(int model) {
+        return com.legacybridge.LegacyShapeRegistry.customModelItem3D(model);
+    }
+    public static int addAllFuel(int id,int data) {
+        return com.legacybridge.LegacyFuelCallbacks.burnTime(id,data);
+    }
+    public static int AddAllFuel(int id,int data) { return addAllFuel(id,data); }
 }

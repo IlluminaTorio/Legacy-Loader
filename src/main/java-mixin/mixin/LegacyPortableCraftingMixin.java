@@ -18,13 +18,19 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class LegacyPortableCraftingMixin {
     @Unique private Item legacybridge$portableKit;
     @Unique private World legacybridge$portableWorld;
+    @Unique private java.util.function.Predicate<Player> legacybridge$sourcePredicate;
     @Inject(method="<init>",at=@At("TAIL"))
     private void legacybridge$onOpen(ContainerInventory inventory,World world,TilePosc pos,CallbackInfo ci){
         Item kit=LegacyPortableWorkbench.openingItem();
         if(kit!=null){legacybridge$portableKit=kit;legacybridge$portableWorld=world;}
+        var source=LegacyPortableWorkbench.openingSourcePredicate();if(source!=null){legacybridge$sourcePredicate=source;legacybridge$portableWorld=world;}
     }
     @Inject(method="stillValid",at=@At("HEAD"),cancellable=true)
     private void legacybridge$valid(Player player,CallbackInfoReturnable<Boolean> cir){
+        if(legacybridge$sourcePredicate!=null){
+            boolean valid=player!=null&&player.world==legacybridge$portableWorld&&!player.isRemoved()&&LegacyPortableWorkbench.authoritativeSourcePlayer(player)&&legacybridge$sourcePredicate.test(player);
+            cir.setReturnValue(valid);return;
+        }
         if(legacybridge$portableKit==null)return;
         boolean present=false;
         if(player!=null&&player.world==legacybridge$portableWorld&&!player.isRemoved())

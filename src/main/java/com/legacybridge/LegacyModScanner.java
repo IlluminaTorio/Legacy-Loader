@@ -16,37 +16,41 @@ import java.util.Locale;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-   
-                                                                     
-                                                                                  
-                                                                           
-                                                   
-                                                          
-                                                           
-  
-                                                          
-                                                                   
-                                                                                  
-                                                               
-                                                                               
-                                                                             
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class LegacyModScanner {
     public static class ScanResult {
         public File jar;
-                                                                              
-                                                                     
-                                                            
+
+
+
         public File parentJar;
-        public String kind;                                         
+        public String kind;
         public List<String> modClassNames = new ArrayList<String>();
         public boolean hasMcmodInfo;
         public String error;
-                                                                             
+
         public String modId;
-                                                                                         
+
         public String classRoot = "";
         File preparedJar;
+        public com.legacybridge.experimental.FutureLegacyNormalization.Prepared future;
+
+        public final java.util.Set<String> futureApiOwnedClasses=new java.util.LinkedHashSet<>();
+        public final java.util.Map<String,ScanResult> futureApiProviders=new java.util.LinkedHashMap<>();
         File dataArchive;
 
         public String toString() {
@@ -55,6 +59,7 @@ public class LegacyModScanner {
     }
 
     private final File modsDir;
+    private final com.legacybridge.experimental.FutureLegacyNormalization.Prepared future;
     private static final int MAX_DEPTH = 5;
     private static final int MAX_CHILDREN = 128;
 
@@ -64,15 +69,22 @@ public class LegacyModScanner {
     }
 
     public LegacyModScanner(File modsDir) {
-        this.modsDir = modsDir;
+        this(modsDir,null);
+    }
+
+    private LegacyModScanner(File modsDir,com.legacybridge.experimental.FutureLegacyNormalization.Prepared future){this.modsDir=modsDir;this.future=future;}
+    public static List<ScanResult> scanFuture(com.legacybridge.experimental.FutureLegacyNormalization.Prepared prepared)throws IOException{
+        if(!com.legacybridge.experimental.FutureLegacyNormalization.verifyPreparedArtifact(prepared))throw new IOException("Unverified future normalization artifact");
+        var scanner=new LegacyModScanner(prepared.normalized().getParent().toFile(),prepared);var result=scanner.inspectDeep(prepared.normalized().toFile(),0,new Budget());
+        for(var r:result)r.future=prepared;return result;
     }
 
     public List<ScanResult> scan() {
         List<ScanResult> out = new ArrayList<>();
         File[] files = modsDir.listFiles();
         if (files == null) return out;
-                                                                             
-                                                                              
+
+
         java.util.Arrays.sort(files, java.util.Comparator.comparing(File::getName, String.CASE_INSENSITIVE_ORDER)
                 .thenComparing(File::getName));
         for (File f : files) {
@@ -105,7 +117,21 @@ public class LegacyModScanner {
 
     private List<ScanResult> inspectDeep(File jar, int depth, Budget budget) throws IOException {
         List<ScanResult> out = new ArrayList<>();
+        if(future==null&&com.legacybridge.experimental.FutureLegacyNormalization.knownFutureOriginal(jar.toPath())){
+            Logger.warn("[scan] Known later-generation original belongs only in explicit future-mods/<version>/ inbox: "+jar.getName());return out;
+        }
         try (ZipFile zip = LegacyArchiveLayout.open(jar)) {
+            ZipEntry futureMarker=zip.getEntry(com.legacybridge.experimental.FutureLegacyNormalization.MARKER);
+            if((futureMarker!=null||zip.getEntry(com.legacybridge.experimental.FutureLegacyNormalization.SNEAK_HELD)!=null)&&(future==null||depth!=0||!jar.toPath().toAbsolutePath().normalize().equals(future.normalized().toAbsolutePath().normalize()))){
+                Logger.warn("[scan] Generated future normalization artifact rejected outside verified explicit inbox: "+jar.getName());return out;
+            }
+            if(future!=null&&(futureMarker==null||depth!=0))return out;
+
+            if (ownCorepatch(jar,zip)) {
+                Logger.warn("[scan] Ignoring optional Legacy Loader corepatch artifact in mods/: " + jar.getName()
+                        + "; install only the main augmented Legacy Loader JAR.");
+                return out;
+            }
             if (zip.getEntry(LegacyExternalPatches.MANIFEST) != null) {
                 Logger.warn("[scan] Patch archive belongs in patches/, not mods/: " + jar.getName());
                 return out;
@@ -125,6 +151,7 @@ public class LegacyModScanner {
 
             List<ZipEntry> nested = new ArrayList<>();
             List<ZipEntry> classes = new ArrayList<>();
+            List<ZipEntry> futureGuardClasses = future == null ? new ArrayList<>() : List.of();
             List<Candidate> candidates = new ArrayList<>();
             List<Candidate> identity = new ArrayList<>();
             boolean forge = false;
@@ -133,7 +160,11 @@ public class LegacyModScanner {
                 ZipEntry entry = it.nextElement();
                 if (entry.isDirectory()) continue;
                 String path = LegacyArchiveLayout.normalize(entry.getName());
-                if (LegacyArchiveLayout.ignored(path) || LegacyArchiveLayout.otherBuild(path)) continue;
+                if (LegacyArchiveLayout.ignored(path)) continue;
+
+
+                if (future == null && path.endsWith(".class") && !path.endsWith("module-info.class")) futureGuardClasses.add(entry);
+                if (LegacyArchiveLayout.otherBuild(path)) continue;
                 if (archiveName(path)) {
                     if (depth < MAX_DEPTH && !LegacyArchiveLayout.serverArchive(path)
                             && !LegacyArchiveLayout.optional(path)) nested.add(entry);
@@ -178,20 +209,46 @@ public class LegacyModScanner {
                     r.kind = "jarmod";
                     r.classRoot = libraryRoot(zip, classes);
                 }
-                                                                          
-                                                                              
+
+
+                if (future == null) for (ZipEntry classEntry : futureGuardClasses) {
+                    String path = LegacyArchiveLayout.normalize(classEntry.getName());
+                    boolean generated;
+                    try {
+                        generated = LegacyArchiveLayout.referencesGeneratedFutureAdapter(zip, classEntry);
+                        if (generated) {
+
+
+                            String binary = new org.objectweb.asm.ClassReader(LegacyArchiveLayout.readClass(zip, classEntry)).getClassName();
+                            String actualRoot = LegacyArchiveLayout.root(path, binary);
+                            generated = r.classRoot.equals(actualRoot)
+                                    || !r.classRoot.isEmpty() && "".equals(actualRoot)
+                                    && !LegacyArchiveLayout.otherBuild(path)
+                                    && !path.substring(path.lastIndexOf('/') + 1).startsWith("mod_")
+                                    && zip.getEntry(r.classRoot + path) == null;
+                        }
+                    } catch (IOException | RuntimeException bad) { continue; }
+                    if (generated) {
+                        Logger.warn("[scan] Reserved future generated adapter link rejected outside verified explicit inbox: "
+                                + jar.getName() + "!/" + path);
+                        return out;
+                    }
+                }
+
+
                 List<String> names = direct ? identity.stream().filter(c -> c.root.equals(r.classRoot))
                         .map(Candidate::binary).toList() : r.modClassNames;
                 r.modId = deriveModId(jar.getName(), names);
+                if(names.isEmpty()&&future==null)r.modId=LegacyArchiveIdentity.classOnly(jar,zip,r.classRoot,r.modId);
                 if(direct&&LegacyDirtArmorCompat.verified(zip)&&r.modClassNames.contains("mod_Armor")){r.modClassNames.replaceAll(c->c.equals("mod_Armor")?"mod_DirtArmor":c);r.modId="dirtarmor";}
                 if(direct&&LegacyMoonArmorCompat.verified(zip,r.classRoot)&&r.modClassNames.contains("mod_MoonArmor")){r.modClassNames.removeIf(n->!n.equals("mod_MoonArmor"));r.modId="moonarmor";}
                 out.add(r);
             }
 
-                                                                             
-                                                                           
-                                                                            
-                                                               
+
+
+
+
             for (ZipEntry entry : nested) {
                 String path = LegacyArchiveLayout.normalize(entry.getName());
                 String base = path.substring(path.lastIndexOf('/') + 1).toLowerCase(Locale.ROOT);
@@ -226,6 +283,22 @@ public class LegacyModScanner {
         return out;
     }
 
+
+
+
+
+    private static boolean ownCorepatch(File jar,ZipFile zip) throws IOException {
+        final String oldHash="96fdfe98256f12ee33d1831b3f0932bd65e5183c0546650088aadc0365ec70d8";
+        if(jar.length()==594769L&&oldHash.equals(LegacyArchiveCache.fingerprint(jar.toPath())))return true;
+        var entry=zip.getEntry("META-INF/legacybridge-corepatch-only.txt");
+        if(entry==null||entry.getSize()!=26||zip.getEntry("fabric.mod.json")!=null
+                ||zip.getEntry("com/mojang/nbt/tags/CompoundTag.class")==null
+                ||zip.getEntry("net/minecraft/client/entity/player/PlayerLocal.class")==null)return false;
+        try(var in=zip.getInputStream(entry)){
+            return java.util.Arrays.equals(in.readNBytes(27),"legacybridge-corepatch-v1\n".getBytes(java.nio.charset.StandardCharsets.US_ASCII));
+        }
+    }
+
     private static boolean bundledDependency(String path, String base) {
         String n = "/" + path.toLowerCase(Locale.ROOT);
         return base.startsWith("shockahpi") || base.startsWith("guiapi") || base.startsWith("modoptionsapi")
@@ -246,8 +319,8 @@ public class LegacyModScanner {
         return 1;
     }
 
-                                                                         
-                                                                      
+
+
     private static String libraryRoot(ZipFile zip, List<ZipEntry> classes) {
         java.util.Map<String, Integer> counts = new java.util.LinkedHashMap<>();
         int count = 0;
@@ -265,12 +338,12 @@ public class LegacyModScanner {
         return "";
     }
 
-       
-                            
-                                                                                          
-                                    
-                              
-       
+
+
+
+
+
+
     static String deriveModId(String jarName, List<String> modClassNames) {
         for (String cn : modClassNames) {
             String simple = cn.substring(cn.lastIndexOf('.') + 1);
@@ -281,7 +354,7 @@ public class LegacyModScanner {
             }
         }
         String s = LegacyModManager.sanitize(jarName);
-                                                                                           
+
         s = s.replaceAll("(_v?\\d+.*)$", "").replaceAll("_+$", "");
         return s.length() >= 2 ? s : "legacymod";
     }
@@ -310,7 +383,7 @@ public class LegacyModScanner {
             JsonElement value = JsonParser.parseString(new String(bytes.toByteArray(), StandardCharsets.UTF_8));
             return value.isJsonObject() ? value.getAsJsonObject() : null;
         } catch (JsonParseException ignored) {
-            return null;                                                                     
+            return null;
         }
     }
 

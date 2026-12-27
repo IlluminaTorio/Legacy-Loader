@@ -12,21 +12,37 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-   
-                                                                  
-                                                                          
-                                                                      
-   
+
+
+
+
+
 @Mixin(World.class)
-public class WorldMixin {
+public class WorldMixin implements com.legacybridge.LegacyWorldBiomeState {
+        @Unique private net.minecraft.src.WorldChunkManager lb$originalBiomeManager;
+        @Override public net.minecraft.src.WorldChunkManager lb$originalBiomeManager() {
+                return lb$originalBiomeManager;
+        }
+        @Override public void lb$setOriginalBiomeManager(net.minecraft.src.WorldChunkManager manager) {
+                lb$originalBiomeManager=manager;
+        }
+        @Inject(method="close()V",at=@At("HEAD"),require=0)
+        private void lb$backpackBeforeWorldClose(CallbackInfo ci) {
+                com.legacybridge.LegacyBackpackCompat.beforeWorldClose((World)(Object)this);
+        }
+        @Inject(method="close()V",at=@At("TAIL"),require=0)
+        private void lb$releaseClosedWorld(CallbackInfo ci) {
+                com.legacybridge.LegacyWorldLifecycle.closed((World)(Object)this);
+        }
+
         @org.spongepowered.asm.mixin.injection.ModifyVariable(method="tick",at=@At("STORE"),name="autosaveTimeInTicks",require=1)
         private int lb$legacyAutosavePeriod(int nativeTicks){
                 return com.legacybridge.bridge.LegacyWorldBridge.effectiveAutosavePeriod((World)(Object)this,nativeTicks);
         }
 
-                                                                          
-                                                                              
-                                                                            
+
+
+
         @Inject(method="getBlockBiome",at=@At("HEAD"),cancellable=true)
         private void aetherBiome(TilePosc pos,org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.core.world.biome.Biome> cir){
             if(com.legacybridge.LegacyAetherDimension.isAether(((World)(Object)this).getDimension()))
@@ -40,7 +56,7 @@ public class WorldMixin {
         private void aetherHumidity(TilePosc pos,org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Double> cir){
             if(com.legacybridge.LegacyAetherDimension.isAether(((World)(Object)this).getDimension()))cir.setReturnValue(0d);
         }
-                                                                                  
+
         @org.spongepowered.asm.mixin.Unique
         public boolean doChunksNearChunkExist(int x,int y,int z,int range){
             World w=(World)(Object)this;
@@ -48,25 +64,25 @@ public class WorldMixin {
             return w.areBlocksLoaded(x,y,z,range);
         }
 
-                                                                                    
+
         @Unique
         public void playAuxSFX(int event,int x,int y,int z,int data){((World)(Object)this).playBlockEvent(new TilePos(x,y,z),event,data);}
 
 
-           
-                                                                        
-                                                                          
-                                                                             
-                                                                         
-                                                                        
-                                                                         
-                                                                             
-                                                                          
-                                                                           
-                                                                      
-                                                                        
-                              
-           
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         @Inject(method = "setTileEntity", at = @At("HEAD"), cancellable = true)
         private void lb$guardNullTileEntity(TilePosc pos, TileEntity tileEntity, CallbackInfo ci) {
                 if (tileEntity == null) {
@@ -74,7 +90,7 @@ public class WorldMixin {
                 }
         }
 
-                                                                             
+
         @org.spongepowered.asm.mixin.injection.ModifyVariable(method={"setBlockType","setBlockTypeRaw"},at=@At("HEAD"),index=2,argsOnly=true,require=2)
         private net.minecraft.core.block.Block<?> lb$sapiSetBlock(net.minecraft.core.block.Block<?> input, TilePosc pos, net.minecraft.core.block.Block<?> block) {
                 return com.legacybridge.bridge.LegacySapiWorldBridge.beforeSet((World)(Object)this,pos,input);
@@ -84,8 +100,8 @@ public class WorldMixin {
                 return com.legacybridge.bridge.LegacySapiWorldBridge.beforeSet((World)(Object)this,pos,input);
         }
 
-                                                                            
-                                                                            
+
+
         @Inject(method={"setBlockType","setBlockTypeRaw"},at=@At("RETURN"),cancellable=true,require=2)
         private void lb$sapiReturn(TilePosc pos,net.minecraft.core.block.Block<?> b,org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
                 if(com.legacybridge.bridge.LegacySapiWorldBridge.afterSet((World)(Object)this,pos,cir.getReturnValue()))cir.setReturnValue(true);
@@ -97,32 +113,32 @@ public class WorldMixin {
 
         @Unique
         public boolean isBlockGettingPowered(int x, int y, int z) {
-                                                                                
+
                 return ((World)(Object)this).hasDirectSignal(new net.minecraft.core.world.pos.TilePos(x,y,z));
         }
 
         @Unique
         public void playSoundEffect(double x, double y, double z, String sound, float volume, float pitch) {
-                                                                                  
-                                                                          
+
+
                 ((World) (Object) this).playSoundEffect(null,
                         net.minecraft.core.sound.SoundCategory.WORLD_SOUNDS, x, y, z, sound, volume, pitch);
         }
 
         @Unique
         public net.minecraft.src.TileEntity lb$getBlockTileEntity(int x, int y, int z) {
-                                                                                    
-                                                                                  
+
+
                 return (net.minecraft.src.TileEntity) (Object) ((World) (Object) this).getTileEntity(new TilePos(x, y, z));
         }
 
         @Unique
         public void lb$registerTileEntity(int x, int y, int z, net.minecraft.src.TileEntity te) {
                 com.legacybridge.LegacyTicker.track(this, te);
-                                                                                     
-                                                                                      
-                                                                               
-                                                                                             
+
+
+
+
         }
 
         public void lb$setBlockTileEntity(int x, int y, int z, net.minecraft.src.TileEntity te) {
@@ -157,10 +173,10 @@ public class WorldMixin {
         @Unique
         private boolean lb$placeWithTileEntity(boolean ok, int x, int y, int z) {
                 if (!ok) return false;
-                                                                                    
-                                                                                  
-                                                                                    
-                                                                           
+
+
+
+
                 net.minecraft.core.block.entity.TileEntity te =
                         ((World) (Object) this).getTileEntity(new TilePos(x, y, z));
                 if (te != null) {
@@ -169,8 +185,8 @@ public class WorldMixin {
                 return ok;
         }
 
-                                                                           
-                                                                           
+
+
         @Unique
         public void func_698_b(int x,int y,int z,net.minecraft.src.TileEntity te){
                 ((World)(Object)this).updateTileEntityChunkAndSendToPlayer(new TilePos(x,y,z),te);
@@ -205,19 +221,19 @@ public class WorldMixin {
                 ((World) (Object) this).notifyBlocksOfNeighborChange(x, y, z, LegacyIdMap.blockBta(legacyId));
         }
 
-           
-                                                                             
-                                                                                  
-                                                                    
-           
+
+
+
+
+
         @Unique
         public net.minecraft.src.WorldChunkManager lb$getWorldChunkManager() {
                 return com.legacybridge.bridge.LegacyEngineBridge.getWorldChunkManager((World)(Object)this);
         }
 
-                                                                                  
 
-                                                                          
+
+
         @Unique
         public void playSoundAtEntity(net.minecraft.core.entity.Entity entity, String sound, float volume, float pitch) {
                 World self = (World) (Object) this;
@@ -227,10 +243,10 @@ public class WorldMixin {
                 }
         }
 
-                                                                              
-                                                                           
-                                                                             
-                                                 
+
+
+
+
         @Unique
         public java.util.List<net.minecraft.core.entity.Entity> getEntitiesWithinAABBExcludingEntity(
                         net.minecraft.core.entity.Entity excluding, org.joml.primitives.AABBd bb) {
@@ -238,7 +254,7 @@ public class WorldMixin {
                                 .getEntitiesWithinAABBExcludingEntity((World) (Object) this, excluding, bb);
         }
 
-                                                                              
+
         @Unique
         public java.util.List<net.minecraft.core.entity.Entity> getEntitiesWithinAABB(
                         java.lang.Class<?> type, org.joml.primitives.AABBd bb) {
@@ -246,22 +262,22 @@ public class WorldMixin {
                                 .getEntitiesWithinAABB((World) (Object) this, type, bb);
         }
 
-                                                                            
-                                                                          
-                                                             
+
+
+
         @Unique
         public java.util.List getCubes(
                         net.minecraft.core.entity.Entity entity, org.joml.primitives.AABBd bb) {
                 return com.legacybridge.bridge.LegacyEngineBridge.getCubes((World) (Object) this, entity, bb);
         }
 
-                                                       
+
         @Unique
         public boolean checkIfAABBIsClear(org.joml.primitives.AABBd bb) {
                 return getCubes(null, bb).isEmpty();
         }
 
-                                                   
+
         @Unique
         public boolean getIsAnyLiquid(org.joml.primitives.AABBd bb) {
                 World self = (World) (Object) this;
@@ -282,22 +298,22 @@ public class WorldMixin {
                 return false;
         }
 
-                                                         
+
         @Unique
         public boolean isAABBInMaterial(org.joml.primitives.AABBd bb, net.minecraft.src.Material material) {
-                return getIsAnyLiquid(bb);                                           
+                return getIsAnyLiquid(bb);
         }
 
-                                                                     
-                                                                           
-                                                                            
-                                                                    
-                                                                            
-                                                                         
-                                                                          
-                                                                             
-                                                                          
-                              
+
+
+
+
+
+
+
+
+
+
         @Unique
         public boolean handleMaterialAcceleration(org.joml.primitives.AABBd bb,
                         net.minecraft.src.Material material, net.minecraft.core.entity.Entity entity) {
@@ -306,7 +322,7 @@ public class WorldMixin {
                         net.minecraft.core.block.material.Material core = material == null ? null
                                         : material.coreMaterial();
                         if (core == null && material != null && material.isLiquid()) {
-                                                                                    
+
                                 return self.isMaterialInBB(bb, net.minecraft.core.block.material.Materials.WATER)
                                                 || self.isMaterialInBB(bb, net.minecraft.core.block.material.Materials.LAVA);
                         }
@@ -318,36 +334,36 @@ public class WorldMixin {
                 return false;
         }
 
-                                                                               
-                                                                     
-                                                                              
-                                                                             
-                                                                                
+
+
+
+
+
         @Unique
         public float getSeenPercent(net.minecraft.src.Vec3D from, org.joml.primitives.AABBd bb) {
                 return lb$blockDensity(from, bb);
         }
 
-           
-                                                                               
-                                                                               
-                                                                       
-          
-                                                                              
-                                                                      
-                                                                                
-                                                                                
-                                                                            
-                                                                           
-                                                                                
-                                                
-           
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         @Unique
         public float getBlockDensity(net.minecraft.src.Vec3D vec, org.joml.primitives.AABBd bb) {
                 return lb$blockDensity(vec, bb);
         }
 
-                                                                            
+
         @Unique
         public float getBlockDensity(net.minecraft.src.Vec3D vec, org.joml.primitives.AABBdc bb) {
                 return lb$blockDensity(vec, bb);
@@ -362,29 +378,29 @@ public class WorldMixin {
                         return ((World) (Object) this).getSeenPercent(
                                         new org.joml.Vector3d(vec.xCoord, vec.yCoord, vec.zCoord), bb);
                 } catch (Throwable t) {
-                                                                                 
-                                                                       
+
+
                         return 1.0F;
                 }
         }
 
-                                                         
+
         @Unique
         public boolean canBlockBePlacedAt(int legacyId, int x, int y, int z, boolean collideCheck, int side) {
                 return com.legacybridge.bridge.LegacyEngineBridge
                                 .canBlockBePlacedAt((World) (Object) this, legacyId, x, y, z, collideCheck);
         }
 
-           
-                                                                          
-                                                  
-                                                                           
-                                                                          
-                                                                         
-                                                                            
-                                                                           
-                                                                        
-           
+
+
+
+
+
+
+
+
+
+
         @Unique
         public net.minecraft.src.PathEntity getEntityPathToXYZ(net.minecraft.core.entity.Entity entity, int x, int y, int z, float range) {
                 try {
@@ -399,7 +415,7 @@ public class WorldMixin {
                 }
         }
 
-                                                                                      
+
         @Unique
         public net.minecraft.src.PathEntity getPathToEntity(net.minecraft.core.entity.Entity from, net.minecraft.core.entity.Entity to, float range) {
                 try {

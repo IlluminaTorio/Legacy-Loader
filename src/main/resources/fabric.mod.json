@@ -1,7 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "legacybridge",
-  "version": "alpha-0.0.1",
+  "version": "alpha-0.0.1-build717",
+  "provides": ["legacybridge-rin-root-v1"],
   "name": "Legacy Loader",
   "description": "Legacy Loader brings classic Minecraft Beta 1.7.3 mods and older BTA 7.3 mods to Better Than Adventure! 8.0.1. It adapts them at startup without changing the original files or requiring a separate port for each supported mod.",
   "authors": [
@@ -21,6 +22,12 @@
         "adapter": "legacybridge-train-tmb",
         "value": "com.legacybridge.client.TrainTmbAdapter"
       }
+    ],
+    "emi": [
+      {
+        "adapter": "legacybridge-emi",
+        "value": "com.legacybridge.client.LegacyEmiAdapter"
+      }
     ]
   },
   "depends": {
@@ -31,6 +38,7 @@
   ],
   "icon": "assets/legacybridge/legacy-loader-icon.png",
   "languageAdapters": {
-    "legacybridge-train-tmb": "com.legacybridge.client.TrainTmbAdapter"
+    "legacybridge-train-tmb": "com.legacybridge.client.TrainTmbAdapter",
+    "legacybridge-emi": "com.legacybridge.client.LegacyEmiAdapter"
   }
 }

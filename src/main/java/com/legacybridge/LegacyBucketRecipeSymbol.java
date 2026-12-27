@@ -4,10 +4,10 @@ import net.minecraft.core.data.registry.recipe.RecipeSymbol;
 import net.minecraft.core.item.*;
 import net.minecraft.core.util.collection.NamespaceID;
 
-                                                                     
-                                                                        
-                                                                           
-                                                                               
+
+
+
+
 public final class LegacyBucketRecipeSymbol extends RecipeSymbol {
     private final NamespaceID state;
     public LegacyBucketRecipeSymbol(char symbol,NamespaceID state){

@@ -2,9 +2,9 @@ package com.legacybridge;
 import java.awt.image.BufferedImage;
 import java.nio.file.*;
 import javax.imageio.ImageIO;
-                                                                        
-                                                                       
-                                                                        
+
+
+
 public final class LegacyOldStorageCompat{
  private static boolean active;
  public static boolean active(){return active;}

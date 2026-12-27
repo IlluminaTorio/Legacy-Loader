@@ -7,8 +7,8 @@ import java.util.HexFormat;
 import java.lang.reflect.Method;
 import net.minecraft.core.entity.Entity;
 
-                                                                         
-                                                                          
+
+
 public final class LegacyConveyorCompat {
     private LegacyConveyorCompat(){}
     private static final class FallAccess {

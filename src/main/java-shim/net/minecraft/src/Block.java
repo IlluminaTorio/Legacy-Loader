@@ -17,35 +17,40 @@ import net.minecraft.core.util.helper.Side;
 
 import java.util.Random;
 
-   
-                                                                     
-                                                                            
-                                                                        
-  
-                                                                            
-                                                                          
-                                                                             
-                                              
-  
-                                                                       
-                                                                            
-   
-public class Block extends BlockLogic implements net.minecraft.core.item.IBonemealable {
-                                                                           
-                                                                        
-                                                                      
-                                                                          
-        public static boolean disableValidation=false;
 
-                                                                                     
+
+
+
+
+
+
+
+
+
+
+
+
+public class Block extends BlockLogic implements net.minecraft.core.item.IBonemealable, forge.ITextureProvider, StationItemConvertible {
+
+
+
+
+        public static boolean disableValidation=false;
+        public boolean lb$stationAutoItemDisabled;
+        public transient Object lb$stationState;
+
+
         public static boolean SNAPSHOT = true;
 
         public final int legacyId;
-                                              
+
         public final boolean vanillaStatic;
 
-                                                                                    
-                                                                               
+        private final boolean betaStockSnapshot;
+        private volatile net.minecraft.core.block.Block<?> stockNativeSnapshot;
+
+
+
         public static java.util.ArrayList<Integer> trunkList=new java.util.ArrayList<>(java.util.List.of(17));
         public static final Block[] blocksList = new Block[32768];
         public static boolean[] opaqueCubeLookup = new boolean[32768];
@@ -62,6 +67,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         public float blockResistance;
         public int blockIndexInTexture;
         public String textureFile;
+        public String getTextureFile() { return textureFile; }
         public String blockName;
         public float blockLightValue;
         public int blockLightOpacity;
@@ -73,45 +79,48 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         public float slipperiness = 0.6F;
         public boolean usesNeighborBrightness;
 
-                                                                                   
 
-                                                                       
+
+
         public Block(int id, Material material) {
                 this(id, material, false);
         }
 
-                                                                                  
+
         public Block(int id, int textureIndex, Material material) {
                 this(id, material, false);
                 this.blockIndexInTexture = textureIndex;
         }
 
-                                                                                               
+
         public Block(int id, int textureIndex) {
                 this(id, Material.rock, false);
                 this.blockIndexInTexture = textureIndex;
         }
 
-           
-                                                                           
-                                                            
-                                                                        
-                                                                     
-                                                                          
-                                                                 
-           
+
+
+
+
+
+
+
+
+
+        private boolean legacyRailPowered;
         public Block(int id, int textureIndex, boolean lazy) {
                 this(id, textureIndex);
+                this.legacyRailPowered = lazy;
         }
 
-           
-                                                                              
-                                                                             
-                                                     
-                                                                            
-                                                                       
-                                                                       
-           
+
+
+
+
+
+
+
+
         public Block legacyStairBase;
         public Block(int id, Block source) {
                 this(id, source == null || source.blockMaterial == null ? Material.rock : source.blockMaterial);
@@ -124,37 +133,39 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 }
         }
 
-           
-                                                                                 
-                                                                             
-                                                                          
-                                                                         
-           
+
+
+
+
+
+
         public Block(int id, int textureIndex, EnumMobType mobType, Material material) {
                 this(id, textureIndex, material);
         }
 
-                                                                              
+
         public Block(int id, int textureIndex, Material material, boolean vanillaStyle) {
                 this(id, textureIndex, material);
         }
 
-                                                                                     
+
         public Block(int id, Material material, boolean vanillaStyle) {
                 super(snapshotPath(id, vanillaStyle) ? null : LegacyContentRegistryBridge.createBlockWrapper(id),
                         Material.engineMaterial(material));
                 this.vanillaStatic = SNAPSHOT || vanillaStyle;
+                this.betaStockSnapshot = SNAPSHOT && id>=1 && id<=96;
+                if(this.betaStockSnapshot)this.blockHardness=betaStockHardness(id);
                 if (id > 0) this.blockID = id;
                 this.blockMaterial = material;
                 this.stepSound = soundPowderFootstep;
                 this.legacyId = id;
                 if (!this.vanillaStatic) {
-                                                                                     
+
                         LegacyContentRegistryBridge.setPendingLogic(id, this);
                         BridgeRuntime.shimTrackHookBlock(this, id, LegacyContentRegistryBridge.allocBlockId(id));
-                                                                                        
-                                                                               
-                                                                                 
+
+
+
                         if (id > 0 && id < blocksList.length) {
                                 blocksList[id] = this;
                         }
@@ -163,23 +174,54 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 }
         }
 
+        private static float betaStockHardness(int id){
+                return switch(id){
+                        case 7,36,90 -> -1.0f;
+                        case 78 -> 0.1f;
+                        case 18,26,80 -> 0.2f;
+                        case 20,89 -> 0.3f;
+                        case 65,81,87 -> 0.4f;
+                        case 3,12,29,33,34,69,70,72,77,79,88,92 -> 0.5f;
+                        case 2,13,19,60,82 -> 0.6f;
+                        case 27,28,66 -> 0.7f;
+                        case 24,25,35 -> 0.8f;
+                        case 63,68,86,91 -> 1.0f;
+                        case 1,47 -> 1.5f;
+                        case 4,5,17,43,44,45,48,53,67,84,85 -> 2.0f;
+                        case 54,58 -> 2.5f;
+                        case 14,15,16,21,22,41,56,64,73,74,96 -> 3.0f;
+                        case 23,61,62 -> 3.5f;
+                        case 30 -> 4.0f;
+                        case 42,52,57,71 -> 5.0f;
+                        case 49 -> 10.0f;
+                        case 8,9,11 -> 100.0f;
+                        default -> 0.0f;
+                };
+        }
+
         private static boolean snapshotPath(int id, boolean vanillaStyle) {
                 return vanillaStyle || SNAPSHOT || id <= 0;
         }
 
-                                                              
+
+
+        private static Block[] ll$stock;
+        public static Block ll$betaStock(int id) {
+                return ll$stock!=null && id>0 && id<ll$stock.length ? ll$stock[id] : null;
+        }
         private static void endSnapshot() {
-                                                                     
-                                                                           
-                                                                         
-                                                      
-                                                                             
-                                                                         
-                                                                           
-                                                                           
-                                                              
-                                                                           
-                                                                            
+                ll$stock=java.util.Arrays.copyOf(blocksList,97);
+
+
+
+
+
+
+
+
+
+
+
                 setMaterial(planks, Material.wood);
                 setMaterial(wood, Material.wood);
                 setMaterial(bookShelf, Material.wood);
@@ -224,7 +266,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 setMaterial(torchWood, Material.circuits);
                 setMaterial(redstoneWire, Material.circuits);
                 setMaterial(lockedChest, Material.rock);
-                                                                                           
+
                 assignStock(1, Material.rock, 1);
                 assignStock(2, Material.grassMaterial, 3);
                 assignStock(3, Material.ground, 2);
@@ -328,45 +370,79 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 Block b=blocksList[id];if(b!=null&&b.vanillaStatic){b.blockMaterial=material;b.blockIndexInTexture=sprite;}
         }
 
-                                                            
+
         private static void setMaterial(Block b, Material m) {
                 if (b != null) b.blockMaterial = m;
         }
 
-                                                                                    
 
-                                                                     
+
+        private ItemBlock nativeItemToken;
+
+
+
+        public static Item lb$asItem(Block block) { return block.asItem(); }
+
+
+
+        public synchronized Item asItem() {
+                Object actual=com.legacybridge.FutureContent.isAdditionalBlock(this)
+                        ?com.legacybridge.FutureContent.nativeBlock(legacyId,0)
+                        :vanillaStatic?com.legacybridge.VanillaBlocks.byLegacyId(legacyId):handle();
+                if(!(actual instanceof net.minecraft.core.block.Block<?> nativeBlock))return null;
+                int nativeId=nativeBlock.id();
+                if(nativeId<0||nativeId>=net.minecraft.core.item.Item.itemsList.length||net.minecraft.core.item.Item.itemsList[nativeId]==null)return null;
+                net.minecraft.core.item.Item nativeItem=nativeBlock.asItem();
+                if(nativeItem==null)return null;
+                if(nativeItem instanceof Item old && !old.vanillaStatic && old.toCore()==nativeItem)return old;
+                if(nativeItemToken==null || nativeItemToken.nativeBlockToken()!=nativeItem) {
+                        int highest=net.minecraft.core.item.Item.highestItemId;
+
+                        nativeItemToken=new ItemBlock(legacyId,nativeItem,
+                                com.legacybridge.bridge.LegacyContentRegistryBridge.nextVanillaItemSlot(),highest);
+                        nativeItemToken.iconIndex=getBlockTextureFromSide(2);
+                        nativeItemToken.textureFile=textureFile;
+                }
+                return nativeItemToken;
+        }
+
+
         public net.minecraft.core.block.Block handle() {
                 return this.block;
         }
 
         @Override
         public void initializeBlock() {
-                                                                         
+
         }
 
-                                                                                    
+
 
         @Override
         public void onPlacedByWorld(World world, TilePosc pos) {
-                                                                           
-                                                                            
-                                                                             
-                                                                               
-                                                                             
-                                                                            
-                                                                        
+
+
+
+
+
+
+
                 if (lb$placementDedup(world, pos)) return;
-                                                                           
-                                                                              
-                                                                          
+
+
+
                 if(com.legacybridge.LegacyNamekDimension.ignite(this,world,pos.x(),pos.y(),pos.z()))return;
+                if(this instanceof com.legacybridge.FutureGameplay.Machine && this instanceof BlockContainer future){
+                        com.legacybridge.FutureGameplay.ensureTile(future,world,pos);
+                        onBlockAdded(world,pos.x(),pos.y(),pos.z());
+                        return;
+                }
                 onBlockAdded(world, pos.x(), pos.y(), pos.z());
                 if (this.blockIsContainer || this instanceof BlockContainer) {
-                                                                             
-                                                                                
-                                                                                
-                                                                         
+
+
+
+
                         TileEntity te;
                         try {
                                 int meta = world.getBlockData(pos);
@@ -381,11 +457,11 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                                 } catch (Throwable ignored) {
                                 }
                                 world.setTileEntity(new TilePos(pos.x(), pos.y(), pos.z()), te);
-                                                                                 
-                                                                                
-                                                                              
-                                                                               
-                                                                             
+
+
+
+
+
                                 try {
                                         world.markBlockNeedsUpdate(new TilePos(pos.x(), pos.y(), pos.z()));
                                 } catch (Throwable ignored) {
@@ -394,9 +470,9 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 }
         }
 
-                                                                           
-                                                                            
-                                                                                
+
+
+
         private static final java.util.Map<String, Long> lb$PlaceDedup =
                         new java.util.concurrent.ConcurrentHashMap<String, Long>();
         private static final long lb$PlaceDedupTtlMs = 2000;
@@ -429,12 +505,13 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         @Override
         public void onRemoved(World world, TilePosc pos, int data) {
                 lb$PlaceDedup.remove(lb$placementKey(world,pos));
-                                                                         
-                                                                        
-                                                                           
-                                                                              
+
+
+
+
                 if (world.getBlockType(pos) != handle()) {
-                        onBlockRemoval(world,pos.x(),pos.y(),pos.z());
+                        com.legacybridge.LegacyRemovalMetadata.run(world,pos,handle(),data,
+                                ()->onBlockRemoval(world,pos.x(),pos.y(),pos.z()));
                         if(com.legacybridge.LegacyE22Compat.isTrunk(handle()))com.legacybridge.LegacyE22Compat.markAdjacentLeaves(world,pos);
                 }
                 super.onRemoved(world,pos,data);
@@ -442,18 +519,18 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
 
         @Override
         public void onPlacedByMob(World world, TilePosc pos, Side side, net.minecraft.core.entity.Mob mob, double xOff, double yOff) {
-                                                                         
-                                                                          
-                                                                           
-                                                                          
-                                                                      
-                                                                          
-                                                                            
-                                                                  
-                                                                             
-                                                                            
-                                                                           
-                                                                            
+
+
+
+
+
+
+
+
+
+
+
+
                 lb$PlaceDedup.remove(lb$placementKey(world,pos));
                 onPlacedByWorld(world, pos);
                 boolean dbg = Boolean.getBoolean("legacybridge.debug");
@@ -463,18 +540,24 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                                         + " yaw=" + (mob == null ? "?" : String.valueOf(yawOf(mob))));
                 }
                 try {
-                                                                         
-                                                                             
-                                                                        
-                                                                         
+
+
+
+
                         onBlockPlaced(world,pos.x(),pos.y(),pos.z(),side.id);
-                                                                                      
-                                                                                                 
+
+
                         Block previousGate=GATE_DROP_SUPPRESS.get();
                         boolean creativeGate=com.legacybridge.AdvizeGateModels.isExactGate(this)
                                 &&mob instanceof Player p&&!p.getGamemode().hasBlockConsumption();
                         if(creativeGate)GATE_DROP_SUPPRESS.set(this);
-                        try{onBlockPlacedBy(world, pos.x(), pos.y(), pos.z(), mob);}
+                        try{
+                                onBlockPlacedBy(world, pos.x(), pos.y(), pos.z(), mob);
+
+
+                                if(mob instanceof Player p&&com.legacybridge.NetherCraftCompat.isGlowoodChest(this))
+                                        world.setBlockData(pos,com.legacybridge.NetherCraftCompat.chestFacing(p.yRot));
+                        }
                         finally{if(creativeGate){if(previousGate==null)GATE_DROP_SUPPRESS.remove();
                                   else GATE_DROP_SUPPRESS.set(previousGate);}}
                         if (dbg) {
@@ -516,8 +599,8 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         @Override
         public void onNeighborChanged(World world, TilePosc pos, net.minecraft.core.block.Block neighbor) {
                 if(com.legacybridge.LegacyWecraftCompat.burnerNeighbor(this,world,pos))return;
-                                                                               
-                                                      
+
+
                 try {
                         int oldId=neighbor==null?0:com.legacybridge.LegacyIdMap.legacyBlockId(neighbor);
                         if(com.legacybridge.LegacyLightPillarsCompat.powerNeighbor(this,neighbor))oldId=0;
@@ -550,12 +633,12 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
 
         @Override
         public void updateTick(World world, TilePosc pos, Random random, boolean scheduled) {
-                                                                                  
-                                                                           
-                                                                           
-                                                                              
-                                                                             
-                                                             
+
+
+
+
+
+
                 try {
                         updateTick(world, pos.x(), pos.y(), pos.z(), random);
                 } catch (Throwable t) {
@@ -568,10 +651,10 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
 
         @Override
         public void animationTick(World world, TilePosc pos, Random random) {
-                                                                                
-                                                                                
-                                                                            
-                                                                             
+
+
+
+
                 try {
                         randomDisplayTick(world, pos.x(), pos.y(), pos.z(), random);
                 } catch (Throwable t) {
@@ -582,7 +665,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 }
         }
 
-                                                       
+
         private int tickErrCount;
 
         @Override
@@ -593,8 +676,17 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
 
         @Override
         public ItemStack[] getBreakResult(World world, EnumDropCause cause, TilePosc pos, int meta, TileEntity te) {
+                if(cause==EnumDropCause.IMPROPER_TOOL&&com.legacybridge.LegacyOilCompat.rejectsImproper(this))return new ItemStack[0];
+                var stationDrops=com.legacybridge.bridge.LegacyStationDrops.collect(this,world,cause,pos,meta);
+                if(stationDrops!=null)return stationDrops;
+                if(cause==EnumDropCause.SILK_TOUCH&&com.legacybridge.LegacyOreHostCompat.tagged(this)){
+                        var oreHandle=handle();
+                        if(oreHandle!=null)return new ItemStack[]{new ItemStack(oreHandle,1,com.legacybridge.LegacyOreHostCompat.automatic(this)?com.legacybridge.LegacyOreHostCompat.legacyData(this,meta):0)};
+                }
                 var discoDrop=com.legacybridge.LegacyDiscoTorchCompat.exactDrop(this);
                 if(discoDrop!=null)return new ItemStack[]{discoDrop};
+                var cablePick=cause==EnumDropCause.PICK_BLOCK?com.legacybridge.LegacyIc2CableCompat.pick(this,meta):null;
+                if(cablePick!=null)return cablePick;
                 var shelfPick=cause==EnumDropCause.PICK_BLOCK?com.legacybridge.LegacyShelfCompat.pick(this,meta):null;
                 if(shelfPick!=null)return shelfPick;
                 var fancyDrop=cause==EnumDropCause.PICK_BLOCK?com.legacybridge.LegacyFancyPackCompat.rotatedPick(this,meta):null;
@@ -605,19 +697,21 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 if(ceilingPick!=null)return ceilingPick;
                 var moreOresStock=com.legacybridge.LegacyMoreOresLavaCompat.stockDrops(this,world,cause);
                 if(moreOresStock!=null)return moreOresStock;
-                                                                      
-                                                                              
-                                                                          
-                                                                            
-                                         
+                var coloredStairsDrop=com.legacybridge.LegacyColoredWoodCompat.stairDrops(this,world,cause,pos,te);
+                if(coloredStairsDrop!=null)return coloredStairsDrop;
+
+
+
+
+
                 if (cause != EnumDropCause.PICK_BLOCK && lb$legacyDestroyOverridden() && !getClass().getName().equals("BlockNetherCrops")
                         && !com.legacybridge.LegacyRegenOresCompat.normalDrop(getClass())
                         && !com.legacybridge.LegacyZiplineCompat.tensile(this)) {
                         return new ItemStack[0];
                 }
-                                                                                
-                                                                             
-                                                                        
+
+
+
                 if (cause == EnumDropCause.PICK_BLOCK) {
                         try {
                                 net.minecraft.core.block.Block h = handle();
@@ -629,10 +723,15 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                         } catch (Throwable ignored) {
                         }
                 }
-                                                                           
-                                                                             
-                                                                              
-                                                                            
+                if(this instanceof com.legacybridge.FutureGameplay.CustomDrops &&
+                   cause!=EnumDropCause.PICK_BLOCK && cause!=EnumDropCause.IMPROPER_TOOL && cause!=EnumDropCause.SILK_TOUCH){
+                        ItemStack[] drops=com.legacybridge.FutureGameplay.drops(this,world,pos,meta);
+                        if(drops!=null)return drops;
+                }
+
+
+
+
                 if(cause!=EnumDropCause.PICK_BLOCK){
                         var bankOne=com.legacybridge.LegacyMoreOresCompat.bankOneDrops(this,meta);
                         if(bankOne!=null)return bankOne;
@@ -655,10 +754,10 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 com.legacybridge.LegacyModContainer owner =
                                 com.legacybridge.BridgeRuntime.ownerOfClass(getClass().getName());
                 String namespace = owner == null ? null : owner.id;
-                                                                          
-                                                                              
-                                                                              
-                                                                                 
+
+
+
+
                 Object droppedBlock = com.legacybridge.LegacyIdMap.blockHandleById(namespace, id);
                 if (droppedBlock instanceof net.minecraft.core.block.Block<?> nativeDrop) {
                         net.minecraft.core.item.Item nativeItem = net.minecraft.core.item.Item.getItem(nativeDrop.id());
@@ -690,41 +789,54 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                         ? new ItemStack[0] : new ItemStack[]{new ItemStack(b, qty, damage)};
         }
 
-                                                                                    
 
-                                                                                   
-                                                                                
+
+
+
         private static final java.util.Map<net.minecraft.core.block.Block, Block> SHIM_CACHE =
                 new java.util.concurrent.ConcurrentHashMap<net.minecraft.core.block.Block, Block>();
 
         public static Block shimOf(net.minecraft.core.block.Block handle) {
                 if (handle == null) return null;
+
+
+
+                BlockLogic logic = handle.getLogic();
+                Block exact = logic instanceof Block b ? b :
+                        logic instanceof BlockLogicLegacy wrapper && wrapper.legacyBlock instanceof Block b ? b : null;
+                if (exact != null && !exact.vanillaStatic && exact.handle() == handle &&
+                        net.minecraft.core.block.Blocks.getBlock(handle.id()) == handle) return exact;
+
+
+                if (handle.isEntityTile &&
+                        com.legacybridge.LegacyContentRegistry.shimOf(handle) instanceof Block registered &&
+                        !registered.vanillaStatic && net.minecraft.core.block.Blocks.getBlock(handle.id()) == handle) return registered;
                 Block s = SHIM_CACHE.get(handle);
                 if (s != null) return s;
                 int lid = com.legacybridge.LegacyIdMap.legacyBlockId(handle);
                 int engineId = engineIdOf(handle);
-                                                                                  
-                                                                          
-                                                                                  
-                                                                             
-                                                                                 
-                                                                                
-                                                                             
-                                                                   
+
+
+
+
+
+
+
+
                 boolean realMapping = lid > 0 && lid != engineId;
                 if (!realMapping) {
-                                                                               
-                                                        
+
+
                         realMapping = com.legacybridge.VanillaBlocks.legacyIdOf(handle) > 0;
                 }
                 if (realMapping && lid > 0 && lid < blocksList.length && blocksList[lid] != null) {
                         SHIM_CACHE.put(handle, blocksList[lid]);
                         return blocksList[lid];
                 }
-                                                                               
-                                                                               
-                                                                             
-                                                           
+
+
+
+
                 Block family = woodFamilyShim(handle);
                 if (family != null) {
                         SHIM_CACHE.put(handle, family);
@@ -739,7 +851,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return s;
         }
 
-                                                                                
+
         private static int engineIdOf(net.minecraft.core.block.Block handle) {
                 try {
                         return handle.id();
@@ -748,9 +860,9 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 }
         }
 
-                                                                       
-                                                                     
-                                                               
+
+
+
         private static Block woodFamilyShim(net.minecraft.core.block.Block handle) {
                 try {
                         Object material = handle.getMaterial();
@@ -803,11 +915,11 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         }
 
         public boolean blockActivated(World world, int x, int y, int z, Player player, int side, double hitX, double hitY) {
-                                                                             
+
                 return blockActivated(world, x, y, z, player);
         }
 
-                                                                              
+
         public boolean blockActivated(World world, int x, int y, int z, Player player) {
                 return false;
         }
@@ -822,20 +934,28 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         }
 
         public int idDropped(int meta, Random random, int fortune) {
-                                                                           
-                                                                             
-                                                                                  
+
+
+
+
+
+                if(vanillaStatic&&legacyId==59)return meta==7?296:-1;
                 if(vanillaStatic){int drop=com.legacybridge.LegacyVanillaDropQuery.id(legacyId,random);if(drop>=0)return drop;}
                 com.legacybridge.LegacyContentRegistry.PendingBlock registered = com.legacybridge.LegacyContentRegistry.blockOf(this);
                 return registered != null && registered.registered && registered.btaBlock == handle() ? blockID : 0;
         }
 
+        public int quantityDroppedWithBonus(int fortune, Random random) { return quantityDropped(random); }
+        public void dropBlockAsItemWithChance(net.minecraft.core.world.World world,int x,int y,int z,int meta,float chance,int fortune) {
+                dropBlockAsItemWithChance(world,x,y,z,meta,chance);
+        }
         public int quantityDropped(Random random) {
                 if(vanillaStatic){int count=com.legacybridge.LegacyVanillaDropQuery.count(legacyId,random);if(count>=0)return count;}
                 return 1;
         }
 
         public int damageDropped(int meta) {
+                if(vanillaStatic&&legacyId==59)return 0;
                 if(vanillaStatic&&legacyId==21)return 4;
                 if(com.legacybridge.LegacyZiplineCompat.tensile(this))return 0;
                 if(com.legacybridge.LegacyArmorStandCompat.ownsBlock(this))return 0;
@@ -844,8 +964,9 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 if(com.legacybridge.LegacyOneWayGlassCompat.exactBlock(this))return 0;
                 if(com.legacybridge.LegacyLampCompat.kind(this)!=0)return 0;
                 if(com.legacybridge.LegacyLightSensorCompat.exactBlock(this))return 0;
-                                                                             
-                                                                               
+                if(com.legacybridge.LegacyPeacefulPackCompat.ownsFlax(this))return 0;
+
+
                 if(getClass().getName().equals("BlockPamCottonCrop")||getClass().getName().equals("BlockPamCandleberryCrop")||getClass().getName().equals("BlockGlowstoneTorch")||getClass().getName().equals("BlockBoneTorch")||getClass().getName().equals("BlockCropMalt")||getClass().getName().equals("BlockCropRice"))return 0;
                 return meta;
         }
@@ -868,28 +989,28 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return this;
         }
 
-                                                                           
-                                                                            
-                                                                               
+
+
+
         private net.minecraft.core.block.Block<?> lightPropertyTarget(){
                 if(this.block!=null)return this.block;
                 if(vanillaStatic&&com.legacybridge.BridgeRuntime.owner(null)!=null){
                         Object b=com.legacybridge.VanillaBlocks.byLegacyId(legacyId);
                         if(b instanceof net.minecraft.core.block.Block<?> actual)return actual;
-                                                                                         
+
                         if(BTA_OPAQUE.containsKey(legacyId))return net.minecraft.core.block.Blocks.getBlock(legacyId);
                 }
                 return null;
         }
         public Block setLightValue(float value) {
                 this.blockLightValue = value;
-                                                                               
-                                                                               
-                                                                              
-                                                                               
-                                                                              
-                                                                           
-                                               
+
+
+
+
+
+
+
                 try { var actual=lightPropertyTarget();if(actual!=null)actual.withLightEmission(value); } catch (Throwable ignored) {}
                 return this;
         }
@@ -902,6 +1023,9 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
 
         public Block setStepSound(StepSound sound) {
                 this.stepSound = sound;
+
+
+                try { var actual=lightPropertyTarget(); if(actual!=null&&sound!=null)actual.withSound(sound.lb$nativeSound()); } catch (Throwable ignored) {}
                 return this;
         }
 
@@ -917,9 +1041,9 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return this;
         }
 
-                                                                            
-                                                                          
-                                                       
+
+
+
         private void propagateTicking() {
                 if (!this.blockTickOnLoad) {
                         return;
@@ -933,7 +1057,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 }
         }
 
-                                                                            
+
         public net.minecraft.core.block.Block lb$handleBlock() {
                 try {
                         Object o = getShimFieldThis("block");
@@ -945,9 +1069,9 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return null;
         }
 
-                                                                               
-                                                                          
-                                                                             
+
+
+
         public boolean onBonemealUsed(net.minecraft.core.item.ItemStack stack,
                         net.minecraft.core.entity.player.Player player,
                         net.minecraft.core.world.World world, TilePosc pos,
@@ -962,16 +1086,16 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                                         }
                                 }
                         }
-                                                                                          
-                                                                                          
-                                                                        
+
+
+
                         if (this instanceof BlockFlower &&
                                 getClass().getMethod("growTree", net.minecraft.core.world.World.class,
                                         int.class, int.class, int.class, Random.class).getDeclaringClass() != Block.class) {
                                 if (world.isClientSide) return true;
                                 growTree(world,pos.x(),pos.y(),pos.z(),world.rand);
-                                                                                         
-                                                                                         
+
+
                                 if(stack!=null&&(player==null||player.getGamemode().hasBlockConsumption()))
                                     stack.stackSize--;
                                 return true;
@@ -997,7 +1121,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                             f.setAccessible(true);
                             return f.get(this);
                         } catch (NoSuchFieldException absent) {
-                                            
+
                         } catch (Throwable t) {
                             return null;
                         }
@@ -1007,40 +1131,40 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         }
 
         public Block setBlockName(String name) {
-                this.blockName = name;                                        
-                                                                              
+                this.blockName = com.legacybridge.FutureItemPresentation.prefixedSourceName(this) ? "tile."+name : name;
+
                 com.legacybridge.LegacyContentRegistry.blockNamed(this, name);
                 return this;
         }
 
-                                                                        
+
         public String getBlockName() {
                 if (blockName != null) return blockName;
                 return "tile." + (vanillaStatic ? "minecraft" : "legacy") + "." + legacyId;
         }
 
-           
-                                                                                
-                                                                         
-                                                                  
-                                                                           
-                                                                           
-                                                                             
-                                                
-           
+
+
+
+
+
+
+
+
+
         @Override
         public String getLanguageKey(int metadata) {
-                                                                           
-                                                                               
-                                                                                 
-                                                                           
-                                                                               
-                                                                                
-                                                                           
+
+
+
+
+
+
+
                 try {
                         if (BLOCK_NS_FIELD == null) {
                                 BLOCK_NS_FIELD = getClass().getField("namespaceID");
-                                                                               
+
                                 if (BLOCK_NS_FIELD == null) BLOCK_NS_FIELD = findNsField(getClass());
                         }
                         if (BLOCK_NS_FIELD != null) {
@@ -1083,7 +1207,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return null;
         }
 
-                                                               
+
         public String getBlockName(int metadata) {
                 return this.blockName;
         }
@@ -1115,27 +1239,28 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return this.blockHardness;
         }
 
-                                                                                  
+
         public float getHardness() {
                 return this.blockHardness;
         }
 
-                                                              
+
         public String translateBlockName() {
                 return this.blockName != null ? this.blockName : "block";
         }
 
-                                            
+
         public boolean canCollideCheck(int meta, boolean fullCube) {
+                if(com.legacybridge.LegacyShapeRegistry.FLUID.equals(lb$shapeTag()))return fullCube&&meta==0;
                 return this.isCollidable();
         }
 
-                                                                              
+
         public int idDropped(int meta, Random random) {
                 return idDropped(meta, random, 0);
         }
 
-                                                                             
+
         public void onBlockPlacedBy(net.minecraft.core.world.World world, int x, int y, int z,
                         net.minecraft.core.entity.Mob placer) {
                 if(legacyStairBase!=null&&placer!=null){
@@ -1146,13 +1271,14 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 onBlockPlacedBy(world, x, y, z, (net.minecraft.core.entity.Entity) placer);
         }
 
-                                                                                 
-                                                                          
+
+
         public void getCollidingBoundingBoxes(net.minecraft.core.world.World world, int x, int y, int z,
                         org.joml.primitives.AABBd bb, java.util.ArrayList<org.joml.primitives.AABBd> out) {
-                                                                              
-                                                                                 
-                                                                            
+                if(getClass().getName().equals("ic2.BlockCable")){var p=new TilePos(x,y,z);var cable=com.legacybridge.LegacyIc2CableCompat.shape(this,world,p);if(cable!=null){var boxes=new java.util.ArrayList<org.joml.primitives.AABBdc>();cable.collisions(p,bb,boxes);for(var box:boxes)out.add(new org.joml.primitives.AABBd(box));return;}}
+
+
+
                 if(com.legacybridge.LegacyZiplineCompat.tensile(this)&&"BlockRope".equals(getClass().getName())&&getCollisionBoundingBoxFromPool(world,x,y,z)==null)return;
 
                 if(legacyStairBase!=null){
@@ -1171,7 +1297,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 }
         }
 
-                                                                          
+
         public boolean isIndirectlyPoweringTo(net.minecraft.core.world.World world, int x, int y, int z, int side) {
                 if (!vanillaStatic || world == null || side < 0 || side > 5) return false;
                 net.minecraft.core.world.pos.TilePos pos = new net.minecraft.core.world.pos.TilePos(x,y,z);
@@ -1179,11 +1305,11 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return b != null && b.isSignalSource() && b.isEmittingDirectSignal(world,pos,net.minecraft.core.util.helper.Side.fromId(side));
         }
 
-                                                                
+
         public void setGraphicsLevel(boolean fancy) {
         }
 
-                                                                                 
+
         public void growTree(net.minecraft.core.world.World world, int x, int y, int z, Random random) {
         }
 
@@ -1191,28 +1317,57 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return (int) this.blockLightValue;
         }
 
+
+
+
+
+
+
+
+
+
+        private boolean betaStockNormalRender(){
+                return switch(legacyId){
+                        case 6,8,9,10,11,26,27,28,29,30,31,32,33,34,36,37,38,39,40,44,50,51,53,55,59,60,63,64,65,66,67,68,69,70,71,72,75,76,77,78,81,83,85,90,92,93,94,96 -> false;
+                        default -> true;
+                };
+        }
+        private net.minecraft.core.block.Block<?> canonicalStockNative(){
+                if(!betaStockSnapshot||SNAPSHOT)return null;
+                var nativeBlock=stockNativeSnapshot;
+                if(nativeBlock!=null)return nativeBlock;
+                Object mapped=com.legacybridge.VanillaBlocks.byLegacyId(legacyId);
+                if(mapped instanceof net.minecraft.core.block.Block<?> b)stockNativeSnapshot=nativeBlock=b;
+                return nativeBlock;
+        }
+        private boolean betaStockOpacity(){
+                if(legacyId==18){var nativeBlock=canonicalStockNative();return nativeBlock!=null&&nativeBlock.isSolidRender();}
+                return betaStockNormalRender()&&legacyId!=20&&legacyId!=52&&legacyId!=79;
+        }
+
         public boolean isOpaqueCube() {
+                if(betaStockSnapshot)return betaStockOpacity();
                 if(legacyStairBase!=null)return false;
-                                                                                  
-                                                                           
-                                                                                 
-                                                                            
-                                      
+
+
+
+
+
                 String tag = lb$shapeTag();
                 if (RAIL_SHAPE.equals(tag) || CROSS_SHAPE.equals(tag) || TORCH_SHAPE.equals(tag)) {
                         return false;
                 }
-                                                                               
-                                                                               
-                                                                          
-                                                                            
-                                                                        
+
+
+
+
+
                 if (com.legacybridge.LegacyShapeRegistry.isNonOpaque(getClass())) {
                         return false;
                 }
-                                                                        
-                                                                              
-                                                                         
+
+
+
                 Object mat = this.blockMaterial;
                 if (mat == net.minecraft.src.Material.glass
                                 || mat == net.minecraft.src.Material.ice) {
@@ -1223,37 +1378,38 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return true;
         }
 
-                                                                             
-                                                                           
-                                                                          
-                                                                        
+
+
+
+
         @Override
         public boolean isSolidRender() {
-                if(com.legacybridge.LegacyWecraftCompat.nonCube(this))return false;
+                if(betaStockSnapshot)return betaStockOpacity();
+                if(com.legacybridge.LegacyWecraftCompat.nonCube(this)||com.legacybridge.LegacyShapeRegistry.FLUID.equals(lb$shapeTag()))return false;
                 Boolean bta = BTA_OPAQUE.get(Integer.valueOf(this.blockID));
                 if (bta != null) return bta.booleanValue();
                 if (!this.vanillaStatic) return isOpaqueCube();
                 return super.isSolidRender();
         }
 
-                                                                                    
+
         public static final java.util.Map<Integer, Boolean> BTA_OPAQUE =
                         new java.util.concurrent.ConcurrentHashMap<Integer, Boolean>();
 
-                                                                                  
-          
-                                                                        
-                                                                          
-                                                                         
-                                                                           
-                                                                         
-                                                                            
-                                                                         
-                                                                              
-                                                 
 
-                                                                       
-                                                                         
+
+
+
+
+
+
+
+
+
+
+
+
+
         public boolean lb$isCrossBlock() {
                 if (CROSS_SHAPE.equals(lb$shapeTag())) return true;
                 if (this.blockMaterial == Material.plants) return true;
@@ -1267,13 +1423,13 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                                 || (cn.contains("Plant")&&!cn.contains("Planter")&&!blockIsContainer);
         }
 
-                                                                           
-                                                                              
-                                                                               
-                                                                              
-                                                                          
-                                                                        
-                                                                      
+
+
+
+
+
+
+
         public String lb$shapeTag() {
                 try {
                         int rt = getRenderType();
@@ -1282,7 +1438,10 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                         if (rt == 2) return TORCH_SHAPE;
                 } catch (Throwable ignored) {
                 }
-                if((java.util.Set.of("BlockPortalIce","BlockMoonPortal","BlockPortalNamek","BlockPortalSky").contains(getClass().getName()))&&this.blockMaterial==Material.portal)return PORTAL_SHAPE;
+                if(this.blockMaterial==Material.portal && switch(getClass().getName()){
+                    case "BlockPortalIce","BlockMoonPortal","BlockPortalNamek","BlockPortalSky" -> true;
+                    default -> false;
+                })return PORTAL_SHAPE;
                 if (this instanceof com.legacybridge.LegacyTorchShape) return TORCH_SHAPE;
                 String tag = com.legacybridge.LegacyShapeRegistry.shapeOf(getClass());
                 if (tag != null) return tag;
@@ -1290,20 +1449,33 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return null;
         }
 
-                                                                           
-                                                                          
-                                                        
+
+
+
         public boolean lb$isRailBlock() {
                 return RAIL_SHAPE.equals(lb$shapeTag());
         }
 
-                                                                         
-                                                                            
-                                                                           
-                                                                           
-                                                                     
-                                                                            
-                                                                             
+
+
+
+
+
+
+        public boolean getIsPowered() {
+                return legacyRailPowered || vanillaStatic && (legacyId==27 || legacyId==28);
+        }
+        public int lb$railGeometryMeta(int data) {
+                return getIsPowered() ? data & 7 : data & 15;
+        }
+
+
+
+
+
+
+
+
         public static boolean isRailBlock(int id) {
                 if (id == rail.blockID || id == railPowered.blockID || id == railDetector.blockID) {
                         return true;
@@ -1315,8 +1487,8 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return false;
         }
 
-                                                                           
-                                                                               
+
+
         public boolean lb$isLeavesBlock() {
                 return LEAVES_SHAPE.equals(lb$shapeTag());
         }
@@ -1325,12 +1497,13 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         private static final String RAIL_SHAPE = "rail";
         private static final String TORCH_SHAPE = "torch";
         private static final String PORTAL_SHAPE = "portal";
+        private static final String SIGN_SHAPE = com.legacybridge.LegacyShapeRegistry.SIGN;
         private static final String LEAVES_SHAPE = "leaves";
 
-                                                                              
-                                                                             
-                                                                              
-                                      
+
+
+
+
         public boolean lb$isCableBlock() {
                 try {
                         getClass().getMethod("getCableThickness", int.class);
@@ -1341,42 +1514,44 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return cn.contains("Cable");
         }
 
-                                                                            
-                                                                          
-                                                   
+
+
+
         @Override
         public org.joml.primitives.AABBdc getCollisionAABB(net.minecraft.core.world.WorldSource source,
                         net.minecraft.core.world.pos.TilePosc pos) {
+                var cable=com.legacybridge.LegacyIc2CableCompat.shape(this,source,pos);if(cable!=null)return cable.worldEnvelope(pos);
                 if (source instanceof net.minecraft.core.world.World world && lb$hasCollisionOverride()) {
                         try { return lb$originalCollision(world,pos); }
-                        catch (Throwable ignored) {                                                   }
+                        catch (Throwable ignored) {   }
                 }
-                if (lb$isCrossBlock()) return null;
-                if (lb$isRailBlock() || TORCH_SHAPE.equals(lb$shapeTag()) || PORTAL_SHAPE.equals(lb$shapeTag())) return null;
+                if (lb$isCrossBlock()||com.legacybridge.LegacyShapeRegistry.FLUID.equals(lb$shapeTag())) return null;
+                if (lb$isRailBlock() || TORCH_SHAPE.equals(lb$shapeTag()) || PORTAL_SHAPE.equals(lb$shapeTag()) || SIGN_SHAPE.equals(lb$shapeTag())) return null;
                 return super.getCollisionAABB(source, pos);
         }
 
-                                                                            
-                                                                              
-                                                                             
-                                                                          
-                                                                        
-                                                                           
-                                                           
+
+
+
+
+
+
+
         @Override
         public void getCollisionAABBs(net.minecraft.core.world.World world,
                         net.minecraft.core.world.pos.TilePosc pos,
                         org.joml.primitives.AABBdc query,
                         java.util.List<org.joml.primitives.AABBdc> out) {
+                var cable=com.legacybridge.LegacyIc2CableCompat.shape(this,world,pos);if(cable!=null){cable.collisions(pos,query,out);return;}
                 if(lb$hasMultiCollisionOverride()){
                         try{lb$appendLegacyCollisionList(world,pos,query,out);return;}catch(RuntimeException|LinkageError ignored){}
                 }
                 if (lb$hasCollisionOverride()) {
                         try { lb$appendCollision(lb$originalCollision(world,pos), query, out); return; }
-                        catch (Throwable ignored) {                                                   }
+                        catch (Throwable ignored) {   }
                 }
-                if (lb$isCrossBlock()) return;
-                if (lb$isRailBlock() || TORCH_SHAPE.equals(lb$shapeTag()) || PORTAL_SHAPE.equals(lb$shapeTag())) return;
+                if (lb$isCrossBlock()||com.legacybridge.LegacyShapeRegistry.FLUID.equals(lb$shapeTag())) return;
+                if (lb$isRailBlock() || TORCH_SHAPE.equals(lb$shapeTag()) || PORTAL_SHAPE.equals(lb$shapeTag()) || SIGN_SHAPE.equals(lb$shapeTag())) return;
                 super.getCollisionAABBs(world, pos, query, out);
         }
 
@@ -1398,9 +1573,9 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 };
                 return new org.joml.primitives.AABBd[]{lower,upper};
         }
-                                                                            
-                                                                         
-                                                                         
+
+
+
         public synchronized void lb$appendLegacyCollisionList(net.minecraft.core.world.World world,net.minecraft.core.world.pos.TilePosc pos,
                 org.joml.primitives.AABBdc query,java.util.List<org.joml.primitives.AABBdc> out){
                 double a=minX,b=minY,c=minZ,d=maxX,e=maxY,f=maxZ;
@@ -1413,8 +1588,12 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         }
         private static final ClassValue<Boolean> LB_COLLISION_OVERRIDE = new ClassValue<>() {
                 @Override protected Boolean computeValue(Class<?> type) {
-                        try { return type.getMethod("getCollisionBoundingBoxFromPool", net.minecraft.core.world.World.class,
-                                        int.class, int.class, int.class).getDeclaringClass() != Block.class; }
+                        try { var declaring=type.getMethod("getCollisionBoundingBoxFromPool", net.minecraft.core.world.World.class,
+                                        int.class, int.class, int.class).getDeclaringClass();
+
+
+
+                                return declaring!=Block.class&&declaring!=BlockFlower.class; }
                         catch (ReflectiveOperationException e) { return false; }
                 }
         };
@@ -1431,21 +1610,33 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                         catch(ReflectiveOperationException e){return false;}
                 }
         };
+        public boolean lb$hasOriginalStateBoundsOverride(){return !vanillaStatic&&LB_STATE_BOUNDS_OVERRIDE.get(getClass());}
+        public synchronized org.joml.primitives.AABBd lb$originalInventoryBounds(){
+                double a=minX,b=minY,c=minZ,d=maxX,e=maxY,f=maxZ;
+                boolean nested=com.legacybridge.LegacyInventoryBounds.active();
+                if(!nested)com.legacybridge.LegacyInventoryBounds.begin();
+                try{
+                        setBlockBoundsForItemRender();
+                        var box=new org.joml.primitives.AABBd(minX,minY,minZ,maxX,maxY,maxZ);
+                        return lb$validBounds(box)?box:null;
+                }catch(RuntimeException|LinkageError bad){return null;}
+                finally{if(!nested)com.legacybridge.LegacyInventoryBounds.end();lb$restoreSharedBounds(a,b,c,d,e,f);}
+        }
         private static boolean lb$validBounds(org.joml.primitives.AABBdc b){
                 return b!=null&&Double.isFinite(b.minX())&&Double.isFinite(b.minY())&&Double.isFinite(b.minZ())&&
                         Double.isFinite(b.maxX())&&Double.isFinite(b.maxY())&&Double.isFinite(b.maxZ())&&
                         b.maxX()>b.minX()&&b.maxY()>b.minY()&&b.maxZ()>b.minZ();
         }
         public synchronized void lb$restoreSharedBounds(double a,double b,double c,double d,double e,double f){
-                                                                              
-                                                                             
-                                                                        
+
+
+
                 this.minX=a;this.minY=b;this.minZ=c;this.maxX=d;this.maxY=e;this.maxZ=f;
                 try{super.setBlockBounds(a,b,c,d,e,f);}catch(RuntimeException|LinkageError ignored){}
         }
-                                                                            
-                                                                            
-                                                                         
+
+
+
         public synchronized org.joml.primitives.AABBd lb$originalSelection(net.minecraft.core.world.WorldSource source,
                         net.minecraft.core.world.pos.TilePosc pos){
                 if(vanillaStatic||source==null||pos==null)return null;
@@ -1458,13 +1649,20 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                                 setBlockBoundsBasedOnState(view,pos.x(),pos.y(),pos.z());}
                         org.joml.primitives.AABBd box=selection?getSelectedBoundingBoxFromPool((net.minecraft.core.world.World)source,pos.x(),pos.y(),pos.z()):
                             new org.joml.primitives.AABBd(pos.x()+minX,pos.y()+minY,pos.z()+minZ,pos.x()+maxX,pos.y()+maxY,pos.z()+maxZ);
+
+
+
+                        if(selection&&box!=null&&"Portal_BlockPortal".equals(getClass().getName())
+                                &&box.minX()==pos.x()&&box.maxX()==pos.x()
+                                &&box.minY()==pos.y()&&box.maxY()==pos.y()
+                                &&box.minZ()==pos.z()&&box.maxZ()==pos.z())return new org.joml.primitives.AABBd(box);
                         return lb$validBounds(box)?new org.joml.primitives.AABBd(box):null;
                 }catch(RuntimeException|LinkageError bad){return null;}
                 finally{lb$restoreSharedBounds(a,b,c,d,e,f);}
         }
-                                                                               
-                                                                             
-                                                                                 
+
+
+
         public synchronized org.joml.primitives.AABBd lb$originalStateBounds(net.minecraft.core.world.WorldSource source,
                         net.minecraft.core.world.pos.TilePosc pos){
                 if(vanillaStatic||source==null||pos==null)return null;
@@ -1487,8 +1685,8 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         public boolean lb$hasOriginalRayOverride(){
                 return !vanillaStatic&&!lb$isCrossBlock()&&!lb$isRailBlock()&&!TORCH_SHAPE.equals(lb$shapeTag())&&!PORTAL_SHAPE.equals(lb$shapeTag())&&LB_RAY_OVERRIDE.get(getClass());
         }
-                                                                        
-                                                                               
+
+
         public synchronized net.minecraft.src.MovingObjectPosition lb$originalRayTrace(net.minecraft.core.world.World world,net.minecraft.core.world.pos.TilePosc pos,Vec3D start,Vec3D end){
                 double a=minX,b=minY,c=minZ,d=maxX,e=maxY,f=maxZ;
                 try{return collisionRayTrace(world,pos.x(),pos.y(),pos.z(),start,end);}
@@ -1505,6 +1703,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return new net.minecraft.core.util.phys.HitResult.Tile(new TilePos(hit.blockX,hit.blockY,hit.blockZ),side,new org.joml.Vector3d(v.xCoord,v.yCoord,v.zCoord));
         }
         @Override public net.minecraft.core.util.phys.HitResult collisionRayTrace(net.minecraft.core.world.World world,net.minecraft.core.world.pos.TilePosc pos, org.joml.Vector3dc start,org.joml.Vector3dc end,boolean useSelectionAABB){
+                var cable=com.legacybridge.LegacyIc2CableCompat.shape(this,world,pos);if(cable!=null)return cable.ray(pos,start,end);
                 if(lb$hasOriginalRayOverride()){
                         try{return lb$originalNativeRayTrace(world,pos,start,end);}
                         catch(RuntimeException|LinkageError bad){}
@@ -1528,18 +1727,38 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                         && box.minZ() < query.maxZ() && box.maxZ() > query.minZ())) out.add(box);
         }
 
-                                                                       
-                                                                            
-                                                      
+        @Override public net.minecraft.core.util.phys.BoundingVolume getBoundingVolume(net.minecraft.core.world.World world,net.minecraft.core.world.pos.TilePosc pos){
+                var cable=com.legacybridge.LegacyIc2CableCompat.shape(this,world,pos);return cable!=null?cable.outline():super.getBoundingVolume(world,pos);
+        }
+
+
+
+
+
+
+        private synchronized org.joml.primitives.AABBd lb$flowerBounds(net.minecraft.core.world.WorldSource source,
+                        net.minecraft.core.world.pos.TilePosc pos, boolean selection){
+                if(vanillaStatic||!(this instanceof BlockFlower))return null;
+                var original=selection?lb$selectionLocal(lb$originalSelection(source,pos),pos):lb$originalStateBounds(source,pos);
+                if(original!=null)return original;
+                var local=new org.joml.primitives.AABBd(minX,minY,minZ,maxX,maxY,maxZ);
+                return lb$validBounds(local)?local:null;
+        }
+
+
+
+
         @Override
         public org.joml.primitives.AABBdc getSelectionAABB(net.minecraft.core.world.WorldSource source,
                         net.minecraft.core.world.pos.TilePosc pos) {
+                var cable=com.legacybridge.LegacyIc2CableCompat.shape(this,source,pos);if(cable!=null)return cable.worldEnvelope(pos);
                 if(getClass().getName().equals("SdkBlockPlaque")||getClass().getName().equals("SdkBlockRope")){
                         var nativeSelection=lb$originalSelection(source,pos);if(nativeSelection!=null)return nativeSelection;
                         var b=com.legacybridge.LegacySdkCompat.plaqueBounds(source.getBlockData(pos));
                         if(b!=null)return new org.joml.primitives.AABBd(b.minX()+pos.x(),b.minY()+pos.y(),b.minZ()+pos.z(),b.maxX()+pos.x(),b.maxY()+pos.y(),b.maxZ()+pos.z());
                 }
                 if (lb$isCrossBlock()) {
+                        var flower=lb$flowerBounds(source,pos,true);if(flower!=null)return flower.translate(pos.x(),pos.y(),pos.z());
                         return new org.joml.primitives.AABBd(pos.x() + 0.1, pos.y(), pos.z() + 0.1,
                                         pos.x() + 0.9, pos.y() + 0.8, pos.z() + 0.9);
                 }
@@ -1553,22 +1772,27 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return super.getSelectionAABB(source, pos);
         }
 
-                                                                            
-                                                                            
-                                               
+
+
+
         @Override
         public org.joml.primitives.AABBdc getBoundsFromState(net.minecraft.core.world.WorldSource source,
                         net.minecraft.core.world.pos.TilePosc pos) {
+                var cable=com.legacybridge.LegacyIc2CableCompat.shape(this,source,pos);if(cable!=null)return cable.envelope();
                 if(getClass().getName().equals("SdkBlockPlaque")||getClass().getName().equals("SdkBlockRope")){
                         var b=lb$selectionLocal(lb$originalSelection(source,pos),pos);if(b!=null)return b;
                         var fallback=com.legacybridge.LegacySdkCompat.plaqueBounds(source.getBlockData(pos));if(fallback!=null)return fallback;
                 }
                 if (lb$isCrossBlock()) {
+                        var flower=lb$flowerBounds(source,pos,false);if(flower!=null)return flower;
                         return new org.joml.primitives.AABBd(0.1, 0.0, 0.1, 0.9, 0.8, 0.9);
                 }
                 if (lb$isRailBlock()) {
-                                                                                
-                        return new org.joml.primitives.AABBd(0.0, 0.0, 0.0, 1.0, 0.125, 1.0);
+
+
+                        int shape=lb$railGeometryMeta(source.getBlockData(pos));
+                        return new org.joml.primitives.AABBd(0.0, 0.0, 0.0, 1.0,
+                                shape>=2&&shape<=5 ? .625 : .125, 1.0);
                 }
                 if (TORCH_SHAPE.equals(lb$shapeTag())) {
                         int lamp=com.legacybridge.LegacyLampCompat.kind(this);
@@ -1578,30 +1802,31 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 if(PORTAL_SHAPE.equals(lb$shapeTag())) {
                         var block=source.getBlockType(pos);
                         boolean alongX=source.getBlockType(new TilePos(pos.x()-1,pos.y(),pos.z()))==block||source.getBlockType(new TilePos(pos.x()+1,pos.y(),pos.z()))==block;
-                                                                          
+
                         return alongX?new org.joml.primitives.AABBd(0,0,.375,1,1,.625):new org.joml.primitives.AABBd(.375,0,0,.625,1,1);
                 }
-                                                                         
-                                                                                   
+
+
                 var local=lb$originalStateBounds(source,pos);if(local!=null)return local;
                 return super.getBoundsFromState(source, pos);
         }
 
-                                                                              
-                                                                           
-                                                                        
+
+
+
         @Override
         public boolean blocksLight() {
-                if(com.legacybridge.LegacyWecraftCompat.nonCube(this))return false;
+                if(betaStockSnapshot){var nativeBlock=canonicalStockNative();return nativeBlock!=null?nativeBlock.blocksLight():betaStockOpacity();}
+                if(com.legacybridge.LegacyWecraftCompat.nonCube(this)||com.legacybridge.LegacyShapeRegistry.FLUID.equals(lb$shapeTag()))return false;
                 Boolean bta = BTA_OPAQUE.get(Integer.valueOf(this.blockID));
                 if (bta != null) return bta.booleanValue();
                 return isOpaqueCube();
         }
 
-                                                                 
-                                                                               
-                                                                               
-                                                                            
+
+
+
+
         public static void populateBtaBlocks() {
                 try {
                         Class<?> blocks = Class.forName("net.minecraft.core.block.Blocks");
@@ -1619,16 +1844,16 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                                 if (solid != null) BTA_OPAQUE.put(Integer.valueOf(id), Boolean.valueOf(solid[id]));
                                 made++;
                         }
-                                                                              
-                                                                                     
-                                                                                       
+
+
+
                         opaqueCubeLookup[0]=false;
                         for(int i=1;i<blocksList.length;i++){
                                 Block legacy=blocksList[i];
                                 if(legacy==null)continue;
                                 try {
                                         Object nativeStock=legacy.vanillaStatic?com.legacybridge.VanillaBlocks.byLegacyId(i):null;
-                                        opaqueCubeLookup[i]=nativeStock instanceof net.minecraft.core.block.Block<?> b
+                                        opaqueCubeLookup[i]=legacy.betaStockSnapshot?legacy.betaStockOpacity():nativeStock instanceof net.minecraft.core.block.Block<?> b
                                                 ? b.isSolidRender() : legacy.isOpaqueCube();
                                 }catch(RuntimeException|LinkageError incompatible){opaqueCubeLookup[i]=false;}
                         }
@@ -1638,14 +1863,26 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 }
         }
 
+
+
+
+
+
+
+
+        @Override public boolean renderAsNormalBlockOnCondition(WorldSource source,TilePosc pos){
+                return betaStockSnapshot?betaStockNormalRender():vanillaStatic?super.renderAsNormalBlockOnCondition(source,pos):renderAsNormalBlock();
+        }
+
         @Override
         public boolean isCubeShaped() {
-                                                                      
-                                                                          
-                                                                             
-                                                                 
-                if(com.legacybridge.LegacyZiplineCompat.tensile(this)||com.legacybridge.LegacyWecraftCompat.nonCube(this))return false;
-                return legacyStairBase==null && !TORCH_SHAPE.equals(lb$shapeTag()) && !PORTAL_SHAPE.equals(lb$shapeTag()) && super.isCubeShaped();
+                if(betaStockSnapshot)return betaStockNormalRender();
+
+
+
+
+                if(com.legacybridge.LegacyZiplineCompat.tensile(this)||com.legacybridge.LegacyWecraftCompat.nonCube(this)||com.legacybridge.LegacyShapeRegistry.FLUID.equals(lb$shapeTag()))return false;
+                return legacyStairBase==null && !lb$isRailBlock() && !TORCH_SHAPE.equals(lb$shapeTag()) && !PORTAL_SHAPE.equals(lb$shapeTag()) && !SIGN_SHAPE.equals(lb$shapeTag()) && super.isCubeShaped();
         }
 
         @Override
@@ -1655,8 +1892,8 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                         return net.minecraft.core.block.Blocks.TORCH_COAL.canPlaceAt(world, pos);
                 }
                 if (!super.canPlaceAt(world, pos)) return false;
-                                                                              
-                                                                              
+
+
                 try { return canPlaceBlockAt(world, pos.x(), pos.y(), pos.z()); }
                 catch (RuntimeException | LinkageError incompatible) {
                         if (tickErrCount++ < 3) com.legacybridge.Logger.warn("[placement] legacy canPlaceBlockAt failed for " + getClass().getName() + ": " + incompatible);
@@ -1667,6 +1904,9 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         @Override
         public int getPlacedData(Player player, ItemStack stack, World world, TilePosc pos,
                         Side side, double xOff, double yOff) {
+                if(com.legacybridge.NetherCraftCompat.isGlowoodChest(this)&&player!=null){
+                        return com.legacybridge.NetherCraftCompat.chestFacing(player.yRot);
+                }
                 if (TORCH_SHAPE.equals(lb$shapeTag())) {
                         if(com.legacybridge.LegacyLampCompat.kind(this)!=0)return 0;
                         return net.minecraft.core.block.Blocks.TORCH_COAL
@@ -1676,7 +1916,11 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         }
 
         public boolean renderAsNormalBlock() {
-                return legacyStairBase==null && !TORCH_SHAPE.equals(lb$shapeTag()) && !PORTAL_SHAPE.equals(lb$shapeTag());
+                if(betaStockSnapshot)return betaStockNormalRender();
+
+
+
+                return !com.legacybridge.LegacyShapeRegistry.FLUID.equals(lb$shapeTag())&&legacyStairBase==null && !lb$isRailBlock() && !TORCH_SHAPE.equals(lb$shapeTag()) && !PORTAL_SHAPE.equals(lb$shapeTag()) && !SIGN_SHAPE.equals(lb$shapeTag()) && !com.legacybridge.LegacyShapeRegistry.isNonCubeRender(getClass());
         }
 
         public boolean isBlockNormalCube(World world, int x, int y, int z) {
@@ -1724,9 +1968,9 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return this.blockResistance / 3.0F;
         }
 
-                                                                                     
 
-                                                                                    
+
+
 
         public float getExplosionResistance(net.minecraft.core.entity.Entity entity, net.minecraft.core.world.World world, int x, int y, int z) {
                 return getExplosionResistance(entity);
@@ -1734,6 +1978,13 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
 
         public int getRenderType() {
                 return legacyStairBase!=null?10:0;
+        }
+
+
+
+        public boolean ll$sourceFenceConnect(IBlockAccess access,int x,int y,int z){
+                int id=access.getBlockId(x,y,z);
+                return id==blockID||id==107;
         }
 
         public int getRenderBlockPass() {
@@ -1744,8 +1995,8 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return 10;
         }
 
-                                                                            
-                                                                                  
+
+
         @Override public boolean isSignalSource() {
                 return !vanillaStatic && canProvidePower();
         }
@@ -1758,8 +2009,8 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return !vanillaStatic && side != null && isIndirectlyPoweringTo(world,pos.x(),pos.y(),pos.z(),side.id);
         }
 
-                                                                        
-                                                                          
+
+
         public static boolean isPowerProviderOrWire(IBlockAccess access,int x,int y,int z,int direction) {
                 if(access==null)return false;
                 int id=access.getBlockId(x,y,z);
@@ -1815,6 +2066,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         }
 
         public float getBlockBrightness(net.minecraft.src.IBlockAccess world, int x, int y, int z) {
+                if (com.legacybridge.LegacyTerrainLight.includes(world,x,y,z)) return 1.0F;
                 return world==null?0.0F:world.getLightBrightness(x,y,z);
         }
 
@@ -1829,10 +2081,10 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         public void onBlockRemoval(net.minecraft.core.world.World world, int x, int y, int z) {
         }
 
-                                                                                    
+
         @Override public void onEntityWalkedOn(World world,TilePosc pos,Entity entity){onEntityWalking(world,pos.x(),pos.y(),pos.z(),entity);}
         public void onEntityWalking(net.minecraft.core.world.World world, int x, int y, int z, net.minecraft.core.entity.Entity entity) {
-                                                                                        
+
         }
 
         @Override public void onHarvest(World world,net.minecraft.core.entity.player.Player player,TilePosc pos,int data,TileEntity te){
@@ -1854,28 +2106,33 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 dropBlockAsItemWithChance(world, x, y, z, meta, 1.0F);
         }
 
-           
-                                                                         
-                                                                   
-                                                                               
-                                                                              
-                                                                           
-                                                                             
-                                                                             
-                                                  
-                                                                           
-                                                                    
-                                                                       
-                                                                             
-                                                               
-           
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         public void dropBlockAsItemWithChance(net.minecraft.core.world.World world, int x, int y, int z, int meta, float chance) {
                 if(GATE_DROP_SUPPRESS.get()==this)return;
-                if(PAM_SEEDS_ONLY.get()==this)return;                                  
+                if(PAM_SEEDS_ONLY.get()==this)return;
+                if(com.legacybridge.bridge.LegacyStationDrops.emit(this,world,x,y,z,meta,chance))return;
                 var discoDrop=com.legacybridge.LegacyDiscoTorchCompat.exactDrop(this);
                 if(discoDrop!=null){if(world.rand.nextFloat()<chance)world.dropItem(new TilePos(x,y,z),discoDrop);return;}
                 try {
-                                                                                 
+
+
+
+                        if(com.legacybridge.LegacyDirectDropCompat.emit(this,world,x,y,z,meta,chance))return;
+
                         var selected = com.legacybridge.LegacyDropProvenance.query(()->idDropped(meta,world.rand));
                         int id = selected.id();
                         int qty = quantityDropped(world.rand);
@@ -1887,7 +2144,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                                         return;
                                 }
                         }
-                                                                                  
+
                         net.minecraft.core.block.Block real = world.getBlockType(new TilePos(x, y, z));
                         if (real != null) {
                                 ItemStack[] drops = real.getBreakResult(world,
@@ -1916,6 +2173,13 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 }
         }
 
+
+
+
+        public void dropBlockAsItem_do(World world,int x,int y,int z,net.minecraft.src.ItemStack stack) {
+                if(stack!=null)com.legacybridge.LegacyDirectDropCompat.spawn(world,x,y,z,com.legacybridge.LegacyCompat.btaStackOf(stack));
+        }
+
         public void dropBlockAsItem_do(net.minecraft.core.world.World world, int x, int y, int z, ItemStack stack) {
                 try {
                         if (stack != null) world.dropItem(new TilePos(x, y, z), stack);
@@ -1939,13 +2203,13 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         public void onBlockDestroyedByPlayer(net.minecraft.core.world.World world, int x, int y, int z, int meta) {
         }
 
-                                                                             
-                                                                             
-                                                                             
-                                                                             
-                                                                             
-                                                                             
-                              
+
+
+
+
+
+
+
         @Override
         public void onDestroyedByPlayer(net.minecraft.core.world.World world,
                         net.minecraft.core.world.pos.TilePosc pos,
@@ -1955,9 +2219,9 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 if (lb$legacyDestroyOverridden()) {
                         try {
                                 if(com.legacybridge.AdvizeGateModels.isExactGate(this)){
-                                                                                                          
-                                                                                                        
-                                                                                                       
+
+
+
                                         Block prev=GATE_DROP_SUPPRESS.get();
                                         GATE_DROP_SUPPRESS.set(this);
                                         try{onBlockDestroyedByPlayer(world,pos.x(),pos.y(),pos.z(),data);}
@@ -1970,12 +2234,12 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                                                 + getClass().getSimpleName() + ": " + t);
                         }
                 }
-                                                                                  
-                                                                                   
-                                                                                 
+
+
+
                 String cls=getClass().getName();
                 if(player!=null&&player.getGamemode().equals(net.minecraft.core.player.gamemode.Gamemodes.SURVIVAL)
-                        &&(cls.equals("BlockPamCottonCrop")||cls.equals("BlockPamCrops")||cls.equals("BlockPamCandleberryCrop")||cls.equals("BlockCropMalt")||cls.equals("BlockCropRice"))){
+                        &&(cls.equals("BlockPamCottonCrop")||cls.equals("BlockPamCrops")||cls.equals("BlockPamCandleberryCrop")||cls.equals("BlockCropMalt")||cls.equals("BlockCropRice")||com.legacybridge.LegacyPeacefulPackCompat.ownsFlax(this))){
                         PAM_SEEDS_ONLY.set(this);
                         try{dropBlockAsItemWithChance(world,pos.x(),pos.y(),pos.z(),data,1f);}
                         finally{PAM_SEEDS_ONLY.remove();}
@@ -1985,9 +2249,9 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         private static final ThreadLocal<Block> PAM_SEEDS_ONLY=new ThreadLocal<>();
         private static final ThreadLocal<Block> GATE_DROP_SUPPRESS=new ThreadLocal<>();
 
-                                                                             
-                                                                               
-                                                                        
+
+
+
         public void lb$dispatchBlockClicked(net.minecraft.core.world.World world, int x, int y, int z,
                         net.minecraft.core.entity.player.Player player) {
                 if (!lb$legacyClickOverridden()) return;
@@ -1999,8 +2263,8 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 }
         }
 
-                                                                   
-                                                                            
+
+
         public boolean lb$legacyDestroyOverridden() {
                 Class<?> c = getClass();
                 java.util.concurrent.ConcurrentMap<Class<?>, Boolean> cache = LB_DESTROY_CACHE;
@@ -2026,7 +2290,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         private static final java.util.concurrent.ConcurrentMap<Class<?>, Boolean> LB_DESTROY_CACHE =
                         new java.util.concurrent.ConcurrentHashMap<Class<?>, Boolean>();
 
-                                                                     
+
         public boolean lb$legacyClickOverridden() {
                 Class<?> c = getClass();
                 Boolean cached = LB_CLICK_CACHE.get(c);
@@ -2055,21 +2319,25 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         }
 
         public org.joml.primitives.AABBd getCollisionBoundingBoxFromPool(net.minecraft.core.world.World world, int x, int y, int z) {
+                var pos=new TilePos(x,y,z);var cable=com.legacybridge.LegacyIc2CableCompat.shape(this,world,pos);if(cable!=null)return cable.worldEnvelope(pos);
+                if(com.legacybridge.LegacyShapeRegistry.FLUID.equals(lb$shapeTag())||SIGN_SHAPE.equals(lb$shapeTag()))return null;
                 return new org.joml.primitives.AABBd(x + this.minX, y + this.minY, z + this.minZ,
                         x + this.maxX, y + this.maxY, z + this.maxZ);
         }
 
         public org.joml.primitives.AABBd getSelectedBoundingBoxFromPool(net.minecraft.core.world.World world, int x, int y, int z) {
+                var pos=new TilePos(x,y,z);var cable=com.legacybridge.LegacyIc2CableCompat.shape(this,world,pos);if(cable!=null)return cable.worldEnvelope(pos);
                 return new org.joml.primitives.AABBd(x + this.minX, y + this.minY, z + this.minZ,
                         x + this.maxX, y + this.maxY, z + this.maxZ);
         }
 
-                                                                             
-                                                                             
-                                                                              
+
+
+
         public synchronized net.minecraft.src.MovingObjectPosition collisionRayTrace(net.minecraft.core.world.World world, int x, int y, int z,
                                         net.minecraft.src.Vec3D vec1, net.minecraft.src.Vec3D vec2) {
                 if (world == null || vec1 == null || vec2 == null) return null;
+                if(getClass().getName().equals("ic2.BlockCable")){var p=new TilePos(x,y,z);var cable=com.legacybridge.LegacyIc2CableCompat.shape(this,world,p);if(cable!=null)return com.legacybridge.bridge.LegacyWorldBridge.toMop(cable.ray(p,new org.joml.Vector3d(vec1.xCoord,vec1.yCoord,vec1.zCoord),new org.joml.Vector3d(vec2.xCoord,vec2.yCoord,vec2.zCoord)));}
                 if (vanillaStatic) {
                         var pos=new net.minecraft.core.world.pos.TilePos(x,y,z);
                         var nativeBlock=world.getBlockType(pos);
@@ -2080,8 +2348,8 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                                 return com.legacybridge.bridge.LegacyWorldBridge.toMop(hit);
                         }
                 }
-                                                                           
-                                                                             
+
+
                 double oldA=minX,oldB=minY,oldC=minZ,oldD=maxX,oldE=maxY,oldF=maxZ;
                 try{
                 IBlockAccess view=world instanceof IBlockAccess i?i:new com.legacybridge.LegacyWorldSourceAccess(world);
@@ -2107,10 +2375,11 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         }
 
         public void setBlockBoundsForItemRender() {
+                if(com.legacybridge.LegacyInventoryBounds.active())return;
                 setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
         }
 
-                                                                                    
+
         public Block disableNeighborNotifyOnMetadataChange() {
                 return this;
         }
@@ -2131,8 +2400,8 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return this;
         }
 
-                                                           
-                                                                               
+
+
         public static boolean fallInstantly;
 
         public static Block stone = new Block(1, Material.rock, true);
@@ -2185,12 +2454,12 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         public static Block cobblestoneMossy = new Block(48, Material.rock, true);
         public static Block obsidian = new Block(49, Material.rock, true);
         public static Block torchWood = new Block(50, Material.rock, true);
-                                                                                
-                                                                       
-                                                                             
-                                                                 
+
+
+
+
         public static BlockFire fire = new BlockFire(51);
-        public static Block mobSpawner = new Block(52, Material.rock, true);
+        public static Block mobSpawner = new BlockMobSpawner(52, 65);
         public static Block stairCompactPlanks = new Block(53, Material.rock, true);
         public static Block chest = new Block(54, Material.rock, true);
         public static Block redstoneWire = new Block(55, Material.rock, true);
@@ -2201,7 +2470,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         public static Block tilledField = new Block(60, Material.rock, true);
         public static Block stoneOvenIdle = new Block(61, Material.rock, true);
         public static Block stoneOvenBurning = new Block(62, Material.rock, true);
-                                                                  
+
         public static Block stoneOvenActive = stoneOvenBurning;
         public static Block signPost = new Block(63, Material.rock, true);
         public static Block doorWood = new Block(64, Material.rock, true);
@@ -2231,7 +2500,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         public static Block slowSand = new Block(88, Material.rock, true);
         public static Block glowStone = new Block(89, Material.rock, true);
         public static Block netherPortal = new Block(90, Material.rock, true);
-                                            
+
         public static Block portal = netherPortal;
         public static Block pumpkinLantern = new Block(91, Material.rock, true);
         public static Block cake = new Block(92, Material.rock, true);
@@ -2239,10 +2508,10 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         public static Block redstoneRepeaterActive = new Block(94, Material.rock, true);
         public static Block lockedChest = new Block(95, Material.rock, true);
         public static Block trapDoor = new Block(96, Material.rock, true);
-                                              
+
         public static Block trapdoor = trapDoor;
         public static Block blockSilverfish = new Block(97, Material.rock, true);
-                                          
+
         public static Block field_wood = new Block(60, Material.rock, true);
         public static Block furnaceIdle = new Block(61, Material.rock, true);
         public static Block furnaceBurning = new Block(62, Material.rock, true);
@@ -2250,15 +2519,15 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         public static Block blockBed = new Block(26, Material.rock, true);
         public static Block minecartCrate = new Block(34, Material.rock, true);
 
-        public static final StepSound soundPowderFootstep = new StepSound("stone", 0.5F, 1.0F);
+        public static final StepSound soundPowderFootstep = new StepSound("stone", 1.0F, 1.0F);
         public static final StepSound soundWoodFootstep = new StepSound("wood", 1.0F, 1.0F);
         public static final StepSound soundGravelFootstep = new StepSound("gravel", 1.0F, 1.0F);
         public static final StepSound soundGrassFootstep = new StepSound("grass", 1.0F, 1.0F);
         public static final StepSound soundStoneFootstep = new StepSound("stone", 1.0F, 1.0F);
-        public static final StepSound soundMetalFootstep = new StepSound("metal", 1.0F, 1.5F);
-        public static final StepSound soundGlassFootstep = new StepSound("stone", 1.0F, 1.2F);
+        public static final StepSound soundMetalFootstep = new StepSound("stone", 1.0F, 1.5F);
+        public static final StepSound soundGlassFootstep = new StepSound("stone", 1.0F, 1.0F, "random.glass");
         public static final StepSound soundClothFootstep = new StepSound("cloth", 1.0F, 1.0F);
-        public static final StepSound soundSandFootstep = new StepSound("sand", 1.0F, 1.0F);
+        public static final StepSound soundSandFootstep = new StepSound("sand", 1.0F, 1.0F, "step.gravel");
 
         static {
                 for (Block block : blocksList) {
@@ -2267,21 +2536,21 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 endSnapshot();
         }
 
-                                                                                             
 
-                                                
+
+
     public boolean canPlace(net.minecraft.core.world.World world, int x, int y, int z) {
         return true;
     }
 
-                                                                      
+
     public void doPhysics(net.minecraft.core.world.World world, int x, int y, int z, int neighborId) {
-                                                                 
+
     }
 
-                                                               
+
     public void remove(net.minecraft.core.world.World world, int x, int y, int z) {
-                                                               
+
     }
 
     @Override public float getStrength(World world,TilePosc pos,Side side,Player player){
@@ -2289,29 +2558,29 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         return super.getStrength(world,pos,side,player);
     }
 
-                                                                     
+
     public float blockStrength(net.minecraft.core.entity.player.Player player) {
         return blockHardness;
     }
 
-                                                              
+
     public float blockStrength(net.minecraft.core.entity.player.Player player, int meta) {
         return blockHardness;
     }
 
-                                
+
     public float getHardness(int meta) {
         return blockHardness;
     }
 
-                                                                               
+
     public void ejectRecord(net.minecraft.core.world.World world, int x, int y, int z, int meta) {
-                                                                            
+
     }
 
-                                                                           
-                                                                             
-                                                        
+
+
+
     public static int getBlockFromDye(int dye) {
         return ~dye & 0xF;
     }
@@ -2319,4 +2588,36 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
     public static int getDyeFromBlock(int meta) {
         return ~meta & 0xF;
     }
+
+        public int getBlockColor() { return 0xffffff; }
+        public boolean getTickRandomly() { return blockTickOnLoad; }
+        public boolean hasTileEntity() { return hasTileEntity(0); }
+        protected boolean canSilkHarvest() { return renderAsNormalBlock() && !hasTileEntity(); }
+        protected ItemStack createStackedBlock(int meta) { return new ItemStack(this,1,damageDropped(meta)); }
+        public static boolean isNormalCube(int id) {
+                if (id<=0 || id>=blocksList.length) return false;
+                Block block=blocksList[id];
+                return block!=null && block.renderAsNormalBlock() && block.isOpaqueCube();
+        }
+        public int getMixedBrightnessForBlock(IBlockAccess world,int x,int y,int z) {
+                return world==null?0:world.getLightBrightnessForSkyBlocks(x,y,z,blockID>=0 && blockID<lightValue.length?lightValue[blockID]:0);
+        }
+
+        public java.util.ArrayList<net.minecraft.src.ItemStack> getBlockDropped(World world,int x,int y,int z,int meta,int fortune) {
+                java.util.ArrayList<net.minecraft.src.ItemStack> drops = new java.util.ArrayList<>();
+                Random random=world==null?new Random():world.rand;
+                int count=quantityDroppedWithBonus(fortune,random);
+                for (int i=0;i<count;i++) {
+                        int id=idDropped(meta,random,fortune);
+                        if (id>0) drops.add(id==legacyId ? new net.minecraft.src.ItemStack(this,1,damageDropped(meta))
+                            : new net.minecraft.src.ItemStack(id,1,damageDropped(meta)));
+                }
+                return drops;
+        }
+        public boolean removeBlockByPlayer(World world,Player player,int x,int y,int z) {
+                return world.setBlockWithNotify(x,y,z,0);
+        }
+        public void dropBlockAsItem(World world,int x,int y,int z,int meta,int fortune) {
+                dropBlockAsItemWithChance(world,x,y,z,meta,1F,fortune);
+        }
 }

@@ -1,0 +1,55 @@
+# Multi-use Doors 1.1 — original full doors, door panels and trapdoor.
+[meta]
+id = "multiusedoors"
+
+[[blocks]]
+legacyName = "door_wood_64"
+description = "A wooden door that can be used as a gate, shutter or window."
+
+[[blocks]]
+legacyName = "door_iron_71"
+description = "A reinforced door that unlocks when powered."
+
+[[blocks]]
+legacyName = "trapdoor_96"
+description = "Like a door, but flat. Lets liquids through when open."
+
+[[items]]
+legacyName = "wood_multi_door_64"
+description = "A wooden panel used for half-doors, gates and shutters."
+
+[[items]]
+legacyName = "wood_multi_door_64"
+matchMeta = 0
+description = "A solid wooden panel used for half-doors, gates and shutters."
+
+[[items]]
+legacyName = "wood_multi_door_64"
+matchMeta = 1
+description = "A windowed wooden door panel."
+
+[[items]]
+legacyName = "door_wood_68"
+description = "Every house needs one. Can be crafted into door panels."
+
+[[items]]
+legacyName = "iron_multi_door_71"
+description = "An iron panel used for half-doors, gates and shutters."
+
+[[items]]
+legacyName = "iron_multi_door_71"
+matchMeta = 0
+description = "A solid iron panel used for half-doors, gates and shutters."
+
+[[items]]
+legacyName = "iron_multi_door_71"
+matchMeta = 1
+description = "A windowed iron door panel."
+
+[[items]]
+legacyName = "door_iron_74"
+description = "A reinforced door that unlocks when powered. Can be crafted into door panels."
+
+[[items]]
+legacyName = "trapdoor_96"
+description = "Like a door, but flat. Lets liquids through when open."

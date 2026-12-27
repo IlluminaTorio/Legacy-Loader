@@ -4,11 +4,11 @@ import com.legacybridge.BridgeRuntime;
 
 import net.minecraft.src.TileEntity;
 
-   
-                                                                         
-                                                                       
-                                                                 
-   
+
+
+
+
+
 public class TileEntityHook extends TileEntity {
 
 	public TileEntityHook() {

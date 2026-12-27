@@ -1,24 +1,24 @@
 package net.minecraft.src;
 
-   
-                                                                            
-                                                                            
-                                       
-   
+
+
+
+
+
 public class RenderManager {
-                                   
+
         public static RenderManager instance = new RenderManager();
-                                  
+
         public double renderPosX;
-                                  
+
         public double renderPosY;
-                                  
+
         public double renderPosZ;
-                                                         
+
         public FontRenderer field_4240_b;
 
-                                            
-                                                                           
+
+
         public net.minecraft.client.render.font.FontRenderer fontRenderer;
         public net.minecraft.client.render.font.FontRenderer getFontRenderer() {
                 return fontRenderer;
@@ -33,24 +33,24 @@ public class RenderManager {
                 if(renderEngine==null)renderEngine=com.legacybridge.LegacyGuiBridge.getRenderEngine(mc);
         }
 
-                                                                        
+
         public Render getEntityClassRenderObject(Class<?> entityClass) {
                 return com.legacybridge.bridge.LegacyEntityBridge.getRendererFor(entityClass);
         }
 
-                                                      
+
         public Render getEntityRenderObject(net.minecraft.core.entity.Entity entity) {
                 return entity == null ? null : getEntityClassRenderObject(entity.getClass());
         }
 
-                                                         
+
         public void renderEntityWithPosYaw(net.minecraft.core.entity.Entity entity, double x, double y,
                                            double z, float yaw, float partialTick) {
                 if(entity==null)return;
                 Render r = getEntityRenderObject(entity);
                 if(r==null)return;
-                                                                            
-                                                                             
+
+
                 var mc=net.minecraft.client.Minecraft.getMinecraft();
                 if(mc!=null){
                         lb$bindClient(mc);
@@ -61,7 +61,7 @@ public class RenderManager {
                 try{r.doRender(entity,x,y,z,yaw,partialTick);}finally{com.legacybridge.gl.LegacyGL11.restoreDepth(depth);}
         }
 
-                                           
+
         public void renderEntity(net.minecraft.core.entity.Entity entity, float partialTick) {
                 if (entity == null) return;
                 renderEntityWithPosYaw(entity,
@@ -71,25 +71,25 @@ public class RenderManager {
                                 entity.yRot, partialTick);
         }
 
-                                           
 
-                                       
+
+
         public RenderEngine renderEngine;
-                                                                                          
+
         public net.minecraft.core.world.World worldObj;
-                                                                             
-                                                                          
-                                                                             
-                                                                          
-                                                                                               
+
+
+
+
+
         public net.minecraft.client.render.ItemRenderer itemRenderer;
-                                       
+
         public net.minecraft.core.entity.Mob livingPlayer;
-                                   
+
         public float playerViewY;
-                                   
+
         public float playerViewX;
-                                  
+
         public GameSettings options;
 
 }

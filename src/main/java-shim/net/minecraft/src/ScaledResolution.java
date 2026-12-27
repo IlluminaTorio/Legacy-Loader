@@ -1,7 +1,7 @@
 package net.minecraft.src;
 
-                                                                            
-                                                                  
+
+
 public class ScaledResolution {
     public int scaledWidth, scaledHeight, scale;
     public double scaledWidthD, scaledHeightD;

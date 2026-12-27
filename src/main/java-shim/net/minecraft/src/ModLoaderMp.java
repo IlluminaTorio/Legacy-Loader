@@ -1,19 +1,19 @@
 package net.minecraft.src;
 
-   
-                                                                             
-                                                                          
-                                                                   
-   
+
+
+
+
+
 public final class ModLoaderMp {
 
         private ModLoaderMp() {
         }
 
         private static boolean initialized;
-                                                                      
-                                                                      
-                                                             
+
+
+
         public static synchronized void Init(){
                 if(initialized)return;
                 initialized=true;
@@ -39,9 +39,9 @@ public final class ModLoaderMp {
 
         public static boolean isClient() { return !isServer(); }
 
-                                                                                           
 
-                                                                                 
+
+
         public static BaseModMp GetModInstance(Class<?> modClass) {
                 if (modClass == null) return null;
                 for (Object mod : com.legacybridge.BridgeRuntime.REGISTERED_MODS)
@@ -53,7 +53,7 @@ public final class ModLoaderMp {
                 return GetModInstance(modClass);
         }
 
-                                          
+
         public static void RegisterGUI(BaseModMp mod, int guiId) {
                 com.legacybridge.Logger.debug("[ModLoaderMp] RegisterGUI " + guiId);
         }
@@ -62,17 +62,17 @@ public final class ModLoaderMp {
                 RegisterGUI(mod, guiId);
         }
 
-                                                         
+
         public static void RegisterNetClientHandlerEntity(Class<?> entityClass, int id) {
                 com.legacybridge.Logger.debug("[ModLoaderMp] RegisterNetClientHandlerEntity " + entityClass.getName());
         }
 
-                                                                                                      
+
         public static void RegisterNetClientHandlerEntity(Class<?> entityClass,boolean hasOwner,int id){
                 RegisterNetClientHandlerEntity(entityClass,id);
         }
 
-                                                        
+
         public static void SendPacket(BaseModMp mod, Packet230ModLoader packet) {
                 sendPacketToAll(packet);
         }
@@ -81,33 +81,33 @@ public final class ModLoaderMp {
                 SendPacket(mod, packet);
         }
 
-                                                                                     
+
         public static void SendPacketTo(BaseModMp mod, net.minecraft.core.entity.player.Player player, Packet230ModLoader packet) {
                 sendPacketTo(player, packet);
         }
 
-                                                                          
+
         public static void SendPacketToAll(BaseModMp mod, Packet230ModLoader packet) {
                 sendPacketToAll(packet);
         }
 
-                                                     
+
         public static void RegisterEntityTracker(Class<?> entityClass, int viewDistance, int updateFreq) {
                 com.legacybridge.Logger.debug("[ModLoaderMp] RegisterEntityTracker " + entityClass.getName());
         }
 
-                                                              
+
         public static void RegisterEntityTrackerEntry(Class<?> entityClass, boolean sendVelocity, int id) {
                 com.legacybridge.Logger.debug("[ModLoaderMp] RegisterEntityTrackerEntry " + entityClass.getName());
         }
 
-                                                                                  
-                                                                               
-                                                                       
-                                                                            
-                                                                          
 
-                                                                                 
+
+
+
+
+
+
         public static void SendKey(BaseModMp mod, int key) {
                 if (net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType() == net.fabricmc.api.EnvType.CLIENT) com.legacybridge.client.TrainControlClient.send(mod, key);
         }
@@ -116,8 +116,8 @@ public final class ModLoaderMp {
                 SendKey(mod, key);
         }
 
-                                                                                
-                                                           
+
+
         public static NetClientHandlerEntity HandleNetClientHandlerEntities(int id) {
                 return null;
         }
@@ -126,7 +126,7 @@ public final class ModLoaderMp {
                 return HandleNetClientHandlerEntities(id);
         }
 
-                                              
+
         public static void Log(String message) {
                 com.legacybridge.Logger.info("[ModLoaderMp] " + message);
         }
@@ -135,7 +135,7 @@ public final class ModLoaderMp {
                 Log(message);
         }
 
-                                                                           
+
         public static void HandleGUI(net.minecraft.src.GuiScreen screen) {
                 try {
                         com.legacybridge.LegacyGuiBridge.displayGuiScreen(screen);

@@ -1,8 +1,8 @@
 package net.minecraft.src;
 
 public final class EnumToolMaterial {
-                                                         
-                                                                                              
+
+
         public static final EnumToolMaterial WOOD = new EnumToolMaterial("WOOD", 0, 0, 59, 2.0F, 0, 15);
         public static final EnumToolMaterial STONE = new EnumToolMaterial("STONE", 1, 1, 131, 4.0F, 1, 5);
         public static final EnumToolMaterial IRON = new EnumToolMaterial("IRON", 2, 2, 250, 6.0F, 2, 14);
@@ -83,7 +83,7 @@ public final class EnumToolMaterial {
                 throw new IllegalArgumentException("Unknown tool material " + name);
         }
 
-                                                                      
+
         public net.minecraft.core.item.material.ToolMaterial bta() {
                 switch (this.harvestLevel) {
                         case 1: return net.minecraft.core.item.material.ToolMaterial.stone;
@@ -93,13 +93,17 @@ public final class EnumToolMaterial {
                 }
         }
 
-                                                                    
+
         public int getHarvestLevel() { return harvestLevel; }
         public int getMaxUses() { return maxUses; }
         public float getEfficiencyOnProperMaterial() { return efficiencyOnProperMaterial; }
         public int getDamageVsEntity() { return damageVsEntity; }
         public int getEnchantability() { return enchantability; }
 
-                                                                 
+
     public static final EnumToolMaterial DIAMOND = EMERALD;
+
+        public static synchronized EnumToolMaterial ll$add(String name,int level,int uses,float speed,int damage,int enchant) {
+                return CUSTOM.computeIfAbsent("forge:"+name,k->new EnumToolMaterial(name,5+CUSTOM.size(),level,uses,speed,damage,enchant));
+        }
 }

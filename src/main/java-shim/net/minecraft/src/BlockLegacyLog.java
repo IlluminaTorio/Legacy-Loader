@@ -6,11 +6,11 @@ import net.minecraft.core.block.Blocks;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 
-   
-                                                                         
-                                                                          
-                                                                 
-   
+
+
+
+
+
 public class BlockLegacyLog extends Block {
     public BlockLegacyLog(int id) { super(id,20,Material.wood); }
     @Override public int quantityDropped(Random random) { return 1; }
@@ -26,8 +26,8 @@ public class BlockLegacyLog extends Block {
         return getBlockTextureFromSideAndMetadata(side,access==null?0:access.getBlockMetadata(x,y,z));
     }
     @Override public void onBlockRemoval(World world,int x,int y,int z) {
-                                                                           
-                                                                          
+
+
         if(world!=null)Blocks.LOG_OAK.getLogic().onRemoved(world,new TilePos(x,y,z),0);
     }
 }

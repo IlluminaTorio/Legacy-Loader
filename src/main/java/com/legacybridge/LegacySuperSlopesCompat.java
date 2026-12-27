@@ -7,10 +7,10 @@ import java.nio.file.Files;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.item.ItemStack;
 
-                                                                         
-                                                                        
-                                                                      
-                                                                            
+
+
+
+
 public final class LegacySuperSlopesCompat {
  private static final String MOD="kaevator_corners";
  private static final String ARCHIVE="0460d5d32fcd1e7b4decbc2f01cdef0625edf8b6c170c7e535a7cbfcebbcaa7d";

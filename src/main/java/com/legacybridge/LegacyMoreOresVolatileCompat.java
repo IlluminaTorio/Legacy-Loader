@@ -3,9 +3,9 @@ import net.minecraft.core.entity.Entity;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.Explosion;
 
-                                                                          
-                                                                       
-                                                                               
+
+
+
 public final class LegacyMoreOresVolatileCompat {
     private LegacyMoreOresVolatileCompat(){}
     static boolean authoritative(World world){

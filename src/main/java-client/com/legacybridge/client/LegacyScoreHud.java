@@ -2,7 +2,7 @@ package com.legacybridge.client;
 import com.legacybridge.LegacyScoreCompat;
 import net.minecraft.client.Minecraft;
 
-                                                                                
+
 public final class LegacyScoreHud {
  private static boolean warned;
  private static java.lang.reflect.Field enabled,fr,popup,popValue;

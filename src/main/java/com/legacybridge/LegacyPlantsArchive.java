@@ -1,8 +1,8 @@
 package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import java.util.zip.ZipFile;
 import org.objectweb.asm.*;import org.objectweb.asm.commons.*;
-                                                                             
-                                                                                
+
+
 final class LegacyPlantsArchive{
  static boolean verified(ZipFile z){
   try{

@@ -7,9 +7,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
-                                                                          
-                                                                             
-                                                                                                                   
+
+
+
 @Mixin(RecipeEntryCrafting.class)
 public abstract class LegacyEEBucketRecipeMixin {
     @Redirect(method="onCraftResult",at=@At(value="INVOKE",target="Lnet/minecraft/core/item/IItemContainer;hasContainerItem(Lnet/minecraft/core/item/ItemStack;)Z"),require=1)

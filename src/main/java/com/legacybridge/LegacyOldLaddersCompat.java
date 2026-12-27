@@ -1,8 +1,8 @@
 package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import java.util.zip.ZipFile;
 import net.minecraft.core.entity.Mob;import net.minecraft.core.block.Blocks;import net.minecraft.core.util.helper.MathHelper;
-                                                                   
-                                                                             
+
+
 public final class LegacyOldLaddersCompat {
  private static volatile boolean active;
  private LegacyOldLaddersCompat(){}

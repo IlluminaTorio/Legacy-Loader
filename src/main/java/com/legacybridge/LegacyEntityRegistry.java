@@ -6,26 +6,26 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-   
-                                                                    
-                                                                           
-                                                                            
-                                                         
-  
-                                                                           
-                                                                             
-                                                                          
-  
-                                                                       
-                                                                    
-                                                                        
-                                                                          
-                                                                          
-                                                                         
-                                                                     
-                                                                           
-                             
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyEntityRegistry {
 
     public static class EntityEntry {
@@ -37,16 +37,16 @@ public final class LegacyEntityRegistry {
         public boolean failed;
     }
 
-                                                                     
+
     private static final Map<Class<?>, Object> renderers = new LinkedHashMap<Class<?>, Object>();
-                                                                          
+
     private static final List<Object[]> spawns = new ArrayList<Object[]>();
     private static final List<EntityEntry> entities = new ArrayList<EntityEntry>();
 
     private LegacyEntityRegistry() {
     }
 
-                                                                             
+
 
     public static synchronized void registerEntity(String modId, Class<?> entityClass, String name, int legacyId) {
         EntityEntry e = new EntityEntry();
@@ -55,8 +55,8 @@ public final class LegacyEntityRegistry {
         e.name = name;
         e.legacyId = legacyId;
         entities.add(e);
-                                                                         
-                                  
+
+
         try {
             com.legacybridge.bridge.LegacyEntityBridge.noteLegacyEntityClass(entityClass);
         } catch (Throwable ignored) {
@@ -68,8 +68,8 @@ public final class LegacyEntityRegistry {
         applyEntity(e);
     }
 
-                                                                              
-                                                                           
+
+
     public static synchronized Class<?> byLegacyName(String name) {
         if (name == null || name.isEmpty()) return null;
         for (int i = entities.size() - 1; i >= 0; i--) {
@@ -97,28 +97,44 @@ public final class LegacyEntityRegistry {
 
     public static synchronized void addRenderer(Class<?> entityClass, Object render) {
         if (entityClass == null || render == null) return;
-        renderers.put(entityClass, render);
+        Object previous=renderers.put(entityClass, render);
+        if(previous!=render){
+            synchronized(RESOLVED){RESOLVED.keySet().removeIf(entityClass::isAssignableFrom);}
+        }
         Logger.info("[entity] renderer recorded: " + entityClass.getName() + " -> "
                 + render.getClass().getName());
     }
 
-                                                                           
-                                                                            
-                                                                            
-                                                                       
-                                                                       
-                                                                       
-                                       
+
+
+
+
+
+
+
     private static final Map<Class<?>, Object> RESOLVED = new LinkedHashMap<Class<?>, Object>();
     private static final Object RESOLVE_MISS = new Object();
 
+
+
+
+    private static Object adapterFor(Class<?> concrete,Object legacy) {
+        synchronized(RESOLVED){
+            Object old=RESOLVED.get(concrete);
+            if(old instanceof com.legacybridge.client.LegacyEntityRendererAdapter a&&a.usesLegacyRenderer(legacy))return old;
+            Object next=com.legacybridge.client.LegacyEntityRendererAdapter.create(concrete,legacy);
+            if(next!=null)RESOLVED.put(concrete,next);
+            return next;
+        }
+    }
+
     public static Object resolveRendererFor(Class<?> entityClass) {
         if (entityClass == null) return null;
-        if (entityClass.getName().startsWith("net.minecraft.")) return null;                 
-                                                                       
-                                                                              
-                                                                             
-                                                                             
+        if (entityClass.getName().startsWith("net.minecraft.")) return null;
+
+
+
+
         if (net.minecraft.core.entity.player.Player.class.isAssignableFrom(entityClass)) return null;
         Object cached;
         synchronized (RESOLVED) {
@@ -129,19 +145,15 @@ public final class LegacyEntityRegistry {
                         && !c.getName().startsWith("net.minecraft."); c = c.getSuperclass()) {
             Object render = renderers.get(c);
             if (render == null) continue;
-            Object adapter = com.legacybridge.client.LegacyEntityRendererAdapter
-                            .create(entityClass, render);
+            Object adapter = adapterFor(entityClass, render);
             if (adapter == null) break;
-            synchronized (RESOLVED) {
-                RESOLVED.put(entityClass, adapter);
-            }
             Logger.info("[entity] dynamic renderer: " + entityClass.getName()
                             + " -> " + render.getClass().getName());
             return adapter;
         }
-                                                                  
-                                                                        
-                                                                             
+
+
+
         if(java.util.Set.of("EntityM4DWalkingDead","EntityM4DCorruptedCorpse","EntityM4DDarkZombie","EntityM4DBuster","EntitySkeleton1").contains(entityClass.getName())){
             var owner=BridgeRuntime.ownerOfClass(entityClass.getName());
             if(owner!=null&&("mine4dead".equals(owner.id)||("skeleton1".equals(owner.id)&&"EntitySkeleton1".equals(entityClass.getName())))){
@@ -155,25 +167,47 @@ public final class LegacyEntityRegistry {
         return null;
     }
 
-                                                                          
-                                                                              
-                                                                              
-                                                  
-    private static final java.util.Set<Object> INITED =
-                    java.util.Collections.synchronizedSet(new java.util.HashSet<Object>());
+
+
+
+
+    private static final Map<Class<?>,Object> DEFAULT_MOB_RENDERERS=new LinkedHashMap<>();
+    public static synchronized Object defaultLegacyMobRenderer(Class<?> c){
+        if(c==null||c.getName().startsWith("net.minecraft.")||!net.minecraft.core.entity.Mob.class.isAssignableFrom(c)
+                ||net.minecraft.core.entity.player.Player.class.isAssignableFrom(c))return null;
+        var owner=BridgeRuntime.ownerOfClass(c.getName());if(owner==null||"babric".equals(owner.kind))return null;
+        Object cached=DEFAULT_MOB_RENDERERS.get(c);if(cached!=null)return cached;
+        var living=new net.minecraft.src.RenderLiving(new net.minecraft.src.ModelBiped(),.5f);living.legacyDefaultSkin=true;
+        Object adapter=com.legacybridge.client.LegacyEntityRendererAdapter.create(c,living);
+        if(adapter!=null){DEFAULT_MOB_RENDERERS.put(c,adapter);Logger.info("[entity] original Beta living fallback: "+c.getName());}
+        return adapter;
+    }
+
+
+
+
+
+    private static final java.util.Map<Object,java.lang.ref.WeakReference<Object>> INITED =
+                    new java.util.WeakHashMap<>();
+    private static void markInited(Object adapter,Object dispatcher) {
+        synchronized(INITED){INITED.put(adapter,new java.lang.ref.WeakReference<>(dispatcher));}
+    }
 
     public static void ensureInited(Object adapter, Class<?> entityClass, Object dispatcher) {
         if (adapter == null || dispatcher == null) return;
-        if (INITED.contains(adapter)) return;
-        try {
-            Class<?> dispCls = Class.forName("net.minecraft.client.render.EntityRendererDispatcher");
-            java.lang.reflect.Method m = adapter.getClass()
-                            .getMethod("init", Class.class, dispCls);
-            m.invoke(adapter, entityClass, dispatcher);
-        } catch (Throwable t) {
-            Logger.debug("[entity] ensureInited failed for " + entityClass.getName() + ": " + t);
+        synchronized(INITED){
+            var prior=INITED.get(adapter);
+            if(prior!=null&&prior.get()==dispatcher)return;
+            try {
+                Class<?> dispCls = Class.forName("net.minecraft.client.render.EntityRendererDispatcher");
+                java.lang.reflect.Method m = adapter.getClass()
+                                .getMethod("init", Class.class, dispCls);
+                m.invoke(adapter, entityClass, dispatcher);
+                markInited(adapter,dispatcher);
+            } catch (Throwable t) {
+                Logger.debug("[entity] ensureInited failed for " + entityClass.getName() + ": " + t);
+            }
         }
-        INITED.add(adapter);
     }
 
     public static synchronized void addSpawn(Class<?> entityClass, int weight, int min, int max,
@@ -184,16 +218,16 @@ public final class LegacyEntityRegistry {
                 entityClass.getName() + " w=" + weight + " " + min + "-" + max});
     }
 
-                                                                             
 
-                                                                         
+
+
     private static void applyEntity(EntityEntry e) {
         try {
             Class<?> dispatcherClass = Class.forName("net.minecraft.core.entity.EntityDispatcher");
             Object dispatcher = dispatcherClass.getMethod("getInstance").invoke(null);
             Class<?> nsidClass = Class.forName("net.minecraft.core.util.collection.NamespaceID");
             Class<?> factoryClass = Class.forName("net.minecraft.core.entity.factories.EntityFactory");
-                                                
+
             try {
                 Object classMap = dispatcherClass.getField("classToEntryMap").get(dispatcher);
                 if (classMap instanceof Map && ((Map<?, ?>) classMap).containsKey(e.entityClass)) {
@@ -206,7 +240,7 @@ public final class LegacyEntityRegistry {
             String path = LegacyContentRegistry.slugify(e.name == null ? e.entityClass.getSimpleName() : e.name);
             Object nsid = nsidClass.getMethod("fromPool", String.class, String.class)
                     .invoke(null, ns, "entity/" + path);
-                                                                             
+
             final Class<?> entityClass = e.entityClass;
             Object factory = java.lang.reflect.Proxy.newProxyInstance(
                     LegacyEntityRegistry.class.getClassLoader(),
@@ -215,20 +249,16 @@ public final class LegacyEntityRegistry {
                         @Override
                         public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
                             if (method.getName().equals("createEntity") && args != null && args.length == 1) {
-                                for (java.lang.reflect.Constructor<?> c : entityClass.getDeclaredConstructors()) {
-                                    Class<?>[] pt = c.getParameterTypes();
-                                    if (pt.length == 1 && pt[0].isInstance(args[0])) {
-                                        c.setAccessible(true);
-                                        return c.newInstance(args[0]);
-                                    }
-                                }
-                                Logger.warn("[entity] no (World) ctor on " + entityClass.getName());
+                                return LegacyEntityFactory.constructRegistered(entityClass,(net.minecraft.core.world.World)args[0],true,ns+":entity/"+path);
                             }
+                            if (method.getName().equals("toString"))return "LegacyEntityFactory["+entityClass.getName()+"]";
+                            if (method.getName().equals("hashCode"))return System.identityHashCode(proxy);
+                            if (method.getName().equals("equals"))return args!=null&&args.length==1&&proxy==args[0];
                             return null;
                         }
                     });
             String nameKey = "entity." + ns + "." + path + ".name";
-                                                                          
+
             Method add4 = null;
             for (Method m : dispatcherClass.getMethods()) {
                 if (m.getName().equals("addMapping") && m.getParameterCount() == 4) {
@@ -246,7 +276,7 @@ public final class LegacyEntityRegistry {
                     LegacyContentRegistry.prettify(e.name == null ? entityClass.getSimpleName() : e.name));
             e.registered = true;
             Logger.info("[entity] dispatcher mapping: " + entityClass.getName() + " -> " + ns + ":entity/" + path);
-                                                                 
+
             registerNetEntry(entityClass);
         } catch (Throwable t) {
             e.failed = true;
@@ -254,20 +284,20 @@ public final class LegacyEntityRegistry {
         }
     }
 
-                                                                                     
 
-                                                                               
+
+
     private static final java.util.concurrent.atomic.AtomicInteger NEXT_NET_TYPE =
                     new java.util.concurrent.atomic.AtomicInteger(100);
-                                                        
+
     private static final java.util.Set<Class<?>> netEntered = java.util.Collections.newSetFromMap(
                     new java.util.IdentityHashMap<Class<?>, Boolean>());
     private static volatile boolean netEntryUnsupported;
 
-                                                                           
-                                                                             
-                                                                             
-                                                                          
+
+
+
+
     public static void registerNetEntry(Class<?> entityClass) {
         if (entityClass == null || netEntryUnsupported) return;
         synchronized (netEntered) {
@@ -277,14 +307,14 @@ public final class LegacyEntityRegistry {
             Class<?> vehicleEntryIface = Class.forName("net.minecraft.core.net.entity.IVehicleEntry");
             Class<?> trackedEntryIface = Class.forName("net.minecraft.core.net.entity.ITrackedEntry");
             Class<?> netEntityHandler = Class.forName("net.minecraft.core.net.entity.NetEntityHandler");
-                                                                               
-                                                                            
+
+
             int type = NEXT_NET_TYPE.getAndIncrement();
             Object entry = java.lang.reflect.Proxy.newProxyInstance(
                             LegacyEntityRegistry.class.getClassLoader(),
                             new Class<?>[]{vehicleEntryIface, trackedEntryIface},
                             new LegacyNetEntryHandler(entityClass, type));
-                                                            
+
             Method register = null;
             for (Method m : netEntityHandler.getMethods()) {
                 if (m.getName().equals("registerNetworkEntry") && m.getParameterCount() == 2) {
@@ -308,28 +338,45 @@ public final class LegacyEntityRegistry {
         }
     }
 
-                                                               
-      
-                              
-                                                                      
-                                                               
-                                                                           
-                                                                               
-                                                                
-                                                                                         
-                                                             
-                                                                                
-                                                  
-                                                                               
+
+
+
+
+
+
+
+
+
+
+
+
+
     private static final class LegacyNetEntryHandler implements java.lang.reflect.InvocationHandler {
         private final Class<?> entityClass;
         private final int type;
         private final java.lang.reflect.Field trainVariant;
         private final java.lang.reflect.Field volatileFuse;
+        private final java.lang.reflect.Field spawnXd, spawnYd, spawnZd;
+        private final boolean nativeMotionFields;
 
         LegacyNetEntryHandler(Class<?> entityClass, int type) {
             this.entityClass = entityClass;
             this.type = type;
+            java.lang.reflect.Field xMotion = null, yMotion = null, zMotion = null;
+            try {
+                xMotion = entityClass.getField("xd");
+                yMotion = entityClass.getField("yd");
+                zMotion = entityClass.getField("zd");
+            } catch (NoSuchFieldException | SecurityException ignored) {
+
+            }
+            this.spawnXd = xMotion;
+            this.spawnYd = yMotion;
+            this.spawnZd = zMotion;
+            Class<?> nativeEntity = net.minecraft.core.entity.Entity.class;
+            this.nativeMotionFields = xMotion != null && xMotion.getDeclaringClass() == nativeEntity
+                    && yMotion != null && yMotion.getDeclaringClass() == nativeEntity
+                    && zMotion != null && zMotion.getDeclaringClass() == nativeEntity;
             java.lang.reflect.Field variant = null;
             boolean originalTrain = entityClass.getName().equals("EntityMinecartBis")
                     && entities.stream().anyMatch(entry -> entry.entityClass == entityClass
@@ -361,44 +408,38 @@ public final class LegacyEntityRegistry {
                 return null;
             }
             if ("getAppliedClass".equals(name)) return entityClass;
-            if ("getTrackingDistance".equals(name)) return Integer.valueOf(160);
-            if ("getMovementPacketDelay".equals(name)) return Integer.valueOf(2);
-            if ("sendMotionUpdates".equals(name)) return Boolean.TRUE;
+            if ("getTrackingDistance".equals(name)) { var info=FutureForgeEntities.exact(entityClass);return info==null?160:info.Range; }
+            if ("getMovementPacketDelay".equals(name)) { var info=FutureForgeEntities.exact(entityClass);return info==null?2:info.UpdateFrequency; }
+            if ("sendMotionUpdates".equals(name)) { var info=FutureForgeEntities.exact(entityClass);return info==null||info.SendVelocityInfo; }
             if ("onEntityTracked".equals(name)) return null;
             if ("getSpawnPacket".equals(name)) {
-                                           
+
                 try {
-                    Object entity = args[1];
-                    Class<?> packetCls = Class.forName("net.minecraft.core.net.packet.PacketAddEntity");
-                                                                         
-                                                                                        
-                    java.lang.reflect.Constructor<?> c = null;
-                    for (java.lang.reflect.Constructor<?> cc : packetCls.getConstructors()) {
-                        Class<?>[] pt = cc.getParameterTypes();
-                        if (pt.length == 7 && pt[0].getName().endsWith("Entity")) {
-                            c = cc;
-                            break;
-                        }
+                    net.minecraft.core.entity.Entity entity = (net.minecraft.core.entity.Entity) args[1];
+                    double vx, vy, vz;
+                    if (nativeMotionFields) {
+                        vx = entity.xd;
+                        vy = entity.yd;
+                        vz = entity.zd;
+                    } else {
+
+
+                        vx = (spawnXd != null ? spawnXd : entityClass.getField("xd")).getDouble(entity);
+                        vy = (spawnYd != null ? spawnYd : entityClass.getField("yd")).getDouble(entity);
+                        vz = (spawnZd != null ? spawnZd : entityClass.getField("zd")).getDouble(entity);
                     }
-                    if (c != null) {
-                        Double vx = entityClass.getField("xd").getDouble(entity);
-                        Double vy = entityClass.getField("yd").getDouble(entity);
-                        Double vz = entityClass.getField("zd").getDouble(entity);
-                        int metadata = -1;
-                        if (trainVariant != null) metadata = trainVariant.getInt(entity);
-                        if (volatileFuse != null) metadata = volatileFuse.getInt(entity);
-                        return c.newInstance(entity, Integer.valueOf(metadata), Integer.valueOf(-1), vx, vy, vz, null);
-                    }
-                                                              
-                    return packetCls.getConstructor(
-                                    Class.forName("net.minecraft.core.entity.Entity")).newInstance(entity);
+                    int metadata = -1;
+                    if (trainVariant != null) metadata = trainVariant.getInt(entity);
+                    if (volatileFuse != null) metadata = volatileFuse.getInt(entity);
+
+                    return new net.minecraft.core.net.packet.PacketAddEntity(entity, metadata, -1, vx, vy, vz, LegacyVisualState.spawnTag(entity));
                 } catch (Throwable t) {
                     Logger.warn("[entity] getSpawnPacket failed for " + entityClass.getName() + ": " + t);
                     return null;
                 }
             }
             if ("getEntity".equals(name)) {
-                                                                                        
+
                 try {
                     Object world = args[0];
                     double x = (Double) args[1], y = (Double) args[2], z = (Double) args[3];
@@ -409,7 +450,7 @@ public final class LegacyEntityRegistry {
                     double zd = args[8] instanceof Double ? (Double) args[8] : 0.0;
                     Object out = null;
                     boolean positionedByCtor = false;
-                                                                                     
+
                     for (java.lang.reflect.Constructor<?> cc : entityClass.getDeclaredConstructors()) {
                         Class<?>[] pt = cc.getParameterTypes();
                         if (pt.length == 5 && pt[0].isInstance(world)
@@ -421,8 +462,8 @@ public final class LegacyEntityRegistry {
                             break;
                         }
                     }
-                                                                             
-                                                                  
+
+
                     if (out == null) {
                         for (java.lang.reflect.Constructor<?> cc : entityClass.getDeclaredConstructors()) {
                             Class<?>[] pt = cc.getParameterTypes();
@@ -436,7 +477,7 @@ public final class LegacyEntityRegistry {
                             }
                         }
                     }
-                                                         
+
                     if (out == null) {
                         for (java.lang.reflect.Constructor<?> cc : entityClass.getDeclaredConstructors()) {
                             Class<?>[] pt = cc.getParameterTypes();
@@ -450,7 +491,7 @@ public final class LegacyEntityRegistry {
                             }
                         }
                     }
-                                                   
+
                     if (out == null) {
                         for (java.lang.reflect.Constructor<?> cc : entityClass.getDeclaredConstructors()) {
                             Class<?>[] pt = cc.getParameterTypes();
@@ -466,15 +507,9 @@ public final class LegacyEntityRegistry {
                         return null;
                     }
                     if (!positionedByCtor) {
-                                                                               
-                                                                                
-                                                                     
-                        try {
-                            entityClass.getField("x").setDouble(out, x);
-                            entityClass.getField("y").setDouble(out, y);
-                            entityClass.getField("z").setDouble(out, z);
-                        } catch (Throwable ignored) {
-                        }
+
+
+                        ((net.minecraft.core.entity.Entity) out).setPos(x, y, z);
                     }
                     try {
                         entityClass.getField("xd").setDouble(out, xd);
@@ -483,6 +518,7 @@ public final class LegacyEntityRegistry {
                     } catch (Throwable ignored) {
                     }
                     if (volatileFuse != null && meta >= 0) volatileFuse.setInt(out,meta);
+                    if(args[10] instanceof com.mojang.nbt.tags.CompoundTag tag) LegacyVisualState.applySpawn((net.minecraft.core.entity.Entity)out,tag);
                     return out;
                 } catch (Throwable t) {
                     Logger.warn("[entity] client factory failed for " + entityClass.getName() + ": " + t);
@@ -493,15 +529,15 @@ public final class LegacyEntityRegistry {
         }
     }
 
-                                                                   
+
     public static void applyRenderers() {
         if (renderers.isEmpty()) return;
         int ok = 0;
         try {
             Class<?> dispatcherCls = Class.forName("net.minecraft.client.render.EntityRendererDispatcher");
             Object dispatcher = null;
-                                                                              
-                                                                             
+
+
             try {
                 dispatcher = dispatcherCls.getField("instance").get(null);
             } catch (Throwable tryMethod) {
@@ -536,22 +572,22 @@ public final class LegacyEntityRegistry {
                                 + " isRender=" + (en.getValue() instanceof net.minecraft.src.Render));
                     }
                     if (playerCls.isAssignableFrom(en.getKey())) {
-                                                                                  
-                                                                                   
-                                                                                
-                                                                                   
+
+
+
+
                         Logger.warn("[entity] refusing player renderer override for "
                                 + en.getKey().getName() + " (" + en.getValue().getClass().getName() + ")");
                         continue;
                     }
-                    Object adapter = com.legacybridge.client.LegacyEntityRendererAdapter
-                            .create(en.getKey(), en.getValue());
+                    Object adapter = adapterFor(en.getKey(), en.getValue());
                     if (adapter != null && rendererCls.isInstance(adapter)) {
                         assign.invoke(dispatcher, en.getKey(), adapter);
-                                                                                  
-                                                                              
-                                                                           
-                                                 
+                        markInited(adapter,dispatcher);
+
+
+
+
                         synchronized (RESOLVED) {
                             RESOLVED.put(en.getKey(), adapter);
                         }
@@ -566,14 +602,14 @@ public final class LegacyEntityRegistry {
                     Logger.warn("[entity] renderer assign failed for " + en.getKey().getName() + ": " + t);
                 }
             }
-                                                                               
-                                                                             
-                                                                                   
-                                                                     
-                                                                              
-                                                                           
-                                                                              
-                                                                     
+
+
+
+
+
+
+
+
             try {
                 java.util.List<Class<?>> loaded =
                                 com.legacybridge.LegacyClassLoader.allLoadedClasses();
@@ -582,20 +618,19 @@ public final class LegacyEntityRegistry {
                 for (Map.Entry<Class<?>, Object> en : renderers.entrySet()) {
                     Class<?> base = en.getKey();
                     if (playerCls.isAssignableFrom(base)) continue;
-                    Object adapter = com.legacybridge.client.LegacyEntityRendererAdapter
-                                    .create(base, en.getValue());
-                    if (adapter == null || !rendererCls.isInstance(adapter)) continue;
                     for (Class<?> cand : loaded) {
                         if (cand == base || renderers.containsKey(cand)
                                         || toAssign.containsKey(cand)) continue;
                         if (base.isAssignableFrom(cand) && !playerCls.isAssignableFrom(cand)) {
-                            toAssign.put(cand, adapter);
+                            Object adapter=adapterFor(cand,en.getValue());
+                            if(adapter!=null&&rendererCls.isInstance(adapter))toAssign.put(cand,adapter);
                         }
                     }
                 }
                 for (Map.Entry<Class<?>, Object> e2 : toAssign.entrySet()) {
                     try {
                         assign.invoke(dispatcher, e2.getKey(), e2.getValue());
+                        markInited(e2.getValue(),dispatcher);
                         synchronized (RESOLVED) {
                             RESOLVED.put(e2.getKey(), e2.getValue());
                         }
@@ -610,7 +645,7 @@ public final class LegacyEntityRegistry {
             } catch (Throwable t) {
                 Logger.warn("[entity] subclass renderer expansion failed: " + t);
             }
-                                                   
+
             try {
                 net.minecraft.src.RenderManager.instance.renderPosX = getDoubleField(dispatcher, "xOld");
                 net.minecraft.src.RenderManager.instance.renderPosY = getDoubleField(dispatcher, "yOld");
@@ -618,7 +653,7 @@ public final class LegacyEntityRegistry {
             } catch (Throwable ignored) {
             }
         } catch (ClassNotFoundException notClient) {
-                                               
+
         } catch (Throwable t) {
             Logger.warn("[entity] renderer application failed: " + t);
         }
@@ -641,7 +676,7 @@ public final class LegacyEntityRegistry {
         }
     }
 
-                                                                    
+
     public static Object rendererFor(Class<?> entityClass) {
         synchronized (LegacyEntityRegistry.class) {
             if (entityClass == null) return null;
@@ -672,7 +707,7 @@ public final class LegacyEntityRegistry {
         }
     }
 
-                                                                                         
+
         public static synchronized void registerTileRenderer(Class<?> tileClass, Object renderer) {
                 TILE_RENDERERS.put(tileClass, renderer);
         }

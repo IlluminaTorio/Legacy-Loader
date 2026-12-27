@@ -8,9 +8,9 @@ import net.minecraft.src.BiomeGenBase;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                                          
-                                                                                             
-                                                                                            
+
+
+
 public final class LegacyTerrariaCompat {
  private static final Map<ClassLoader, Map<String,BiomeGenBase>> BIOMES=new WeakHashMap<>();
  private LegacyTerrariaCompat(){}

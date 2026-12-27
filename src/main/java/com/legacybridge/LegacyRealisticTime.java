@@ -2,8 +2,8 @@ package com.legacybridge;
 
 import net.minecraft.core.world.World;
 
-                                                                                 
-                                                                        
+
+
 public final class LegacyRealisticTime {
     private static volatile Object provider;
     private static java.lang.reflect.Method angle;

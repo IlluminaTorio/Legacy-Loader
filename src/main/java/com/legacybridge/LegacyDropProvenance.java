@@ -5,12 +5,12 @@ import net.minecraft.core.item.ItemStack;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-   
-                                                                          
-                                                                             
-                                                                             
-                                                                              
-   
+
+
+
+
+
+
 public final class LegacyDropProvenance {
     private LegacyDropProvenance(){}
     private static final class Capture{Object value;int id;}
@@ -48,9 +48,9 @@ public final class LegacyDropProvenance {
     public static int blockId(net.minecraft.src.Block block){
         int id=block.blockID;Capture capture=ACTIVE.get();if(capture!=null){capture.id=id;capture.value=block;}return id;
     }
-                                                                              
-                                                                            
-                                                                                
+
+
+
     public static int literalId(int id){
         Capture capture=ACTIVE.get();
         if(capture!=null&&id>=256&&VanillaItems.isVanillaItem(id)){capture.id=id;capture.value=STOCK_LITERAL;}

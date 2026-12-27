@@ -5,8 +5,8 @@ import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.core.player.inventory.container.Container;
-                                                                        
-                                                                             
+
+
 public class LegacyTrapChestBlock extends LegacyChestBlock{
  public LegacyTrapChestBlock(int id){super(id);}
  @Override public TileEntity createNewBlockEntity(){return new TileEntityChest();}

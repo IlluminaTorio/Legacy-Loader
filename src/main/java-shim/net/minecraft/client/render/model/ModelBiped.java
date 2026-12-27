@@ -1,17 +1,17 @@
 package net.minecraft.client.render.model;
 
-   
-                                                                           
-  
-                                                                           
-                                                                           
-                                                                            
-                                            
-  
-                                                  
-                                                                        
-                    
-   
+
+
+
+
+
+
+
+
+
+
+
+
 public class ModelBiped extends ModelBase {
 
     public Cube head;
@@ -88,7 +88,7 @@ public class ModelBiped extends ModelBase {
 
     }
 
-                                                                               
+
     @Override
     public void setupAnimation(float limbSwing, float limbSwingAmount, float ageInTicks,
                                float netHeadYaw, float headPitch, float scale) {
@@ -132,7 +132,7 @@ public class ModelBiped extends ModelBase {
         }
     }
 
-                          
+
     public void renderCloak(float scale) {
         cloak.render(scale);
     }

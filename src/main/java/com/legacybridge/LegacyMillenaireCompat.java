@@ -16,13 +16,20 @@ final class LegacyMillenaireCompat {
             "3f28455927674251414b799ad23572c1512f24fd6bc3ac160cc51697d6e49f29";
     private static final String PATCH_SHA256 = "c8ffc318104ef8fbd778f1efc3a86070753209b9c023057377d2c750fb6ee208";
     private static final String DATA_PATH = "/Put in minecraft folder/millenaire/";
+    private static final String CUSTOM_PATH = "/Put in minecraft folder/millenaire-custom/";
+
+
+    private static final java.util.Set<String> CUSTOM_TEMPLATES = java.util.Set.of(
+            "config-custom.txt", "cultures/hindi/custom_traded_goods.txt",
+            "cultures/norman/custom_traded_goods.txt", "cultures/Read me.txt",
+            "custom cultures/Read me.txt");
 
     private LegacyMillenaireCompat() {}
 
-                                                                             
-                                                                               
-                                                                                
-                                                                                
+
+
+
+
     static void configureCandidates(java.util.List<LegacyModScanner.ScanResult> candidates) {
         LegacyModScanner.ScanResult base=null, patch=null; int bases=0,patches=0;
         try {
@@ -39,9 +46,9 @@ final class LegacyMillenaireCompat {
         }
     }
 
-                                                                                
-                                                                              
-                                                            
+
+
+
     static void requirePatchData(LegacyModScanner.ScanResult candidate) throws IOException {
         if(!candidate.modClassNames.contains("mod_Millenaire")||!isPatch(candidate.jar))return;
         Path root=FabricPaths.gameDir().resolve("millenaire");
@@ -67,8 +74,15 @@ final class LegacyMillenaireCompat {
                 ZipEntry entry = files.nextElement();
                 String name = entry.getName();
                 int start = name.indexOf(DATA_PATH);
+                boolean custom = false;
+                String prefix = DATA_PATH;
+                if (start < 1) {
+                    start = name.indexOf(CUSTOM_PATH);
+                    custom = start >= 1;
+                    prefix = CUSTOM_PATH;
+                }
                 if (start < 1 || entry.isDirectory()) continue;
-                String suffix = name.substring(start + DATA_PATH.length());
+                String suffix = name.substring(start + prefix.length());
                 if (suffix.indexOf('\\') >= 0 || suffix.indexOf(':') >= 0 || suffix.isEmpty()) continue;
                 String lower = suffix.toLowerCase(Locale.ROOT);
                 if (!lower.endsWith(".txt") && !lower.endsWith(".png")) continue;
@@ -78,8 +92,10 @@ final class LegacyMillenaireCompat {
                     allowed = suffix.equals("blocklist.txt") || suffix.equals("Colour Sheet.png")
                             || suffix.equals("config.txt") || suffix.equals("goods.txt") || suffix.equals("resources used.txt");
                 }
+                if (custom) allowed = CUSTOM_TEMPLATES.contains(suffix);
                 if (!allowed) continue;
-                Path dest = root;
+                Path dest = custom ? root.resolveSibling("millenaire-custom") : root;
+                if (custom) directory(dest);
                 for (int i=0; i<parts.length; i++) {
                     if (parts[i].isEmpty() || parts[i].equals(".") || parts[i].equals(".."))
                         throw new IOException("Invalid Millenaire entry path");

@@ -1,15 +1,15 @@
 package net.minecraft.src;
 
-   
-                                                                                                            
-                                                               
-  
-                                                                             
-                                                                            
-                                                                          
-                                                                         
-                                                 
-   
+
+
+
+
+
+
+
+
+
+
 public class BlockLeaves extends Block {
 
         public BlockLeaves(int id, int texture) {
@@ -28,9 +28,9 @@ public class BlockLeaves extends Block {
                 super(id, material);
         }
 
-                                                                         
-                                                                            
-                                                                  
+
+
+
         @Override
         public int colorMultiplier(net.minecraft.src.IBlockAccess world, int x, int y, int z) {
                 try {
@@ -53,7 +53,7 @@ public class BlockLeaves extends Block {
                 return ColorizerFoliage.getFoliageColorDefault();
         }
 
-                                                                             
+
         @Override
         public int getRenderColor(int meta) {
                 if ((meta & 1) == 1) return ColorizerFoliage.getFoliageColorPine();

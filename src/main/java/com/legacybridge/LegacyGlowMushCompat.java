@@ -2,8 +2,8 @@ package com.legacybridge;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 import java.util.zip.ZipFile;
-                                                                        
-                                                                             
+
+
 public final class LegacyGlowMushCompat {
  private static final String MOD="c1f4ada09eefab13619cc5b26a5025ea9e1fd05ed002a2c57be59d1a152c0409";
  private static final String POISON="b84b89db64018f4b455cf315ad4afca95b45c2ba695ae5c4aec898bccc0bf2ac";

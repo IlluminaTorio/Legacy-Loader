@@ -1,35 +1,35 @@
 package net.minecraft.src;
 
-   
-                                                                             
-                                                                         
-                                          
-  
-                                    
-                                                                            
-                                                 
-             
-                                                               
-                                                       
-                                         
-                                    
-                                                     
-                                                           
-                                        
-                                         
-                                        
-                                                     
-                                     
-                                     
-                                      
-                                                     
-                                        
-                                            
-                                            
-                                         
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class Vec3D {
-                                                                                 
+
         @SuppressWarnings("unused")
         private static java.util.List<?> vectorList = new java.util.ArrayList<Object>();
         @SuppressWarnings("unused")
@@ -41,42 +41,42 @@ public class Vec3D {
                 this.xCoord = x; this.yCoord = y; this.zCoord = z;
         }
 
-                                                                                  
 
-                            
+
+
         public static Vec3D createVectorHelper(double x, double y, double z) {
                 return new Vec3D(x, y, z);
         }
 
-                                                                                  
 
-                                                                                 
+
+
         public static void func_28215_a() { }
         public static void initialize() { }
 
-                                                                              
-                                                                         
+
+
         public static Vec3D createVector(double x, double y, double z) {
                 return new Vec3D(x, y, z);
         }
 
-                            
+
         public Vec3D setComponents(double x, double y, double z) {
                 this.xCoord = x; this.yCoord = y; this.zCoord = z;
                 return this;
         }
 
-                            
+
         public Vec3D addVector(double x, double y, double z) {
                 return new Vec3D(this.xCoord + x, this.yCoord + y, this.zCoord + z);
         }
 
-                             
+
         public Vec3D subtract(Vec3D other) {
                 return new Vec3D(other.xCoord - this.xCoord, other.yCoord - this.yCoord, other.zCoord - this.zCoord);
         }
 
-                         
+
         public Vec3D normalize() {
                 double len = Math.sqrt(this.xCoord * this.xCoord + this.yCoord * this.yCoord + this.zCoord * this.zCoord);
                 if (len < 1.0E-4D) {
@@ -86,7 +86,7 @@ public class Vec3D {
                 return new Vec3D(this.xCoord * inv, this.yCoord * inv, this.zCoord * inv);
         }
 
-                             
+
         public Vec3D crossProduct(Vec3D other) {
                 return new Vec3D(
                         this.yCoord * other.zCoord - this.zCoord * other.yCoord,
@@ -94,7 +94,7 @@ public class Vec3D {
                         this.xCoord * other.yCoord - this.yCoord * other.xCoord);
         }
 
-                          
+
         public double distanceTo(Vec3D other) {
                 double dx = other.xCoord - this.xCoord;
                 double dy = other.yCoord - this.yCoord;
@@ -102,7 +102,7 @@ public class Vec3D {
                 return Math.sqrt(dx * dx + dy * dy + dz * dz);
         }
 
-                          
+
         public double squareDistanceTo(Vec3D other) {
                 double dx = other.xCoord - this.xCoord;
                 double dy = other.yCoord - this.yCoord;
@@ -110,7 +110,7 @@ public class Vec3D {
                 return dx * dx + dy * dy + dz * dz;
         }
 
-                         
+
         public double squareDistanceTo(double x, double y, double z) {
                 double dx = x - this.xCoord;
                 double dy = y - this.yCoord;
@@ -118,12 +118,12 @@ public class Vec3D {
                 return dx * dx + dy * dy + dz * dz;
         }
 
-                      
+
         public double lengthVector() {
                 return Math.sqrt(this.xCoord * this.xCoord + this.yCoord * this.yCoord + this.zCoord * this.zCoord);
         }
 
-                                                                             
+
         public void rotateAroundX(float angle) {
                 double cos = Math.cos(angle);
                 double sin = Math.sin(angle);
@@ -133,7 +133,7 @@ public class Vec3D {
                 this.zCoord = z;
         }
 
-                                                         
+
         public void rotateAroundY(float angle) {
                 double cos = Math.cos(angle);
                 double sin = Math.sin(angle);
@@ -143,7 +143,7 @@ public class Vec3D {
                 this.zCoord = z;
         }
 
-                              
+
         public Vec3D getIntermediateWithXValue(Vec3D other, double targetX) {
                 double dx = other.xCoord - this.xCoord;
                 double dy = other.yCoord - this.yCoord;
@@ -154,7 +154,7 @@ public class Vec3D {
                 return new Vec3D(this.xCoord + dx * t, this.yCoord + dy * t, this.zCoord + dz * t);
         }
 
-                              
+
         public Vec3D getIntermediateWithYValue(Vec3D other, double targetY) {
                 double dx = other.xCoord - this.xCoord;
                 double dy = other.yCoord - this.yCoord;
@@ -165,7 +165,7 @@ public class Vec3D {
                 return new Vec3D(this.xCoord + dx * t, this.yCoord + dy * t, this.zCoord + dz * t);
         }
 
-                              
+
         public Vec3D getIntermediateWithZValue(Vec3D other, double targetZ) {
                 double dx = other.xCoord - this.xCoord;
                 double dy = other.yCoord - this.yCoord;

@@ -6,9 +6,9 @@ import java.security.MessageDigest;
 import java.util.HexFormat;
 import java.util.Set;
 
-                                                                   
-                                                                           
-                                                                               
+
+
+
 public final class LegacyCraftingBookCompat {
     private static final Set<String> SOURCES=Set.of("878351629cd571de42574509554f47887abbe46c4d9676bcdace0751591a56ef");
     private LegacyCraftingBookCompat(){}

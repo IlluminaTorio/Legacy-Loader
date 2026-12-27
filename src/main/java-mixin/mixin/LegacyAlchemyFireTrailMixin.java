@@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-                                                                   
-                                                                       
-                                                                          
+
+
+
 @Mixin(value=Player.class, remap=false)
 public abstract class LegacyAlchemyFireTrailMixin {
     @Unique private int lb$alchemyLastX, lb$alchemyLastZ, lb$alchemyFireX, lb$alchemyFireZ;

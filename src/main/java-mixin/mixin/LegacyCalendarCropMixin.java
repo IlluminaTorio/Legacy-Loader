@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-                                                                              
-                                                          
+
+
 @Mixin(value=BlockLogicCropsWheat.class,remap=false)
 public abstract class LegacyCalendarCropMixin {
     @Redirect(method="getGrowthRate",at=@At(value="FIELD",target="Lnet/minecraft/core/world/season/Season;cropGrowthFactor:F"),require=1)
@@ -30,8 +30,8 @@ public abstract class LegacyCalendarCropMixin {
         if(policy==null||world.isClientSide||cause==EnumDropCause.PICK_BLOCK||cause==EnumDropCause.SILK_TOUCH||data!=7||ci.getReturnValue()==null)return;
         var list=new ArrayList<ItemStack>();
         for(ItemStack item:ci.getReturnValue())if(item!=null&&item.getItem()!=Items.SEEDS_WHEAT)list.add(item);
-                                                                             
-                                                                    
+
+
         int extra=0;
         if(world.getSeasonManager().getCurrentSeason()==Seasons.OVERWORLD_FALL)
             for(int i=0;i<Math.max(0,Math.min(63,policy.autumnBonus()));i++)if(world.rand.nextInt(2)==0)extra++;

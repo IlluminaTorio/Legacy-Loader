@@ -5,34 +5,38 @@ import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.core.world.pos.TilePosc;
 
-   
-                                                                             
-                      
-  
-                                                                             
-                                                                              
-                                                                         
-                                                                             
-                                                                           
-                                                                         
-                                                                      
-                                                                         
-  
-                                                                          
-                                                                   
-                                                                           
-                                                                          
-  
-                                                                            
-                                                 
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyBlockColor extends BlockColor {
 
     private final net.minecraft.src.Block shim;
     private boolean warned;
+    private final boolean explicitFutureSource;
 
     public LegacyBlockColor(net.minecraft.src.Block shim) {
         this.shim = shim;
+        var owner=com.legacybridge.BridgeRuntime.ownerOfClass(shim.getClass().getName());
+        var pending=com.legacybridge.LegacyContentRegistry.blockOf(shim);
+        explicitFutureSource=owner!=null&&owner.future!=null&&pending!=null&&pending.registered&&pending.shimBlock==shim&&owner.id.equals(pending.modId);
     }
 
     @Override
@@ -40,18 +44,18 @@ public final class LegacyBlockColor extends BlockColor {
         if (source == null || pos == null) return 0xffffff;
         int x = xOf(pos), y = yOf(pos), z = zOf(pos);
         try {
-                                                                                 
-                                                                              
-                                                          
-                                                                          
-                                                                       
+
+
+
+
+
             net.minecraft.src.IBlockAccess access=source instanceof net.minecraft.src.IBlockAccess a?a:
-                    (shim.getClass().getName().equals("BlockColor")||com.legacybridge.LegacyPremiumWoodCompat.leaves("betterwood",shim))?new LegacyBlockAccessView(source):null;
+                    (explicitFutureSource||shim.getClass().getName().equals("BlockColor")||com.legacybridge.LegacyPremiumWoodCompat.leaves("betterwood",shim))?new LegacyBlockAccessView(source):null;
             if (access != null) {
                 int biome = shim.colorMultiplier(access, x, y, z);
                 if (biome != 0xffffff) return biome;
             }
-                                                                 
+
             int meta = metaOf(source, pos);
             int fixed = shim.getRenderColor(meta);
             if (fixed != 0xffffff) return fixed;
@@ -65,7 +69,7 @@ public final class LegacyBlockColor extends BlockColor {
         return 0xffffff;
     }
 
-                                                                                  
+
     @Override
     public int getFallbackColor(int meta, int tintIndex) {
         try {

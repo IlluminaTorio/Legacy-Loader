@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                             
+
 public final class LegacyRegenOresCompat {
  private LegacyRegenOresCompat(){}
  public static boolean normalDrop(Class<?> c){

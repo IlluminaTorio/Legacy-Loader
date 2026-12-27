@@ -14,81 +14,82 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 
-   
-                                                                           
-                                                                           
-                                                                             
-  
-                                                         
-                                                                           
-                                                                           
-                                                                        
-                                                                          
-                                                                          
-                                                                   
-  
-                                                                         
-                                                                         
-                                                                          
-                                                                           
-                                                                         
-                                                                             
-                                                   
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyIdMap {
-        private static final int BLOCK_ID_CAP = 16384;                              
-        private static final int ITEM_ID_CAP = 32768;                            
+        private static final int BLOCK_ID_CAP = 16384;
+        private static final int ITEM_ID_CAP = 32768;
         private static final int[] legacyToBta = new int[65536];
-                                                                             
-                                                                              
-                                                                               
-                                                                         
-                                                                             
-                                                                           
-                                                                       
+
+
+
+
+
+
+
         private static final java.util.Map<Integer, Integer> btaToLegacy = new java.util.concurrent.ConcurrentHashMap<Integer, Integer>();
         private static final java.util.Map<Integer, Object> legacyItems = new java.util.concurrent.ConcurrentHashMap<Integer, Object>();
+        private static volatile java.util.Map<Object,Integer> reverseLegacyItems;
         private static final java.util.Map<Integer, Object> legacyBlocks = new java.util.concurrent.ConcurrentHashMap<Integer, Object>();
 
-                                                                             
-                                                                              
-                                                                             
+
+
+
         private static final Map<String, Map<Integer, Object>> nsItems = new java.util.concurrent.ConcurrentHashMap<String, Map<Integer, Object>>();
         private static final Map<String, Map<Integer, Object>> nsBlocks = new java.util.concurrent.ConcurrentHashMap<String, Map<Integer, Object>>();
-                                                                                     
+
         private static final Set<Integer> conflictedItems = java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<Integer, Boolean>());
         private static final Set<Integer> conflictedBlocks = java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<Integer, Boolean>());
 
-                                                                     
-                                                                            
-                                                                               
-                                                                           
-                                                                         
-                                                                              
-                                                                           
-                                                                              
-                                                                           
-                                                                             
-                              
+
+
+
+
+
+
+
+
+
+
+
         private static final Map<String, Map<Integer, Integer>> nsAllocBlocks = new java.util.concurrent.ConcurrentHashMap<String, Map<Integer, Integer>>();
         private static final Map<String, Map<Integer, Integer>> nsAllocItems = new java.util.concurrent.ConcurrentHashMap<String, Map<Integer, Integer>>();
 
-        private static int nextBta = 0;                                                             
+        private static int nextBta = 0;
         private static int nextItemSlot = 0;
         private static final BitSet consumedBlockSlots = new BitSet(BLOCK_ID_CAP);
         private static final BitSet consumedItemSlots = new BitSet(ITEM_ID_CAP);
         private static final int[] legacyToItemSlot = new int[65536];
 
-                                                                         
-                                                                          
-                                                                            
-                             
+
+
+
+
         private static volatile Object[] cachedBlockArray;
         private static volatile Object[] cachedItemArray;
 
         private LegacyIdMap() {}
 
-                                                                             
+
 
         private static Object[] blockArray() {
                 Object[] arr = cachedBlockArray;
@@ -118,17 +119,17 @@ public final class LegacyIdMap {
                 }
         }
 
-                                                                      
+
 
         public static synchronized int allocBlock(int legacyId) {
                 return allocBlock(null, legacyId);
         }
 
-                                                                           
-                                                                             
-                                                                               
-                                                                            
-                                                                              
+
+
+
+
+
         public static synchronized int allocBlock(String modId, int legacyId) {
                 if (modId == null || legacyId <= 0 || legacyId >= legacyToBta.length) {
                         return allocBlockGlobal(legacyId);
@@ -155,7 +156,7 @@ public final class LegacyIdMap {
                 return fresh;
         }
 
-                                                                   
+
         private static int allocBlockGlobal(int legacyId) {
                 loadPersistence();
                 if (legacyId >= 0 && legacyId < legacyToBta.length) {
@@ -170,7 +171,7 @@ public final class LegacyIdMap {
                 return id;
         }
 
-                                                                                                  
+
         private static int freshBlockSlot() {
                 int id = freshSlot(false, nextBta, blockArray(), 4096);
                 nextBta = id - 1;
@@ -181,9 +182,9 @@ public final class LegacyIdMap {
                 legacyBlocks.put(legacyId, handle);
         }
 
-                                                                                 
-                                                                                
-                                                                            
+
+
+
         public static synchronized void registerBlock(String modId, int legacyId, Object handle) {
                 registerBlock(legacyId, handle);
                 if (modId == null) return;
@@ -197,8 +198,8 @@ public final class LegacyIdMap {
                 }
         }
 
-                                                                              
-                                                                     
+
+
         public static Object blockHandleById(String modId, int legacyId) {
                 if (modId != null) {
                         Map<Integer, Object> m = nsBlocks.get(modId);
@@ -206,12 +207,12 @@ public final class LegacyIdMap {
                                 Object h = m.get(legacyId);
                                 if (h != null) return h;
                         }
-                        return null;                             
+                        return null;
                 }
                 return legacyBlocks.get(legacyId);
         }
 
-                                                                           
+
         public static boolean blockIdConflicted(int legacyId) {
                 return conflictedBlocks.contains(legacyId);
         }
@@ -227,38 +228,38 @@ public final class LegacyIdMap {
 
         public static int blockBta(int legacyId) {
                 if (legacyId < 0 || legacyId >= legacyToBta.length) {
-                                                                                      
-                                                                                         
-                                                                                      
-                                                                                     
-                                                                                         
-                                                                                       
-                                                    
+
+
+
+
+
+
+
                         if (legacyId > 0 && engineHasBlock(legacyId)) {
                                 return legacyId;
                         }
-                                                                                         
-                                                                                 
+
+
                         warnOnce("bta-range-" + legacyId, "[idmap] legacy block id out of range: " + legacyId + " -> air");
                         return 0;
                 }
-                if (legacyId == 0) return 0;                                              
+                if (legacyId == 0) return 0;
                 int b = legacyToBta[legacyId];
                 if (b != 0) return b;
-                                                                                
-                                                                              
-                                                                 
+
+
+
                 int vb = VanillaBlocks.btaIdOf(legacyId);
                 if (vb > 0) return vb;
-                                                                               
-                                                                                 
-                                                                                
-                                                                                  
-                                                                                  
-                                                                             
-                                                                                  
-                                                                                
-                                                          
+
+
+
+
+
+
+
+
+
                 if (legacyId > 0 && engineHasBlock(legacyId)) {
                         return legacyId;
                 }
@@ -276,13 +277,18 @@ public final class LegacyIdMap {
                 return btaId;
         }
 
-                                                                     
+
 
         public static synchronized void registerItem(int legacyId, Object handle) {
-                legacyItems.put(legacyId, handle);
+                Object previous = legacyItems.put(legacyId, handle);
+                if (previous != handle) reverseLegacyItems = null;
         }
 
-                                                                                   
+        public static synchronized void restoreItemIfCurrent(int id,Object exactReplacement,Object stock) {
+                if(stock!=null&&legacyItems.replace(id,exactReplacement,stock))reverseLegacyItems=null;
+        }
+
+
         public static synchronized void registerItem(String modId, int legacyId, Object handle) {
                 registerItem(legacyId, handle);
                 if (modId == null) return;
@@ -296,7 +302,7 @@ public final class LegacyIdMap {
                 }
         }
 
-                                                                 
+
         public static Object itemById(String modId, int legacyId) {
                 if (modId != null) {
                         Map<Integer, Object> m = nsItems.get(modId);
@@ -304,12 +310,12 @@ public final class LegacyIdMap {
                                 Object h = m.get(legacyId);
                                 if (h != null) return h;
                         }
-                        return null;                             
+                        return null;
                 }
                 return legacyItems.get(legacyId);
         }
 
-                                                                          
+
         public static boolean itemIdConflicted(int legacyId) {
                 return conflictedItems.contains(legacyId);
         }
@@ -318,10 +324,10 @@ public final class LegacyIdMap {
                 return allocItem(null, legacyId);
         }
 
-                                                                                
-                                                                                     
+
+
         public static synchronized int allocItem(String modId, int legacyId) {
-                if (legacyId < 0) legacyId += 256;                                  
+                if (legacyId < 0) legacyId += 256;
                 if (modId == null || legacyId <= 0 || legacyId >= legacyToItemSlot.length) {
                         return allocItemGlobal(legacyId);
                 }
@@ -345,7 +351,7 @@ public final class LegacyIdMap {
                 return fresh;
         }
 
-                                                                   
+
         private static int allocItemGlobal(int legacyId) {
                 loadPersistence();
                 if (legacyId < 0) legacyId += 256;
@@ -360,16 +366,16 @@ public final class LegacyIdMap {
                 return slot;
         }
 
-           
-                                                                           
-                                                                               
-                                                                              
-                                                                          
-                                                                         
-                                                                          
-                                                                            
-                                                             
-           
+
+
+
+
+
+
+
+
+
+
         public static synchronized int verifyItemSlotFree(int slot) {
                 Object[] arr = itemArray();
                 if (slot > 0 && slot < ITEM_ID_CAP
@@ -417,8 +423,8 @@ public final class LegacyIdMap {
                 return legacyBlocks.get(legacyId);
         }
 
-                                                                              
-                                                                            
+
+
         public static java.util.List<Object> blocksOfOwner(String modId) {
                 java.util.List<Object> out = new java.util.ArrayList<Object>();
                 Map<Integer, Object> m = nsBlocks.get(modId);
@@ -430,15 +436,15 @@ public final class LegacyIdMap {
                 return btaToLegacy.size();
         }
 
-                                                                                
-          
-                                                                          
-                                                                             
-                                                                            
-                                                                         
-                                                                             
-                                                                         
-                                                            
+
+
+
+
+
+
+
+
+
 
         private static boolean persistenceLoaded;
         private static boolean persistenceWritable = true;
@@ -448,6 +454,8 @@ public final class LegacyIdMap {
         private static final String RECOVERY = "Restore the last working mod set and its config/legacybridge/id-map.json from backup; do not delete the save or regenerate the ID map.";
         private static final Map<String, Integer> PERSIST_BLOCKS = new TreeMap<String, Integer>();
         private static final Map<String, Integer> PERSIST_ITEMS = new TreeMap<String, Integer>();
+        private record StationStateLayout(int count,String fingerprint) {}
+        private static final Map<String,StationStateLayout> PERSIST_STATION_STATES=new TreeMap<>();
         private static final BitSet reservedBlockSlots = new BitSet(BLOCK_ID_CAP);
         private static final BitSet reservedItemSlots = new BitSet(ITEM_ID_CAP);
         private static final Set<String> ambiguousBlocks = new HashSet<String>();
@@ -466,7 +474,7 @@ public final class LegacyIdMap {
                 return new IllegalStateException(message);
         }
 
-                                                                                        
+
         private static synchronized void loadPersistence() {
                 if (persistenceLoaded) return;
                 persistenceLoaded = true;
@@ -481,6 +489,17 @@ public final class LegacyIdMap {
                                 String lineText = line.trim();
                                 if (lineText.isEmpty() || lineText.startsWith("#")) continue;
                                 String[] t = lineText.split("\\s+");
+                                if(t.length==4&&t[0].equals("s")){
+                                        try{
+                                                int count=Integer.parseInt(t[2]);
+                                                if(!t[1].matches("stationapi/[a-z0-9_.-]+:[a-z0-9_./-]+")||count<2||count>16||!t[3].matches("[a-f0-9]{64}")){
+                                                        invalidRow(lineNumber,"invalid StationAPI property state layout");continue;
+                                                }
+                                                var value=new StationStateLayout(count,t[3]);var prior=PERSIST_STATION_STATES.putIfAbsent(t[1],value);
+                                                if(prior!=null&&!prior.equals(value))invalidRow(lineNumber,"conflicting StationAPI property state layout "+t[1]);
+                                        }catch(NumberFormatException ex){invalidRow(lineNumber,"invalid StationAPI state count");}
+                                        continue;
+                                }
                                 if (t.length != 4 || (!t[0].equals("b") && !t[0].equals("i"))) {
                                         invalidRow(lineNumber, "unknown or incomplete row");
                                         continue;
@@ -547,7 +566,37 @@ public final class LegacyIdMap {
                 }
         }
 
-                                                                                                 
+
+
+
+
+
+
+
+
+        static synchronized boolean blockContaminatedAdvancedMachinesManifest(){
+                loadPersistence();
+                if(fatalManifest!=null)return true;
+                int[] baseDefaults={29999,29998,29997,29996,30000,29993,29992,29991,29962,29970,29968,29989};
+                java.util.List<Integer> stranded=new java.util.ArrayList<>();
+                for(int id:baseDefaults){
+                        String wrong=persistKey("ic2_advmachine",id),correct=persistKey("ic2",id);
+                        if(PERSIST_ITEMS.containsKey(wrong)&&!PERSIST_ITEMS.containsKey(correct)
+                                &&!ambiguousItems.contains(wrong))stranded.add(id);
+                }
+                if(stranded.size()>=3){
+                        blockManifest("Saved exact IC2 + Advanced Machines profile contains original IC2 base item IDs under the wrong Advanced Machines owner ("+stranded+"). No automatic save migration or ID-map rewrite was attempted. Use a clean instance or restore the last working instance backup before opening that world");
+                        Logger.warn("[idmap] exact IC2 Advanced Machines contaminated owner manifest detected; refusing world load or manifest rewrite: "+stranded);
+                        return true;
+                }
+                boolean unexpected=PERSIST_ITEMS.keySet().stream().filter(key->key.startsWith("ic2_advmachine#")).anyMatch(key->{
+                        try{return Integer.parseInt(key.substring(key.lastIndexOf('#')+1))>=256;}catch(NumberFormatException ignored){return false;}
+                });
+                if(unexpected)Logger.warn("[idmap] historic Advanced Machines standalone-item assignments detected, but the exact stranded IC2 default-item signature is inconclusive; back up this instance before loading a saved world");
+                return false;
+        }
+
+
         static synchronized Integer savedItemSlot(String owner, int legacyId) {
                 loadPersistence();
                 String key = persistKey(owner, legacyId);
@@ -578,8 +627,8 @@ public final class LegacyIdMap {
                 (item ? PERSIST_ITEMS : PERSIST_BLOCKS).put(persistKey(modId, legacyId), slot);
                 (item ? reservedItemSlots : reservedBlockSlots).set(slot);
                 manifestDirty = true;
-                                                                                         
-                                                                             
+
+
                 if (worldAdmitted) {
                         savePersistence();
                         if (manifestDirty) {
@@ -590,13 +639,67 @@ public final class LegacyIdMap {
                 }
         }
 
-                                                                                         
+        public static synchronized boolean hasStationStateLayout(String identifier){
+                loadPersistence();return PERSIST_STATION_STATES.containsKey("stationapi/"+identifier);
+        }
+        public static synchronized void verifyStationStateLayout(String identifier,int count,String fingerprint){
+                loadPersistence();
+                String key="stationapi/"+identifier;
+                if(!key.matches("stationapi/[a-z0-9_.-]+:[a-z0-9_./-]+")||count<1||count>64||!fingerprint.matches("[a-f0-9]{64}"))throw new IllegalArgumentException("Invalid StationAPI property state layout");
+                StationStateLayout old=PERSIST_STATION_STATES.get(key),current=new StationStateLayout(count,fingerprint);
+                if(old!=null&&!old.equals(current)){
+                        blockManifest("Original StationAPI property-state layout changed for "+identifier+" (saved "+old.count+", current "+count+"); no state migration attempted");
+                        throw conflict(fatalManifest);
+                }
+                if(count<2||count>16)return;
+                if(old==null){
+                        if(!persistenceWritable||fatalManifest!=null)throw conflict("cannot persist StationAPI property-state layout "+identifier);
+                        PERSIST_STATION_STATES.put(key,current);manifestDirty=true;
+                        if(worldAdmitted){savePersistence();if(manifestDirty){blockManifest("cannot save StationAPI property-state layout "+identifier);throw conflict(fatalManifest);}}
+                }
+        }
+
+        public static synchronized int allocStationContent(boolean item,String owner,String identifier) {
+                String namedOwner="stationapi/"+identifier;
+                Integer saved=replay(item,namedOwner,1);
+                Object[] own=item?itemArray():blockArray(),other=item?blockArray():itemArray();
+                BitSet reserved=item?reservedItemSlots:reservedBlockSlots,consumed=item?consumedItemSlots:consumedBlockSlots;
+                BitSet otherReserved=item?reservedBlockSlots:reservedItemSlots,otherConsumed=item?consumedBlockSlots:consumedItemSlots;
+                int cap=item?ITEM_ID_CAP:BLOCK_ID_CAP;
+                int slot=-1;
+                if(saved!=null) {
+                    slot=saved;
+                    if(otherReserved.get(slot)||otherConsumed.get(slot)||(other!=null&&slot<other.length&&other[slot]!=null))
+                        throw conflict("saved StationAPI slot overlaps other content: "+identifier+" "+slot);
+                } else {
+                    if(!persistenceWritable)throw conflict("cannot persist named StationAPI content "+identifier);
+                    int top=own==null?cap-1:Math.min(cap,own.length)-1;
+                    for(int i=top;i>=256;i--) {
+                        if(reserved.get(i)||consumed.get(i)||otherReserved.get(i)||otherConsumed.get(i)||(own!=null&&own[i]!=null)||(other!=null&&i<other.length&&other[i]!=null))continue;
+                        slot=i;break;
+                    }
+                    if(slot<0)throw conflict("no free StationAPI content IDs remain");
+                }
+                Map<String,Map<Integer,Integer>> maps=item?nsAllocItems:nsAllocBlocks;
+                Map<Integer,Integer> ownerMap=maps.computeIfAbsent(owner,k->new HashMap<>());
+                if(ownerMap.containsKey(slot))throw conflict("named StationAPI content ID overlaps an existing source ID: "+identifier);
+                consumed.set(slot);
+                if(saved==null)remember(item,namedOwner,1,slot);
+                ownerMap.put(slot,slot);
+                int[] global=item?legacyToItemSlot:legacyToBta;
+                if(global[slot]==0)global[slot]=slot;
+                else if(global[slot]!=slot)(item?conflictedItems:conflictedBlocks).add(slot);
+                if(!item)btaToLegacy.put(slot,slot);
+                return slot;
+        }
+
+
         static synchronized void logInitializationBlocker() {
                 loadPersistence();
                 if (fatalManifest != null) Logger.warn("[idmap] world loading will be blocked: " + fatalManifest + ". " + RECOVERY);
         }
 
-                                                                                                   
+
         public static synchronized String worldLoadBlocker() {
                 loadPersistence();
                 if (fatalManifest != null) return fatalManifest + ". " + RECOVERY;
@@ -617,7 +720,7 @@ public final class LegacyIdMap {
                 }
         }
 
-                                                                                                       
+
         public static synchronized void savePersistence() {
                 loadPersistence();
                 if (!persistenceWritable) {
@@ -635,19 +738,20 @@ public final class LegacyIdMap {
                                 + "# stable (mod, legacyId) -> engine id assignments across mod-set changes\n");
                         appendRows(sb, 'b', PERSIST_BLOCKS);
                         appendRows(sb, 'i', PERSIST_ITEMS);
+                        for(var state:PERSIST_STATION_STATES.entrySet())sb.append("s ").append(state.getKey()).append(' ').append(state.getValue().count).append(' ').append(state.getValue().fingerprint).append('\n');
                         temp = Files.createTempFile(dir, ".id-map-", ".tmp");
                         try (FileChannel out = FileChannel.open(temp, StandardOpenOption.WRITE)) {
                                 ByteBuffer bytes = ByteBuffer.wrap(sb.toString().getBytes(StandardCharsets.UTF_8));
                                 while (bytes.hasRemaining()) out.write(bytes);
                                 out.force(true);
                         }
-                                                                                                   
+
                         Files.move(temp, p, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
                         manifestDirty = false;
                         try (FileChannel parent = FileChannel.open(dir, StandardOpenOption.READ)) {
                                 parent.force(true);
                         } catch (java.io.IOException | UnsupportedOperationException | SecurityException ignored) {
-                                                                                                             
+
                         }
                         Logger.info("[idmap] persisted " + PERSIST_BLOCKS.size() + " block mapping(s) and "
                                         + PERSIST_ITEMS.size() + " item mapping(s), including absent mods");
@@ -661,7 +765,7 @@ public final class LegacyIdMap {
                 }
         }
 
-                                                                                 
+
         private static boolean engineHasBlock(int id) {
                 Object[] arr = blockArray();
                 return arr != null && id >= 0 && id < arr.length && arr[id] != null;
@@ -673,18 +777,39 @@ public final class LegacyIdMap {
                 if (warned.add(key)) Logger.warn(message);
         }
 
-                                                                                     
-        public static int legacyItemId(Object btaItem) {
-                if (btaItem == null) return -1;
-                for (java.util.Map.Entry<Integer, Object> e : legacyItems.entrySet()) {
-                        if (e.getValue() == btaItem) return e.getKey();
-                }
-                return VanillaItems.legacyIdOf(btaItem);
+
+        private static synchronized java.util.Map<Object,Integer> reverseLegacyItems() {
+                var index = reverseLegacyItems;
+                if (index != null) return index;
+                java.util.IdentityHashMap<Object,Integer> next = new java.util.IdentityHashMap<>();
+                for (java.util.Map.Entry<Integer,Object> e : legacyItems.entrySet())
+                        next.putIfAbsent(e.getValue(), e.getKey());
+                return reverseLegacyItems = java.util.Collections.unmodifiableMap(next);
         }
 
-                                                                              
-                                                                             
-                                          
+        public static int legacyItemId(Object btaItem) {
+                if (btaItem == null) return -1;
+                var index = reverseLegacyItems;
+                if (index == null) index = reverseLegacyItems();
+                Integer legacyId = index.get(btaItem);
+                return legacyId == null ? VanillaItems.legacyIdOf(btaItem) : legacyId;
+        }
+
+
+
+
+        public static int exactLegacyBlockId(Object btaBlock) {
+                if (!(btaBlock instanceof net.minecraft.core.block.Block<?> actual)) return -1;
+                int stock = VanillaBlocks.legacyIdOf(actual);
+                if (stock > 0) return stock;
+                if (net.minecraft.core.block.Blocks.getBlock(actual.id()) != actual) return -1;
+                Integer legacy = btaToLegacy.get(actual.id());
+                return legacy == null ? -1 : legacy;
+        }
+
+
+
+
         public static int legacyBlockId(Object btaBlock) {
                 if (btaBlock == null) return -1;
                 int vb = VanillaBlocks.legacyIdOf(btaBlock);

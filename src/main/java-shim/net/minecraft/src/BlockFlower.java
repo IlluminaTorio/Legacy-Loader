@@ -1,12 +1,12 @@
-  
-                             
-   
-                                        
-                                   
-                                  
-                                        
-                                         
-   
+
+
+
+
+
+
+
+
+
 package net.minecraft.src;
 
 import com.legacybridge.bridge.LegacyEngineBridge;
@@ -36,13 +36,13 @@ extends Block {
         this.setBlockBounds(0.3f, 0.0f, 0.3f, 0.7f, 0.6f, 0.7f);
     }
 
-                                                                          
+
     @Override public boolean canPlaceBlockAt(World world,int x,int y,int z) {
         return super.canPlaceBlockAt(world,x,y,z)
                 && canThisPlantGrowOnThisBlockID(LegacyEngineBridge.getBlockId(world,x,y-1,z));
     }
 
-                                                                                           
+
     protected boolean canThisPlantGrowOnThisBlockID(int id) {
         return id==2||id==3||id==60;
     }
@@ -74,6 +74,13 @@ extends Block {
     public void onNeighborBlockChange(World world, int n, int n2, int n3, int n4) {
         super.onNeighborBlockChange(world,n,n2,n3,n4);
         this.checkBlockStay(world, n, n2, n3);
+    }
+
+
+
+    @Override
+    public org.joml.primitives.AABBd getCollisionBoundingBoxFromPool(World world,int x,int y,int z) {
+        return null;
     }
 
     @Override

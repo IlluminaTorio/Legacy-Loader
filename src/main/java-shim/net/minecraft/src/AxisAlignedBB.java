@@ -1,39 +1,39 @@
 package net.minecraft.src;
 
-   
-                                                                                     
-                                                                               
-                                  
-  
-                                    
-                                                                   
-                                                    
-             
-                                                           
-                                  
-                                                 
-                                     
-                                            
-                                        
-                                          
-                                                      
-                                
-                                                         
-                                   
-                               
-                                          
-                                              
-                                              
-                                   
-                                   
-                                          
-                              
-                                
-                                   
-                                  
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class AxisAlignedBB {
-                                                                          
+
         @SuppressWarnings("unused")
         private static java.util.List<?> boundingBoxes = new java.util.ArrayList<Object>();
         @SuppressWarnings("unused")
@@ -46,43 +46,43 @@ public class AxisAlignedBB {
                 this.maxX = maxX; this.maxY = maxY; this.maxZ = maxZ;
         }
 
-                                                                                  
 
-                               
+
+
         public static AxisAlignedBB getBoundingBox(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
                 return new AxisAlignedBB(minX, minY, minZ, maxX, maxY, maxZ);
         }
 
-                                                                     
+
         public static AxisAlignedBB getBoundingBoxFromPool(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
                 return new AxisAlignedBB(minX, minY, minZ, maxX, maxY, maxZ);
         }
 
-                                                          
+
         public void clearBoundingBoxes() { }
         public void clearBoundingBoxPool() { }
 
-                                                                                  
 
-                                                         
+
+
         public AxisAlignedBB setBounds(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
                 this.minX = minX; this.minY = minY; this.minZ = minZ;
                 this.maxX = maxX; this.maxY = maxY; this.maxZ = maxZ;
                 return this;
         }
 
-                         
+
         public AxisAlignedBB copy() {
                 return new AxisAlignedBB(this.minX, this.minY, this.minZ, this.maxX, this.maxY, this.maxZ);
         }
 
-                                                             
+
         public void setBB(AxisAlignedBB other) {
                 this.minX = other.minX; this.minY = other.minY; this.minZ = other.minZ;
                 this.maxX = other.maxX; this.maxY = other.maxY; this.maxZ = other.maxZ;
         }
 
-                                                                                                
+
         public AxisAlignedBB addCoord(double x, double y, double z) {
                 double minX = this.minX, minY = this.minY, minZ = this.minZ;
                 double maxX = this.maxX, maxY = this.maxY, maxZ = this.maxZ;
@@ -95,42 +95,42 @@ public class AxisAlignedBB {
                 return new AxisAlignedBB(minX, minY, minZ, maxX, maxY, maxZ);
         }
 
-                                                             
+
         public AxisAlignedBB expand(double x, double y, double z) {
                 return new AxisAlignedBB(this.minX - x, this.minY - y, this.minZ - z,
                                 this.maxX + x, this.maxY + y, this.maxZ + z);
         }
 
-                                      
+
         public AxisAlignedBB contract(double x, double y, double z) {
                 return new AxisAlignedBB(this.minX + x, this.minY + y, this.minZ + z,
                                 this.maxX - x, this.maxY - y, this.maxZ - z);
         }
 
-                            
+
         public AxisAlignedBB offset(double x, double y, double z) {
                 return new AxisAlignedBB(this.minX + x, this.minY + y, this.minZ + z,
                                 this.maxX + x, this.maxY + y, this.maxZ + z);
         }
 
-                            
+
         public AxisAlignedBB getOffsetBoundingBox(double x, double y, double z) {
                 return offset(x, y, z);
         }
 
-                      
+
         public double getAverageEdgeLength() {
                 return (this.maxX - this.minX + this.maxY - this.minY + this.maxZ - this.minZ) / 3.0D;
         }
 
-                          
+
         public boolean intersectsWith(AxisAlignedBB other) {
                 return other.maxX > this.minX && other.minX < this.maxX
                                 && other.maxY > this.minY && other.minY < this.maxY
                                 && other.maxZ > this.minZ && other.minZ < this.maxZ;
         }
 
-                          
+
         public boolean isVecInside(Vec3D vec) {
                 return vec == null ? false
                                 : vec.xCoord >= this.minX && vec.xCoord <= this.maxX
@@ -138,33 +138,33 @@ public class AxisAlignedBB {
                                 && vec.zCoord >= this.minZ && vec.zCoord <= this.maxZ;
         }
 
-                          
+
         public boolean isVecInYZ(Vec3D vec) {
                 return vec == null ? false
                                 : vec.yCoord >= this.minY && vec.yCoord <= this.maxY
                                 && vec.zCoord >= this.minZ && vec.zCoord <= this.maxZ;
         }
 
-                          
+
         public boolean isVecInXZ(Vec3D vec) {
                 return vec == null ? false
                                 : vec.xCoord >= this.minX && vec.xCoord <= this.maxX
                                 && vec.zCoord >= this.minZ && vec.zCoord <= this.maxZ;
         }
 
-                          
+
         public boolean isVecInXY(Vec3D vec) {
                 return vec == null ? false
                                 : vec.xCoord >= this.minX && vec.xCoord <= this.maxX
                                 && vec.yCoord >= this.minY && vec.yCoord <= this.maxY;
         }
 
-                                                                                  
-                                                                         
-                                                                             
-                               
 
-                           
+
+
+
+
+
         public double calculateXOffset(AxisAlignedBB other, double dx) {
                 if (other.maxY > this.minY && other.minY < this.maxY
                                 && other.maxZ > this.minZ && other.minZ < this.maxZ) {
@@ -179,7 +179,7 @@ public class AxisAlignedBB {
                 return dx;
         }
 
-                           
+
         public double calculateYOffset(AxisAlignedBB other, double dy) {
                 if (other.maxX > this.minX && other.minX < this.maxX
                                 && other.maxZ > this.minZ && other.minZ < this.maxZ) {
@@ -194,7 +194,7 @@ public class AxisAlignedBB {
                 return dy;
         }
 
-                           
+
         public double calculateZOffset(AxisAlignedBB other, double dz) {
                 if (other.maxX > this.minX && other.minX < this.maxX
                                 && other.maxY > this.minY && other.minY < this.maxY) {
@@ -209,9 +209,9 @@ public class AxisAlignedBB {
                 return dz;
         }
 
-                                                                                  
 
-                                                             
+
+
         public MovingObjectPosition calculateIntercept(Vec3D from, Vec3D to) {
                 Vec3D hitX = from.getIntermediateWithXValue(to, this.minX);
                 Vec3D hitX2 = from.getIntermediateWithXValue(to, this.maxX);
@@ -239,7 +239,7 @@ public class AxisAlignedBB {
 
                 if (best == null) return null;
 
-                                                                                
+
                 int side;
                 if (best == hitX) side = 4;
                 else if (best == hitX2) side = 5;
@@ -263,7 +263,7 @@ public class AxisAlignedBB {
                                 + this.maxX + ", " + this.maxY + ", " + this.maxZ + "]";
         }
 
-                                                               
+
     public boolean isVecInXYZ(Vec3D vec) {
         return vec != null
                         && vec.xCoord >= minX && vec.xCoord <= maxX

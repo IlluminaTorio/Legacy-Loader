@@ -9,8 +9,8 @@ import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.util.helper.Side;
 import java.util.Random;
 
-                                                                            
-                                                                         
+
+
 public class BlockLegacyTorch extends Block implements com.legacybridge.LegacyTorchShape {
     public BlockLegacyTorch(int id,int texture){super(id,texture,Material.circuits);setTickOnLoad(true);}
     @Override public int getRenderType(){return 2;}

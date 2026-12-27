@@ -1,6 +1,6 @@
 package net.minecraft.src;
 
-                                                                                  
+
 public interface IProgressUpdate extends net.minecraft.core.world.ProgressListener {
     void displayProgressMessage(String text);
     void displayLoadingString(String stage);

@@ -5,7 +5,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-                                                                         
+
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.FIELD)
 public @interface MLProp {
@@ -13,7 +13,7 @@ public @interface MLProp {
     String info() default "";
     double min() default Double.NEGATIVE_INFINITY;
     double max() default Double.POSITIVE_INFINITY;
-                                                                         
+
     double minD() default Double.NEGATIVE_INFINITY;
     double maxD() default Double.POSITIVE_INFINITY;
 }

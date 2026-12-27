@@ -1,7 +1,7 @@
 package com.legacybridge.client;
 import com.legacybridge.LegacyPainState;
 import net.minecraft.client.Minecraft;
-                                                                                 
+
 public final class LegacyPainHud{
  private static int countdown=5,alpha=0,increase=1;
  public static void render(Minecraft mc){

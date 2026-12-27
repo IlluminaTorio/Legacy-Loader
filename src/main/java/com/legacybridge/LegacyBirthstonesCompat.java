@@ -5,10 +5,10 @@ import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                            
-                                                                         
-                                                                          
-                                                                  
+
+
+
+
 public final class LegacyBirthstonesCompat {
     private LegacyBirthstonesCompat(){}
     private static final java.util.Map<LegacyModContainer,Boolean> SOURCE=new java.util.WeakHashMap<>();

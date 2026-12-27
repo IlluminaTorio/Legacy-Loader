@@ -7,8 +7,8 @@ import org.objectweb.asm.tree.*;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 
-                                                                              
-                                                                                
+
+
 public final class LegacyPfaeffCompat {
     private static final String ALLOC="fe5b20b7d8478270ac0d306c7b6678ea417c450b220cb9bb2c8026e44ed31596";
     private static final String FAN="9a6cf730c74cac2e2148168061031e46c0c4e1425c049061b17194d9e37e1e27";
@@ -74,7 +74,7 @@ public final class LegacyPfaeffCompat {
                 }
             }
         }
-                                                                          
+
         if(count!=(original.equals("BlockAllocator")?7:1)||(original.equals("BlockAllocator")&&(cart!=2||copy!=1))) {
             Logger.warn("[Pfaeff] rejected "+original+" call count "+count+" cart "+cart+" copy "+copy);return bytes;
         }
@@ -95,8 +95,8 @@ public final class LegacyPfaeffCompat {
             java.util.Objects.equals(o.getData().getValue(),n.getData().getValue())&&
             (long)o.stackSize+n.stackSize<=Math.min(limit,o.getMaxStackSize());
     }
-                                                                             
-                                                                         
+
+
     public static void scheduleCurrentFan(World w,int x,int y,int z,int previous,int delay) {
         if(w==null)return;
         var current=w.getBlockType(new TilePos(x,y,z));

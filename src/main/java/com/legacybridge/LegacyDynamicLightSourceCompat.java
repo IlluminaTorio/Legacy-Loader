@@ -3,8 +3,8 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
-                                                                             
-                                                                   
+
+
 public final class LegacyDynamicLightSourceCompat {
  private static final String SOURCE="a0b221db8d9c6345814d05d44162b0b695cd8be243d1e42bcabec12cae59c420";
  private LegacyDynamicLightSourceCompat(){}

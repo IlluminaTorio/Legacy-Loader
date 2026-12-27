@@ -8,9 +8,9 @@ import net.minecraft.core.util.helper.LightIndexHelper;
 import java.lang.reflect.*;
 import java.util.*;
 
-                                                                         
-                                                                         
-                                                                               
+
+
+
 public final class LegacyDynamicLightCompat {
  private static volatile Snapshot snapshot=new Snapshot(null,List.of());
  private static volatile Snapshot helmetSnapshot=new Snapshot(null,List.of());
@@ -33,10 +33,10 @@ public final class LegacyDynamicLightCompat {
   if(lastFrame!=0){long dt=now-lastFrame;total-=frames[frameIndex];frames[frameIndex]=dt;total+=dt;frameIndex=(frameIndex+1)%frames.length;if(frameCount<frames.length)frameCount++;}
   lastFrame=now;
  }
-                                                                                 
+
  public static long frameAverage(){return frameCount<60?23333333L:total/frameCount;}
  private static Object field(Object o,Class<?> c,String name)throws ReflectiveOperationException{Field f=c.getDeclaredField(name);f.setAccessible(true);return f.get(o);}
-                                                                         
+
  public static void publish(World world,Object mod){
   installed=true;
   Snapshot old=snapshot;
@@ -63,7 +63,7 @@ public final class LegacyDynamicLightCompat {
    if(world!=null)for(Light t:lights)dirty(world,t);
   }catch(ReflectiveOperationException|RuntimeException|LinkageError e){if(!warned){warned=true;Logger.warn("[dynamiclights] original torch snapshot failed: "+e);}}
  }
-                                                                                
+
  public static void publishMinerHelmet(World world,Object mod){
   Snapshot old=helmetSnapshot;
   try{

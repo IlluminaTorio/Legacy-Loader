@@ -2,7 +2,7 @@ package net.minecraft.client.model;
 
 import net.minecraft.src.Vec3D;
 
-                                                                            
+
 public class Vertex {
         public float x;
         public float y;
@@ -27,7 +27,7 @@ public class Vertex {
                 this.texturePositionY = v;
         }
 
-                                                                                  
+
         public Vertex(Vertex copy, float u, float v) {
                 this.x = copy.x;
                 this.y = copy.y;
@@ -37,18 +37,18 @@ public class Vertex {
                 this.texturePositionY = v;
         }
 
-           
-                                                                           
-                                                                          
-                                                                              
-                                                                         
-                                                                       
-                                                                           
-                                                                        
-                                                                           
-                                                                             
-                                                                  
-           
+
+
+
+
+
+
+
+
+
+
+
+
         public Vertex setTexturePosition(float u, float v) {
                 return new Vertex(this, u, v);
         }

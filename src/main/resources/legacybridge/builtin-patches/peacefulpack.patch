@@ -1,0 +1,63 @@
+# Exact original PeacefulPack v2.
+[meta]
+id = "peacefulpack"
+
+[[items]]
+legacyName = "flax_seed_6162"
+description = "Flax seeds that can be planted in soil."
+
+[[items]]
+legacyName = "flax_fibre_6163"
+description = "A fibre harvested from mature flax. Can be woven into string."
+
+[[items]]
+legacyName = "cloth_25409"
+description = "Woven cloth used for clothing and wool."
+
+[[items]]
+legacyName = "sulphur_crystal_24356"
+description = "A crystal found within sulphur minerals."
+
+[[items]]
+legacyName = "niter_crystal_24357"
+description = "A crystal found within niter minerals."
+
+[[blocks]]
+legacyName = "flax_flower_234"
+description = "A ripening flax plant, plucked from the ground."
+
+[[items]]
+legacyName = "flax_flower_234"
+description = "A ripening flax plant, plucked from the ground."
+
+[[items]]
+legacyName = "block_234"
+description = "A ripening flax plant, plucked from the ground."
+
+[[blocks]]
+legacyName = "fossil_112"
+description = "Ancient bones embedded in stone."
+
+[[items]]
+legacyName = "fossil_112"
+description = "Ancient bones embedded in stone."
+
+[[items]]
+legacyName = "block_112"
+description = "Ancient bones embedded in stone."
+
+[[blocks]]
+legacyName = "sulphur_block_243"
+description = "A mineral deposit containing crystals."
+
+[[items]]
+legacyName = "sulphur_block_243"
+description = "A mineral deposit containing crystals."
+
+[[items]]
+legacyName = "block_243"
+description = "A mineral deposit containing crystals."
+
+[[items]]
+legacyName = "sulph_block_243"
+description = "A mineral deposit containing crystals."

@@ -6,7 +6,7 @@ import net.minecraft.client.render.texture.stitcher.IconCoordinate;
 import net.minecraft.core.entity.Entity;
 import net.minecraft.core.item.Item;
 import net.minecraft.core.item.ItemStack;
-                                                                               
+
 public final class LegacyDeepStorageItemModel extends ItemModelStandard {
  private final Map<Integer,IconCoordinate> tiers;
  public LegacyDeepStorageItemModel(Item item,Map<Integer,IconCoordinate> tiers){

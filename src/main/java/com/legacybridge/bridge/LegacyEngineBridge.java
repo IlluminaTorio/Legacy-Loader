@@ -8,6 +8,7 @@ import java.util.WeakHashMap;
 import com.legacybridge.LegacyCompat;
 
 import net.minecraft.core.block.Block;
+import net.minecraft.core.block.Blocks;
 import net.minecraft.core.block.entity.TileEntity;
 import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.Mob;
@@ -21,120 +22,145 @@ import net.minecraft.core.world.pos.TilePos;
 import org.joml.primitives.AABBd;
 import org.joml.primitives.AABBdc;
 
-   
-                                                                          
-                                                                            
-                                                                   
-                                                                            
-                                   
-   
+
+
+
+
+
+
+
 public final class LegacyEngineBridge {
 
-                                                                         
-                                                                           
-                                                                         
+
+
+
     private static volatile boolean serverInstanceSeen = false;
 
-                                                             
+
     public static void markServerInstance() {
         serverInstanceSeen = true;
     }
 
-       
-                                                                          
-                                                                         
-      
-                                                                       
-                                                                             
-                                                                             
-                                                                            
-                                                                             
-                                                                            
-                                                                            
-                                                              
-       
-    public static boolean spIsRemote(net.minecraft.core.world.World w) {
-        if (w == null) return false;
-        if (serverInstanceSeen) {
-            try {
-                return w.isClientSide;
-            } catch (Throwable t) {
-                return true;
+    private static enum NativeWorldKind {REMOTE_CLIENT, LOCAL_CLIENT, OTHER}
+    private static final ClassValue<NativeWorldKind> WORLD_KIND=new ClassValue<>(){
+        @Override protected NativeWorldKind computeValue(Class<?> type){
+
+
+            for(Class<?> c=type;c!=null;c=c.getSuperclass()){
+                String name=c.getName();
+                if(name.equals("net.minecraft.client.world.WorldClientMP"))return NativeWorldKind.REMOTE_CLIENT;
+                if(name.equals("net.minecraft.client.world.WorldClient"))return NativeWorldKind.LOCAL_CLIENT;
             }
+            return NativeWorldKind.OTHER;
         }
-        return false;                                                         
+    };
+
+
+
+    public static boolean spIsRemote(net.minecraft.core.world.World w){
+        if(w==null||!w.isClientSide)return false;
+        return switch(WORLD_KIND.get(w.getClass())){
+            case REMOTE_CLIENT -> true;
+            case LOCAL_CLIENT -> false;
+            case OTHER -> serverInstanceSeen;
+        };
     }
         private static final Map<World, WeakReference<net.minecraft.src.WorldChunkManager>> WCM_CACHE =
                         new WeakHashMap<World, WeakReference<net.minecraft.src.WorldChunkManager>>();
 
         private LegacyEngineBridge() {}
 
-                                                                                            
 
-                                                                            
-                                                                           
-                                                                            
-                                                                           
-                                                                         
-        private static final ThreadLocal<TilePos> SCRATCH_POS = new ThreadLocal<TilePos>() {
-                @Override protected TilePos initialValue() { return new TilePos(0, 0, 0); }
+
+
+
+
+
+
+        private static final class ScratchPositions {
+                private TilePos[] frames=new TilePos[4];
+                private int depth;
+                TilePos acquire(int x,int y,int z){
+                        int slot=depth;
+                        if(slot==frames.length)frames=java.util.Arrays.copyOf(frames,slot*2);
+                        TilePos p=frames[slot];
+                        if(p==null)frames[slot]=p=new TilePos(0,0,0);
+                        p.x=x;p.y=y;p.z=z;
+                        depth=slot+1;
+                        return p;
+                }
+                void release(){depth--;}
+        }
+        private static final ThreadLocal<ScratchPositions> SCRATCH_POS=ThreadLocal.withInitial(ScratchPositions::new);
+
+
+
+
+        private record ClientFields(java.lang.reflect.Field world,
+                                    java.lang.reflect.Field legacyWorld,
+                                    java.lang.reflect.Field player) {}
+        private static java.lang.reflect.Field publicClientField(Class<?> type,String name) {
+                try { return type.getField(name); }
+                catch (NoSuchFieldException | SecurityException ignored) { return null; }
+        }
+        private static final ClassValue<ClientFields> CLIENT_FIELDS=new ClassValue<>() {
+                @Override protected ClientFields computeValue(Class<?> type) {
+                        return new ClientFields(publicClientField(type,"currentWorld"),
+                                                publicClientField(type,"theWorld"),
+                                                publicClientField(type,"thePlayer"));
+                }
         };
 
-        private static TilePos pos(int x, int y, int z) {
-                TilePos p = SCRATCH_POS.get();
-                p.x = x; p.y = y; p.z = z;
-                return p;
-        }
 
-                                                                               
-                                                                                 
-                                                                                    
         public static net.minecraft.core.world.World getClientWorld(net.minecraft.client.Minecraft mc) {
                 if (mc == null) return null;
                 try {
-                        java.lang.reflect.Field f = mc.getClass().getField("currentWorld");
-                        Object w = f.get(mc);
-                        if (w == null) w = mc.getClass().getField("theWorld").get(mc);
-                        return (net.minecraft.core.world.World) w;
-                } catch (Throwable t) {
-                        return null;
-                }
+                        ClientFields fields=CLIENT_FIELDS.get(mc.getClass());
+                        if(fields.world()==null)return null;
+                        Object world=fields.world().get(mc);
+                        if(world==null&&fields.legacyWorld()!=null)world=fields.legacyWorld().get(mc);
+                        return (net.minecraft.core.world.World)world;
+                } catch (Throwable ignored) { return null; }
         }
 
-                                                                                     
+
         public static net.minecraft.core.entity.player.Player getClientPlayer(net.minecraft.client.Minecraft mc) {
                 if (mc == null) return null;
                 try {
-                        Object p = mc.getClass().getField("thePlayer").get(mc);
-                        return (net.minecraft.core.entity.player.Player) p;
-                } catch (Throwable t) {
-                        return null;
-                }
+                        java.lang.reflect.Field player=CLIENT_FIELDS.get(mc.getClass()).player();
+                        return player==null?null:(net.minecraft.core.entity.player.Player)player.get(mc);
+                } catch (Throwable ignored) { return null; }
         }
 
-                                                                                   
-                                                                                   
-                                                                                 
+
+
+
         public static net.minecraft.src.GuiScreen getClientGuiNull(net.minecraft.client.Minecraft mc) {
                 return null;
         }
 
         public static int getBlockId(World w, int x, int y, int z) {
                 if (w == null) return 0;
+                ScratchPositions scratch=SCRATCH_POS.get();TilePos p=scratch.acquire(x,y,z);
                 try {
-                        Block b = w.getBlockType(pos(x, y, z));
+                        Block b = w.getBlockType(p);
+
+
+
+                        if (b == Blocks.AIR && LegacyFarChunkAccess.restoreExisting(w,p))
+                                b = w.getBlockType(p);
                         if (b == null) return 0;
-                                                                                 
-                                                                                 
-                                                                               
+
+
+
                         int bta = b.id();
-                        int legacy = com.legacybridge.LegacyVanillaVariants.family(b);
+                        int legacy = com.legacybridge.LegacyVanillaVariants.worldFamily(w,p,b);
                         if (legacy < 0) legacy = com.legacybridge.LegacyIdMap.blockLegacy(bta);
-                                                                             
-                                                                             
-                                                                    
-                                                                           
-                                                                            
+
+
+
+
+
                         if (legacy > 0) {
                                 Object[] arr = net.minecraft.src.Block.blocksList;
                                 if (arr == null || legacy >= arr.length || arr[legacy] == null) {
@@ -144,26 +170,26 @@ public final class LegacyEngineBridge {
                         return legacy;
                 } catch (Throwable t) {
                         return 0;
-                }
+                } finally { scratch.release(); }
         }
 
-                                                                            
-                                                                            
-                                                                            
-                                                                            
-                                                                   
-                                                                         
-                                                                              
-                                                                        
-                                                     
+
+
+
+
+
+
+
+
+
         public static int getBlockIdViaIBlockAccess(net.minecraft.src.IBlockAccess iba, int x, int y, int z) {
                 if (iba == null) return 0;
                 if (iba instanceof World) {
                         return getBlockId((World) iba, x, y, z);
                 }
-                                                                             
-                                                                            
-                                                                            
+
+
+
                 try {
                     return iba.getBlockId(x, y, z);
                 } catch (Throwable t) {
@@ -173,12 +199,13 @@ public final class LegacyEngineBridge {
 
         public static int getBlockMetadata(World w, int x, int y, int z) {
                 if (w == null) return 0;
+                ScratchPositions scratch=SCRATCH_POS.get();TilePos p=scratch.acquire(x,y,z);
                 try {
-                        TilePos p = pos(x, y, z);
-                        return com.legacybridge.LegacyVanillaVariants.worldMetadata(w.getBlockType(p), w.getBlockData(p));
+                        if (!LegacyFarChunkAccess.ensure(w,p,false)) return 0;
+                        return com.legacybridge.LegacyVanillaVariants.worldMetadata(w,p);
                 } catch (Throwable t) {
                         return 0;
-                }
+                } finally { scratch.release(); }
         }
 
 
@@ -188,48 +215,54 @@ public final class LegacyEngineBridge {
         }
 
         public static boolean setBetaBlockMetadata(World w,int x,int y,int z,int meta) {
-                return w != null && com.legacybridge.LegacyVanillaVariants.setMetadata(w,new TilePos(x,y,z),meta,false);
+                if(w==null)return false;
+                TilePos p=new TilePos(x,y,z);
+                return LegacyFarChunkAccess.ensure(w,p,false) && com.legacybridge.LegacyVanillaVariants.setMetadata(w,p,meta,false);
         }
 
         public static void setBetaBlockMetadataNotify(World w,int x,int y,int z,int meta) {
-                if(w != null) com.legacybridge.LegacyVanillaVariants.setMetadata(w,new TilePos(x,y,z),meta,true);
+                if(w==null)return;
+                TilePos p=new TilePos(x,y,z);
+                if(LegacyFarChunkAccess.ensure(w,p,false)) com.legacybridge.LegacyVanillaVariants.setMetadata(w,p,meta,true);
         }
 
-                                                                                  
-                                                                                
-                                                                                 
+
+
+
         public static net.minecraft.src.TileEntity getBlockTileEntity(World w, int x, int y, int z) {
                 if (w == null) return null;
+                ScratchPositions scratch=SCRATCH_POS.get();TilePos p=scratch.acquire(x,y,z);
                 try {
-                        TileEntity te = w.getTileEntity(pos(x, y, z));
+                        if (!LegacyFarChunkAccess.ensure(w,p,false)) return null;
+                        TileEntity te = w.getTileEntity(p);
                         if (te instanceof net.minecraft.src.TileEntity) {
                                 return (net.minecraft.src.TileEntity) te;
                         }
                         return null;
                 } catch (Throwable t) {
                         return null;
-                }
+                } finally { scratch.release(); }
         }
 
         public static boolean setBlock(World w, int x, int y, int z, int id) {
                 if (w == null) return false;
                 try {
-                                                                             
-                                                                                
-                                                                            
-                                                                                
-                                                                             
-                                                                          
-                                                                               
-                                                                              
-                                                                              
-                                                                           
-                                                                              
-                                                                         
-                                                             
-                                                                               
-                                                                           
-                                                               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                         return placeLegacy(w, x, y, z, id, -1, false);
                 } catch (Throwable t) {
                         return false;
@@ -245,8 +278,8 @@ public final class LegacyEngineBridge {
                 }
         }
 
-                                                                              
-                                                                        
+
+
         public static boolean setBlockWithNotify(World w, int x, int y, int z, int id) {
                 if (w == null) return false;
                 try {
@@ -256,12 +289,12 @@ public final class LegacyEngineBridge {
                 }
         }
 
-                                                                           
-                                                                          
-                                                                          
-                                                                              
-                                                                            
-                                                                
+
+
+
+
+
+
         public static boolean setBlockAndMetadataWithNotify(World w, int x, int y, int z, int id, int meta) {
                 if (w == null) return false;
                 try {
@@ -271,24 +304,41 @@ public final class LegacyEngineBridge {
                 }
         }
 
-                                                                               
-                                                                                
-                                                                      
-                                                                               
-                                                                               
-                                                                                
-                                
+
+
+
+
+        public static boolean setBucketBlockAndMetadataWithNotify(World w,int x,int y,int z,int id,int meta,Object bucket) {
+                if(w==null)return false;
+                try {
+                        var pending=com.legacybridge.LegacyContentRegistry.itemOf(bucket);
+                        String owner=pending!=null&&pending.registered?pending.modId:null;
+                        return placeLegacy(w,x,y,z,id,meta,true,owner);
+                }catch(Throwable ignored){return false;}
+        }
+
+
+
+
+
+
+
+
         private static boolean placeLegacy(World w, int x, int y, int z, int legacyId, int meta, boolean notify) {
-                                                                           
-                                                                                
-                                                                             
-                                                                               
-                                              
+                return placeLegacy(w,x,y,z,legacyId,meta,notify,null);
+        }
+
+        private static boolean placeLegacy(World w, int x, int y, int z, int legacyId, int meta, boolean notify, String receiverOwner) {
+
+
+
+
+
                 if (legacyId == 0) {
                         try {
-                                Block<?> air = (Block<?>) Class.forName("net.minecraft.core.block.Blocks")
-                                                .getField("AIR").get(null);
+                                Block<?> air = Blocks.AIR;
                                 TilePos apos = new TilePos(x, y, z);
+                                if (!LegacyFarChunkAccess.ensure(w,apos,false)) return false;
                                 if (notify) return w.setBlockTypeDataNotify(apos, air, 0);
                                 return w.setBlockTypeData(apos, air, 0);
                         } catch (Throwable t) {
@@ -299,25 +349,46 @@ public final class LegacyEngineBridge {
                 if (engineId == 0) return false;
                 Block<?> block = null;
                 try {
-                        Class<?> blocks = Class.forName("net.minecraft.core.block.Blocks");
-                        block = (Block<?>) blocks.getMethod("getBlock", int.class).invoke(null, engineId);
+                        block = Blocks.getBlock(engineId);
                 } catch (Throwable t) {
                         return false;
+                }
+
+
+
+
+                if (com.legacybridge.LegacyIdMap.blockIdConflicted(legacyId)) {
+                        var owner = receiverOwner==null?com.legacybridge.BridgeRuntime.owner(null):null;
+                        String scope=receiverOwner!=null?receiverOwner:owner!=null?owner.id:null;
+                        Object owned = scope == null ? null : com.legacybridge.LegacyIdMap.blockHandleById(scope, legacyId);
+                        if (owned instanceof Block<?> b) block = b;
                 }
                 if (block == null) return false;
                 int data = meta < 0 ? 0 : meta;
                 TilePos pos = new TilePos(x, y, z);
-                                                                           
-                                                                     
+
+
                 if (block == com.legacybridge.VanillaBlocks.byLegacyId(legacyId)) {
                         Block<?> variant = com.legacybridge.LegacyVanillaVariants.target(legacyId,data);
-                        if (variant == null && com.legacybridge.LegacyVanillaVariants.family(block)>0) return false;
+                        if (variant == null && (com.legacybridge.LegacyVanillaVariants.family(block)>0||legacyId==64||legacyId==71)) return false;
                         if (variant != null) {
                                 block = variant;
                                 data = com.legacybridge.LegacyVanillaVariants.nativeData(legacyId,data,0);
                         }
                 }
+
+
+
+                if (!LegacyFarChunkAccess.ensure(w,pos,
+                        com.legacybridge.LegacyContentRegistry.hasLegacyTileFactory(block))) return false;
                 try {
+
+
+
+
+                        if (block.getLogic() instanceof com.legacybridge.FutureGameplay.Machine) {
+                                return com.legacybridge.FutureGameplay.place(w,pos,block,data,notify);
+                        }
                         if (com.legacybridge.LegacyContentRegistry.hasLegacyTileFactory(block)) {
                                 Object te = com.legacybridge.LegacyContentRegistry.createTileEntity(block, data);
                                 if (te instanceof TileEntity) {
@@ -332,9 +403,9 @@ public final class LegacyEngineBridge {
                 if (notify) {
                         return w.setBlockTypeDataNotify(pos, block, data);
                 }
-                                                                             
-                                                                             
-                                                            
+
+
+
                 boolean r = w.setBlockTypeData(pos, block, data);
                 if (r) {
                         try {
@@ -345,54 +416,68 @@ public final class LegacyEngineBridge {
                 return r;
         }
 
-                                                                            
+
         public static boolean setBlockRaw(World w, int x, int y, int z, int id) {
                 if (w == null) return false;
                 try {
-                        return w.setBlockRaw(x, y, z, com.legacybridge.LegacyIdMap.blockBta(id));
+                        TilePos p=new TilePos(x,y,z);
+                        if (!LegacyFarChunkAccess.ensure(w,p,false)) return false;
+                        int engineId=com.legacybridge.LegacyIdMap.blockBta(id);
+                        if(id==43 && !com.legacybridge.LegacyIdMap.blockIdConflicted(id)
+                                && Blocks.getBlock(engineId)==com.legacybridge.VanillaBlocks.byLegacyId(id)){
+                                return w.setBlockTypeDataRaw(p,Blocks.SLAB_STONE_POLISHED,
+                                        net.minecraft.core.block.BlockLogicSlab.STATE_DOUBLE);
+                        }
+                        return w.setBlockRaw(x, y, z, engineId);
                 } catch (Throwable t) {
                         return false;
                 }
         }
 
-                                                                
+
         public static void notifyBlocksOfNeighborChange(World w, int x, int y, int z, int id) {
                 if (w == null) return;
                 try {
                         w.notifyBlocksOfNeighborChange(x, y, z, com.legacybridge.LegacyIdMap.blockBta(id));
                 } catch (Throwable t) {
-                                                                                  
+
                 }
         }
 
         private static forge.IBlockSecondaryProperties forgeSecondary(World w,int x,int y,int z) {
-                var b=w.getBlockType(pos(x,y,z));
-                if(b!=null && b.getLogic() instanceof net.minecraft.src.BlockLogicLegacy l && l.legacyBlock instanceof forge.IBlockSecondaryProperties custom)return custom;
-                if(b!=null && b.getLogic() instanceof forge.IBlockSecondaryProperties custom)return custom;
-                return null;
+                ScratchPositions scratch=SCRATCH_POS.get();TilePos p=scratch.acquire(x,y,z);
+                try {
+                        var b=w.getBlockType(p);
+                        if(b!=null && b.getLogic() instanceof net.minecraft.src.BlockLogicLegacy l && l.legacyBlock instanceof forge.IBlockSecondaryProperties custom)return custom;
+                        if(b!=null && b.getLogic() instanceof forge.IBlockSecondaryProperties custom)return custom;
+                        return null;
+                } finally { scratch.release(); }
         }
         public static boolean isAirBlock(World w,int x,int y,int z){
                 if(w==null)return true;
                 var custom=forgeSecondary(w,x,y,z);
-                return custom==null?w.isAirBlock(pos(x,y,z)):custom.isAirBlock(w,x,y,z);
+                if(custom!=null)return custom.isAirBlock(w,x,y,z);
+                ScratchPositions scratch=SCRATCH_POS.get();TilePos p=scratch.acquire(x,y,z);
+                try{return w.isAirBlock(p);}finally{scratch.release();}
         }
         public static boolean isBlockNormalCube(World w, int x, int y, int z) {
                 if (w == null) return false;
                 try {
                         var custom=forgeSecondary(w,x,y,z);
-                        return custom==null?w.isBlockNormalCube(pos(x,y,z)):custom.isBlockNormalCube(w,x,y,z);
-                } catch (Throwable t) {
-                        return false;
-                }
+                        if(custom!=null)return custom.isBlockNormalCube(w,x,y,z);
+                        ScratchPositions scratch=SCRATCH_POS.get();TilePos p=scratch.acquire(x,y,z);
+                        try{return w.isBlockNormalCube(p);}finally{scratch.release();}
+                } catch (Throwable t) { return false; }
         }
 
         public static boolean isBlockGettingPowered(World w, int x, int y, int z) {
                 if (w == null) return false;
+                ScratchPositions scratch=SCRATCH_POS.get();TilePos p=scratch.acquire(x,y,z);
                 try {
-                        return w.hasDirectSignal(pos(x, y, z));
+                        return w.hasDirectSignal(p);
                 } catch (Throwable t) {
                         return false;
-                }
+                } finally { scratch.release(); }
         }
 
         public static boolean isBlockIndirectlyGettingPowered(World w, int x, int y, int z) {
@@ -404,37 +489,38 @@ public final class LegacyEngineBridge {
                 }
         }
 
-                                                                                         
-                                                                                 
-                                                                            
-                                                                               
-                                                                     
-                                                                          
-                               
+
+
+
+
+
+
+
         public static void setBlockTileEntity(World w, int x, int y, int z,
                         net.minecraft.core.block.entity.TileEntity te) {
                 if (w == null) return;
                 try {
-                        var position=pos(x,y,z);
-                        if(te==null){w.removeTileEntity(position);return;}
-                                                                            
-                                                                           
-                                                                               
-                                                                              
+                        var position=new TilePos(x,y,z);
+                        if (!LegacyFarChunkAccess.ensure(w,position,false)) return;
+                        if(te==null){LegacyWorldBridge.removeTileEntity(w,x,y,z);return;}
+
+
+
+
                         if(w.getTileEntity(position)!=te) {
                             var block=w.getBlockType(position);
                             if(block==null||!block.isEntityTile)return;
                             if(te.isInvalid())te.validate();
                             w.setTileEntity(position,te);
                         }
-                                                                                 
-                                                                                
-                        w.markBlockNeedsUpdate(pos(x, y, z));
+
+
+                        w.markBlockNeedsUpdate(position);
                 } catch (Throwable ignored) {
                 }
         }
 
-                                                                                     
+
 
         public static void playSoundEffect(World w, double x, double y, double z, String name, float vol, float pitch) {
                 if (w == null) return;
@@ -452,14 +538,14 @@ public final class LegacyEngineBridge {
                 }
         }
 
-                                                                                               
+
 
         private static AABBd toJoml(net.minecraft.src.AxisAlignedBB bb) {
                 if (bb == null) return null;
                 return new AABBd(bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ);
         }
 
-                                                            
+
         public static List getEntitiesWithinAABB(World w, Class c, AABBd bb) {
                 return getEntitiesWithinAABB(w, c, net.minecraft.src.AxisAlignedBB.getBoundingBox(
                                 bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ));
@@ -478,11 +564,11 @@ public final class LegacyEngineBridge {
                 return out;
         }
 
-                                                                    
-                                                                               
-                                                                               
-                                                                           
-                                                                         
+
+
+
+
+
         public static List getEntitiesWithinAABB(World w, Class c, net.minecraft.src.AxisAlignedBB bb) {
                 if (w == null) return new java.util.ArrayList();
                 try { return new java.util.ArrayList(w.getEntitiesWithinAABB(c, toJoml(bb))); }
@@ -505,9 +591,9 @@ public final class LegacyEngineBridge {
                 return out;
         }
 
-                                                                       
-                                                                            
-                                                                    
+
+
+
         private static final java.util.Map<World,java.util.Map<String,java.lang.ref.WeakReference<LegacyArrayListView<?>>>> WORLD_LISTS=new java.util.WeakHashMap<>();
         @SuppressWarnings({"rawtypes","unchecked"})
         private static synchronized List liveList(World w,String kind,List backing){
@@ -522,7 +608,7 @@ public final class LegacyEngineBridge {
         public static List getLoadedTileEntityList(World w){return liveList(w,"tiles",w==null?null:w.getLoadedTileEntityList());}
         public static List getWeatherEffects(World w){return liveList(w,"weather",w==null?null:w.weatherEffects);}
 
-                                                                               
+
         public static boolean canBlockBePlacedAt(World w, int legacyId, int x, int y, int z, boolean collideCheck) {
                 if (w == null) return false;
                 try {
@@ -541,6 +627,7 @@ public final class LegacyEngineBridge {
                 if (w == null) return null;
                 net.minecraft.src.WorldChunkManager aether = com.legacybridge.LegacyAetherDimension.originalBiomes(w);
                 if(aether!=null)return aether;
+                var twilight=com.legacybridge.LegacyMangoTwilightDimension.originalBiomes(w);if(twilight!=null)return twilight;
                 var namek=com.legacybridge.LegacyNamekDimension.originalBiomes(w);if(namek!=null)return namek;
                 net.minecraft.src.WorldChunkManager biosphere=com.legacybridge.LegacyBiosphereDimension.originalBiomes(w);
                 if(biosphere!=null)return biosphere;
@@ -558,7 +645,7 @@ public final class LegacyEngineBridge {
                 }
         }
 
-                                                                                  
+
 
         public static void spawnParticle(World w, String name, double x, double y, double z,
                                          double dx, double dy, double dz) {
@@ -569,16 +656,16 @@ public final class LegacyEngineBridge {
                 }
         }
 
-                                                                                           
 
-           
-                                                                              
-                                                                       
-                                                                             
-                                                                             
-                                                                            
-                                                             
-           
+
+
+
+
+
+
+
+
+
         public static net.minecraft.src.ItemStack getEntityItemStack(net.minecraft.core.entity.EntityItem e) {
                 if (e == null) return null;
                 try {
@@ -588,11 +675,11 @@ public final class LegacyEngineBridge {
                 }
         }
 
-                                                                                    
-                                                                          
-                                                                               
-                                                                              
-                                                                      
+
+
+
+
+
         public static void setEntityItemStack(net.minecraft.core.entity.EntityItem e,
                         net.minecraft.src.ItemStack stack) {
                 if (e == null) return;
@@ -605,12 +692,12 @@ public final class LegacyEngineBridge {
                 }
         }
 
-                                                                             
-                                                                        
-                                                                            
-                                                                                
-                                                                            
-                                                              
+
+
+
+
+
+
         public static net.minecraft.core.item.ItemStack itemStackToCore(net.minecraft.src.ItemStack stack) {
                 if (stack == null) return null;
                 net.minecraft.core.item.ItemStack core = stack.toCore();
@@ -638,9 +725,9 @@ public final class LegacyEngineBridge {
                 return null;
         }
 
-                                                                              
-                                                                                
-                                                                                
+
+
+
         public record HeldInteraction(Player player,net.minecraft.core.item.ItemStack core,net.minecraft.src.ItemStack view,int count,int meta){}
         private static final ThreadLocal<HeldInteraction> HELD_INTERACTION=new ThreadLocal<>();
         public static HeldInteraction beginHeldInteraction(Player player){
@@ -664,7 +751,7 @@ public final class LegacyEngineBridge {
                 }
             }finally{if(previous==null)HELD_INTERACTION.remove();else HELD_INTERACTION.set(previous);}
         }
-                                                           
+
         public static net.minecraft.src.ItemStack getCurrentEquippedItemView(Player p) {
                 if (p == null) return null;
                 try {
@@ -676,16 +763,16 @@ public final class LegacyEngineBridge {
                 }
         }
 
-                                                                       
-                                                                           
-                                                                
+
+
+
         public static net.minecraft.core.entity.EntityItem dropLegacyId(Player p,int id,int count){
                 if(p==null||count<=0)return null;
                 var core=new net.minecraft.src.ItemStack(id,count,0).toCore();
                 return core==null?null:p.dropItem(core,0f);
         }
 
-                                                                   
+
         public static void dropPlayerItemLegacy(Player p, net.minecraft.src.ItemStack stack) {
                 if (p == null || stack == null) return;
                 try {
@@ -695,44 +782,44 @@ public final class LegacyEngineBridge {
                 }
         }
 
-                                                                                       
+
         public static net.minecraft.src.ItemStack getHeldItemView(Mob m) {
                 return null;
         }
 
-                                                                                     
 
-                                                                              
-                                                                     
-                                                                               
-                                                                              
-                                                                           
-                                                                              
+
+
+
+
+
+
+
         public static net.minecraft.src.ItemStack[] getMainInventory(net.minecraft.src.InventoryPlayer inv) {
                 if (inv == null) return new net.minecraft.src.ItemStack[36];
                 inv.syncFromCore();
                 return inv.mainInventory;
         }
 
-                                                                                
-                                                                           
-                                                                              
-                                                                        
-                                                               
-                                                                      
-                                                                          
-                                                                         
-                                                                      
-                                                                                   
+
+
+
+
+
+
+
+
+
+
         public static net.minecraft.src.ItemStack[] getArmorInventory(net.minecraft.src.InventoryPlayer inv) {
                 if (inv == null) return new net.minecraft.src.ItemStack[4];
                 inv.syncFromCore();
                 return inv.armorInventory;
         }
 
-                                                                           
-                                                                               
-                                                        
+
+
+
         private static net.minecraft.src.ItemStack liveView(net.minecraft.core.item.ItemStack core) {
                 if (core == null) return null;
                 net.minecraft.src.ItemStack v = net.minecraft.src.ItemStack.of(core);
@@ -740,7 +827,7 @@ public final class LegacyEngineBridge {
                 return v;
         }
 
-                                                     
+
         public static net.minecraft.src.ItemStack getCurrentItemView(net.minecraft.src.InventoryPlayer inv) {
                 return inv == null ? null : inv.getCurrentItem();
         }
@@ -748,7 +835,7 @@ public final class LegacyEngineBridge {
         private static final Map<Player, WeakReference<net.minecraft.src.InventoryPlayer>> INV_CACHE =
                         new WeakHashMap<Player, WeakReference<net.minecraft.src.InventoryPlayer>>();
 
-                                                                                
+
         public static net.minecraft.src.InventoryPlayer getInventoryPlayer(Player p) {
                 if (p == null) return null;
                 synchronized (INV_CACHE) {
@@ -767,18 +854,31 @@ public final class LegacyEngineBridge {
                 }
         }
 
-                                                                                                  
+
         public static void registerLegacyInventory(Player p, net.minecraft.src.InventoryPlayer inventory) {
                 if (inventory == null || p == null || inventory.player != p)
                         throw new IllegalArgumentException("Invalid legacy inventory owner");
                 synchronized (INV_CACHE) { INV_CACHE.put(p,new WeakReference<>(inventory)); }
         }
 
-                                                                     
-                                                                               
-                                                                             
-                                                                              
-                                                 
+
+
+
+        public static void registerDetachedMaidInventory(Player avatar,net.minecraft.src.InventoryPlayer inventory){
+            if(avatar==null||inventory==null||inventory.player!=null||
+                    !avatar.getClass().getName().equals("EntityLittleMaidAvatar")||
+                    !inventory.getClass().getName().equals("InventoryLittleMaid")||
+                    avatar.getClass().getClassLoader()!=inventory.getClass().getClassLoader()||
+                    inventory.mainInventory.length!=18||inventory.armorInventory.length!=4)
+                throw new IllegalArgumentException("Invalid exact original Maid avatar inventory");
+            synchronized(INV_CACHE){INV_CACHE.put(avatar,new WeakReference<>(inventory));}
+        }
+
+
+
+
+
+
         public static void syncAllInventories() {
                 java.util.List<net.minecraft.src.InventoryPlayer> views;
                 synchronized (INV_CACHE) {
@@ -828,11 +928,11 @@ public final class LegacyEngineBridge {
                 }
         }
 
-                                                                                         
-                                                                             
-                                                                                 
-                                                                                   
-                                                                             
+
+
+
+
+
 
         public static int getTEX(net.minecraft.core.block.entity.TileEntity te) {
                 if (te == null || te.tilePos == null) return 0;
@@ -849,25 +949,25 @@ public final class LegacyEngineBridge {
                 return te.tilePos.z;
         }
 
-           
-                                                                           
-                                                                         
-                                                                            
-                                                                     
-                                         
-           
+
+
+
+
+
+
+
         public static net.minecraft.core.world.World getTEWorld(net.minecraft.core.block.entity.TileEntity te) {
                 return te == null ? null : te.worldObj;
         }
 
-                                                                                 
-                                                                               
-                                                                                 
-                                                                             
-                                                                             
-                                                                            
-                                                                           
-                                             
+
+
+
+
+
+
+
+
 
         public static int jetpackCeilingFuel() {
                 return scaledCeiling(1.0f);

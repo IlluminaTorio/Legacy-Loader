@@ -7,18 +7,18 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.src.BiomeGenBase;
 
-   
-                                                                             
-                                                                   
-                                                                        
-   
+
+
+
+
+
 public final class LegacyBiomeResolver {
 
-                                                                  
+
     private static final Map<String, String> LEGACY_TO_BTA = new ConcurrentHashMap<String, String>();
-                                                                    
+
     private static final Map<Object, BiomeGenBase> SHIM_CACHE = new ConcurrentHashMap<Object, BiomeGenBase>();
-                                                                    
+
     private static final Map<String, Object> RESOLVED = new ConcurrentHashMap<String, Object>();
 
     static {
@@ -66,11 +66,11 @@ public final class LegacyBiomeResolver {
                 if (shimField.getType() != BiomeGenBase.class) continue;
                 String btaFieldName = LEGACY_TO_BTA.get(shimField.getName());
                 if (btaFieldName == null && LEGACY_TO_BTA.containsKey(shimField.getName())) {
-                    continue;                                                                   
+                    continue;
                 }
                 Object btaBiome = btaFieldName == null ? null : findByName(biomes, biomeCls, btaFieldName);
                 if (btaBiome == null) {
-                                                   
+
                     btaBiome = scanFor(biomes, biomeCls, shimField.getName());
                 }
                 if (btaBiome == null) {
@@ -88,28 +88,28 @@ public final class LegacyBiomeResolver {
         }
     }
 
-                                                                            
-                                                                        
-                                                                       
-                                                                
-                                                                           
-                                                                             
-                                                                          
-                                                                        
-                                                                      
-                                                                 
+
+
+
+
+
+
+
+
+
+
     public static BiomeGenBase shimFor(Object btaBiome) {
         return shimFor(btaBiome, null);
     }
 
-                                                                          
+
     private static final String[][] BIOME_FAMILY = {
         {"swamp", "swampland"},
         {"rainforest", "rainforest"},
         {"seasonal", "seasonalForest"},
         {"taiga", "taiga"},
         {"boreal", "taiga"},
-        {"forest", "forest"},                                                  
+        {"forest", "forest"},
         {"savanna", "savanna"},
         {"outback", "savanna"},
         {"caatinga", "savanna"},
@@ -129,14 +129,14 @@ public final class LegacyBiomeResolver {
         if (btaBiome == null) return null;
         BiomeGenBase cached = SHIM_CACHE.get(btaBiome);
         if (cached != null) return cached;
-                                                       
+
         if (preferredName != null) {
             BiomeGenBase shim = new BiomeGenBase(preferredName, btaBiome);
             SHIM_CACHE.put(btaBiome, shim);
             return shim;
         }
-                                                                         
-                                                                           
+
+
         String key = registryKeyOf(btaBiome).toLowerCase();
         for (String[] fam : BIOME_FAMILY) {
             if (!key.contains(fam[0])) continue;
@@ -150,7 +150,7 @@ public final class LegacyBiomeResolver {
             } catch (Throwable ignored) {
             }
         }
-                                                                           
+
         BiomeGenBase shim = new BiomeGenBase(registryKeyOf(btaBiome), btaBiome);
         SHIM_CACHE.put(btaBiome, shim);
         return shim;

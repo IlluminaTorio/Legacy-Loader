@@ -4,8 +4,8 @@ import java.util.HexFormat;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                                
-                                                                                                   
+
+
 final class LegacyRecipeViewerCompat {
     static byte[] remapOriginal(byte[] b){
         ClassReader r=new ClassReader(b);if(!r.getClassName().equals("GuiRecipeViewer")&&!r.getClassName().equals("mod_RecipeViewer"))return b;

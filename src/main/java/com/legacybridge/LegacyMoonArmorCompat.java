@@ -3,7 +3,7 @@ import java.util.*;import java.util.zip.ZipFile;import java.security.MessageDige
 import net.minecraft.core.item.material.ArmorMaterial;
 import net.minecraft.core.util.collection.NamespaceID;
 import net.minecraft.core.util.helper.DamageType;
-                                                                                          
+
 public final class LegacyMoonArmorCompat {
  private LegacyMoonArmorCompat(){}
  private static final Map<LegacyModContainer,Boolean> SOURCE=new WeakHashMap<>();

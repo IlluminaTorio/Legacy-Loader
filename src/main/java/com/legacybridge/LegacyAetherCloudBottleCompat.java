@@ -7,9 +7,9 @@ import java.util.HexFormat;
 import java.lang.reflect.Method;
 import net.minecraft.core.entity.player.Player;
 
-                                                                     
-                                                                       
-                                                                            
+
+
+
 public final class LegacyAetherCloudBottleCompat {
     private LegacyAetherCloudBottleCompat(){}
     private static final class JumpAccess {

@@ -3,8 +3,8 @@ import java.security.MessageDigest;
 import java.util.HexFormat;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                           
-                                                                                     
+
+
 public final class LegacyStarFlowerCompat {
  private static final String ORIGINAL="345f2e4217e379931bb5b99dfa7f746c834821e8014bc9f8a9b5e4ba839f3d97";
  private LegacyStarFlowerCompat(){}

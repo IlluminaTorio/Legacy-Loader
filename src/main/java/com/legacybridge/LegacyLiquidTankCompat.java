@@ -3,9 +3,9 @@ import java.security.MessageDigest;import java.util.HexFormat;import java.util.I
 import java.lang.invoke.MethodHandles;
 import org.objectweb.asm.*;import org.objectweb.asm.tree.*;
 import net.minecraft.core.block.Block;import net.minecraft.core.item.ItemBucket;import net.minecraft.core.util.collection.NamespaceID;
-                                                                         
-                                                                             
-                                                                     
+
+
+
 public final class LegacyLiquidTankCompat {
  private static final Map<Block<?>,NamespaceID> states=new IdentityHashMap<>();
  private LegacyLiquidTankCompat(){}

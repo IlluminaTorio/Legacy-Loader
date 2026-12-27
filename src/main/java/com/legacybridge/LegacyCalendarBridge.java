@@ -4,11 +4,11 @@ import java.util.*;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.season.*;
 
-   
-                                                                       
-                                                                         
-                                                                             
-   
+
+
+
+
+
 public final class LegacyCalendarBridge {
     public record Calendar(Season season, int day, int length) {
         public float progress(){return (float)day/length;}
@@ -44,7 +44,7 @@ public final class LegacyCalendarBridge {
     public static void clear(World world,String owner){
         synchronized(calendars){Entry e=calendars.get(world);if(e!=null&&e.owner.equals(owner))calendars.remove(world);}
     }
-                                                                                   
+
     static void publishOriginal(Object mod,World world){
         if(!supports(world)||mod==null||!mod.getClass().getName().equals("mod_seasons"))return;
         try{

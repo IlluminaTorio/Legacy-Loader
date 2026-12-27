@@ -4,7 +4,7 @@ import org.objectweb.asm.tree.*;
 import java.util.Map;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
-                                                                  
+
 public final class LegacyWirelessCompat{
  private static final String SELF="com/legacybridge/LegacyWirelessCompat";
  private static final Map<String,String> HASHES=Map.ofEntries(
@@ -35,7 +35,7 @@ public final class LegacyWirelessCompat{
    }return result;
   }catch(ReflectiveOperationException|RuntimeException failure){Logger.warn("[wireless] original closest "+failure);return null;}
  }
-                                                                                  
+
  public static void receiverMetadata(World world,int x,int y,int z,int meta){
   var pos=new TilePos(x,y,z);
   world.setBlockData(pos,meta);world.markBlockNeedsUpdate(pos);
@@ -74,13 +74,13 @@ public final class LegacyWirelessCompat{
   if(n.equals("TextureTriangulatorFX")){
    for(MethodNode m:c.methods)for(AbstractInsnNode i:m.instructions.toArray())if(i instanceof LdcInsnNode l&&l.cst instanceof Type t&&t.getInternalName().equals("net/minecraft/client/Minecraft"))l.cst=Type.getObjectType(n);
   }else if(n.equals("RedstoneEtherFrequency")){
-                                                                       
+
    for(MethodNode m:c.methods)if(m.name.equals("getClosestActiveTransmitter")&&m.desc.equals("(II)[I")){
     m.instructions.clear();m.localVariables=null;m.tryCatchBlocks.clear();m.instructions.add(new VarInsnNode(Opcodes.ALOAD,0));m.instructions.add(new VarInsnNode(Opcodes.ILOAD,1));m.instructions.add(new VarInsnNode(Opcodes.ILOAD,2));
     m.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC,SELF,"closest","(Ljava/lang/Object;II)[I",false));m.instructions.add(new InsnNode(Opcodes.ARETURN));
    }
   }else if(n.equals("GuiRedstoneWirelessSniffer")){
-                                                                                         
+
    for(MethodNode m:c.methods)if(m.name.equals("drawFrequencies")&&m.desc.equals("(II)V")){
     m.instructions.clear();m.localVariables=null;m.tryCatchBlocks.clear();m.instructions.add(new VarInsnNode(Opcodes.ILOAD,1));m.instructions.add(new VarInsnNode(Opcodes.ILOAD,2));
     m.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC,"com/legacybridge/client/LegacyWirelessClient","drawFrequencies","(II)V",false));m.instructions.add(new InsnNode(Opcodes.RETURN));
@@ -96,7 +96,7 @@ public final class LegacyWirelessCompat{
   }else if(n.equals("TileEntityRedstoneWireless")){
    for(MethodNode m:c.methods)if(m.desc.equals("(I)V")&&(m.name.equals("setFreq")||m.name.equals("flipPowerDirection")||m.name.equals("flipIndirectPower")))markChanged(m);
   }else if(n.equals("ThreadWirelessClocker")){
-                                                                                  
+
    for(MethodNode m:c.methods)if((m.name.equals("start")&&m.desc.equals("()V"))||m.name.equals("addTileEntity")||m.name.equals("remTileEntity")){m.instructions.clear();m.localVariables=null;m.tryCatchBlocks.clear();m.instructions.add(new InsnNode(Opcodes.RETURN));}
   }else if(n.equals("GuiRedstoneWirelessRemote")||n.equals("ThreadWirelessRemote")){
    for(MethodNode m:c.methods)for(AbstractInsnNode i:m.instructions.toArray())if(i instanceof MethodInsnNode h&&h.name.equals("hashCode")&&h.desc.equals("()I"))m.instructions.set(h,new MethodInsnNode(Opcodes.INVOKESTATIC,SELF,"remoteStackHash","(Ljava/lang/Object;)I",false));

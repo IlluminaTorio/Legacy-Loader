@@ -7,8 +7,8 @@ import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.*;
 
-                                                                          
-                                                                                
+
+
 @Mixin(value=ContainerInventory.class,remap=false)
 public abstract class LegacyE22NativeInventoryMixin {
     @Shadow @Final public Player player;

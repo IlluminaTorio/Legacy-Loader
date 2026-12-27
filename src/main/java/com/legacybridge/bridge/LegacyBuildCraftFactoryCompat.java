@@ -3,22 +3,22 @@ package com.legacybridge.bridge;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                                                                
+
 public final class LegacyBuildCraftFactoryCompat {
     private static final String NATIVE_DROP_DESC="(Lnet/minecraft/core/world/World;III)Lnet/minecraft/src/ItemStack;";
     private static final String NATIVE_DROP_TEST="(Lnet/minecraft/core/world/World;III)Z";
 
-                                                                           
-                                                                                    
+
+
     public static boolean scopedNativeMiningBlock(net.minecraft.core.world.World world,int x,int y,int z) {
         if(world==null)return false;
         var block=world.getBlockType(new net.minecraft.core.world.pos.TilePos(x,y,z));
         if(block==null||!"minecraft".equals(block.namespaceId().namespace()))return false;
         for(int id:new int[]{1,3,4,12,13,14,15,16,17,21,56,73,82,89})
             if(block==com.legacybridge.VanillaBlocks.byLegacyId(id))return true;
-                                                                            
-                                                                                
-                                                                                 
+
+
+
         if (
             block==net.minecraft.core.block.Blocks.ORE_COAL_BASALT||block==net.minecraft.core.block.Blocks.ORE_COAL_LIMESTONE||block==net.minecraft.core.block.Blocks.ORE_COAL_GRANITE||block==net.minecraft.core.block.Blocks.ORE_COAL_PERMAFROST
             ||            block==net.minecraft.core.block.Blocks.ORE_IRON_BASALT||block==net.minecraft.core.block.Blocks.ORE_IRON_LIMESTONE||block==net.minecraft.core.block.Blocks.ORE_IRON_GRANITE||block==net.minecraft.core.block.Blocks.ORE_IRON_PERMAFROST
@@ -34,8 +34,8 @@ public final class LegacyBuildCraftFactoryCompat {
         var block=world.getBlockType(pos);
         var drops=block.getBreakResult(world,net.minecraft.core.enums.EnumDropCause.PROPER_TOOL,pos,world.getBlockData(pos),world.getTileEntity(pos));
         if(drops==null||drops.length==0)return null;
-                                                                       
-                                                                      
+
+
         if(drops.length!=1) {
             com.legacybridge.Logger.warn("[buildcraft] unexpected native mining drop count "+drops.length+" for "+block.namespaceId());
             return null;
@@ -74,9 +74,9 @@ public final class LegacyBuildCraftFactoryCompat {
         return bytes;
     }
 
-                                                                               
-                                                                       
-                                                                          
+
+
+
     static byte[] remapQuarrySpeed(byte[] bytes,ClassReader reader) {
         ClassNode node=new ClassNode();reader.accept(node,0);
         java.util.List<FieldInsnNode> sites=new java.util.ArrayList<>();
@@ -96,9 +96,9 @@ public final class LegacyBuildCraftFactoryCompat {
         return writer.toByteArray();
     }
 
-                                                                       
-                                                                            
-                                                                 
+
+
+
     static byte[] remapArmSave(byte[] bytes,ClassReader reader) {
         ClassNode node=new ClassNode();reader.accept(node,0);
         if(!patchEntityNbt(node,"buildcraft/core/EntityBlock",4,4))return bytes;
@@ -128,9 +128,9 @@ public final class LegacyBuildCraftFactoryCompat {
     private LegacyBuildCraftFactoryCompat() {}
 
     public static int wholePumpAmount(int available,int flowRate,int fromSide,int toSide) {
-                                                                             
-                                                                           
-                                                                             
+
+
+
         if (flowRate<=0 || (1000 % flowRate)!=0 || available % flowRate != 0
                 || fromSide % flowRate != 0 || toSide % flowRate != 0) return available;
         long room=250L-fromSide-toSide+flowRate;
@@ -193,8 +193,8 @@ public final class LegacyBuildCraftFactoryCompat {
             AbstractInsnNode branch=nextCode(last), stop=branch==null?null:nextCode(branch);
             if (!(branch instanceof JumpInsnNode)||branch.getOpcode()!=Opcodes.IFEQ
                     || stop==null || stop.getOpcode()!=Opcodes.RETURN) return bytes;
-                                                                               
-                                                                             
+
+
             InsnList epilogue=new InsnList();
             epilogue.add(new VarInsnNode(Opcodes.ALOAD,0));
             epilogue.add(new VarInsnNode(Opcodes.ILOAD,3));
@@ -236,8 +236,8 @@ public final class LegacyBuildCraftFactoryCompat {
                     ||!aligned(centerIn,rate)||!aligned(centerOut,rate))return;
             for(int i=0;i<6;i++)if(!aligned(inbound[i],rate)||!aligned(outward[i],rate))return;
 
-                                                                               
-                                                                              
+
+
             if(centerIn>0&&centerOut==0) {
                 fields[4].setInt(pipe,centerIn);
                 fields[3].setInt(pipe,0);
@@ -249,15 +249,15 @@ public final class LegacyBuildCraftFactoryCompat {
                 inbound[destination]=outward[destination];outward[destination]=0;
             }
         } catch(IllegalAccessException missing) {
-                                                                                  
+
         }
     }
 
     private static boolean aligned(int units,int rate) { return units>=0&&units % rate==0; }
 
     private static void readSide(InsnList ins,String field) {
-                                                                          
-                                                                             
+
+
         ins.add(new VarInsnNode(Opcodes.ALOAD,0));
         ins.add(new FieldInsnNode(Opcodes.GETFIELD,PIPE,field,"[I"));
         ins.add(new VarInsnNode(Opcodes.ALOAD,1));

@@ -3,9 +3,9 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
-                                                                             
-                                                                          
-                                                         
+
+
+
 public final class LegacyFireworksCompat {
  private static final String[] PRESETS={"Cyan Sphere.skyrocket","FireFlySplitter BlueGreen.skyrocket","FireFlySplitter PurpleRed.skyrocket","FireFlySplitter YellowRed.skyrocket","Green Circle.skyrocket","Purple Circle.skyrocket","Random Color.skyrocket","RedOrange Circle.skyrocket","Small Blue Circle.skyrocket","Small Purple Yellow.skyrocket","Small Red Circle.skyrocket","Small RedGreen.skyrocket","Small Sparkle OrangeGreen.skyrocket","Small Sparkle PurpleBlue.skyrocket","Small Yellow Circle.skyrocket","SmallBlue.skyrocket","SmallBlueSphere.skyrocket","SmallGreen.skyrocket","SmallGreenSphere.skyrocket","SmallPurple.skyrocket","SmallPurpleSphere.skyrocket","SmallRed.skyrocket","SmallRedSphere.skyrocket","SmallYellow.skyrocket","SmallYellowSphere.skyrocket","Splash BlueGreen.skyrocket","Splash PurpleRed.skyrocket","Splash YellowRed.skyrocket","_Example.skyrocket"};
  private LegacyFireworksCompat(){}

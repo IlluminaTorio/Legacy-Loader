@@ -10,39 +10,39 @@ import org.spongepowered.asm.mixin.Interface;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
-   
-                                                                        
-                                                                         
-                                                                         
-                                                                           
-                                                                            
-                                                      
-  
-                                                                        
-                                                                            
-                                                                      
-                                                                     
-                                                                         
-                                                                        
-                                                                         
-                                                                        
-                                                                      
-                                                               
-                                                                          
-                                                                        
-                                                                      
-                                                                  
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 @Implements(@Interface(iface = net.minecraft.src.IBlockAccess.class, prefix = "lb$"))
 @Mixin(World.class)
 public class WorldIBlockAccessMixin {
 
         @Unique
         public int lb$getBlockId(int x, int y, int z) {
-                                                                       
-                                                                           
-                                                              
-                                                                     
+
+
+
+
                 net.minecraft.core.block.Block b = ((World) (Object) this).getBlockType(new TilePos(x, y, z));
                 return b == null ? 0 : b.id();
         }
@@ -52,21 +52,25 @@ public class WorldIBlockAccessMixin {
                 return (net.minecraft.src.TileEntity) (Object) ((World) (Object) this).getTileEntity(new TilePos(x, y, z));
         }
 
-                                                                       
-                                                                              
-                                                                   
+
+
+
         @Unique
         public int lb$getBlockMetadata(int x, int y, int z) {
-                return ((World) (Object) this).getBlockData(new TilePos(x, y, z));
+                World world=(World)(Object)this;
+                TilePos p=new TilePos(x,y,z);
+                int data=world.getBlockData(p);
+                Integer old=com.legacybridge.LegacyRemovalMetadata.read(world,p,world.getBlockType(p),data);
+                return old==null?data:old;
         }
 
-                                                        
+
         @Unique
         public float lb$getLightBrightness(int x, int y, int z) {
                 return ((World) (Object) this).getLightBrightness(new TilePos(x, y, z));
         }
 
-                                                       
+
         @Unique
         public boolean lb$isBlockOpaqueCube(int x, int y, int z) {
                 net.minecraft.core.block.Block b = ((World) (Object) this).getBlockType(new TilePos(x, y, z));
@@ -83,13 +87,13 @@ public class WorldIBlockAccessMixin {
                 return m != null && m.isSolid();
         }
 
-           
-                                                                                 
-                                                                              
-                                                                            
-                                                                                 
-                                                                 
-           
+
+
+
+
+
+
+
         @Unique
         public net.minecraft.src.Material lb$getBlockMaterial(int x, int y, int z) {
                 World w=(World)(Object)this;
@@ -112,7 +116,7 @@ public class WorldIBlockAccessMixin {
 
         @Unique
         private static net.minecraft.src.Material knownMaterial(net.minecraft.core.block.material.Material m) {
-                                                                           
+
                 if (m == net.minecraft.core.block.material.Materials.AIR) return net.minecraft.src.Material.air;
                 if (m == net.minecraft.core.block.material.Materials.GRASS) return net.minecraft.src.Material.grass;
                 if (m == net.minecraft.core.block.material.Materials.DIRT) return net.minecraft.src.Material.ground;

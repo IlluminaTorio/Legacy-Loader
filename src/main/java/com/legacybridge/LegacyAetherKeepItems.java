@@ -7,11 +7,11 @@ import java.lang.reflect.Field;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-                                                                          
-                                                                           
-                                                                           
-                                                                            
-                                                                         
+
+
+
+
+
 public final class LegacyAetherKeepItems {
     private LegacyAetherKeepItems(){}
     private record Held(Class<?> owner,net.minecraft.core.item.ItemStack[] main,net.minecraft.core.item.ItemStack[] armor,ItemStack[] accessories){}
@@ -40,9 +40,9 @@ public final class LegacyAetherKeepItems {
         if(base(p,"PlayerBaseKeepItems")==null)return;
         var view=LegacyEngineBridge.getInventoryPlayer(p);
         view.syncFromCore();
-                                                                            
-                                                                               
-                                                                               
+
+
+
         inDeath.put(p,new Before(view,nativeCopy(p.inventory.mainInventory),nativeCopy(p.inventory.armorInventory)));
     }
     public static synchronized void afterDeath(Player p){
@@ -56,8 +56,8 @@ public final class LegacyAetherKeepItems {
                     (accessories!=null&&accessories.length!=8))throw new IllegalStateException("Original arrays did not initialize");
             Before before=inDeath.remove(p);
             if(before==null)throw new IllegalStateException("No matching native death capture");
-                                                                        
-                                                                        
+
+
             before.view().syncFromCore();
             java.util.Arrays.fill(p.inventory.mainInventory,null);
             java.util.Arrays.fill(p.inventory.armorInventory,null);
@@ -72,8 +72,8 @@ public final class LegacyAetherKeepItems {
                 !previous.uuid.equals(current.uuid)||base(current,"PlayerBaseKeepItems")==null)return;
         Held h=held.get(previous);if(h==null)return;
         try{
-                                                                              
-                                                                       
+
+
             ItemStack[] extra=null;
             if(h.accessories()!=null){
                 Object a=base(current,"PlayerBaseAether");
@@ -84,10 +84,10 @@ public final class LegacyAetherKeepItems {
             }
             var legacy=LegacyEngineBridge.getInventoryPlayer(current);
             legacy.syncFromCore();
-                                                                            
-                                                                            
-                                                                             
-                                                                              
+
+
+
+
             var main=nativeCopy(h.main());var armor=nativeCopy(h.armor());
             System.arraycopy(main,0,current.inventory.mainInventory,0,main.length);
             System.arraycopy(armor,0,current.inventory.armorInventory,0,armor.length);

@@ -7,9 +7,9 @@ import net.minecraft.core.entity.EntityItem;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.*;
 import net.minecraft.core.item.tool.ItemToolAxe;
-                                                                         
-                                                                        
-                                                                             
+
+
+
 public final class LegacyNatureOverhaul{
  private static Class<?> mod;
  private static LegacyModContainer owner;

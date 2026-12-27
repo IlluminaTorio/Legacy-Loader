@@ -1,30 +1,30 @@
 package net.minecraft.src;
 
-   
-                                                                    
-                                                                          
-                                                                              
-                                                                              
-                                                  
-  
-                                                                                
-   
+
+
+
+
+
+
+
+
+
 public class RenderBlocks {
-                                      
+
         public IBlockAccess blockAccess;
-                                                        
+
         public int overrideBlockTexture = -1;
-                                                                            
+
         public boolean enableAO;
-                                                                                 
+
         public boolean flipTexture;
         public boolean renderAllFaces;
-                                     
+
         public boolean field_31088_b;
-                                                 
+
         public float field_22371_s, field_22370_t, field_22369_u, field_22368_v, field_22367_w;
 
-                                                     
+
         public RenderBlocks(IBlockAccess access) {
                 this.blockAccess = access;
         }
@@ -32,19 +32,19 @@ public class RenderBlocks {
         public RenderBlocks() {
         }
 
-                                                                                 
-                                                                             
-                                                                       
-                                                                      
-                                                                            
-                                                                               
+
+
+
+
+
+
         public static net.minecraft.client.render.tessellator.TessellatorGeneral terrainTess;
         public static net.minecraft.core.world.WorldSource terrainSource;
         public static net.minecraft.core.world.pos.TilePosc terrainPos;
         public int terrainBoxes;
-        public static Object terrainModel;                                            
+        public static Object terrainModel;
 
-                                                                                 
+
         private boolean renderTerrainBox(Block block) {
                 try {
                         org.joml.primitives.AABBdc b = new org.joml.primitives.AABBd(
@@ -52,25 +52,15 @@ public class RenderBlocks {
                                         block.maxX, block.maxY, block.maxZ);
                         net.minecraft.client.render.block.model.BlockModelStandard<?> m =
                                         (net.minecraft.client.render.block.model.BlockModelStandard<?>) terrainModel;
-                        java.lang.reflect.Field rb = net.minecraft.client.render.block.model.BlockModelStandard.class
-                                        .getDeclaredField("renderBlocks");
-                        rb.setAccessible(true);
-                        Object rbi = rb.get(null);
-                        java.lang.reflect.Method rm = rbi.getClass().getMethod("renderStandardBlock",
-                                        net.minecraft.client.render.tessellator.TessellatorGeneral.class,
-                                        net.minecraft.core.world.WorldSource.class,
-                                        net.minecraft.client.render.block.model.BlockModelStandard.class,
-                                        org.joml.primitives.AABBdc.class,
-                                        net.minecraft.core.world.pos.TilePosc.class);
-                        Object r = rm.invoke(rbi, terrainTess, terrainSource, m, b, terrainPos);
-                        if(Boolean.TRUE.equals(r)){terrainBoxes++;return true;}return false;
+                        boolean r=com.legacybridge.client.LegacyBlockModelCustom.renderNativeTerrainBox(terrainTess,terrainSource,m,b,terrainPos);
+                        if(r){terrainBoxes++;return true;}return false;
                 } catch (Throwable t) {
                         com.legacybridge.Logger.warn("[renderblocks] terrain box failed: " + t);
                         return false;
                 }
         }
 
-                                                                                  
+
 
         private static void bindTerrainAtlas() {
                 try {
@@ -83,16 +73,17 @@ public class RenderBlocks {
                 return overrideBlockTexture >= 0 ? overrideBlockTexture : block.blockIndexInTexture;
         }
 
-                                                                                  
 
-                                                                                
+
+
         public boolean renderBlockByRenderType(Block block, int x, int y, int z) {
                 if (block == null) return true;
+                if(block.getRenderType()==6 && terrainTess!=null)return renderBlockCrops(block,x,y,z);
                 renderStandardBlock(block, x, y, z);
                 return true;
         }
 
-                                                    
+
         public boolean renderStandardBlock(Block block, int x, int y, int z) {
                 if (block == null) return true;
                 if (terrainTess != null && terrainModel != null) {
@@ -112,17 +103,28 @@ public class RenderBlocks {
                 return true;
         }
 
-                                                  
-        public boolean renderBlockFluids(Block block, int x, int y, int z) {
-                return true;
+
+        public boolean renderBlockCrops(Block block,int x,int y,int z){
+            if(terrainTess==null||terrainSource==null||!(terrainModel instanceof net.minecraft.client.render.block.model.BlockModelStandard<?> model))return false;
+            var pos=new net.minecraft.core.world.pos.TilePos(x,y,z);var nativeBlock=terrainSource.getBlockType(pos);
+            if(nativeBlock==null)return false;var icon=model.getBlockTexture(terrainSource,pos,net.minecraft.core.util.helper.Side.BOTTOM);
+            if(icon==null)return false;boolean drawn=com.legacybridge.client.LegacyBlockModelCrop.draw(terrainTess,terrainSource,pos,nativeBlock,icon);if(drawn)terrainBoxes++;return drawn;
         }
 
-                                                           
+        public boolean renderBlockFluids(Block block, int x, int y, int z) {
+                if(terrainTess!=null&&terrainSource!=null&&terrainModel instanceof net.minecraft.client.render.block.model.BlockModelStandard<?> model){
+                        boolean drawn=com.legacybridge.client.LegacyFluidRenderer.render(block,terrainTess,terrainSource,new net.minecraft.core.world.pos.TilePos(x,y,z),model);
+                        if(drawn)terrainBoxes++;return drawn;
+                }
+                return false;
+        }
+
+
         public void renderBlockFallingSand(Block block, net.minecraft.core.world.World world, int x, int y, int z) {
                 renderStandardBlock(block, x, y, z);
         }
 
-                                                                            
+
         public void renderBlockOnInventory(Block block, int metadata, float brightness) {
                 if (block == null) return;
                 if(overrideBlockTexture<0&&!Tessellator.isLegacyTerrainCapture()
@@ -142,20 +144,34 @@ public class RenderBlocks {
                 t.setTranslationD(0, 0, 0);
         }
 
-                                                                                  
+
 
         private void uv(int icon, double[] uvs) {
                 double u0 = (double) (icon & 15) * 0.0625D;
                 double v0 = (double) (icon >> 4) * 0.0625D;
-                double m = 0.0625D * 0.998D;                           
+                double m = 0.0625D * 0.998D;
                 uvs[0] = u0; uvs[1] = v0; uvs[2] = u0 + m; uvs[3] = v0 + m;
         }
 
-                                                    
+        private com.legacybridge.bridge.LegacyEntityBridge.TerrainFace faceUV(Block block,int texture,double[] uvs){
+                if(Tessellator.isLegacyTerrainCapture()){uv(texture,uvs);return null;}
+                int icon=overrideBlockTexture>=0?overrideBlockTexture:texture;
+                var binding=com.legacybridge.bridge.LegacyEntityBridge.terrainFace(block,icon,overrideBlockTexture>=0);
+                if(binding!=null){
+                        Tessellator.instance.beginEntityFace(binding);
+                        if(binding.singleTile()){uvs[0]=0;uvs[1]=0;uvs[2]=.998;uvs[3]=.998;return binding;}
+                }
+                uv(icon,uvs);return binding;
+        }
+        private void finishFace(com.legacybridge.bridge.LegacyEntityBridge.TerrainFace binding){
+                if(binding!=null)Tessellator.instance.endEntityFace(binding);
+        }
+
+
         public void renderTopFace(Block block, double x, double y, double z, int texture) {
                 Tessellator t = Tessellator.instance;
                 double[] u = new double[4];
-                uv(Tessellator.isLegacyTerrainCapture()?texture:iconFor(block), u);
+                var face=faceUV(block,texture,u);
                 double x0 = x + block.minX, x1 = x + block.maxX;
                 double y1 = y + block.maxY;
                 double z0 = z + block.minZ, z1 = z + block.maxZ;
@@ -163,13 +179,14 @@ public class RenderBlocks {
                 t.addVertexWithUV(x1, y1, z1, u[2], u[3]);
                 t.addVertexWithUV(x1, y1, z0, u[2], u[1]);
                 t.addVertexWithUV(x0, y1, z0, u[0], u[1]);
+                finishFace(face);
         }
 
-                                                       
+
         public void renderBottomFace(Block block, double x, double y, double z, int texture) {
                 Tessellator t = Tessellator.instance;
                 double[] u = new double[4];
-                uv(Tessellator.isLegacyTerrainCapture()?texture:iconFor(block), u);
+                var face=faceUV(block,texture,u);
                 double x0 = x + block.minX, x1 = x + block.maxX;
                 double y0 = y + block.minY;
                 double z0 = z + block.minZ, z1 = z + block.maxZ;
@@ -177,18 +194,19 @@ public class RenderBlocks {
                 t.addVertexWithUV(x1, y0, z0, u[2], u[1]);
                 t.addVertexWithUV(x1, y0, z1, u[2], u[3]);
                 t.addVertexWithUV(x0, y0, z1, u[0], u[3]);
+                finishFace(face);
         }
 
-                                                                       
+
         private void flipSideU(double[] uv) {
                 if (flipTexture) { double first = uv[0]; uv[0] = uv[2]; uv[2] = first; }
         }
 
-                                                     
+
         public void renderEastFace(Block block, double x, double y, double z, int texture) {
                 Tessellator t = Tessellator.instance;
                 double[] u = new double[4];
-                uv(Tessellator.isLegacyTerrainCapture()?texture:iconFor(block), u);
+                var face=faceUV(block,texture,u);
                 flipSideU(u);
                 double x1 = x + block.maxX;
                 double y0 = y + block.minY, y1 = y + block.maxY;
@@ -197,13 +215,14 @@ public class RenderBlocks {
                 t.addVertexWithUV(x1, y0, z0, u[2], u[3]);
                 t.addVertexWithUV(x1, y1, z0, u[2], u[1]);
                 t.addVertexWithUV(x1, y1, z1, u[0], u[1]);
+                finishFace(face);
         }
 
-                                                     
+
         public void renderWestFace(Block block, double x, double y, double z, int texture) {
                 Tessellator t = Tessellator.instance;
                 double[] u = new double[4];
-                uv(Tessellator.isLegacyTerrainCapture()?texture:iconFor(block), u);
+                var face=faceUV(block,texture,u);
                 flipSideU(u);
                 double x0 = x + block.minX;
                 double y0 = y + block.minY, y1 = y + block.maxY;
@@ -212,13 +231,14 @@ public class RenderBlocks {
                 t.addVertexWithUV(x0, y0, z1, u[2], u[3]);
                 t.addVertexWithUV(x0, y1, z1, u[2], u[1]);
                 t.addVertexWithUV(x0, y1, z0, u[0], u[1]);
+                finishFace(face);
         }
 
-                                                      
+
         public void renderNorthFace(Block block, double x, double y, double z, int texture) {
                 Tessellator t = Tessellator.instance;
                 double[] u = new double[4];
-                uv(Tessellator.isLegacyTerrainCapture()?texture:iconFor(block), u);
+                var face=faceUV(block,texture,u);
                 flipSideU(u);
                 double x0 = x + block.minX, x1 = x + block.maxX;
                 double y0 = y + block.minY, y1 = y + block.maxY;
@@ -227,13 +247,14 @@ public class RenderBlocks {
                 t.addVertexWithUV(x1, y0, z0, u[2], u[3]);
                 t.addVertexWithUV(x1, y1, z0, u[2], u[1]);
                 t.addVertexWithUV(x0, y1, z0, u[0], u[1]);
+                finishFace(face);
         }
 
-                                                      
+
         public void renderSouthFace(Block block, double x, double y, double z, int texture) {
                 Tessellator t = Tessellator.instance;
                 double[] u = new double[4];
-                uv(Tessellator.isLegacyTerrainCapture()?texture:iconFor(block), u);
+                var face=faceUV(block,texture,u);
                 flipSideU(u);
                 double x0 = x + block.minX, x1 = x + block.maxX;
                 double y0 = y + block.minY, y1 = y + block.maxY;
@@ -242,16 +263,17 @@ public class RenderBlocks {
                 t.addVertexWithUV(x0, y0, z1, u[2], u[3]);
                 t.addVertexWithUV(x0, y1, z1, u[2], u[1]);
                 t.addVertexWithUV(x1, y1, z1, u[0], u[1]);
+                finishFace(face);
         }
 
-                                                                                  
 
-                                                                                  
+
+
         public static boolean renderItemIn3d(int renderType) {
                 return renderType == 0 || renderType == 1 || renderType == 19
                                 || renderType == 31 || renderType == 35 || renderType == 38 || renderType == 42;
         }
 
-                                                                  
+
     public boolean cfgGrassFix;
 }

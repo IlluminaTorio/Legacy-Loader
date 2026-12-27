@@ -7,17 +7,17 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-   
-                                                                            
-                                                                           
-                                                                       
-                                                                         
-                                                                      
-                                                                         
-                                                             
-                                                                           
-                
-   
+
+
+
+
+
+
+
+
+
+
+
 @Mixin(BlockModelDispatcher.class)
 public class BlockModelDispatcherMixin {
 
@@ -36,7 +36,7 @@ public class BlockModelDispatcherMixin {
                         try {
                                 com.legacybridge.LegacyClientHooks.reapplyBlockModels();
                         } catch (RuntimeException | LinkageError ignored) {
-                                                                                                    
+
                         }
                 });
         }

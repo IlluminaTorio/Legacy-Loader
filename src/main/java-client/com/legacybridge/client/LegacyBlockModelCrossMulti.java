@@ -7,7 +7,7 @@ import net.minecraft.core.block.Block;
 import net.minecraft.core.block.BlockLogic;
 import net.minecraft.core.util.helper.Side;
 
-                                                                                  
+
 public class LegacyBlockModelCrossMulti<T extends BlockLogic> extends BlockModelCrossedSquares<T> {
     private final String[] textureIds;
     private final String baseTexture;
@@ -25,7 +25,7 @@ public class LegacyBlockModelCrossMulti<T extends BlockLogic> extends BlockModel
         if (coordinate == null && baseTexture != null && !baseTexture.equals(id)) {
             coordinate = lookup(baseTexture);
         }
-                                                                                            
+
         return coordinate != null ? coordinate : super.getBlockTextureFromSideAndMetadata(side, metadata);
     }
 
@@ -34,7 +34,7 @@ public class LegacyBlockModelCrossMulti<T extends BlockLogic> extends BlockModel
         try {
             return LegacyTextureLookup.find(id);
         } catch (RuntimeException | LinkageError unavailableTexture) {
-                                                                                           
+
             return null;
         }
     }

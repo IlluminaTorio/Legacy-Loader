@@ -11,11 +11,11 @@ import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
-   
-                                                                             
-                                                                                
-                                                                           
-   
+
+
+
+
+
 final class LegacyToolMaterials implements Opcodes {
     private static final String TYPE = "net/minecraft/src/EnumToolMaterial";
     private static final String DESC = "L" + TYPE + ";";
@@ -65,10 +65,10 @@ final class LegacyToolMaterials implements Opcodes {
                         || name.indexOf(';') >= 0 || name.indexOf(':') >= 0 || name.length() > 200
                         || java.util.Arrays.asList(args).contains(null)) continue;
                 int ordinal = args[0].intValue();
-                                                                                  
-                                                                                         
-                                                                                        
-                                                                                     
+
+
+
+
                 if (ordinal < 0 || ordinal > 4096 || !Float.isFinite(args[3].floatValue())) continue;
                 String fieldName=switch(f.name){
                     case "a","WOOD" -> "WOOD";

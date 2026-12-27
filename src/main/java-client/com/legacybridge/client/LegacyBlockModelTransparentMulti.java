@@ -7,8 +7,8 @@ import net.minecraft.core.block.Block;
 import net.minecraft.core.block.BlockLogic;
 import net.minecraft.core.util.helper.Side;
 
-                                                                          
-                                                                                
+
+
 public final class LegacyBlockModelTransparentMulti<T extends BlockLogic> extends BlockModelTransparent<T> {
     private static final String[] FACE={"down","up","north","south","west","east"};
     private final String base;

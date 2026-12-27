@@ -7,9 +7,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-                                                                               
-                                                                              
-                                                                                       
+
+
+
 @Mixin(value=RecipeEntryCraftingShaped.class,remap=false)
 public abstract class LegacyExtendedShapedCraftingMixin {
     @Inject(method="matches(Lnet/minecraft/core/player/inventory/container/ContainerCrafting;)Z",at=@At("HEAD"),cancellable=true,require=1)

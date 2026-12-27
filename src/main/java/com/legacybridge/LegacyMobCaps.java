@@ -5,7 +5,7 @@ import net.minecraft.src.EnumCreatureType;
 import java.util.EnumMap;
 import java.util.Map;
 
-                                                                                                   
+
 public final class LegacyMobCaps {
     private static final Map<MobCategory,Integer> CAPS = new EnumMap<MobCategory,Integer>(MobCategory.class);
     private LegacyMobCaps() {}
@@ -17,8 +17,8 @@ public final class LegacyMobCaps {
         MobCategory category = LegacySpawnOverlay.category(instance);
         if (category == null) return false;
         int cap = (Integer) value;
-                                                                                      
-                                                                                  
+
+
         if (cap < 0 || cap > 1000) {
             Logger.warn("Ignoring unsafe legacy spawn category limit " + cap + " for " + category);
             return true;
@@ -28,7 +28,7 @@ public final class LegacyMobCaps {
         return true;
     }
 
-                                                                                                              
+
     public static synchronized int effective(MobCategory category, int vanilla) {
         Integer selected = CAPS.get(category);
         return selected == null ? vanilla : selected;

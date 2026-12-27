@@ -11,10 +11,10 @@ import net.minecraft.core.item.ItemBucket;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.item.Items;
 
-                                                                    
-                                                                            
-                                                                           
-                                                                                  
+
+
+
+
 public final class LegacyRecyclingCompat {
     private LegacyRecyclingCompat() {}
     private static final String MOD="2e9e4e5dc579f4b56bec8bac90dcc44e13c06ef2ebfe1710f96410462f237088";

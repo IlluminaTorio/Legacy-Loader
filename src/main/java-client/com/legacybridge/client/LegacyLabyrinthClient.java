@@ -4,9 +4,9 @@ import net.minecraft.client.render.renderer.*;
 import net.minecraft.client.render.tessellator.TessellatorGeneral;
 import net.minecraft.core.block.entity.TileEntity;
 
-                                                                            
-                                                                            
-                                                          
+
+
+
 public final class LegacyLabyrinthClient{
     private static boolean warned;
     private static float angle;

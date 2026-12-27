@@ -8,16 +8,32 @@ import net.minecraft.core.util.helper.Side;
 import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
 
-                                                                                       
+
 public class LegacyBlockModelColoredStairs<T extends BlockLogic> extends LegacyBlockModelStairs<T> {
     private final String textureNsid;
+    private String sourceWoodNsid;
+    private String sourceWoodTexture(){
+        if(sourceWoodNsid==null)sourceWoodNsid=com.legacybridge.LegacyColoredWoodCompat.stairWoodTexture(block);
+        return sourceWoodNsid;
+    }
     public LegacyBlockModelColoredStairs(Block<T> block,String textureNsid) {
         super(block); this.textureNsid=textureNsid;
     }
     @Override public IconCoordinate getBlockTextureFromSideAndMetadata(Side side,int color) {
-        IconCoordinate tex=LegacyTextureLookup.find(textureNsid+"_m"+(color&15)+"_north");
+        String wood=sourceWoodTexture();
+
+
+
+        IconCoordinate tex=null;
+        if(wood!=null){String id=wood+"_m"+(color&15)+"_north";
+            if(TextureRegistry.hasTexture(id)){var registered=TextureRegistry.getTexture(id);if(registered!=null&&id.equals(registered.namespaceId.toString()))tex=registered;}
+        }
+        if(tex==null)tex=LegacyTextureLookup.find(textureNsid+"_m"+(color&15)+"_north");
         if(tex==null)tex=LegacyTextureLookup.find(textureNsid);
         return tex==null?super.getBlockTextureFromSideAndMetadata(side,color):tex;
+    }
+    @Override public IconCoordinate getOverlayTexture(int color){
+        return sourceWoodTexture()!=null?getBlockTextureFromSideAndMetadata(Side.NORTH,color):super.getOverlayTexture(color);
     }
     @Override public IconCoordinate getBlockTexture(WorldSource source,TilePosc pos,Side side) {
         Object tile=source.getTileEntity(pos);

@@ -1,25 +1,25 @@
 package net.minecraft.src;
 
-   
-                                                                              
-                   
-                                                                         
-                                                                                        
-                                                                         
-                                                                         
-  
-                                                                         
-                                                                            
-                                                                             
-                                                                               
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class MovingObjectPosition {
         public int blockX, blockY, blockZ;
         public int sideHit;
         public Vec3D hitVec;
         public net.minecraft.core.entity.Entity entityHit;
 
-                                                                                      
+
         public MovingObjectPosition(net.minecraft.core.entity.Entity entity) {
                 this.entityHit = this.entity = entity;
                 this.typeOfHit = EnumMovingObjectType.ENTITY;
@@ -29,7 +29,7 @@ public class MovingObjectPosition {
                 this.blockZ = -1;
         }
 
-                                                                                
+
         public MovingObjectPosition(int blockX, int blockY, int blockZ, int sideHit, Vec3D hitVec) {
                 this.blockX = blockX;
                 this.blockY = blockY;
@@ -41,12 +41,12 @@ public class MovingObjectPosition {
         public MovingObjectPosition() {
         }
 
-                                           
 
-                                                     
+
+
         public EnumMovingObjectType typeOfHit = EnumMovingObjectType.TILE;
 
-                                        
+
     public net.minecraft.core.entity.Entity entity;
-    public int subHit = -1;                                                         
+    public int subHit = -1;
 }

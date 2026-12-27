@@ -1,14 +1,14 @@
 package com.legacybridge;
 
-   
-                                                                              
-                                         
-  
-                                                                              
-                                                                        
-                                                                     
-                                                        
-   
+
+
+
+
+
+
+
+
+
 public final class StationApiBridge {
 
     private static boolean stationPresent;
@@ -36,7 +36,7 @@ public final class StationApiBridge {
     }
 
     private static void tryHookStation(Class<?> api) {
-                                                                                    
+
         try {
             Class<?> bus = ReflectionHelper.classForName(
                     "net.modificationstation.stationapi.api.event.registry.RegistryEvent",

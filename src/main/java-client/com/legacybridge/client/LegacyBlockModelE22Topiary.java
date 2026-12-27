@@ -10,9 +10,9 @@ import net.minecraft.core.world.pos.TilePos;
 import com.legacybridge.LegacyIdMap;
 import org.joml.primitives.AABBd;
 
-                                                                          
-                                                                            
-                                                                              
+
+
+
 public final class LegacyBlockModelE22Topiary<T extends BlockLogic> extends BlockModelStandard<T> {
     private final boolean leaves;
     private final Part log,oak,pine,birch;

@@ -13,48 +13,49 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
-   
-                             
-                                                                                
-                                                                    
-                                                                              
-                                                         
-  
-                                                                             
-                                                                       
-                                                                
-                                                                          
-   
+
+
+
+
+
+
+
+
+
+
+
+
 public class LegacyConfigManager {
 
     public static class EntryDef {
-        public String type;                           
-        public String legacyName;                                
+        public String type;
+        public String legacyName;
         public String displayName = "";
         public String description = "";
         public List<String> tooltips = new ArrayList<String>();
-                                                                          
+
         public String armorLine;
-                                                                             
-                                                                             
-                                                                 
+
+
+
         public ArmorStats armorCustom;
-                                                                            
-                                                                               
-                                                                            
-                                                                            
-                                                                             
+
+
+
+
+
         public String matchName = "";
+        public String matchSlug = "";
         public int matchMeta = -1;
     }
 
-                                                          
-                                                                               
-                                                                        
-                                                                   
-                                                               
-                                                                            
-                                         
+
+
+
+
+
+
+
     public static class ArmorStats {
         public int points;
         public float absorptionPercent;
@@ -64,14 +65,14 @@ public class LegacyConfigManager {
         public float blast = -1f;
         public float fire = -1f;
         public float fall = -1f;
-                                                                                                       
+
         public boolean directPiecePercent;
         public String toString() {
             return "points=" + points + " absorption%=" + absorptionPercent
                             + " durability=" + durability + " material=" + material
                             + " c/b/f/f=" + combat + "/" + blast + "/" + fire + "/" + fall;
         }
-                                                                               
+
         public float pctFor(String damageType) {
             if (damageType != null) {
                 if (damageType.contains("FALL")) return fall >= 0 ? fall / 100f : 0f;
@@ -80,7 +81,7 @@ public class LegacyConfigManager {
                 if (damageType.contains("FIRE")) return fire >= 0 ? fire / 100f
                                 : (absorptionPercent > 0 ? absorptionPercent / 100f : 0f);
             }
-                                                                  
+
             return combat >= 0 ? combat / 100f
                             : (absorptionPercent > 0 ? absorptionPercent / 100f : 0f);
         }
@@ -89,23 +90,24 @@ public class LegacyConfigManager {
         }
     }
 
-                                                                     
+
     public static class PatchMeta {
         public String id;
         public String name;
         public String version;
         public String description;
-        public String icon;                                                                   
+        public String icon;
         public String authors;
         public String license;
         public String website;
-                                                                                
-                                                                                              
+        public String targetSha256;
+
+
         public Boolean wearProtection;
     }
 
-                                                                                
-                                                             
+
+
     public static class PatchData {
         public final PatchMeta meta = new PatchMeta();
         public final Map<String, EntryDef> entries = new LinkedHashMap<String, EntryDef>();
@@ -113,14 +115,56 @@ public class LegacyConfigManager {
         public boolean generatedScaffold;
         final Map<String,java.util.List<EntryDef>> descriptionIndex=new java.util.HashMap<>();
         final Map<Integer,java.util.List<EntryDef>> metadataDescriptionIndex=new java.util.HashMap<>();
+        final Map<String,EntryDef> directArmorIndex=new java.util.HashMap<>();
+        final java.util.Set<String> directArmorClasses=new java.util.HashSet<>();
+        final Map<Object,EntryDef> directArmorBindings=new java.util.IdentityHashMap<>();
+
     }
 
-                                                                  
+
     public static final String EXTENSION = ".patch";
 
-                                                                              
+
     private static final Map<String, PatchData> PATCH_INDEX = new java.util.HashMap<String, PatchData>();
     private static final Map<String, PatchData> BUILTIN_INDEX = new java.util.HashMap<>();
+    private static Map<String,List<File>> builtinTargets=Map.of();
+
+
+
+    static void configureBuiltinTargets(List<LegacyModScanner.ScanResult> candidates){
+        Map<String,List<File>> targets=new LinkedHashMap<>();
+        for(var c:candidates){
+            if(c.modClassNames.isEmpty())continue;
+            String id=c.modId==null?LegacyModManager.sanitize(c.jar.getName()):c.modId;
+            PatchData patch=readEmbeddedPatch(c.jar);
+            if(patch==null&&c.parentJar!=null&&!c.parentJar.equals(c.jar))patch=readEmbeddedPatch(c.parentJar);
+            if(patch==null)patch=readFolderPatch(id);
+            if(patch!=null&&patch.meta.id!=null){
+                String override=patch.meta.id.trim().toLowerCase(java.util.Locale.ROOT);
+                if(override.length()>=2&&override.length()<=32&&override.matches("[a-z0-9_-]+"))id=override;
+            }
+            targets.computeIfAbsent(id,k->new ArrayList<>()).add(c.jar);
+        }
+        synchronized(BUILTIN_INDEX){
+            builtinTargets=Map.copyOf(targets);
+            BUILTIN_INDEX.clear();
+        }
+    }
+    private static boolean builtinArchiveMatches(String id,String expected){
+        if(expected==null)return true;
+        if(!expected.matches("[a-fA-F0-9]{64}"))return false;
+        List<File> files=builtinTargets.getOrDefault(id,List.of());
+
+
+
+        if(files.isEmpty()&&"paxels".equals(id))files=LegacyModManager.loaded().stream()
+                .filter(m->id.equals(m.id)&&"babric".equals(m.kind)&&m.babricProvider!=null)
+                .map(m->m.jar).toList();
+        if(files.size()!=1)return false;
+        try{return expected.equalsIgnoreCase(LegacyArchiveCache.fingerprint(files.get(0).toPath()));}
+        catch(java.io.IOException failure){Logger.warn("[patch] builtin "+id+" source verification failed");return false;}
+    }
+
     private static PatchData builtinPatch(String modId){
         if(modId==null)return null;
         String id="trivia".equals(modId)&&BridgeRuntime.ownerOfClass("mod_Aether")!=null?"aether":modId;
@@ -129,8 +173,17 @@ public class LegacyConfigManager {
             if(BUILTIN_INDEX.containsKey(id))return BUILTIN_INDEX.get(id);
             PatchData result=null;
             try(var in=LegacyConfigManager.class.getResourceAsStream("/legacybridge/builtin-patches/"+id+".patch")){
-                if(in!=null){result=parsePatch(new String(in.readAllBytes(),StandardCharsets.UTF_8));if(result!=null){result.source="builtin:"+id;
+                if(in!=null){result=parsePatch(new String(in.readAllBytes(),StandardCharsets.UTF_8));
+                    if(result!=null&&!builtinArchiveMatches(id,result.meta.targetSha256))result=null;
+                    if(result!=null){result.source="builtin:"+id;
                     for(EntryDef d:result.entries.values()){
+                        if("item".equals(d.type)&&d.armorCustom!=null&&d.armorCustom.directPiecePercent&&
+                            d.matchMeta<0&&d.matchSlug!=null&&!d.matchSlug.isBlank()&&d.legacyName!=null&&
+                            !"*".equals(d.legacyName)&&validPiecePct(d.armorCustom.combat)&&validPiecePct(d.armorCustom.blast)&&
+                            validPiecePct(d.armorCustom.fire)&&validPiecePct(d.armorCustom.fall)){
+                            result.directArmorIndex.put(d.matchSlug,d);
+                            result.directArmorClasses.add(d.legacyName);
+                        }
                         String name=normalizeMatchName(d.matchName);
                         if(!name.isEmpty())result.descriptionIndex.computeIfAbsent(name,k->new java.util.ArrayList<>()).add(d);
                         else result.metadataDescriptionIndex.computeIfAbsent(d.matchMeta,k->new java.util.ArrayList<>()).add(d);
@@ -140,9 +193,9 @@ public class LegacyConfigManager {
             BUILTIN_INDEX.put(id,result);return result;
         }
     }
-                                                                       
-                                                                       
-                                                                                
+
+
+
     static ArmorStats builtinArmorFor(String modId,String className,String... names){
         PatchData pd=builtinPatch(modId);
         if(pd==null||className==null)return null;
@@ -160,20 +213,45 @@ public class LegacyConfigManager {
         }
         return best;
     }
+
+
+    static ArmorStats builtinDirectArmorFor(String modId,Object item){
+        if(!(item instanceof net.minecraft.src.ItemArmor original))return null;
+        PatchData pd=builtinPatch(modId);
+        if(pd==null||pd.directArmorIndex.isEmpty()||!pd.directArmorClasses.contains(item.getClass().getName()))return null;
+        EntryDef d;
+        synchronized(pd.directArmorBindings){d=pd.directArmorBindings.get(item);}
+        if(d==null){
+
+
+
+            for(var pending:LegacyContentRegistry.items())if(modId.equals(pending.modId)&&(pending.shimItem==item||pending.btaItem==item)){
+                d=pd.directArmorIndex.get(pending.slug);
+                if(d!=null&&!item.getClass().getName().equals(d.legacyName))d=null;
+                if(d!=null&&pending.registered)synchronized(pd.directArmorBindings){pd.directArmorBindings.put(item,d);}
+                break;
+            }
+        }
+        if(d==null)return null;
+        ArmorStats a=d.armorCustom;
+        ArmorStats out=new ArmorStats();out.points=original.damageReduceAmount;out.absorptionPercent=out.points*4f;
+        out.combat=a.combat;out.blast=a.blast;out.fire=a.fire;out.fall=a.fall;
+        out.directPiecePercent=true;return out;
+    }
     private static boolean validPiecePct(float value){return Float.isFinite(value)&&value>=0&&value<=100;}
     public static boolean hasBuiltinDescriptions(String modId){return builtinPatch(modId)!=null;}
     public static String normalizeMatchName(String s){
         return s==null?"":s.replace("\u00c2","").replaceAll("§[0-9a-fk-orA-FK-OR]","").replace('\u00a0',' ').trim().toLowerCase(java.util.Locale.ROOT);
     }
 
-                                                                            
-                                                                             
-                                                                    
-                                                                           
-                                                                           
-                                                                                
-                                                                             
-                                                                        
+
+
+
+
+
+
+
+
     public static PatchData patchFor(String modId, File jar) {
         return patchFor(modId, jar, null);
     }
@@ -207,6 +285,14 @@ public class LegacyConfigManager {
                 d.source = eff.source;
                 d.generatedScaffold=eff.generatedScaffold;
             }
+
+
+
+            PatchData builtin=builtinPatch(modId);
+            if(builtin!=null){
+                if(d.meta.name==null)d.meta.name=builtin.meta.name;
+                if(d.meta.description==null)d.meta.description=builtin.meta.description;
+            }
             PATCH_INDEX.put(modId, d);
             if (embedded != null) {
                 Logger.info("[patch] " + modId + ": embedded " + embedded.source
@@ -216,7 +302,7 @@ public class LegacyConfigManager {
         }
     }
 
-                                                                   
+
     private static PatchData readEmbeddedPatch(File jar) {
         if (jar == null || !jar.isFile()) return null;
         java.util.zip.ZipFile zf = null;
@@ -269,9 +355,9 @@ public class LegacyConfigManager {
             Path dir = FabricPaths.gameDir().resolve("config/legacybridge");
             Files.createDirectories(dir);
             Path file = dir.resolve(c.id + EXTENSION);
-            Path legacyToml = dir.resolve(c.id + ".toml");                  
+            Path legacyToml = dir.resolve(c.id + ".toml");
 
-                                                                                              
+
             if (Files.exists(file, LinkOption.NOFOLLOW_LINKS)
                     || Files.exists(legacyToml, LinkOption.NOFOLLOW_LINKS)) return;
 
@@ -323,12 +409,12 @@ public class LegacyConfigManager {
         }
     }
 
-       
-                                                                           
-                                                                             
-                                                                            
-                                                          
-       
+
+
+
+
+
+
     private String armorLineFor(String modId, String itemClassLabel) {
         try {
             for (LegacyContentRegistry.PendingItem p : LegacyContentRegistry.items()) {
@@ -357,13 +443,13 @@ public class LegacyConfigManager {
         return null;
     }
 
-       
-                                                                            
-                                                                               
-                                                                 
-                                                                            
-                                                                           
-       
+
+
+
+
+
+
+
     public static String descriptionFor(String modId, String kind, String slug) {
         return descriptionFor(modId, kind, slug, null);
     }
@@ -372,19 +458,19 @@ public class LegacyConfigManager {
         return descriptionFor(modId, kind, slug, className, null);
     }
 
-                                                                         
-                                                                         
-                                                                           
+
+
+
     public static String descriptionFor(String modId, String kind, String slug, String className, String displayName) {
         return descriptionFor(modId,kind,slug,className,displayName,-1);
     }
-                                                                         
-                                                                         
-                                                                              
+
+
+
     public static String descriptionFor(String modId,String kind,String slug,String className,String displayName,int meta){
         return descriptionFor(modId,kind,slug,className,displayName,meta,displayName);
     }
-                                                                                          
+
     public static String descriptionFor(String modId,String kind,String slug,String className,String displayName,int meta,String sourceDisplay){
         try{
             EntryDef custom=descriptionEntry(patchFor(modId,null),kind,slug,className,displayName,meta,false);
@@ -415,10 +501,16 @@ public class LegacyConfigManager {
             if(d.matchMeta>=0&&d.matchMeta!=meta)continue;
             String ln=d.legacyName==null?"":d.legacyName,mn=normalizeMatchName(d.matchName);
             if(!mn.isEmpty()&&!mn.equals(dn))continue;
+            if(builtin&&d.matchSlug!=null&&!d.matchSlug.isBlank()){
+                if(!d.matchSlug.equals(slug)||(!"*".equals(ln)&&!ln.equals(cn)))continue;
+                int score=16+(d.matchMeta>=0?8:0)+(!mn.isEmpty()?4:0)+(!"*".equals(ln)?2:0);
+                if(score>bestScore){best=d;bestScore=score;}
+                continue;
+            }
             boolean bySlug=!s.isEmpty()&&ln.toLowerCase(java.util.Locale.ROOT).contains(s);
             boolean byClass=!cn.isEmpty()&&!ln.isEmpty()&&cn.startsWith(ln);
-                                                                           
-                                                                             
+
+
             boolean byName="*".equals(ln)&&!mn.isEmpty()&&mn.equals(dn);
             if(!(bySlug||byClass||byName))continue;
             int score=(d.matchMeta>=0?8:0)+(!mn.isEmpty()?4:0)+(byClass||bySlug?2:0);
@@ -432,13 +524,13 @@ public class LegacyConfigManager {
         try {
             Files.write(staged, contents);
             try {
-                                                                                           
+
                 Files.createLink(file, staged);
                 return true;
             } catch (FileAlreadyExistsException occupied) {
                 return false;
             } catch (UnsupportedOperationException | java.nio.file.FileSystemException noLink) {
-                                                                                   
+
                 try {
                     Files.write(file, contents, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
                     return true;
@@ -458,8 +550,8 @@ public class LegacyConfigManager {
         return d;
     }
 
-                                                                  
-                                                                       
+
+
     private static PatchData parsePatch(String text) {
         if (text == null || text.length() == 0) return null;
         PatchData d = new PatchData();
@@ -504,6 +596,7 @@ public class LegacyConfigManager {
                     else if (key.equals("authors")) d.meta.authors = val;
                     else if (key.equals("license")) d.meta.license = val;
                     else if (key.equals("website")) d.meta.website = val;
+                    else if (key.equals("targetSha256")) d.meta.targetSha256 = val;
                     else if (key.equals("armorWearProtection")) d.meta.wearProtection = Boolean.valueOf(
                                     val.equalsIgnoreCase("true") || val.equals("1") || val.equalsIgnoreCase("yes"));
                     continue;
@@ -515,13 +608,15 @@ public class LegacyConfigManager {
                 String val = line.substring(eq + 1).trim();
                 if (key.equals("legacyName")) {
                     current.legacyName = unquote(val);
-                                                                               
-                                                                   
-                                                                              
-                                                         
+
+
+
+
                     out.put(current.type + ":" + current.legacyName + ":" + out.size(), current);
                 } else if (key.equals("matchName")) {
                     current.matchName = unquote(val);
+                } else if (key.equals("matchSlug")) {
+                    current.matchSlug = unquote(val);
                 } else if (key.equals("matchMeta")) {
                     try{current.matchMeta=Integer.parseInt(val);}catch(NumberFormatException ignored){}
                 } else if (key.equals("displayName")) {
@@ -529,8 +624,8 @@ public class LegacyConfigManager {
                 } else if (key.equals("description")) {
                     current.description = unquote(val);
                 } else if (key.startsWith("armor")) {
-                                                                                 
-                                                                            
+
+
                     current.armorCustom = parseArmorStats(val);
                 } else if (key.equals("tooltips")) {
                     val = val.replace("[", "").replace("]", "");
@@ -546,8 +641,8 @@ public class LegacyConfigManager {
         return d;
     }
 
-                                                                       
-                                                                               
+
+
     private static ArmorStats parseArmorStats(String val) {
         if (val == null) return null;
         int ob = val.indexOf('{');
@@ -566,11 +661,12 @@ public class LegacyConfigManager {
                 else if (k.equals("absorptionPercent")) { s.absorptionPercent = Float.parseFloat(v); any = true; }
                 else if (k.equals("durability")) { s.durability = Integer.parseInt(v); any = true; }
                 else if (k.equals("material")) { s.material = v; any = true; }
-                                                            
+
                 else if (k.equals("combat")) { s.combat = Float.parseFloat(v); any = true; }
                 else if (k.equals("blast")) { s.blast = Float.parseFloat(v); any = true; }
                 else if (k.equals("fire")) { s.fire = Float.parseFloat(v); any = true; }
                 else if (k.equals("fall")) { s.fall = Float.parseFloat(v); any = true; }
+                else if (k.equals("directPiecePercent")) { s.directPiecePercent = Boolean.parseBoolean(v); }
             } catch (NumberFormatException ignored) {
             }
         }

@@ -6,10 +6,10 @@ import java.util.Set;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                          
-                                                                              
-                                                                            
-                                                                               
+
+
+
+
 public final class LegacyBetaTweaksCompat {
     private static final Set<String> HASHES=Set.of(
       "4caeacfb996b103b55e5f90061407f4d5c56d8d6d2cfeba5819c37c59e9d782f",
@@ -20,7 +20,7 @@ public final class LegacyBetaTweaksCompat {
       "da6bcb7adea86fb6cc17a39e03eac3ebd1fc33359111905ed8ec332885c9948c",
       "2c5415731897f9bc4eec9e2184090adf45cb9675b97fe956b10d8e4c07cffc58");
     private LegacyBetaTweaksCompat(){}
-                                                                                                 
+
     public static boolean stockTntEnabled(){
         for(Object mod:BridgeRuntime.REGISTERED_MODS){
             Class<?> type=mod.getClass();if(!type.getName().equals("mod_BetaTweaks"))continue;
@@ -39,7 +39,7 @@ public final class LegacyBetaTweaksCompat {
         for(AbstractInsnNode a=first;a!=null;){AbstractInsnNode after=a.getNext();if(a.getOpcode()>=0)m.instructions.remove(a);if(a==last)break;a=after;}
     }
     public static Class<?> optionalGuiApi(String name)throws ClassNotFoundException{
-                                                                                   
+
         throw new ClassNotFoundException("Original optional TWL UI not installed: "+name);
     }
     public static boolean optionalTwlCheck(String name,String className){return false;}
@@ -76,8 +76,8 @@ public final class LegacyBetaTweaksCompat {
                     removeRange(m,first,last);tnt++;continue;
                 }
                 if(!(i instanceof TypeInsnNode t)||t.getOpcode()!=Opcodes.NEW||!t.desc.endsWith("EntityRendererProxyFOV"))continue;
-                                                                              
-                                                                   
+
+
                 AbstractInsnNode dup=next(t);if(dup==null||dup.getOpcode()!=Opcodes.DUP)throw new IllegalStateException("FOV constructor dup");
                 AbstractInsnNode ctor=next(dup);
                 if(ctor instanceof MethodInsnNode get&&get.getOpcode()==Opcodes.INVOKESTATIC&&get.name.equals("getMinecraftInstance"))ctor=next(ctor);

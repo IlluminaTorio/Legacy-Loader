@@ -9,7 +9,7 @@ public abstract class MinecraftBetaWorldQueryMixin {
     @Shadow
     public abstract boolean isMultiplayerWorld();
 
-                                                                               
+
     public boolean l() {
         return this.isMultiplayerWorld();
     }

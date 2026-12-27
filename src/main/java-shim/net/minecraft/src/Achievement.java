@@ -2,16 +2,16 @@ package net.minecraft.src;
 
 import net.minecraft.core.item.ItemStack;
 
-   
-                                                                   
-  
-                                                          
-                                                                           
-                                                                              
-                                                                              
-                                                                            
-                                
-   
+
+
+
+
+
+
+
+
+
+
 public class Achievement extends net.minecraft.core.achievement.Achievement {
 
         public Achievement(int id, String key, int column, int row, Item icon, Achievement parent) {
@@ -26,10 +26,10 @@ public class Achievement extends net.minecraft.core.achievement.Achievement {
                 this(id, key, column, row, net.minecraft.src.ItemStack.of(icon), parent);
         }
 
-                                                                                          
-                                                                                          
-                                                                                   
-                                                                 
+
+
+
+
         public Achievement(int id, String key, int column, int row, net.minecraft.src.ItemStack icon, Achievement parent) {
                 super(new net.minecraft.core.util.collection.NamespaceID("legacybridge",
                                 key == null ? "achievement" : key),
@@ -42,9 +42,9 @@ public class Achievement extends net.minecraft.core.achievement.Achievement {
                 this.parentAchievement = parent;
         }
 
-                                                                              
-                                                                                 
-                                                                             
+
+
+
         private static ItemStack initialStack(net.minecraft.src.ItemStack icon) {
                 ItemStack stack = icon == null ? null : icon.toCore();
                 return stack != null ? stack : new ItemStack(0, 1, 0, null);
@@ -75,11 +75,11 @@ public class Achievement extends net.minecraft.core.achievement.Achievement {
                 return this;
         }
 
-                                                                           
+
         private static final java.util.List<Achievement> PENDING =
                         new java.util.ArrayList<Achievement>();
 
-                                                                                  
+
         private static boolean engineReady() {
                 try {
                         Class<?> items = Class.forName("net.minecraft.core.item.Items");
@@ -89,7 +89,7 @@ public class Achievement extends net.minecraft.core.achievement.Achievement {
                 }
         }
 
-                                                                                      
+
         public static void flushPendingRegistrations() {
                 java.util.List<Achievement> p;
                 synchronized (PENDING) {
@@ -114,10 +114,10 @@ public class Achievement extends net.minecraft.core.achievement.Achievement {
                 registered = true;
         }
 
-                                                                 
-                                                                            
-                                                                           
-                                                                              
+
+
+
+
         @Override
         public net.minecraft.src.Achievement registerAchievement() {
                 if (engineReady()) {
@@ -132,26 +132,26 @@ public class Achievement extends net.minecraft.core.achievement.Achievement {
                 return this;
         }
 
-                                                         
+
         @Override
         public String getDescription() {
                 return super.getDescription();
         }
 
-                                                                                       
+
         public net.minecraft.src.Achievement setStatStringFormatter(Object formatter) {
                 return this;
         }
 
-                                       
+
         @Override
         public boolean isAchievement() {
                 return true;
         }
 
-                                                                         
 
-                                                                         
+
+
         public void setNameSafe(String name) {
                 try {
                         java.lang.reflect.Field f = getClass().getField("achievementName");
@@ -160,17 +160,17 @@ public class Achievement extends net.minecraft.core.achievement.Achievement {
                 }
         }
 
-                                     
+
         public int displayColumn;
-                                  
+
         public int displayRow;
-                                            
+
         public Achievement parentAchievement;
-                                                               
+
         public String achievementDescription;
-                                                                                       
-                                                                                                
+
+
         public net.minecraft.src.ItemStack theItemStack;
-                                 
+
         public boolean isSpecial;
 }

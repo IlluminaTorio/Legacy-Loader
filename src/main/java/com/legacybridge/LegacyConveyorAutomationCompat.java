@@ -20,9 +20,9 @@ import net.minecraft.core.data.registry.Registries;
 import it.unimi.dsi.fastutil.ints.IntList;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 
-                                                                            
-                                                                                
-                                                                                   
+
+
+
 public final class LegacyConveyorAutomationCompat {
  private static final String SELF="com/legacybridge/LegacyConveyorAutomationCompat",W="Lnet/minecraft/core/world/World;",S="Lnet/minecraft/src/ItemStack;",E="Lnet/minecraft/core/entity/Entity;";
  private static final String TAG="Lcom/mojang/nbt/tags/CompoundTag;",NATIVE="llNativeStack";
@@ -213,7 +213,7 @@ public final class LegacyConveyorAutomationCompat {
  public static net.minecraft.src.ItemStack takeRaw(Object obj,int slot,int amount){
   synchronized(obj){var inv=(net.minecraft.src.IInventory)obj;
    if(slot<0||slot>=inv.getSizeInventory()||amount<=0)return null;var stack=inv.getStackInSlot(slot);if(stack==null)return null;
-                                                                                                 
+
    if(stack.stackSize<=amount){inv.setInventorySlotContents(slot,null);return stack;}
    var taken=stack.splitStack(amount);inv.setInventorySlotContents(slot,stack);return taken;
   }
@@ -301,7 +301,7 @@ public final class LegacyConveyorAutomationCompat {
   if(!auth(w)||!(entity instanceof EntityItem drop)||entity.removed||!valid(drop.item)||!isStorageAt(w,x,y,z))return false;
   var old=net.minecraft.src.ItemStack.of(drop.item);if(!dirtyCheckCanStore(w,x,y,z,old))return false;
   int before=old.stackSize;boolean full=storeItem(w,x,y,z,old);
-  if(old.stackSize<before)drop.item.stackSize=old.stackSize;                                            
+  if(old.stackSize<before)drop.item.stackSize=old.stackSize;
   if(full&&drop.item.stackSize==0){drop.remove();try{Class.forName("BlockConveyor",false,LegacyClassLoader.sharedOrNull()).getMethod("soundEffectChest",World.class,int.class,int.class,int.class).invoke(null,w,x,y,z);}catch(ReflectiveOperationException ignored){}return true;}return false;
  }
  public static void dispenseItemFromFurnace(World w,int x,int y,int z,int tx,int ty,int tz){if(isFurnaceAt(w,x,y,z))eject(w,stock(w,x,y,z),2,tx,ty,tz);}
@@ -332,7 +332,7 @@ public final class LegacyConveyorAutomationCompat {
  public static void reorderACT(World w,int x,int y,int z){
   if(!auth(w))return;var inv=act(w,x,y,z);if(!canACT(inv)||busy(inv))return;
   synchronized(inv){var original=snapshot(inv,0,9);var template=snapshot(inv,9,9);var working=new ItemStack[9];
-   for(var s:original)if(s!=null&&distribute(working,template,s)!=0)return;                                                                      
+   for(var s:original)if(s!=null&&distribute(working,template,s)!=0)return;
    commit(inv,working);
   }
  }
@@ -350,8 +350,8 @@ public final class LegacyConveyorAutomationCompat {
   synchronized(inv){try{
     var template=grid(snapshot(inv,9,9));var recipe=Registries.RECIPES.findMatchingCraftingRecipe(template);if(recipe==null)return;
     var target=recipe.getCraftingResult(template);if(!valid(target))return;
-                                                                             
-                                                                             
+
+
     for(int batch=0;batch<576;batch++){
      var original=snapshot(inv,0,9);var working=grid(original);int total=0;
      for(int i=0;i<64;i++){

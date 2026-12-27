@@ -8,9 +8,9 @@ import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.core.world.pos.TilePosc;
 
-                                                                              
-                                                                                 
-                                                                               
+
+
+
 public final class LegacyDoubleDoorCompat {
  private static volatile boolean enabled;
  private static final String ORIGINAL="a18e43bf04fbd7eaebf45c3094a074c0f90c63122ad4c2db2408db674c4959c5";
@@ -41,8 +41,8 @@ public final class LegacyDoubleDoorCompat {
   updating.set(true);
   try{for(int[] d:DOOR_DIR){TilePos other=at(p,d[0],0,d[1]);if(!valid(w,other,b,upper))continue;
     int a=w.getBlockData(other),t=w.getBlockData(at(other,0,1,0));
-                                                                              
-                                                                                
+
+
     if(!pair(data,a,d[2])||((data^a)&8)==0||((a^t)&11)!=0||BlockLogicDoor.isOpen(a)==open)continue;
     w.setBlockDataNotify(at(other,0,1,0),t^4);w.setBlockDataNotify(other,a^4);
     w.markBlocksDirty(other,at(other,0,1,0));w.playBlockEvent(other,1003,0);
@@ -53,8 +53,8 @@ public final class LegacyDoubleDoorCompat {
   int a=w.getBlockData(p);TilePos other=switch(a&3){case 0->at(p,0,0,-1);case 1->at(p,0,0,1);case 2->at(p,-1,0,0);default->at(p,1,0,0);};
   if(w.getBlockType(other)!=Blocks.TRAPDOOR_PLANKS_OAK)return;
   int b=w.getBlockData(other);
-                                                                          
-                                                                              
+
+
   if(((a^b)&10)!=0||((a^b)&4)==0)return;
   updating.set(true);
   try{w.setBlockDataNotify(other,b^4);w.playBlockEvent(other,1003,0);}

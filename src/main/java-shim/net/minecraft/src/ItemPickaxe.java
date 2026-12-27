@@ -1,6 +1,6 @@
 package net.minecraft.src;
 
-                                                                             
+
 public class ItemPickaxe extends ItemTool {
         public ItemPickaxe(int legacyId, EnumToolMaterial material) {
                 super(legacyId, 2, material, new Block[0]);
@@ -16,8 +16,8 @@ public class ItemPickaxe extends ItemTool {
                         }
                 }
                 if (hasMineableTag(block, "MINEABLE_BY_PICKAXE")) return true;
-                                                                                         
-                                                                                            
+
+
                 try {
                         Material m = block == null ? null : block.blockMaterial;
                         if (m == Material.rock || m == Material.iron) {
@@ -28,10 +28,10 @@ public class ItemPickaxe extends ItemTool {
                 return false;
         }
 
-                                                                               
-                                                                               
-                                                                               
-                                                                  
+
+
+
+
         @Override
         public float getStrVsBlock(ItemStack stack, Block block) {
                 if (isFastFor(block, "MINEABLE_BY_PICKAXE")) {
@@ -44,10 +44,10 @@ public class ItemPickaxe extends ItemTool {
                 try {
                         Object handle = com.legacybridge.LegacyIdMap.blockHandleById(block == null ? 0 : block.legacyId);
                         if (!(handle instanceof net.minecraft.core.block.Block)) {
-                                                                                  
-                                                                                 
-                                                                              
-                                                                             
+
+
+
+
                                 handle = com.legacybridge.VanillaBlocks.byLegacyId(
                                                 block == null ? 0 : block.legacyId);
                         }
@@ -63,15 +63,15 @@ public class ItemPickaxe extends ItemTool {
                 return false;
         }
 
-                                                                           
-                                                                                
-                                                                                
-                                               
+
+
+
+
         static boolean isFastFor(Block block, String tagName) {
                 if (block == null) return false;
-                                
+
                 if (hasMineableTag(block, tagName)) return true;
-                                                                                   
+
                 try {
                         Material m = block.blockMaterial;
                         if (m != null) {

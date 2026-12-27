@@ -8,16 +8,16 @@ import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
 
-   
-                                                                            
-                                                                      
-  
-                                                                            
-                                                                
-   
+
+
+
+
+
+
+
 public class LegacyRegistryBridge {
 
-                                                                        
+
     private static final String[] BLOCK_CLASSES = {
             "net.minecraft.core.block.Block", "net.minecraft.src.Block", "Block"
     };
@@ -34,7 +34,7 @@ public class LegacyRegistryBridge {
     private final List<String> recipes = new ArrayList<String>();
     private final List<String> smelting = new ArrayList<String>();
 
-    private int nextBlockId = 4096;                                  
+    private int nextBlockId = 4096;
     private int nextItemId = 32000;
 
     public Class<?> blockClass() {
@@ -45,14 +45,14 @@ public class LegacyRegistryBridge {
         return btaItemClass;
     }
 
-                                                                              
+
 
     public void registerBlock(LegacyModContainer owner, Object block) {
         if (block == null) return;
         String modId = owner == null ? "?" : owner.id;
         Integer legacyId = readBlockId(block);
-                                                                               
-                                                                          
+
+
         registeredBlocks.add(block);
         String label = block.getClass().getName() + " legacyId=" + legacyId;
         if (owner != null) owner.registeredBlocks.add(label);
@@ -84,14 +84,14 @@ public class LegacyRegistryBridge {
                     f.setInt(block, newId);
                     return true;
                 } catch (Throwable ignored) {
-                                                                                              
+
                 }
             }
         }
         return false;
     }
 
-                                                                               
+
 
     public void addItem(LegacyModContainer owner, Object item) {
         if (item == null) return;
@@ -101,7 +101,7 @@ public class LegacyRegistryBridge {
         BridgeRuntime.REGISTRY_LOG.add(new String[]{owner == null ? "?" : owner.id, "item", label});
     }
 
-                                                                               
+
 
     public void addName(LegacyModContainer owner, Object instance, String name) {
         String label = (instance == null ? "null" : instance.getClass().getSimpleName()) + " = \"" + name + "\"";
@@ -137,27 +137,43 @@ public class LegacyRegistryBridge {
         return false;
     }
 
-                                                                              
+
 
     public void addRecipe(LegacyModContainer owner, Object output, Object[] params) {
+        if (owner != null && owner.future != null) {
+            var prepared = LegacyRecipeBridge.prepareFutureRecipe(owner, "shaped", output, params);
+            if (prepared == null) return;
+            output = prepared.output(); params = prepared.params();
+        }
         String modId = owner == null ? "legacy" : owner.id;
         String desc = describeRecipe(output, params);
         recipes.add(modId + ": " + desc);
         BridgeRuntime.REGISTRY_LOG.add(new String[]{owner == null ? "?" : owner.id, "recipe-legacy", desc});
         Logger.info("AddRecipe[" + modId + "] " + desc);
-        LegacyRecipeBridge.addShaped(modId, output, params);
+        if (owner != null && owner.future != null) LegacyRecipeBridge.enqueueFutureCraft(owner, "shaped", output, params);
+        else LegacyRecipeBridge.addShaped(modId, output, params);
     }
 
     public void addShapelessRecipe(LegacyModContainer owner, Object output, Object[] params) {
+        if (owner != null && owner.future != null) {
+            var prepared = LegacyRecipeBridge.prepareFutureRecipe(owner, "shapeless", output, params);
+            if (prepared == null) return;
+            output = prepared.output(); params = prepared.params();
+        }
         String modId = owner == null ? "legacy" : owner.id;
         String desc = describeRecipe(output, params);
         recipes.add(modId + ": shapeless " + desc);
         BridgeRuntime.REGISTRY_LOG.add(new String[]{owner == null ? "?" : owner.id, "shapeless-legacy", desc});
         Logger.info("AddShapelessRecipe[" + modId + "] " + desc);
-        LegacyRecipeBridge.addShapeless(modId, output, params);
+        if (owner != null && owner.future != null) LegacyRecipeBridge.enqueueFutureCraft(owner, "shapeless", output, params);
+        else LegacyRecipeBridge.addShapeless(modId, output, params);
     }
 
     public void addSmelting(LegacyModContainer owner, int input, Object output) {
+        if (owner != null && owner.future != null) {
+            LegacyRecipeBridge.addFutureSmelting(owner, input, -1, output);
+            return;
+        }
         String modId = owner == null ? "legacy" : owner.id;
         String desc = "input=" + input + " -> " + output;
         smelting.add(modId + ": " + desc);
@@ -167,6 +183,10 @@ public class LegacyRegistryBridge {
     }
 
     public void addSmeltingWithDamage(LegacyModContainer owner, int input, int damage, Object output) {
+        if (owner != null && owner.future != null) {
+            LegacyRecipeBridge.addFutureSmelting(owner, input, damage, output);
+            return;
+        }
         String modId = owner == null ? "legacy" : owner.id;
         String desc = "input=" + input + ":" + damage + " -> " + output;
         smelting.add(modId + ": " + desc);
@@ -176,8 +196,8 @@ public class LegacyRegistryBridge {
     }
 
     private String describeRecipe(Object output, Object[] params) {
-                                                                              
-                                                                         
+
+
         try {
             StringBuilder sb = new StringBuilder();
             appendDesc(sb, output);
@@ -205,7 +225,7 @@ public class LegacyRegistryBridge {
         return sb;
     }
 
-                                                                              
+
 
     public void registerTileEntity(LegacyModContainer owner, Class<?> tileClass, String id) {
         BridgeRuntime.REGISTRY_LOG.add(new String[]{owner == null ? "?" : owner.id, "tileentity",
@@ -215,19 +235,19 @@ public class LegacyRegistryBridge {
         registerWithBtaDispatcher(tileClass, id, owner == null ? null : owner.id);
     }
 
-                                                                           
+
     private final java.util.Set<String> usedDispatcherPaths = new java.util.HashSet<String>();
 
-       
-                                                                                      
-                                                                                     
-                                                                                 
-      
-                                                                                     
-                                                                                   
-                                                                                   
-                                                       
-       
+
+
+
+
+
+
+
+
+
+
     private void registerWithBtaDispatcher(Class<?> tileClass, String id, String ownerModId) {
         try {
             Class<?> teBase = Class.forName("net.minecraft.core.block.entity.TileEntity");
@@ -258,7 +278,7 @@ public class LegacyRegistryBridge {
             dispatcher.getMethod("addMapping", Class.class, nsidClass)
                     .invoke(null, tileClass, nsid);
             Logger.info("[TE] dispatcher map: " + tileClass.getName() + " -> legacybridge:" + path);
-                                                                                
+
             try {
                 Class<?> legacy = Class.forName(
                         "net.minecraft.core.block.entity.TileEntityDispatcher$Legacy");
@@ -302,9 +322,9 @@ public class LegacyRegistryBridge {
     }
 
     public Object minecraftInstance() {
-                                                                                
-                                                                             
-                                                                              
+
+
+
         try {
             if (net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()
                     == net.fabricmc.api.EnvType.SERVER) return null;
@@ -328,7 +348,7 @@ public class LegacyRegistryBridge {
                 "net.minecraft.core.registry.Registry", "net.minecraft.src.Registry");
     }
 
-                                                                              
+
 
     public static void dumpRegistered(java.nio.file.Path target) {
         try {
@@ -345,7 +365,7 @@ public class LegacyRegistryBridge {
         }
     }
 
-                                                                              
+
         public void noteAnimation(Object anim,LegacyModContainer owner) {
                 if(anim==null)return;
                 if(owner!=null)animationOwners.put(anim,owner);

@@ -4,10 +4,10 @@ import net.minecraft.core.entity.Entity;
 import net.minecraft.core.util.helper.DamageType;
 import net.minecraft.core.world.World;
 
-   
-                                                                          
-                                                                
-   
+
+
+
+
 public class EntityHook extends Entity {
 
         public EntityHook(World world) {
@@ -19,7 +19,7 @@ public class EntityHook extends Entity {
                 entityInit();
         }
 
-                                                                             
+
         public void entityInit() {
         }
 
@@ -49,14 +49,14 @@ public class EntityHook extends Entity {
                 return attackEntityFrom(attacker, damage);
         }
 
-                                                                                 
-                                                                          
-                                                                               
-                                                                              
-                                                                              
-                                                                             
-                                                                           
-                                                          
+
+
+
+
+
+
+
+
 
         @Override
         public net.minecraft.core.entity.EntityItem dropItem(int itemId, int stackSize) {
@@ -66,11 +66,11 @@ public class EntityHook extends Entity {
         @Override
         public net.minecraft.core.entity.EntityItem dropItem(int itemId, int stackSize, float verticalOffset) {
                 try {
-                                                                                  
-                                                                                
-                                                                                   
-                                                                              
-                                                                                
+
+
+
+
+
                         net.minecraft.core.item.ItemStack scoped = resolveOwnedDrop(itemId, stackSize);
                         if (scoped != null) {
                                 return super.dropItem(scoped, verticalOffset);
@@ -82,12 +82,12 @@ public class EntityHook extends Entity {
                         Class<?> eh = getClass();
                         java.lang.reflect.Method m = null;
                         for (Class<?> c = eh; c != null && c != Object.class; c = c.getSuperclass()) {
-                            if (c == EntityHook.class) break;                           
+                            if (c == EntityHook.class) break;
                             try { m = c.getDeclaredMethod("dropItem", int.class, int.class, float.class); break; }
                             catch (NoSuchMethodException ignored) { }
                         }
                         if (m != null) {
-                                                                                               
+
                                 m.setAccessible(true);
                                 Object r = m.invoke(this, itemId, stackSize, verticalOffset);
                                 return r instanceof net.minecraft.core.entity.EntityItem
@@ -102,14 +102,14 @@ public class EntityHook extends Entity {
                 }
         }
 
-                                                                           
-                                                                            
-                                                                            
+
+
+
         private net.minecraft.core.item.ItemStack resolveOwnedDrop(int itemId, int count) {
                 if (itemId <= 0 || count <= 0) return null;
                 try {
-                                                                                
-                                                                             
+
+
                         com.legacybridge.LegacyModContainer c = com.legacybridge.BridgeRuntime
                                         .ownerOfClass(getClass().getName());
                         if (c == null) return null;
@@ -124,8 +124,8 @@ public class EntityHook extends Entity {
                 return null;
         }
 
-                                                               
-                                                                  
+
+
         private static net.minecraft.core.item.ItemStack resolveLegacyDrop(int itemId, int count) {
                 if (itemId <= 0 || count <= 0) return null;
                 try {

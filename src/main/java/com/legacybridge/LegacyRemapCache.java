@@ -35,28 +35,34 @@ final class LegacyRemapCache {
                 || System.getProperty("legacybridge.dumpremapped") != null) return null;
         try {
             FabricLoader loader = FabricLoader.getInstance();
-            List<Path> runtime = new ArrayList<>();
-            runtime.add(packagedArchive(LegacyRemapCache.class));
-            runtime.add(packagedArchive(ClassReader.class));
-            runtime.add(packagedArchive(org.objectweb.asm.commons.ClassRemapper.class));
-            runtime.add(packagedArchive(org.objectweb.asm.tree.ClassNode.class));
-            runtime.add(packagedArchive(org.objectweb.asm.tree.analysis.Analyzer.class));
-            runtime.add(packagedArchive(FabricLoader.class));
-            ModContainer game = loader.getModContainer("minecraft").orElse(null);
-            if (game == null || game.getOrigin().getKind() != ModOrigin.Kind.PATH
-                    || game.getOrigin().getPaths().isEmpty()) return null;
-            for (ModContainer mod : loader.getAllMods()) {
-                if ("java".equals(mod.getMetadata().getId())) continue;
-                ModOrigin origin = mod.getOrigin();
-                if (origin.getKind() == ModOrigin.Kind.PATH) runtime.addAll(origin.getPaths());
-                else if (origin.getKind() != ModOrigin.Kind.NESTED) return null;
-            }
+            List<Path> runtime = runtimeInputs(loader);
+            if(runtime==null)return null;
             Path cache = FabricPaths.gameDir().resolve("config/legacybridge/cache/remapped");
             return create(cache, loader.getEnvironmentType().name(), runtime, mods);
         } catch (Exception | LinkageError e) {
             Logger.warn("Remap cache unavailable; using normal translation: " + e);
             return null;
         }
+    }
+
+
+    static List<Path> runtimeInputs(FabricLoader loader)throws Exception {
+        List<Path> runtime = new ArrayList<>();
+        runtime.add(packagedArchive(LegacyRemapCache.class));
+        runtime.add(packagedArchive(ClassReader.class));
+        runtime.add(packagedArchive(org.objectweb.asm.commons.ClassRemapper.class));
+        runtime.add(packagedArchive(org.objectweb.asm.tree.ClassNode.class));
+        runtime.add(packagedArchive(org.objectweb.asm.tree.analysis.Analyzer.class));
+        runtime.add(packagedArchive(FabricLoader.class));
+        ModContainer game = loader.getModContainer("minecraft").orElse(null);
+        if(game==null||game.getOrigin().getKind()!=ModOrigin.Kind.PATH||game.getOrigin().getPaths().isEmpty())return null;
+        for(ModContainer mod:loader.getAllMods()){
+            if("java".equals(mod.getMetadata().getId()))continue;
+            ModOrigin origin=mod.getOrigin();
+            if(origin.getKind()==ModOrigin.Kind.PATH)runtime.addAll(origin.getPaths());
+            else if(origin.getKind()!=ModOrigin.Kind.NESTED)return null;
+        }
+        return runtime;
     }
 
     private static Path packagedArchive(Class<?> type) throws Exception {
@@ -85,6 +91,11 @@ final class LegacyRemapCache {
             add(key, mod.jar.getName());
             add(key, root);
             add(key, bytes);
+
+
+
+            if(LegacyMillenaireChildCompat.isStableCodeHash(bytes))
+                add(key,Boolean.toString(LegacyMillenaireChildCompat.verified(mod.jar,mod.dataArchive!=null?mod.dataArchive:mod.parentJar)));
             inputs.add(new Input(path, bytes, mod.jar.getName()));
         }
         Path directory = cache.resolve(SCHEMA).resolve(LegacyArchiveCache.hex(key.digest()));

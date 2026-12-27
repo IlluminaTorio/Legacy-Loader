@@ -5,8 +5,8 @@ import net.minecraft.src.Render;
 import net.minecraft.src.Tessellator;
 import com.legacybridge.gl.LegacyGL11;
 
-                                                                          
-                                                            
+
+
 public final class LegacyArrowsRenderer extends Render {
     public LegacyArrowsRenderer(){shadowSize=0;}
     @Override public void doRender(Entity entity,double x,double y,double z,float yaw,float frame){

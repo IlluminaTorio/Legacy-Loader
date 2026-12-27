@@ -5,7 +5,7 @@ import java.util.Map;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.enums.HumanArmorShape;
 
-                                                               
+
 public final class LegacyMoreOresCrownCompat {
     private static final String ORIGINAL="5509c958072ca54fcac839ef29fef2f5131c4652736f234fb7abbc1e1afdef2b";
     private enum Crown { AQUAMARINE, NETHER_EMERALD, SCARLET_EMERALD, ONYX }
@@ -22,9 +22,9 @@ public final class LegacyMoreOresCrownCompat {
                 var entry=archive.getEntry(root+"mod_MoreOres.class");
                 if(entry==null||!ORIGINAL.equals(LegacyArchiveCache.hex(LegacyArchiveCache.newDigest().digest(LegacyArchiveLayout.readClass(archive,entry)))))continue;
                 var owner=Class.forName("mod_MoreOres",false,container.classLoader);
-                                                                           
-                                                                             
-                                                                       
+
+
+
                 String[] entityNames={"EntityVolPrimed","EntityVolChanger"};
                 String[] hashes={"764a5795cd1562051df4edd4d04f22594aa4e0628d39bdc82bdd9bf703a14de3","c762cd92a0d58b11a5f026debe9f1907e568f48ef0db56dbf6cfb2c135cf2c19"};
                 String[] stable={"VolatilePrimed","VolatileChanger"};
@@ -63,9 +63,9 @@ public final class LegacyMoreOresCrownCompat {
             boolean equipped=wears(p,Crown.SCARLET_EMERALD);
             if(state==null&&!equipped)return;
             if(state==null){state=new ScarletState();scarlet.put(key,state);}
-                                                                            
-                                                                           
-                                                                                
+
+
+
             if(equipped&&!state.wearing&&state.uses>0){
                 if(p.getHealth()<40)p.setHealthRaw(40);
                 state.uses--;

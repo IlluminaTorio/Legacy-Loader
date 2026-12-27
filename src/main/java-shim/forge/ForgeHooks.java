@@ -23,6 +23,17 @@ public final class ForgeHooks {
         if (callback != null) BROKEN.add(callback);
     }
 
+    static void registerHoeHandler(IHoeHandler callback){com.legacybridge.FutureForgeHoe.register(callback);}
+    public static boolean hasHoeHandlers(){return com.legacybridge.FutureForgeHoe.hasHandlers();}
+    public static boolean onUseHoe(ItemStack hoe,Player player,net.minecraft.core.world.World world,int x,int y,int z){
+        return com.legacybridge.FutureForgeHoe.use(hoe,player,world,x,y,z);
+    }
+    public static boolean onUseNativeHoe(ItemStack hoe,Player player,net.minecraft.core.world.World world,int x,int y,int z){
+        if(!hasHoeHandlers()||player==null||world==null||!player.getGamemode().canInteract()||
+            !world.canMineBlock(player,new net.minecraft.core.world.pos.TilePos(x,y,z))||LegacyEngineBridge.spIsRemote(world))return false;
+        return onUseHoe(hoe,player,world,x,y,z);
+    }
+
     public static boolean onUseNativeItemFirst(Player player, net.minecraft.core.world.World world,
                                                net.minecraft.core.item.ItemStack core, int x, int y, int z,
                                                net.minecraft.core.util.helper.Side side) {
@@ -47,6 +58,8 @@ public final class ForgeHooks {
         LegacyCompat.syncBack(result);
     }
 
+    public static int getItemBurnTime(ItemStack stack){return com.legacybridge.FutureForgeFuel.burn(stack);}
+    public static boolean onEntityInteract(net.minecraft.core.entity.player.Player p,net.minecraft.core.entity.Entity e,boolean attack){return com.legacybridge.FutureForgeInteractions.allow(p,e,attack);}
     public static void onTakenFromCrafting(Player player, ItemStack result, IInventory grid) {
         for (ICraftingHandler callback : CRAFTING) callback.onTakenFromCrafting(player, result, grid);
     }
@@ -107,5 +120,11 @@ public final class ForgeHooks {
         @Override public void onInventoryChanged() { flush(); core.setChanged(); }
         @Override public boolean isUseableByPlayer(Player player) { return core.stillValid(player); }
         @Override public boolean canInteractWith(Player player) { return core.stillValid(player); }
+    }
+
+    public static boolean isToolEffective(ItemStack stack,net.minecraft.src.Block block,int data) {
+        if(stack==null || block==null || stack.getItem()==null)return false;
+        var item=stack.getItem();
+        return item.canHarvestBlock(block) || item.getStrVsBlock(stack,block)>1F;
     }
 }

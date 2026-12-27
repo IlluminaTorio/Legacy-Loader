@@ -4,12 +4,12 @@ import com.legacybridge.LegacyAetherDimension;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.world.pos.TilePos;
 
-                                                                                              
+
 public final class LegacyAetherTravel {
     private static Object player;
     private static Object world;
     private static int dwell,cooldown;
-    private static boolean fxRegistered,biosphereFx,flatLandFx,pagamosFx,moonFx,namekFx;
+    private static boolean fxRegistered,biosphereFx,flatLandFx,pagamosFx,moonFx,namekFx,twilightFx;
     private LegacyAetherTravel(){}
     public static void tick(Minecraft m){
         LegacyAetherDimension.clearStaleBoss(m.currentWorld);
@@ -40,43 +40,54 @@ public final class LegacyAetherTravel {
         if(com.legacybridge.LegacyNamekDimension.active()&&!namekFx){
             for(var dim:com.legacybridge.LegacyNamekDimension.dimensions()){var type=dim.defaultWorldType;if(dim.id==109)net.minecraft.client.render.worldtype.WorldTypeFXDispatcher.getInstance().addDispatch(new net.minecraft.client.render.worldtype.WorldTypeFXNether(type));else net.minecraft.client.render.worldtype.WorldTypeFXDispatcher.getInstance().addDispatch(new net.minecraft.client.render.worldtype.WorldTypeFXOverworld(type).setHasAurora(false));}namekFx=true;
         }
+        if(com.legacybridge.LegacyMangoTwilightDimension.active()&&!twilightFx){
+            var type=com.legacybridge.LegacyMangoTwilightDimension.registeredDimension().defaultWorldType;
+            net.minecraft.client.render.worldtype.WorldTypeFXDispatcher.getInstance().addDispatch(new net.minecraft.client.render.worldtype.WorldTypeFXOverworld(type).setHasAurora(false));
+            twilightFx=true;
+        }
         if(LegacyAetherDimension.active()&&!fxRegistered){
             var type=LegacyAetherDimension.registeredDimension().defaultWorldType;
             net.minecraft.client.render.worldtype.WorldTypeFXDispatcher.getInstance().addDispatch(new net.minecraft.client.render.worldtype.WorldTypeFXOverworld(type){
                 @Override public org.joml.Vector3fc getFogColor(net.minecraft.core.world.World w,double x,double y,double z,float angle,float tick){
-                                                                                          
+
                     float d=Math.max(0f,Math.min(1f,(float)Math.cos(angle*Math.PI*2)*2f+.5f));
                     return new org.joml.Vector3f(128/255f*(d*.94f+.06f),128/255f*(d*.94f+.06f),160/255f*(d*.91f+.09f));
                 }
             }.setHasAurora(false).setCloudHeight(8f).setHasGround(false));
             fxRegistered=true;
         }
-        if((!LegacyAetherDimension.active()&&!com.legacybridge.LegacyPagamosDimension.active()&&!com.legacybridge.LegacyMoonDimension.active()&&!com.legacybridge.LegacyNamekDimension.active())||m.currentWorld==null||m.thePlayer==null||!m.thePlayer.isAlive()||m.isMultiplayerWorld()) {player=null;world=null;dwell=0;return;}
+        if((!LegacyAetherDimension.active()&&!com.legacybridge.LegacyPagamosDimension.active()&&!com.legacybridge.LegacyMoonDimension.active()&&!com.legacybridge.LegacyNamekDimension.active()&&!com.legacybridge.LegacyMangoTwilightDimension.active())||m.currentWorld==null||m.thePlayer==null||!m.thePlayer.isAlive()||m.isMultiplayerWorld()) {player=null;world=null;dwell=0;return;}
         com.legacybridge.LegacyMoonDimension.playerTick(m.thePlayer);
         if(world!=m.currentWorld||player!=m.thePlayer){world=m.currentWorld;player=m.thePlayer;dwell=0;cooldown=10;}
         var p=m.thePlayer;
-        boolean touching=false,ice=false,moon=false;int namek=0;
-                                                                         
+        boolean touching=false,ice=false,moon=false,twilight=false;int namek=0;
+
         for(int x=(int)Math.floor(p.bb.minX+1e-5);x<=(int)Math.floor(p.bb.maxX-1e-5);x++)
         for(int y=(int)Math.floor(p.bb.minY+1e-5);y<=(int)Math.floor(p.bb.maxY-1e-5);y++)
         for(int z=(int)Math.floor(p.bb.minZ+1e-5);z<=(int)Math.floor(p.bb.maxZ-1e-5);z++) {
             var block=m.currentWorld.getBlockType(new TilePos(x,y,z));
             touching|=LegacyAetherDimension.isPortal(block);
+            twilight|=com.legacybridge.LegacyMangoTwilightDimension.isPortal(block);
             ice|=com.legacybridge.LegacyPagamosDimension.isPortal(block);
             moon|=com.legacybridge.LegacyMoonDimension.isPortal(block);int realm=com.legacybridge.LegacyNamekDimension.portalId(block);if(realm!=0)namek=realm;
         }
-        if(p.vehicle!=null||p.passenger!=null){ice=false;moon=false;namek=0;}
-        touching|=ice||moon||namek!=0;
+        if(p.vehicle!=null||p.passenger!=null){ice=false;moon=false;twilight=false;namek=0;}
+        touching|=ice||moon||twilight||namek!=0;
         if(Boolean.getBoolean("legacybridge.aether.trace")&&touching&&(dwell==0||dwell%20==0))System.out.println("[Aether travel] touching at "+p.x+","+p.y+","+p.z+" dwell="+dwell);
-                                                                        
-                                                                             
+
+
         if(cooldown>0){if(touching)cooldown=10;else cooldown--;dwell=0;return;}
         if(!touching){dwell=Math.max(0,dwell-4);return;}
         if(++dwell<80)return;
         dwell=0;cooldown=10;
-        if(namek!=0){m.usePortal(p.dimension==namek?0:namek,null);}else if(moon){int id=com.legacybridge.LegacyMoonDimension.ID;m.usePortal(p.dimension==id?0:id,null);}else usePortal(ice?-2:3);
+        if(twilight){com.legacybridge.client.LegacyMangoTwilightTravel.use(m,p.dimension==7?0:7);}else if(namek!=0){m.usePortal(p.dimension==namek?0:namek,null);}else if(moon){int id=com.legacybridge.LegacyMoonDimension.ID;m.usePortal(p.dimension==id?0:id,null);}else usePortal(ice?-2:3);
     }
-                                                                                                           
+    public static double voidReturnY(){
+        Minecraft m=Minecraft.getMinecraft();
+        if(m==null||m.currentWorld==null||m.thePlayer==null||m.thePlayer.dimension!=0)return 127d;
+        return LegacyAetherDimension.safeFallArrivalY(m.currentWorld,m.thePlayer.x,m.thePlayer.z);
+    }
+
     public static void usePortal(int dimension){
         Minecraft m=Minecraft.getMinecraft();
         if(m==null||m.currentWorld==null||m.thePlayer==null||!m.thePlayer.isAlive()||m.isMultiplayerWorld())return;
@@ -86,6 +97,22 @@ public final class LegacyAetherTravel {
         if(dimension==com.legacybridge.LegacyLabyrinthDimension.ID&&com.legacybridge.LegacyLabyrinthDimension.active()){m.usePortal(m.thePlayer.dimension==dimension?0:dimension,null);return;}
         if(!LegacyAetherDimension.active()||dimension!=3)return;
         int target=m.thePlayer.dimension==3?0:3;
+        if(target==0&&m.thePlayer.y< -2d){
+
+
+
+            var p=m.thePlayer;
+            LegacyAetherDimension.beginVoidReturn();
+            try {
+                p.moveTo(p.x,127d,p.z,p.yRot,0f);
+                m.usePortal(target,null);
+                if(m.thePlayer!=null&&m.currentWorld!=null&&m.thePlayer.dimension==0){
+                    var arrival=m.thePlayer;
+                    arrival.moveTo(arrival.x,LegacyAetherDimension.safeFallArrivalY(m.currentWorld,arrival.x,arrival.z),arrival.z,arrival.yRot,0f);
+                }
+            } finally {LegacyAetherDimension.endVoidReturn();}
+            return;
+        }
         m.usePortal(target,null);
     }
 }

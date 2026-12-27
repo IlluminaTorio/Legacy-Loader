@@ -9,9 +9,9 @@ import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
 import org.joml.primitives.AABBd;
 
-                                                                           
-                                                                          
-                                                                           
+
+
+
 public final class LegacyBlockModelCastleGate<T extends BlockLogic> extends BlockModelStandard<T> {
     public LegacyBlockModelCastleGate(Block<T> block){super(block);}
     public static AABBd shape(int data){

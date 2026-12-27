@@ -1,26 +1,26 @@
 package net.minecraft.src;
 
-   
-                                                                       
-                                                                        
-                              
-  
-                                                                           
-                                                                                     
-                                                                      
-                                                                         
-   
+
+
+
+
+
+
+
+
+
+
 public class KeyBinding {
         public String keyDescription;
         public int keyCode;
         public boolean repeat;
 
-                                                                   
-                                                                         
+
+
         public volatile boolean pressed;
 
-                                                                         
-                                                                               
+
+
         public int pressEvents;
 
         public KeyBinding(String name, int keyCode) {
@@ -33,7 +33,7 @@ public class KeyBinding {
                 this.repeat = repeat;
         }
 
-                                                                          
+
         public boolean isPressed() {
                 if (pressEvents > 0) {
                         pressEvents--;
@@ -42,8 +42,8 @@ public class KeyBinding {
                 return false;
         }
 
-                                                                         
-                                                                      
+
+
         public void setKeyBindState(boolean state) {
                 this.pressed = state;
                 if (state) this.pressEvents++;

@@ -4,8 +4,8 @@ import com.mojang.nbt.tags.CompoundTag;
 import com.mojang.nbt.tags.ListTag;
 import net.minecraft.core.entity.player.Player;
 
-                                                                     
-                                                                               
+
+
 public class LegacyChestTile extends TileEntity implements IInventory {
     protected ItemStack[] chestContents=new ItemStack[36];
     public LegacyChestTile(){com.legacybridge.BridgeRuntime.shimTrackTileEntity(this);}

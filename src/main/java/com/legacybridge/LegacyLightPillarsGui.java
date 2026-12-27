@@ -12,10 +12,10 @@ import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.core.world.pos.TilePosc;
 import net.minecraft.src.IInventory;
 import net.minecraft.src.Container;
-                                                                         
-                                                                          
-                                                                           
-                                                                            
+
+
+
+
 public final class LegacyLightPillarsGui {
  private LegacyLightPillarsGui(){}
  private static boolean hash(ZipFile zip,String path,String expected)throws Exception{var e=zip.getEntry(path);if(e==null)return false;try(var in=zip.getInputStream(e)){return expected.equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(in.readAllBytes())));}}
@@ -38,9 +38,9 @@ public final class LegacyLightPillarsGui {
     if(original.slots.size()!=45||inv.getSizeInventory()!=9||inv.getInventoryStackLimit()!=1||!original.slots.subList(0,9).stream().allMatch(s->s.getClass().getName().equals("SlotLightPillar")))return false;
     var adapter=new PillarInventory(inv,original,world,new TilePos(pos.x(),pos.y(),pos.z()));
     var menu=new PillarMenu(player.inventory,adapter);
-                                                                         
-                                                                             
-                                                     
+
+
+
     server.getMethod("displayDispenserScreen",TileEntityDispenser.class).invoke(player,adapter);
     if(!(player.containerMenu instanceof MenuDispenser sent)||sent.slots.size()!=45||sent.dispenser!=adapter||!(player instanceof net.minecraft.core.crafting.ContainerListener listener))return false;
     menu.containerId=sent.containerId;menu.stateId=sent.stateId;
@@ -62,9 +62,9 @@ public final class LegacyLightPillarsGui {
    }
   }
   @Override public void handleHotbarSwap(int[] args,Player player){
-                                                                    
-                                                                      
-                                                          
+
+
+
    if(args!=null&&args.length>=2&&args[0]>=0&&args[0]<9&&args[1]>=1&&args[1]<=9){
     var target=getSlot(args[0]);var hot=getSlot(getHotbarSlotId(args[1]));
     if(target==null||hot==null)return;
@@ -78,9 +78,9 @@ public final class LegacyLightPillarsGui {
   final IInventory source;final Container original;final World world;final TilePosc pos;
   PillarInventory(IInventory source,Container original,World world,TilePosc pos){
    this.source=source;this.original=original;this.world=world;this.pos=pos;
-                                                                          
-                                                                           
-                                                              
+
+
+
    for(int i=0;i<9;i++){var s=source.getStackInSlot(i);if(s!=null){if(s.backing==null)s.backing=s.toCore();s.syncToBacking();}}
   }
   private boolean valid(int i){return i>=0&&i<9;}
@@ -98,6 +98,6 @@ public final class LegacyLightPillarsGui {
   @Override public int getMaxStackSize(){return source.getInventoryStackLimit();}
   @Override public void setChanged(){for(int i=0;i<9;i++)mirror(i);source.onInventoryChanged();}
   @Override public boolean stillValid(Player p){return p!=null&&p.world==world&&!p.removed&&p.isAlive()&&world.getTileEntity(pos)==source&&source.canInteractWith(p);}
-  @Override public void sort(){}                                           
+  @Override public void sort(){}
  }
 }

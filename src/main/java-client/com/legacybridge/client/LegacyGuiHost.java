@@ -13,43 +13,43 @@ import net.minecraft.client.render.font.FontRenderer;
 import net.minecraft.client.render.texture.Texture;
 import net.minecraft.client.render.texture.TextureBuffered;
 
-   
-                                                                           
-                                                                          
-                                                                        
-                                                                            
-   
+
+
+
+
+
+
 public class LegacyGuiHost extends Screen {
 
-        public final Object delegate;                               
+        public final Object delegate;
         private final Map<Integer, Texture> textures = new HashMap<Integer, Texture>();
         private final java.util.Set<Texture> ownedTextures =
                         java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<Texture, Boolean>());
         private Texture lastTexture;
         private boolean initDone;
 
-                                                                                
-                                                                              
-                                                                            
-                                                                             
-                                                                         
-                                                                            
-                                                                             
+
+
+
+
+
+
+
         private final java.util.Set<String> failedLoads = new java.util.HashSet<String>();
         private Texture fallbackTexture;
 
-                                                                             
-                                                                              
+
+
         private Method charWidthMethod;
-                                                                                      
+
         private static final Map<Class<?>, Field> Z_LEVEL_FIELDS =
                         new HashMap<Class<?>, Field>();
 
         private LegacyInventoryOverlay inventoryOverlay;
         private net.minecraft.client.gui.TooltipElement nativeTooltip;
-                                                                             
-                                                                           
-                                                   
+
+
+
         private void renderNativeTooltip(int mouseX,int mouseY){
             if(!(delegate instanceof net.minecraft.src.GuiContainer gui)||gui.inventorySlots==null||this.mc==null)return;
             var view=gui.inventorySlots.containerPlayerView();
@@ -76,9 +76,9 @@ public class LegacyGuiHost extends Screen {
             if(inventoryOverlay==null||!(delegate instanceof net.minecraft.src.GuiContainer gui))return;
             int gw=gui.a>0?gui.a:176,gh=gui.i>0?gui.i:166;
             if(width!=overlayWidth||height!=overlayHeight||gw!=overlayGuiWidth||gh!=overlayGuiHeight){
-                                                                          
-                                                                           
-                                                                             
+
+
+
                 boolean overlap=false;
                 if(gui.inventorySlots!=null)for(var slot:gui.inventorySlots.slots){
                     if(slot.xDisplayPosition-1<77&&slot.xDisplayPosition+17>68&&slot.yDisplayPosition-1<18&&slot.yDisplayPosition+17>9){overlap=true;break;}
@@ -94,11 +94,11 @@ public class LegacyGuiHost extends Screen {
                 this.delegate = delegate;
         }
 
-                                                                                    
+
 
         @Override
         public void init() {
-                                                            
+
                 try {
                         ((net.minecraft.src.GuiScreen) delegate).setWorldAndResolution(shimMinecraft(), this.width, this.height);
                 } catch (Throwable t) {
@@ -122,6 +122,7 @@ public class LegacyGuiHost extends Screen {
                 } catch (Throwable t) {
                         log("onGuiClosed", t);
                 } finally {
+                        com.legacybridge.FutureLegacyMenus.closeScreen(com.legacybridge.LegacyClientHooks.currentPlayer(),delegate);
                         com.legacybridge.LegacyGuiBridge.clearActive(this);
                         disposeOwnedTextures(ownedTextures);
                         textures.clear();
@@ -148,23 +149,23 @@ public class LegacyGuiHost extends Screen {
 
         @Override
         public boolean isPauseScreen() {
-                                                                           
-                                                                          
-                                                                              
-                                                                         
+
+
+
+
                 return false;
         }
 
         @Override
         public void render(int mouseX, int mouseY, float partialTick) {
-                                                                            
-                                                                            
-                                                                          
-                                                                       
-                                                                              
-                                                                           
-                                                                             
-                                                           
+
+
+
+
+
+
+
+
                 boolean pushedFrame = false;
                 try {
                         net.minecraft.client.render.renderer.GLRenderer.pushFrame();
@@ -181,8 +182,8 @@ public class LegacyGuiHost extends Screen {
                         lb$refreshInventoryOverlay();if(inventoryOverlay!=null)inventoryOverlay.lb$renderOverlay(mouseX,mouseY,partialTick);
                         renderNativeTooltip(mouseX,mouseY);
                 } finally {
-                                                                                
-                                                                                    
+
+
                         com.legacybridge.gl.LegacyGL11.restoreDepth(depthMark);
                         if (pushedFrame) {
                                 try {
@@ -194,15 +195,16 @@ public class LegacyGuiHost extends Screen {
         }
 
         private void renderInner(int mouseX, int mouseY, float partialTick) {
-                                                                              
-                                                                           
-                                                                              
+
+
+
                 final long t0 = System.nanoTime();
                 try {
                         net.minecraft.src.GuiScreen d = (net.minecraft.src.GuiScreen) delegate;
                         d.width = this.width;
                         d.height = this.height;
                         d.syncObfSize();
+                        if(d instanceof net.minecraft.src.GuiContainer gui)gui.lb$trackDrag(mouseX,mouseY);
                 } catch (Throwable ignored) {
                 }
                 try {
@@ -258,6 +260,23 @@ public class LegacyGuiHost extends Screen {
                         }
                         return;
                 }
+
+
+
+                if(inventoryOverlay!=null&&delegate instanceof net.minecraft.src.GuiContainer gui&&gui.inventorySlots!=null){
+                        var view=gui.inventorySlots.containerPlayerView();
+                        if(view==null&&mc!=null&&mc.thePlayer!=null)view=net.minecraft.src.InventoryPlayer.viewOf(mc.thePlayer);
+                        if(view!=null&&view.getCarried()==null){
+                                int left=(width-(gui.a>0?gui.a:176))/2,top=(height-(gui.i>0?gui.i:166))/2;
+                                net.minecraft.core.item.ItemStack hovered=null;boolean crafting=false;
+                                for(var slot:gui.inventorySlots.slots){
+                                        if(slot.inventory instanceof net.minecraft.src.InventoryCrafting&&slot.getStack()!=null)crafting=true;
+                                        int sx=left+slot.xDisplayPosition,sy=top+slot.yDisplayPosition;
+                                        if(mx>=sx&&mx<sx+16&&my>=sy&&my<sy+16){var stack=slot.getStack();if(stack!=null)hovered=stack.toCore();}
+                                }
+                                if(!crafting&&LegacyEmiAdapter.legacyInventoryKey(key,hovered))return;
+                        }
+                }
                 try {
                         Method m = delegate.getClass().getMethod("keyTyped", char.class, int.class);
                         m.invoke(delegate, c, key);
@@ -275,12 +294,12 @@ public class LegacyGuiHost extends Screen {
                 }
         }
 
-                                                                                
 
-                                                                                        
-                                                                                
-                                                                              
-                                                                          
+
+
+
+
+
         public int lbGetTexture(String path) {
                 if (path == null) path = "";
                 int id = com.legacybridge.LegacyGuiBridge.freshTextureId(path);
@@ -291,7 +310,7 @@ public class LegacyGuiHost extends Screen {
         private Texture textureFor(int id, String path) {
                 Texture cached = textures.get(id);
                 if (cached != null) return cached;
-                if (path == null) return null;                                            
+                if (path == null) return null;
                 Texture texture = null;
                 if (failedLoads.add(path) && !path.isEmpty()) {
                         texture = loadTextureReflective(path);
@@ -307,8 +326,8 @@ public class LegacyGuiHost extends Screen {
                 return texture;
         }
 
-                                                                              
-                                                                         
+
+
         private Texture fallbackTexture() {
                 if (fallbackTexture != null) return fallbackTexture;
                 try {
@@ -330,14 +349,14 @@ public class LegacyGuiHost extends Screen {
                 return null;
         }
 
-                                                                              
-                                                                                 
+
+
         public void lbBindTextureId(int id) {
                 Texture texture = lbResolveTexture(id);
                 if (texture != null) lastTexture = texture;
         }
 
-                                                                                                          
+
         public Texture lbResolveTexture(int id) {
                 Texture texture = textures.get(id);
                 return texture != null ? texture : textureFor(id, com.legacybridge.LegacyGuiBridge.pathOfTexture(id));
@@ -358,10 +377,10 @@ public class LegacyGuiHost extends Screen {
                 lbDrawString(s, x, y, color, centered, true);
         }
 
-                                                                              
-                                                                               
-                                                                              
-                                                          
+
+
+
+
         public void lbDrawString(String s, int x, int y, int color, boolean centered, boolean shadow) {
                 if (centered) {
                         if (shadow) drawStringCenteredShadow(this.fontRenderer, s, x, y, color);
@@ -384,8 +403,8 @@ public class LegacyGuiHost extends Screen {
                 drawGradientRect(x,y,right,bottom,topColor,bottomColor);
         }
 
-                                                                                 
-                                                                                   
+
+
         public void lbDrawSlotHighlight(int x, int y) {
                 try {
                         net.minecraft.client.render.Lighting.disable();
@@ -421,14 +440,14 @@ public class LegacyGuiHost extends Screen {
                 }
         }
 
-                                                                                        
-                                                                              
-                                                                             
-                                                                              
-                                                                                
-                                                                               
-                                                                             
-                                               
+
+
+
+
+
+
+
+
         public void lbDrawItemStack(Object btaStack, int x, int y) {
                 try {
                         net.minecraft.core.item.ItemStack stack = (net.minecraft.core.item.ItemStack) btaStack;
@@ -455,7 +474,7 @@ public class LegacyGuiHost extends Screen {
                                                                 net.minecraft.core.util.helper.LightIndexHelper
                                                                                 .lightIndex2i(15, 15),
                                                                 1.0f);
-                                                                                         
+
                                 Object tm = textureManager();
                                 Object font = this.fontRenderer;
                                 if (tm != null && font != null) {
@@ -483,20 +502,20 @@ public class LegacyGuiHost extends Screen {
                 }
         }
 
-                                                                                  
+
         public static final java.util.concurrent.atomic.AtomicLong LB_ITEM_DRAW_ERRORS =
                         new java.util.concurrent.atomic.AtomicLong();
 
-                                                                                 
+
 
         private Texture loadTextureReflective(String path) {
                 path = com.legacybridge.LegacyGuiBridge.textureResourcePath(path);
-                                                                                 
-                                                                                
-                                                                                   
-                                                              
-                                                                           
-                                           
+
+
+
+
+
+
                 try {
                         String clean = path.startsWith("/") ? path.substring(1) : path;
                         ClassLoader modCl = delegate.getClass().getClassLoader();
@@ -521,9 +540,9 @@ public class LegacyGuiHost extends Screen {
                 } catch (Throwable t) {
                         com.legacybridge.Logger.warn("[gui] mod-resource load failed for " + path + ": " + t);
                 }
-                                                                                 
-                                                                             
-                                                                               
+
+
+
                 try {
                         String clean = path.startsWith("/") ? path.substring(1) : path;
                         String mapped = mapVanillaGuiPath(clean);
@@ -538,7 +557,7 @@ public class LegacyGuiHost extends Screen {
                         }
                 } catch (Throwable ignored) {
                 }
-                                                                                       
+
                 try {
                         Object tm = textureManager();
                         if (tm instanceof net.minecraft.client.render.TextureManager && !path.isEmpty()) {
@@ -549,7 +568,7 @@ public class LegacyGuiHost extends Screen {
                 return null;
         }
 
-                                                                               
+
         private static String mapVanillaGuiPath(String clean) {
                 if (!clean.startsWith("gui/")) return null;
                 String name = clean.substring(4);
@@ -564,9 +583,9 @@ public class LegacyGuiHost extends Screen {
 
         private Texture uploadOwnedTexture(java.awt.image.BufferedImage image) {
                 try {
-                                                                                             
-                                                                                             
-                                                                                             
+
+
+
                         Texture texture = new TextureBuffered(image, false, false, false);
                         ownedTextures.add(texture);
                         return texture;
@@ -587,9 +606,9 @@ public class LegacyGuiHost extends Screen {
         }
 
         private void bindTextureReflective(Texture t) {
-                                                                                
-                                                                              
-                                 
+
+
+
                 try {
                         Object tm = textureManager();
                         if (tm != null) {
@@ -619,7 +638,7 @@ public class LegacyGuiHost extends Screen {
                 return f.getFloat(delegate);
         }
 
-                                                                                      
+
         private net.minecraft.client.Minecraft shimMinecraft() {
                 return RealMinecraftHolder.get();
         }

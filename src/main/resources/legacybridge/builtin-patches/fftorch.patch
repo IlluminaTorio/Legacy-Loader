@@ -1,0 +1,12 @@
+# Original Flip Flop Torches v1.1: four physical state identities, common Beta name.
+[meta]
+id = "fftorch"
+
+[[blocks]]
+legacyName = "BlockFFTorch"
+description = "Switches its redstone output on or off each time it is pulsed."
+
+[[items]]
+legacyName = "*"
+matchName = "Flip Flop Torch"
+description = "Switches its redstone output on or off each time it is pulsed."

@@ -2,7 +2,7 @@ package com.legacybridge;
 import net.minecraft.core.item.material.ArmorMaterial;
 import net.minecraft.core.util.helper.DamageType;
 
-                                                                                                           
+
 public final class LegacyWoolArmorCompat {
     private LegacyWoolArmorCompat() {}
     private static final java.util.Map<LegacyModContainer,Boolean> SOURCE=new java.util.WeakHashMap<>();

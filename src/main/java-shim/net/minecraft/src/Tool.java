@@ -1,8 +1,8 @@
 package net.minecraft.src;
 
-   
-                                                                 
-   
+
+
+
 public class Tool {
 
     public final String name;
@@ -11,9 +11,9 @@ public class Tool {
         this.name = name;
     }
 
-                                                                                         
+
     public boolean canHarvest(Block block) {
-                                                                
+
         return true;
     }
 

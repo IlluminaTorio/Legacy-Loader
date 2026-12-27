@@ -11,7 +11,7 @@ import net.minecraft.core.world.weather.Weathers;
 import net.minecraft.core.world.season.Seasons;
 import net.minecraft.src.Vec3D;
 
-                                                                          
+
 public final class LegacyWeatherBridge {
     private LegacyWeatherBridge(){}
     private static float clamp(float value){return Float.isFinite(value)?Math.max(0,Math.min(1,value)):0;}
@@ -46,8 +46,8 @@ public final class LegacyWeatherBridge {
             current=allowedPrecipitation(w,false);
             if(current==null)return;
         }
-                                                                             
-                                                                              
+
+
         float power=Math.max(clamp(m.getWeatherPower()),desired);
         m.overrideWeather(current,m.getNextWeather(),m.getWeatherDuration(),power==0?0:desired/power,power);
     }
@@ -64,8 +64,8 @@ public final class LegacyWeatherBridge {
     }
     public static Vec3D sky(World w,Entity e,float p){
         if(w==null)return new Vec3D(0,0,0);
-                                                                            
-                                                                             
+
+
         try {
             Vec3D color=com.legacybridge.client.LegacySkyView.sky(w,e,p);
             if(color!=null)return color;

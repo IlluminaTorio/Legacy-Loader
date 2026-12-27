@@ -5,9 +5,9 @@ import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                          
-                                                                            
-                                                
+
+
+
 public final class LegacyCustomPaintingCompat {
     private static final String SOURCE="4f64cab5b80e198a1b3620456303952d737c9f2d9d1cafb0d0651b7b1be0c792";
     private LegacyCustomPaintingCompat(){}

@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-                                                                                                           
+
 @Mixin(BlockLogic.class)
 public class LegacyBetaTweaksTntMixin {
     @Unique private boolean legacybridge$nativeBetaTnt(World world,Player player){

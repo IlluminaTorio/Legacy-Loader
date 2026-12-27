@@ -5,12 +5,12 @@ import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.Items;
 import net.minecraft.core.world.World;
 
-   
-                                                                          
-                                                                         
-                                                                      
-                                                                               
-   
+
+
+
+
+
+
 public class ItemMap extends Item {
     public ItemMap(int id){super(id,1);setMaxStackSize(1);setHasSubtypes(true);setItemName("map");}
     @Override public ItemStack onItemRightClick(ItemStack stack,World world,Player player){

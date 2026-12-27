@@ -7,13 +7,13 @@ import com.legacybridge.gl.LegacyGL11;
 
 import net.minecraft.src.Tessellator;
 
-   
-                                                                           
-                                                                          
-                                                                        
-                                                                       
-                                                                   
-   
+
+
+
+
+
+
+
 public class ModelPart {
         public float textureWidth = 64.0F;
         public float textureHeight = 32.0F;
@@ -56,18 +56,29 @@ public class ModelPart {
         }
 
         public void addBox(String name, float x, float y, float z, int w, int h, int d, float extra) {
-                addBox(x, y, z, w, h, d, extra);
+                appendBox(x, y, z, w, h, d, extra);
         }
 
         public void addBox(float x, float y, float z, int w, int h, int d) {
                 addBox(x, y, z, w, h, d, 0.0F);
         }
 
-           
-                                                                               
-                                                                   
-           
+
+
+
+
         public void addBox(float x, float y, float z, int w, int h, int d, float extra) {
+
+
+
+
+                if (lb$replaceBoxes()) quads.clear();
+                appendBox(x, y, z, w, h, d, extra);
+        }
+
+        protected boolean lb$replaceBoxes() { return true; }
+
+        private void appendBox(float x, float y, float z, int w, int h, int d, float extra) {
                 float x2 = x + w;
                 float y2 = y + h;
                 float z2 = z + d;
@@ -90,24 +101,31 @@ public class ModelPart {
                 Vertex v5 = new Vertex(x2, y, z2);
                 Vertex v6 = new Vertex(x2, y2, z2);
                 Vertex v7 = new Vertex(x, y2, z2);
+                int firstQuad = quads.size();
                 int tu = textureOffsetX;
                 int tv = textureOffsetY;
                 quads.add(boxQuad(new Vertex[]{v5, v1, v2, v6},
-                        tu + d + w, tv + d, tu + d + w + d, tv + d + h));               
+                        tu + d + w, tv + d, tu + d + w + d, tv + d + h));
                 quads.add(boxQuad(new Vertex[]{v0, v4, v7, v3},
-                        tu, tv + d, tu + d, tv + d + h));                               
+                        tu, tv + d, tu + d, tv + d + h));
                 quads.add(boxQuad(new Vertex[]{v5, v4, v0, v1},
-                        tu + d, tv, tu + d + w, tv + d));                                     
+                        tu + d, tv, tu + d + w, tv + d));
                 quads.add(boxQuad(new Vertex[]{v2, v3, v7, v6},
-                        tu + d + w, tv, tu + d + w + w, tv + d));                                              
-                                                                                 
-                                                                                    
-                                                                                
-                                                                                          
+                        tu + d + w, tv, tu + d + w + w, tv + d));
+
+
+
+
                 quads.add(boxQuad(new Vertex[]{v1, v0, v3, v2},
-                        tu + d, tv + d, tu + d + w, tv + d + h));                               
+                        tu + d, tv + d, tu + d + w, tv + d + h));
                 quads.add(boxQuad(new Vertex[]{v4, v5, v6, v7},
-                        tu + d + w + d, tv + d, tu + d + w + d + w, tv + d + h));               
+                        tu + d + w + d, tv + d, tu + d + w + d + w, tv + d + h));
+
+
+
+                if (mirror) {
+                        for (int i = firstQuad; i < quads.size(); i++) quads.get(i).flipFace();
+                }
         }
 
         private Quad boxQuad(Vertex[] verts, int u, int v, int u2, int v2) {
@@ -118,8 +136,10 @@ public class ModelPart {
                 childModels.add(child);
         }
 
-                                                                              
+
         public void render(float scale) {
+                if(com.legacybridge.client.LegacyBuildCraftEngineArt.activeOwned()){com.legacybridge.client.LegacyBuildCraftEngineArt.renderPart(this,scale);return;}
+
                 if (isHidden || !showModel) return;
                 if (quads.isEmpty() && childModels.isEmpty()) return;
                 LegacyGL11.glPushMatrix();
@@ -142,9 +162,9 @@ public class ModelPart {
                 LegacyGL11.glPopMatrix();
         }
 
-                                                                          
-                                                                              
-                                                                                
+
+
+
         private void lb$drawQuads(float scale) {
                 if (!LegacyGL11.canBatchLegacyEntityQuads()) {
                         for (Quad q : quads) q.draw(Tessellator.instance, scale);
@@ -166,7 +186,7 @@ public class ModelPart {
                 }
         }
 
-                                                                            
+
         public void renderWithRotation(float scale) {
                 if (isHidden || !showModel) return;
                 LegacyGL11.glPushMatrix();
@@ -178,8 +198,8 @@ public class ModelPart {
                 LegacyGL11.glPopMatrix();
         }
 
-                                                                               
-                                                                                
+
+
         public void postRender(float scale) {
                 if (isHidden) return;
                 LegacyGL11.glTranslatef(rotationPointX * scale, rotationPointY * scale, rotationPointZ * scale);
@@ -204,5 +224,15 @@ public class ModelPart {
         public void setTextureOffset(int x, int y) {
                 this.textureOffsetX = x;
                 this.textureOffsetY = y;
+        }
+
+        public ModelPart(net.minecraft.src.ModelBase base,int x,int y) {
+                this(x,y);
+                if (base!=null) base.boxList.add(this);
+        }
+        public ModelPart(net.minecraft.src.ModelBase base) { this(base,0,0); }
+        public ModelPart ll$addBox(float x,float y,float z,int w,int h,int d) {
+                addBox(x,y,z,w,h,d);
+                return this;
         }
 }

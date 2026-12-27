@@ -11,7 +11,7 @@ import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.core.util.helper.Side;
 
-                                                                                                      
+
 public final class LegacyBuildCraftBuildersCompat {
     private static final String DESCRIPTOR="(Lnet/minecraft/core/world/World;III)V";
     private static final String POST_TILE="(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/entity/Mob;)V";
@@ -24,9 +24,24 @@ public final class LegacyBuildCraftBuildersCompat {
         if ("buildcraft/builders/TileFiller".equals(node.name)) return remapFillerSelect(bytes,node);
         if ("buildcraft/api/FillerPattern".equals(node.name)) return remapFillerPlacement(bytes,node);
         if ("buildcraft/builders/FillerFlattener".equals(node.name)) return remapFlattener(bytes,node);
+
+
+
+
+
+        boolean markerShapePatched=false;
+        for(MethodNode m:node.methods) if("isOpaqueCube".equals(m.name)&&"()Z".equals(m.desc)) {
+            boolean delegatesTorch=false;
+            for(AbstractInsnNode insn:m.instructions.toArray())if(insn instanceof FieldInsnNode f&&f.getOpcode()==Opcodes.GETSTATIC&&"net/minecraft/src/Block".equals(f.owner)&&"torchWood".equals(f.name))delegatesTorch=true;
+            if(delegatesTorch){m.instructions.clear();m.localVariables=null;m.instructions.add(new InsnNode(Opcodes.ICONST_0));m.instructions.add(new InsnNode(Opcodes.IRETURN));m.maxStack=1;m.maxLocals=1;markerShapePatched=true;}
+        }
+        if(markerShapePatched&&node.methods.stream().noneMatch(m->"isCubeShaped".equals(m.name)&&"()Z".equals(m.desc))){
+            MethodNode cube=new MethodNode(Opcodes.ACC_PUBLIC|Opcodes.ACC_SYNTHETIC,"isCubeShaped","()Z",null,null);
+            cube.instructions.add(new InsnNode(Opcodes.ICONST_0));cube.instructions.add(new InsnNode(Opcodes.IRETURN));cube.maxStack=1;cube.maxLocals=1;node.methods.add(cube);
+        }
         boolean original=false;
         for(MethodNode m:node.methods) {
-            if("onBlockPlacedBy".equals(m.name)&&POST_TILE.equals(m.desc))return bytes;
+            if("onBlockPlacedBy".equals(m.name)&&POST_TILE.equals(m.desc))return markerShapePatched?markerShape(node):bytes;
             if(!DESCRIPTOR.equals(m.desc))continue;
             if(!"onBlockAdded".equals(m.name))continue;
             boolean support=false,facing=false;
@@ -37,10 +52,10 @@ public final class LegacyBuildCraftBuildersCompat {
             }
             original=support&&facing;
         }
-        if(!original)return bytes;
-                                                                             
-                                                                              
-                                                                         
+        if(!original)return markerShapePatched?markerShape(node):bytes;
+
+
+
         MethodNode hook=new MethodNode(Opcodes.ACC_PUBLIC|Opcodes.ACC_SYNTHETIC,"onBlockPlacedBy",POST_TILE,null,null);
         hook.instructions.add(new VarInsnNode(Opcodes.ALOAD,0));
         hook.instructions.add(new VarInsnNode(Opcodes.ALOAD,1));
@@ -53,6 +68,11 @@ public final class LegacyBuildCraftBuildersCompat {
         ClassWriter writer=new ClassWriter(0);
         node.accept(writer);
         com.legacybridge.Logger.info("[buildcraft] preserve original marker support callback during ordinary placement");
+        return writer.toByteArray();
+    }
+    private static byte[] markerShape(ClassNode node){
+        ClassWriter writer=new ClassWriter(0);node.accept(writer);
+        com.legacybridge.Logger.info("[buildcraft] restore original transparent noncube landmark shape");
         return writer.toByteArray();
     }
     private static final String OWN="com/legacybridge/bridge/LegacyBuildCraftBuildersCompat";
@@ -104,8 +124,8 @@ public final class LegacyBuildCraftBuildersCompat {
         return bytes;
     }
 
-                                                                        
-                                                                       
+
+
     private static byte[] remapFillerSelect(byte[] bytes,ClassNode node) {
         for(MethodNode m:node.methods) {
             if(!"doWork".equals(m.name)||!"()V".equals(m.desc))continue;
@@ -147,8 +167,8 @@ public final class LegacyBuildCraftBuildersCompat {
         return bytes;
     }
 
-                                                                       
-                                                                        
+
+
     private static byte[] remapFlattener(byte[] bytes,ClassNode node) {
         for(MethodNode m:node.methods) {
             if(!"iteratePattern".equals(m.name)||!("(Lnet/minecraft/src/TileEntity;Lbuildcraft/api/IBox;"+STACK+")Z").equals(m.desc))continue;
@@ -197,7 +217,7 @@ public final class LegacyBuildCraftBuildersCompat {
         if(item instanceof ItemBlock)return item.onItemUse(material,player,world,x,y,z,side);
         var block=exactFillBlock(material);
         if(block==null||side!=0||world==null||LegacyBuildCraftCompat.worldIsRemote(world))return false;
-        int targetY=y-1;                                                   
+        int targetY=y-1;
         if(!world.canBlockBePlacedAt(block.id(),x,targetY,z,false,Side.BOTTOM))return false;
         if(!world.setBlockTypeDataNotify(new TilePos(x,targetY,z),block,0))return false;
         ItemStack.legacyStackCount(material,material.stackSize-1);
@@ -221,8 +241,8 @@ public final class LegacyBuildCraftBuildersCompat {
 
     public static ItemStack select(IInventory builder,int slot,int amount) {
         ItemStack existing=builder.getStackInSlot(slot);
-                                                                                  
-                                                                                     
+
+
         return existing!=null&&existing.getItem() instanceof ItemBlock ? builder.decrStackSize(slot,amount) : existing;
     }
 
@@ -231,7 +251,7 @@ public final class LegacyBuildCraftBuildersCompat {
         if(item instanceof ItemBlock)return item.onItemUse(material,player,world,x,y,z,side);
         net.minecraft.core.block.Block<?> block=mappedVanilla(material);
         if(block==null||side!=0||world==null||world.isClientSide)return false;
-        int targetY=y-1;                                                       
+        int targetY=y-1;
         TilePos pos=new TilePos(x,targetY,z);
         if(!world.canBlockBePlacedAt(block.id(),x,targetY,z,false,Side.BOTTOM))return false;
         if(!world.setBlockTypeDataNotify(pos,block,0))return false;

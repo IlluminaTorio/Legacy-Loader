@@ -8,8 +8,8 @@ import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.util.helper.LightIndexHelper;
 import net.minecraft.src.GuiIngame;
 
-                                                                        
-                                                                               
+
+
 public final class LegacyForgeHud {
     private static final ThreadLocal<Minecraft> CURRENT=new ThreadLocal<>();
     private LegacyForgeHud(){}

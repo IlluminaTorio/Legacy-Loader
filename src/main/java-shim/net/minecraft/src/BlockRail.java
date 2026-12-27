@@ -1,12 +1,12 @@
-  
-                             
-   
-                                        
-                                   
-                                  
-                                        
-                                         
-   
+
+
+
+
+
+
+
+
+
 package net.minecraft.src;
 
 import com.legacybridge.bridge.LegacyEngineBridge;

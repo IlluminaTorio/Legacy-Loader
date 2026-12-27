@@ -2,7 +2,7 @@ package net.minecraft.src.hook;
 
 import net.minecraft.src.Material;
 
-                                                                             
+
 public class BlockHook extends net.minecraft.src.Block {
 	public BlockHook(int legacyId, Material material) {
 		super(legacyId, material);

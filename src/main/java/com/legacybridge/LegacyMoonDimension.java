@@ -20,8 +20,8 @@ import net.minecraft.src.BiomeGenBase;
 import net.minecraft.src.IChunkProvider;
 import net.minecraft.src.WorldChunkManager;
 
-                                                                                      
-                                                                                    
+
+
 public final class LegacyMoonDimension {
     public static final int ID=107;
     private static volatile Dimension dimension;
@@ -63,8 +63,8 @@ public final class LegacyMoonDimension {
             return (WorldChunkManager)original("WorldChunkManagerMoon").getConstructor(BiomeGenBase.class,double.class,double.class).newInstance(b,0.5d,0d);
         }catch(ReflectiveOperationException e){throw new IllegalStateException("Moon source biome missing",e);}});
     }
-                                                                           
-                                                                                  
+
+
     public static java.util.List<net.minecraft.core.entity.SpawnListEntry> spawnList(World world,net.minecraft.core.enums.MobCategory category){
         WorldChunkManager manager=originalBiomes(world);if(manager==null)return null;
         BiomeGenBase biome=manager.getBiomeGenAt(0,0);if(biome==null)return java.util.List.of();
@@ -105,15 +105,24 @@ public final class LegacyMoonDimension {
         @Override public Biome[] allBiomes(){return new Biome[]{nativeBiome};}
         @Override public float getCelestialAngle(World w,long tick,float partial){return .5f;}
     }
+    private record MangoArrays(Chunk chunk,byte[] low,byte[] high){}
+    private static final ThreadLocal<MangoArrays> mangoArrays=new ThreadLocal<>();
+    public static byte[] mangoLow(Chunk c){var a=mangoArrays.get();if(a==null||a.chunk()!=c)throw new IllegalStateException("Mango Moon array outside generation scope");return a.low();}
+    public static byte[] mangoHigh(Chunk c){var a=mangoArrays.get();if(a==null||a.chunk()!=c)throw new IllegalStateException("Mango Moon array outside generation scope");return a.high();}
     private static final class Provider{
-        final World world;final IChunkProvider source;final Random random;final Method shape,caveGenerate;final Object caves;final int[] idMap=new int[256];
+        final World world;final IChunkProvider source;final Random random;final Method shape,caveGenerate;final Object caves;final int[] idMap=new int[65536];final boolean mango;
         Provider(World w){world=w;Arrays.fill(idMap,-1);BridgeRuntime.pushOwner(owner);try{
-            Class<?> type=original("ChunkProviderMoon");source=(IChunkProvider)type.getConstructor(World.class,long.class).newInstance(w,w.getRandomSeed());random=(Random)declared(type,"moonRand").get(source);shape=type.getMethod("generateTerrain",int.class,int.class,byte[].class);caves=declared(type,"caveGen").get(source);caveGenerate=caves.getClass().getMethod("generate",IChunkProvider.class,World.class,int.class,int.class,byte[].class);
+            Class<?> type=original("ChunkProviderMoon");source=(IChunkProvider)type.getConstructor(World.class,long.class).newInstance(w,w.getRandomSeed());random=(Random)declared(type,"moonRand").get(source);caves=declared(type,"caveGen").get(source);
+            boolean extended=false;Method sh;
+            try{sh=type.getMethod("generateTerrain",int.class,int.class,byte[].class);}catch(NoSuchMethodException absent){sh=type.getMethod("generateTerrain",int.class,int.class,Chunk.class);extended=true;}
+            shape=sh;mango=extended;caveGenerate=caves.getClass().getMethod("generate",IChunkProvider.class,World.class,int.class,int.class,extended?Chunk.class:byte[].class);
         }catch(ReflectiveOperationException e){throw new IllegalStateException("Original MoonDimension generator unavailable",e);}finally{BridgeRuntime.popOwner();}}
         synchronized ChunkGeneratorResult generate(Chunk c){BridgeRuntime.pushOwner(owner);try{
-            int x=c.pos.x(),z=c.pos.z();random.setSeed(x*341873128712L+z*132897987541L);byte[] data=new byte[32768];shape.invoke(source,x,z,data);caveGenerate.invoke(caves,source,world,x,z,data);
+            int x=c.pos.x(),z=c.pos.z();random.setSeed(x*341873128712L+z*132897987541L);byte[] data=new byte[32768],high=mango?new byte[32768]:null;
+            if(mango){mangoArrays.set(new MangoArrays(c,data,high));try{shape.invoke(source,x,z,c);caveGenerate.invoke(caves,source,world,x,z,c);}finally{mangoArrays.remove();}}
+            else{shape.invoke(source,x,z,data);caveGenerate.invoke(caves,source,world,x,z,data);}
             var r=new ChunkGeneratorResult();for(int bx=0;bx<16;bx++)for(int bz=0;bz<16;bz++)for(int y=0;y<128;y++){
-                int legacy=data[(bx*16+bz)*128+y]&255;if(legacy==0)continue;int id=idMap[legacy];if(id<0)id=idMap[legacy]=LegacyIdMap.blockBtaForOwner(owner.id,legacy);if(id==0||Blocks.getBlock(id)==null)throw new IllegalStateException("Moon unmapped terrain ID "+legacy);r.setBlock(bx,y,bz,id);
+                int i=(bx*16+bz)*128+y;int legacy=(data[i]&255)|(high==null?0:(high[i]&255)<<8);if(legacy==0)continue;int id=idMap[legacy];if(id<0)id=idMap[legacy]=LegacyIdMap.blockBtaForOwner(owner.id,legacy);if(id==0||Blocks.getBlock(id)==null)throw new IllegalStateException("Moon unmapped terrain ID "+legacy);r.setBlock(bx,y,bz,id);
             }return r;
         }catch(ReflectiveOperationException ex){throw new IllegalStateException("Original Moon terrain failed",ex);}finally{BridgeRuntime.popOwner();}}
         synchronized void decorate(Chunk c){BridgeRuntime.pushOwner(owner);try{source.populate(source,c.pos.x(),c.pos.z());}finally{BridgeRuntime.popOwner();}}
@@ -123,8 +132,8 @@ public final class LegacyMoonDimension {
         Generator(World w,Provider source){super(w,source::decorate);this.source=source;}
         @Override protected ChunkGeneratorResult doBlockGeneration(Chunk c){return source.generate(c);}
     }
-                                                                           
-                                                                            
+
+
     private static TilePos nearest(World w,Entity e,int radius){
         int ox=(int)Math.floor(e.x),oz=(int)Math.floor(e.z);TilePos query=new TilePos(0,0,0);TilePos best=null;double distance=Double.MAX_VALUE;
         for(int x=ox-radius;x<=ox+radius;x++)for(int z=oz-radius;z<=oz+radius;z++){
@@ -138,7 +147,7 @@ public final class LegacyMoonDimension {
     public static boolean teleport(World w,Entity e,Dimension old,Dimension target){
         if(!active()||(old!=dimension&&target!=dimension))return false;
         BridgeRuntime.pushOwner(owner);try{
-                                                                                        
+
             w.getChunkFromChunkCoords(Math.floorDiv((int)Math.floor(e.x),16),Math.floorDiv((int)Math.floor(e.z),16));
             TilePos p=nearest(w,e,128);
             if(p==null){Object t=original("TeleporterMoon").getConstructor().newInstance();Method create=t.getClass().getMethod("func_4108_c",World.class,Entity.class);create.invoke(t,w,e);p=nearest(w,e,32);}

@@ -23,36 +23,36 @@ import net.minecraft.client.render.renderer.Shaders;
 import net.minecraft.client.render.renderer.State;
 import net.minecraft.client.render.texture.Texture;
 
-   
-                                                           
-  
-                                                                              
-                                                                               
-                                                   
-  
-                                                                             
-                                                                              
-                                                                              
-                         
-  
-                                                                            
-                                                                              
-                                                                          
-                                                                         
-                                                                          
-                                                                       
-                                                                      
-                                                                             
-                                                                    
-                                                                       
-  
-                                                                      
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyGL11 {
 
         private LegacyGL11() {}
 
-                                                                                       
+
         public static final int GL_FALSE = 0;
         public static final int GL_TRUE = 1;
         public static final int GL_BYTE = 0x1400;
@@ -158,7 +158,7 @@ public final class LegacyGL11 {
         public static final int GL_UNPACK_ROW_LENGTH = 0x0CF2;
         public static final int GL_UNPACK_FLIP_Y_ROW = 0x0D2A;
 
-                                                                                         
+
 
         private static Matrix4fStack projStack;
         private static Matrix4fStack modelStack;
@@ -171,8 +171,8 @@ public final class LegacyGL11 {
                 stacksReady = true;
                 try {
                         Class<?> glr = Class.forName("net.minecraft.client.render.renderer.GLRenderer");
-                                                                                      
-                                                                                      
+
+
                         java.lang.reflect.Field fInst = glr.getDeclaredField("instance");
                         fInst.setAccessible(true);
                         Object inst = fInst.get(null);
@@ -192,22 +192,22 @@ public final class LegacyGL11 {
                 java.lang.reflect.Field f = c.getDeclaredField(field);
                 f.setAccessible(true);
                 Object v = f.get(inst);
-                                            
+
                 if (v == null) v = f.get(null);
                 return (Matrix4fStack) v;
         }
 
         private static int matrixMode = GL_MODELVIEW;
 
-                                                                           
+
         private static final int GLB_VIEW = -1703;
 
-                                                                              
-                                                                                
-                                                                         
-                                                                            
-                                                                            
-                                                                               
+
+
+
+
+
+
         private static final int[] legacyDepth = new int[4];
         private static int depthSlot(int mode) {
                 if (mode == GL_PROJECTION) return 1;
@@ -217,15 +217,15 @@ public final class LegacyGL11 {
         }
         private static boolean pushPopWarned;
 
-                                                                         
+
         public static int[] markDepth() {
                 int[] mark=java.util.Arrays.copyOf(legacyDepth,6);
                 mark[4]=attribStack.size();mark[5]=attribOverflow;return mark;
         }
 
-                                                                           
-                                                                        
-                                                                        
+
+
+
         public static void restoreDepth(int[] mark) {
                 if (mark == null) return;
                 for (int slot = 0; slot < 4; slot++) {
@@ -245,13 +245,13 @@ public final class LegacyGL11 {
                                 legacyDepth[slot]--;
                         }
                         if (legacyDepth[slot] < mark[slot]) {
-                                                                                
-                                                                                 
+
+
                                 legacyDepth[slot] = mark[slot];
                         }
                 }
-                                                                          
-                                                                   
+
+
                 if(mark.length>=6){
                         if(attribOverflow>mark[5])attribOverflow=mark[5];
                         while(attribStack.size()>mark[4])restoreAttrib(attribStack.pop());
@@ -275,65 +275,79 @@ public final class LegacyGL11 {
                 return modelStack;
         }
 
-                                                                            
+
         private static Matrix4fStack stackForPublic(int mode) {
                 return stackFor(mode);
         }
 
-                                                                                        
+
 
         private static float cr = 1, cg = 1, cb = 1, ca = 1;
         private static boolean hasUV, hasNormal;
         private static float tu, tv;
         private static float nx, ny, nz;
-                                                                        
-                                                                         
-                                                                               
+
+
+
         private static boolean texture2DEnabled = true;
         private static boolean blendEnabled;
         private static boolean alphaTestEnabled;
         private static float alphaTestRef = 0.1F;
         private static int blendS = GL_SRC_ALPHA, blendD = GL_ONE_MINUS_SRC_ALPHA;
-        private static int boundTexture;                                               
-                                                                     
-                                                                                 
-                                                                          
-                                                                              
+        private static int boundTexture;
+
+
+
+
         private static net.minecraft.client.render.texture.Texture externalTexture;
         private static boolean drawing;
+        private static boolean prelitTerrainFace, translucentTerrainFace;
+        public static void entityTerrainFace(boolean prelit,boolean translucent){
+                prelitTerrainFace=prelit;translucentTerrainFace=translucent;
+        }
+
         private static int drawModePrim;
-        private static boolean TEX_DUMPED;                                         
+        private static boolean TEX_DUMPED;
         private static final List<float[]> verts = new ArrayList<float[]>();
-                                                                                          
+
         public static final boolean ENT_NOTEX = Boolean.getBoolean("legacybridge.entnotex");
-                                              
+
         public static int ENT_TRACE;
         public static volatile int ENT_FLUSHES;
-        private static final List<int[]> vflags = new ArrayList<int[]>();                                 
+        private static final List<int[]> vflags = new ArrayList<int[]>();
 
-                                                                            
+
+
+
+        private static final int POOLED_VERTEX_LIMIT = 8192;
+        private static final float[][] pooledVertices = new float[POOLED_VERTEX_LIMIT][];
+        private static final int[][] pooledFlags = new int[POOLED_VERTEX_LIMIT][];
+
+
         private static final Map<Integer, List<String>> listNames = new HashMap<Integer, List<String>>();
 
-                                                                               
-                                                         
+
+
         public static final java.util.concurrent.atomic.AtomicLong LB_LISTS_RECORDED =
                         new java.util.concurrent.atomic.AtomicLong();
-                                                                            
+
         private static final java.util.Set<Integer> LIST_MISS_LOGGED =
                         java.util.Collections.synchronizedSet(new java.util.HashSet<Integer>());
         public static final java.util.concurrent.atomic.AtomicLong LB_BATCHES_REPLAYED =
                         new java.util.concurrent.atomic.AtomicLong();
         private static final Map<Integer, List<Float>> listArgs = new HashMap<Integer, List<Float>>();
         private static int compilingList = 0;
+        private static boolean listColorExplicit;
+        private static float compileR,compileG,compileB,compileA;
         private static int nextListId = 1;
 
-                                                                                  
+
         private static int resolveAndBind(int id) {
                 if (!glReady()) {
-                                                                                
+
                         return id == 0 ? 0 : id;
                 }
-                externalTexture = null;                                                               
+                externalTexture = null;
                 if (id == 0) {
                         GL11C.glBindTexture(GL_TEXTURE_2D, 0);
                         return 0;
@@ -349,23 +363,23 @@ public final class LegacyGL11 {
                 }
                 if (com.legacybridge.LegacyGuiBridge.pathOfTexture(id) != null) {
                         GL11C.glBindTexture(GL_TEXTURE_2D, 0);
-                        return 0;                                                       
+                        return 0;
                 }
                 GL11C.glBindTexture(GL_TEXTURE_2D, id);
                 return id;
         }
 
-                                                                  
-                                                                            
-                                                                             
-                                                                              
-                                                 
+
+
+
+
+
         public static void noteExternalTexture(Texture t) {
                 externalTexture = t;
                 if (t != null) texture2DEnabled = true;
         }
 
-                                                                    
+
         private static Object tmCache;
 
         private static void bindThroughManager(Texture t) {
@@ -390,22 +404,24 @@ public final class LegacyGL11 {
                 }
         }
 
-                                                                                        
+
 
         public static void glMatrixMode(int mode) {
                 matrixMode = mode;
         }
 
         public static void glPushMatrix() {
+                if(com.legacybridge.LegacyParticleCapture.active())return;
+                if(com.legacybridge.client.LegacyBuildCraftEngineArt.activeOwned()){com.legacybridge.client.LegacyBuildCraftEngineArt.glPushMatrix();return;}
                 Matrix4fStack s = stackFor(matrixMode);
                 if (s != null) {
                         try {
                                 s.pushMatrix();
                                 legacyDepth[depthSlot(matrixMode)]++;
                         } catch (Throwable t) {
-                                                                                  
-                                                                                 
-                                                                                
+
+
+
                                 if (!pushPopWarned) {
                                         pushPopWarned = true;
                                         com.legacybridge.Logger.warn("[gl11] glPushMatrix failed (stack full): " + t);
@@ -415,6 +431,8 @@ public final class LegacyGL11 {
         }
 
         public static void glPopMatrix() {
+                if(com.legacybridge.LegacyParticleCapture.active())return;
+                if(com.legacybridge.client.LegacyBuildCraftEngineArt.activeOwned()){com.legacybridge.client.LegacyBuildCraftEngineArt.glPopMatrix();return;}
                 Matrix4fStack s = stackFor(matrixMode);
                 if (s != null) {
                         try {
@@ -435,6 +453,8 @@ public final class LegacyGL11 {
         }
 
         public static void glTranslatef(float x, float y, float z) {
+                if(com.legacybridge.client.LegacyBuildCraftEngineArt.activeOwned()){com.legacybridge.client.LegacyBuildCraftEngineArt.glTranslatef(x,y,z);return;}
+                if(com.legacybridge.client.LegacyInventoryFaces.translate(x,y,z))return;
                 Matrix4fStack s = stackFor(matrixMode);
                 if (s != null) s.translate(x, y, z);
         }
@@ -456,9 +476,9 @@ public final class LegacyGL11 {
                 glRotated(angle,x,y,z);
         }
 
-                                                                           
-                                                                            
-                                                                             
+
+
+
         public static void glRotated(double angle,double x,double y,double z) {
                 double scale=Math.max(Math.abs(x),Math.max(Math.abs(y),Math.abs(z)));
                 if(!Double.isFinite(angle)||!Double.isFinite(scale)||scale==0)return;
@@ -496,9 +516,9 @@ public final class LegacyGL11 {
                 }
         }
 
-                                                                          
-                                                                           
-                                                                     
+
+
+
         private static int queryWidth(int pname){
                 switch(pname){
                         case GL_MODELVIEW_MATRIX:case GL_PROJECTION_MATRIX:case GL_TEXTURE_MATRIX:return 16;
@@ -510,11 +530,11 @@ public final class LegacyGL11 {
         private static boolean nativeQueryable(int p){
                 switch(p){
                         case GL_VIEWPORT:case GL_DEPTH_RANGE:
-                        case 0x0C10:case 0x0C22:case 0x0C23:                                    
-                        case 0x0B72:case 0x0B73:case 0x0B74:                            
-                        case 0x0B45:case 0x0B46:                       
-                        case 0x0B21:case 0x0B12:case 0x846D:case 0x846E:                
-                        case 0x8038:case 0x2A00:                  
+                        case 0x0C10:case 0x0C22:case 0x0C23:
+                        case 0x0B72:case 0x0B73:case 0x0B74:
+                        case 0x0B45:case 0x0B46:
+                        case 0x0B21:case 0x0B12:case 0x846D:case 0x846E:
+                        case 0x8038:case 0x2A00:
                         case 0x0BE1:case 0x0BE0:case 0x80C9:case 0x80C8:case 0x80CB:case 0x80CA:
                         case 0x0D33:case 0x0D3A:case 0x0D52:case 0x0D53:case 0x0D54:case 0x0D55:case 0x0D56:case 0x0D57:
                         case 0x84E0:case 0x8872:case 0x8B4D:case 0x0CF5:case 0x0D05:
@@ -537,8 +557,8 @@ public final class LegacyGL11 {
                         case GL_MATRIX_MODE:out[0]=matrixMode;return out;
                         case GL_TEXTURE_BINDING_2D:out[0]=boundTexture;return out;
                         case 0x0BC2:out[0]=alphaTestRef;return out;
-                        case 0x0B21:out[0]=glReady()?GLRenderer.getLineWidth():1;return out;                                     
-                        case 0x0D36:case 0x0D38:case 0x0D39:out[0]=64;return out;                          
+                        case 0x0B21:out[0]=glReady()?GLRenderer.getLineWidth():1;return out;
+                        case 0x0D36:case 0x0D38:case 0x0D39:out[0]=64;return out;
                         case 0x0BA3:out[0]=legacyDepth[depthSlot(GL_MODELVIEW)]+1;return out;
                         case 0x0BA4:out[0]=legacyDepth[depthSlot(GL_PROJECTION)]+1;return out;
                         case 0x0BA5:out[0]=legacyDepth[depthSlot(GL_TEXTURE)]+1;return out;
@@ -548,7 +568,7 @@ public final class LegacyGL11 {
                                 out[0]=glIsEnabled(pname)?1:0;return out;
                         default:
                                 if(glReady()&&nativeQueryable(pname)){GL11C.glGetDoublev(pname,out);return out;}
-                                                                                               
+
                                 if(pname==0x0B21||pname==0x0B72||pname==0x0B73)out[0]=1;
                                 if(pname==GL_DEPTH_RANGE)out[1]=1;
                                 if(pname==0x0C23)java.util.Arrays.fill(out,1);
@@ -561,8 +581,8 @@ public final class LegacyGL11 {
                 if(available<required)throw new java.nio.BufferOverflowException();
         }
         private static int integerValue(int pname,double value){
-                                                                            
-                                                                   
+
+
                 if(pname==GL_CURRENT_COLOR||pname==0x0B02||pname==0x0C22)
                         return (int)Math.round(Math.max(-1,Math.min(1,value))*Integer.MAX_VALUE);
                 return (int)Math.round(value);
@@ -588,10 +608,10 @@ public final class LegacyGL11 {
         }
         public static boolean glGetBoolean(int pname){return queryState(pname)[0]!=0;}
 
-                                                                                               
+
 
         public static void glColor4f(float r, float g, float b, float a) {
-                                                                                  
+
                 if (Boolean.getBoolean("legacybridge.colortrace") && r > 0.4f && g < 0.2f && b < 0.2f
                                 && COLOR_TRACE_COUNT < 6) {
                         COLOR_TRACE_COUNT++;
@@ -600,14 +620,24 @@ public final class LegacyGL11 {
                                         new Throwable().getStackTrace()).replace(", ", "\n  "));
                 }
                 cr = r; cg = g; cb = b; ca = a;
-                if (!glReady()) return;                                                 
+                if (compilingList != 0) {
+                        listColorExplicit = true;
+
+                        if(!drawing) {
+                                List<String> cmds = listNames.get(compilingList);
+                                List<Float> args = listArgs.get(compilingList);
+                                if(cmds!=null&&args!=null){cmds.add("col");args.add(r);args.add(g);args.add(b);args.add(a);}
+                        }
+                        return;
+                }
+                if (!glReady()) return;
                 GLRenderer.setColor4f(r, g, b, a);
         }
 
         private static int COLOR_TRACE_COUNT;
         private static int BATCH_TRACE_COUNT;
 
-                                                                           
+
         private static void colorTrace(String fn, float r, float g, float b, float a) {
                 if (!Boolean.getBoolean("legacybridge.colortrace") || COLOR_TRACE_COUNT >= 10) return;
                 if (r < 0.4f || g > 0.2f || b > 0.2f) return;
@@ -659,10 +689,10 @@ public final class LegacyGL11 {
                 glColor4ub(buf.get(), buf.get(), buf.get(), buf.get());
         }
 
-        public static void glColorPointer(int size, int type, int stride, java.nio.Buffer pointer) {                            }
-        public static void glVertexPointer(int size, int type, int stride, java.nio.Buffer pointer) {                            }
-        public static void glTexCoordPointer(int size, int type, int stride, java.nio.Buffer pointer) {                            }
-        public static void glNormalPointer(int type, int stride, java.nio.Buffer pointer) {                            }
+        public static void glColorPointer(int size, int type, int stride, java.nio.Buffer pointer) {   }
+        public static void glVertexPointer(int size, int type, int stride, java.nio.Buffer pointer) {   }
+        public static void glTexCoordPointer(int size, int type, int stride, java.nio.Buffer pointer) {   }
+        public static void glNormalPointer(int type, int stride, java.nio.Buffer pointer) {   }
         public static void glEnableClientState(int cap) { }
         public static void glDisableClientState(int cap) { }
         public static void glDrawArrays(int mode, int first, int count) { }
@@ -684,7 +714,7 @@ public final class LegacyGL11 {
                 glTexCoord2f(u, v);
         }
 
-        public static void glActiveTexture(int unit) {                   }
+        public static void glActiveTexture(int unit) {   }
 
         public static void glNormal3f(float x, float y, float z) {
                 nx = x; ny = y; nz = z; hasNormal = true;
@@ -698,17 +728,18 @@ public final class LegacyGL11 {
                 glNormal3f((float) x, (float) y, (float) z);
         }
 
-                                                                          
-                                                                       
+
+
         public static volatile long VERTEX_TOTAL = 0;
 
-                                                           
+
         public static long vertexCount() {
                 return VERTEX_TOTAL;
         }
 
         public static void glBegin(int mode) {
                 drawing = true;
+                prelitTerrainFace=false;translucentTerrainFace=false;
                 drawModePrim = mode;
                 verts.clear();
                 vflags.clear();
@@ -722,9 +753,22 @@ public final class LegacyGL11 {
 
         public static void glVertex3f(float x, float y, float z) {
                 VERTEX_TOTAL++;
-                verts.add(new float[]{x, y, z, hasUV ? tu : 0f, hasUV ? tv : 0f, hasNormal ? nx : 0f, hasNormal ? ny : 0f, hasNormal ? nz : 0f});
-                vflags.add(new int[]{hasUV ? 1 : 0, hasNormal ? 1 : 0,
-                                ((int) (ca * 255f) & 255) << 24 | ((int) (cr * 255f) & 255) << 16 | ((int) (cg * 255f) & 255) << 8 | ((int) (cb * 255f) & 255)});
+                int index=verts.size();
+                float[] v;
+                int[] f;
+                if(index<POOLED_VERTEX_LIMIT){
+                        v=pooledVertices[index];
+                        if(v==null)pooledVertices[index]=v=new float[8];
+                        f=pooledFlags[index];
+                        if(f==null)pooledFlags[index]=f=new int[4];
+                }else{v=new float[8];f=new int[4];}
+                v[0]=x;v[1]=y;v[2]=z;
+                v[3]=hasUV?tu:0f;v[4]=hasUV?tv:0f;
+                v[5]=hasNormal?nx:0f;v[6]=hasNormal?ny:0f;v[7]=hasNormal?nz:0f;
+                f[0]=hasUV?1:0;f[1]=hasNormal?1:0;
+                f[2]=((int) (ca * 255f) & 255) << 24 | ((int) (cr * 255f) & 255) << 16 | ((int) (cg * 255f) & 255) << 8 | ((int) (cb * 255f) & 255);
+                f[3]=listColorExplicit?1:0;
+                verts.add(v);vflags.add(f);
         }
 
         public static void glVertex2d(double x, double y) {
@@ -747,52 +791,57 @@ public final class LegacyGL11 {
                 glVertex3f(x / w, y / w, z / w);
         }
 
-                                                                             
-                                                                                
-                                                                              
-                                                                        
-                                                                             
+
+
+
+
+
         public static net.minecraft.client.render.tessellator.TessellatorGeneral activeEntityTess;
 
-                                                                                  
-                                                                          
-                                                                       
-                                                                             
-                                                                           
-                                                                             
-                                                                        
-                                                                             
-                                                                      
-                                                                       
-                                                                              
-                                                                            
-                                                                          
-                                                                             
-                                                                         
-                                                                         
-                               
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         private static boolean entityGLSaved;
         private static int savedU0, savedU2, savedU3;
         private static int blackLayerTex;
 
-                                                                           
-                                                                          
-                                                             
+
+
+
         private static byte entityLight = -1;
 
-                                                                           
-                                                                           
+
+
+        public static boolean canSwitchTerrainFace(){
+                return activeEntityTess!=null&&compilingList==0&&drawing&&drawModePrim==GL_QUADS;
+        }
+        public static net.minecraft.client.render.texture.Texture currentExternalTexture(){return externalTexture;}
+
         public static boolean canBatchLegacyEntityQuads() {
                 return activeEntityTess != null && compilingList == 0 && !drawing
                         && !Boolean.getBoolean("legacybridge.disableModelQuadBatching");
         }
-                                                                         
-                                                                         
-                                                                           
-                                                                              
-                                                                             
-                                                                               
-           
+
+
+
+
+
+
+
         private static final java.util.Set<String> nativeStandaloneWarned=java.util.concurrent.ConcurrentHashMap.newKeySet();
         public static boolean renderNativeStandaloneBlock(net.minecraft.src.Block shim,int legacyMeta){
                 if(shim==null||activeEntityTess==null||compilingList!=0||drawing||!glReady())return false;
@@ -836,6 +885,69 @@ public final class LegacyGL11 {
         public static volatile long ENTITY_BATCH_TOTAL = 0;
         public static long entityBatchCount() { return ENTITY_BATCH_TOTAL; }
 
+
+
+
+
+        public static final class EntityRenderScope implements AutoCloseable {
+                private final net.minecraft.client.render.tessellator.TessellatorGeneral previousTess=activeEntityTess;
+                private final byte previousLight=entityLight;
+                private final boolean previousGLSaved=entityGLSaved;
+                private final int oldSavedU0=savedU0,oldSavedU2=savedU2,oldSavedU3=savedU3;
+                private final int oldMatrix=matrixMode,oldBound=boundTexture,oldBlendS=blendS,oldBlendD=blendD;
+                private final float oldR=cr,oldG=cg,oldB=cb,oldA=ca,oldAlphaRef=alphaTestRef;
+                private final boolean oldTexture=texture2DEnabled,oldBlend=blendEnabled,oldAlpha=alphaTestEnabled;
+                private final net.minecraft.client.render.texture.Texture oldExternal=externalTexture;
+                private final int[] textures=new int[4];
+                private int oldActive,oldProgram;
+                private boolean nativeSaved,framePushed,closed;
+                private EntityRenderScope(){
+                        if(!glReady())return;
+                        try{
+                                oldActive=GL11C.glGetInteger(GL13C.GL_ACTIVE_TEXTURE);
+                                oldProgram=GL11C.glGetInteger(GL20C.GL_CURRENT_PROGRAM);
+                                for(int i=0;i<textures.length;i++){
+                                        GL13C.glActiveTexture(GL13C.GL_TEXTURE0+i);
+                                        textures[i]=GL11C.glGetInteger(GL_TEXTURE_BINDING_2D);
+                                }
+                                nativeSaved=true;
+                                GL13C.glActiveTexture(GL13C.GL_TEXTURE0);
+                                GLRenderer.pushFrame();framePushed=true;
+                        }catch(RuntimeException|LinkageError failure){warnEntityScope(failure);}
+                }
+                @Override public void close(){
+                        if(closed)return;closed=true;
+                        try{
+                                if(framePushed)GLRenderer.popFrame();
+                        }catch(RuntimeException|LinkageError failure){warnEntityScope(failure);}
+                        finally{
+
+
+                                if(nativeSaved&&glReady())try{
+                                        for(int i=0;i<textures.length;i++){
+                                                GL13C.glActiveTexture(GL13C.GL_TEXTURE0+i);
+                                                GL11C.glBindTexture(GL_TEXTURE_2D,textures[i]);
+                                        }
+                                        GL13C.glActiveTexture(oldActive);
+                                        GL20C.glUseProgram(oldProgram);
+                                }catch(RuntimeException|LinkageError failure){warnEntityScope(failure);}
+                                activeEntityTess=previousTess;entityLight=previousLight;
+                                entityGLSaved=previousGLSaved;savedU0=oldSavedU0;savedU2=oldSavedU2;savedU3=oldSavedU3;
+                                matrixMode=oldMatrix;boundTexture=oldBound;externalTexture=oldExternal;
+                                texture2DEnabled=oldTexture;blendEnabled=oldBlend;alphaTestEnabled=oldAlpha;
+                                blendS=oldBlendS;blendD=oldBlendD;alphaTestRef=oldAlphaRef;
+                                cr=oldR;cg=oldG;cb=oldB;ca=oldA;
+                        }
+                }
+        }
+        private static boolean entityScopeWarned;
+        private static void warnEntityScope(Throwable failure){
+                if(!entityScopeWarned){entityScopeWarned=true;com.legacybridge.Logger.warn("[gl11] entity render scope failed: "+failure);}
+        }
+        public static EntityRenderScope isolateEntityRender(){return new EntityRenderScope();}
+
+        public static void noteEntityLight(byte light){if(activeEntityTess!=null)entityLight=light;}
+
         public static void beginEntityDraw(net.minecraft.client.render.tessellator.TessellatorGeneral t) {
                 beginEntityDraw(t, (byte) -1);
         }
@@ -843,11 +955,11 @@ public final class LegacyGL11 {
         public static void beginEntityDraw(net.minecraft.client.render.tessellator.TessellatorGeneral t, byte light) {
                 activeEntityTess = t;
                 entityLight = light;
-                entityGLSaved = false;                                       
+                entityGLSaved = false;
         }
 
-                                                                             
-                                                                          
+
+
         private static void saveAndNeutralizeLayers() {
                 if (entityGLSaved) return;
                 entityGLSaved = true;
@@ -884,7 +996,7 @@ public final class LegacyGL11 {
                 }
         }
 
-                                                                                     
+
         private static int blackLayerTexture() {
                 if (blackLayerTex != 0) return blackLayerTex;
                 int id = org.lwjgl.opengl.GL11.glGenTextures();
@@ -904,12 +1016,13 @@ public final class LegacyGL11 {
                 return id;
         }
 
-                                                                             
-                                                                                
-                                                                         
-                                                                         
-                                                                               
+
+
+
+
+
         public static boolean glReady() {
+                if(com.legacybridge.LegacyParticleCapture.active())return false;
                 try {
                         return org.lwjgl.opengl.GL.getCapabilities() != null;
                 } catch (Throwable t) {
@@ -917,26 +1030,26 @@ public final class LegacyGL11 {
                 }
         }
 
-                                                                           
-                                                            
+
+
         private static int fakeTexName = 0x70000000;
 
         private static int nextFakeTextureName() {
                 return fakeTexName++;
         }
 
-                                                                              
+
         private static int BATCH_TRACE_LEFT = Integer.getInteger("legacybridge.batchtrace", 0);
 
         public static void glEnd() {
                 drawing = false;
                 if (verts.isEmpty()) return;
                 if (activeEntityTess != null && compilingList == 0) ENTITY_BATCH_TOTAL++;
-                                                                                  
-                                                                                    
-                                                                          
-                                                                              
-                                                                               
+
+
+
+
+
                 if (BATCH_TRACE_LEFT > 0) {
                         boolean smallOnly = Boolean.getBoolean("legacybridge.batchtrace.small");
                         boolean skip = false;
@@ -960,21 +1073,21 @@ public final class LegacyGL11 {
                         }
                 }
                 if (compilingList != 0) {
-                                                                              
-                                                                           
-                                                                             
-                                                                           
-                                                                          
-                                                                            
-                                                                             
-                                                                          
-                                                                              
-                                                                        
-                                                       
+
+
+
+
+
+
+
+
+
+
+
                         List<String> cmds = listNames.get(compilingList);
                         List<Float> args = listArgs.get(compilingList);
                         if (cmds != null && args != null) {
-                                                                                
+
                                 if (Boolean.getBoolean("legacybridge.colortrace")
                                                 && !vflags.isEmpty() && BATCH_TRACE_COUNT < 6) {
                                         int c0 = vflags.get(0)[2];
@@ -993,18 +1106,18 @@ public final class LegacyGL11 {
                                 for (int i = 0; i < verts.size(); i++) {
                                         float[] v = verts.get(i);
                                         int[] f = vflags.get(i);
-                                        args.add(v[0]); args.add(v[1]); args.add(v[2]);       
-                                        args.add(v[3]); args.add(v[4]);                      
-                                        args.add(v[5]); args.add(v[6]); args.add(v[7]);          
-                                        args.add((float) ((f[0] != 0 ? 1 : 0) | (f[1] != 0 ? 2 : 0)));
-                                                                                      
-                                                                                         
-                                                                                  
-                                                                                         
-                                                                                      
-                                                                                   
-                                                                                         
-                                                                              
+                                        args.add(v[0]); args.add(v[1]); args.add(v[2]);
+                                        args.add(v[3]); args.add(v[4]);
+                                        args.add(v[5]); args.add(v[6]); args.add(v[7]);
+                                        args.add((float) ((f[0] != 0 ? 1 : 0) | (f[1] != 0 ? 2 : 0) | (f[3] != 0 ? 4 : 0)));
+
+
+
+
+
+
+
+
                                         args.add((float) (f[2] & 0xFFFF));
                                         args.add((float) ((f[2] >>> 16) & 0xFFFF));
                                 }
@@ -1015,8 +1128,8 @@ public final class LegacyGL11 {
                         return;
                 }
                 if (!glReady()) {
-                                                                                  
-                                                                              
+
+
                         verts.clear();
                         vflags.clear();
                         return;
@@ -1032,9 +1145,14 @@ public final class LegacyGL11 {
                         case GL_POINTS: mode = DrawMode.POINTS; break;
                         default: mode = DrawMode.QUADS; break;
                 }
+                boolean restoreLight=false,oldLight=true;
                 try {
                         GLRenderer.pushFrame();
-                        if (blendEnabled) {
+                        if(translucentTerrainFace){
+                                GLRenderer.enableState(State.BLEND);
+                                GLRenderer.setBlendFunc(blendOf(GL_SRC_ALPHA),blendOf(GL_ONE_MINUS_SRC_ALPHA));
+                                GLRenderer.setDepthMask(false);
+                        }else if (blendEnabled) {
                                 GLRenderer.enableState(State.BLEND);
                                 GLRenderer.setBlendFunc(blendOf(blendS), blendOf(blendD));
                         }
@@ -1042,14 +1160,14 @@ public final class LegacyGL11 {
                                 GLRenderer.setAlphaTest(alphaTestRef);
                         }
                         boolean textured = texture2DEnabled && (boundTexture != 0 || externalTexture != null) && hasUV;
-                        if (ENT_NOTEX) textured = false;                                      
+                        if (ENT_NOTEX) textured = false;
                         net.minecraft.client.render.tessellator.TessellatorGeneral gen = activeEntityTess;
                         if (gen != null) {
                                 ENT_FLUSHES++;
                                 if (Boolean.getBoolean("legacybridge.enttexdebug") && ENT_FLUSHES <= 60) {
                                         int boundNow = 0, activeUnit = 0, u0bind = 0, u1bind = 0;
                                         try {
-                                                activeUnit = org.lwjgl.opengl.GL11.glGetInteger(0x84E0);                     
+                                                activeUnit = org.lwjgl.opengl.GL11.glGetInteger(0x84E0);
                                                 boundNow = org.lwjgl.opengl.GL11.glGetInteger(org.lwjgl.opengl.GL11.GL_TEXTURE_BINDING_2D);
                                                 org.lwjgl.opengl.GL13.glActiveTexture(org.lwjgl.opengl.GL13.GL_TEXTURE0);
                                                 u0bind = org.lwjgl.opengl.GL11.glGetInteger(org.lwjgl.opengl.GL11.GL_TEXTURE_BINDING_2D);
@@ -1058,9 +1176,9 @@ public final class LegacyGL11 {
                                                 org.lwjgl.opengl.GL13.glActiveTexture(activeUnit);
                                         } catch (Throwable ignored) {
                                         }
-                                                                                                  
-                                                                                                   
-                                                                                                    
+
+
+
                                         int dumpId = Integer.getInteger("legacybridge.texdump", 0);
                                         if (dumpId != 0 && dumpId == u0bind && ENT_FLUSHES <= 40 && !TEX_DUMPED) {
                                                 TEX_DUMPED = true;
@@ -1068,9 +1186,9 @@ public final class LegacyGL11 {
                                                         org.lwjgl.opengl.GL13.glActiveTexture(org.lwjgl.opengl.GL13.GL_TEXTURE0);
                                                         org.lwjgl.opengl.GL11.glBindTexture(org.lwjgl.opengl.GL11.GL_TEXTURE_2D, dumpId);
                                                         int tw = org.lwjgl.opengl.GL11.glGetTexLevelParameteri(
-                                                                        org.lwjgl.opengl.GL11.GL_TEXTURE_2D, 0, 0x1000);                    
+                                                                        org.lwjgl.opengl.GL11.GL_TEXTURE_2D, 0, 0x1000);
                                                         int th = org.lwjgl.opengl.GL11.glGetTexLevelParameteri(
-                                                                        org.lwjgl.opengl.GL11.GL_TEXTURE_2D, 0, 0x1001);                     
+                                                                        org.lwjgl.opengl.GL11.GL_TEXTURE_2D, 0, 0x1001);
                                                         java.nio.ByteBuffer pb = java.nio.ByteBuffer.allocateDirect(
                                                                         Math.max(1, tw) * Math.max(1, th) * 4);
                                                         org.lwjgl.opengl.GL11.glGetTexImage(org.lwjgl.opengl.GL11.GL_TEXTURE_2D, 0,
@@ -1110,7 +1228,7 @@ public final class LegacyGL11 {
                                                 }
                                         } catch (Throwable ignored) {
                                         }
-                                                                                              
+
                                         String colDiag = "";
                                         try {
                                                 Object inst = GLRenderer.class.getField("instance").get(null);
@@ -1139,27 +1257,34 @@ public final class LegacyGL11 {
                                                         + " v0=" + (verts.isEmpty() ? "-" : (verts.get(0)[0] + "," + verts.get(0)[1] + "," + verts.get(0)[2]))
                                                         + " ndc0=(" + ndc + ")" + colDiag);
                                 }
-                                                                                              
-                                                                                              
-                                                                                              
-                                                                                             
-                                                                                            
-                                                                                            
-                                                                                              
-                                                                                        
-                                                                                    
-                                                                                     
-                                                                              
+
+
+
+
+
+
+
+
+
+
+
                                 net.minecraft.client.render.shader.Shader eshader =
-                                                textured ? Shaders.ITEM : Shaders.COLOR;
+                                                textured ? (prelitTerrainFace?Shaders.WORLD:Shaders.ITEM) : Shaders.COLOR;
                                 GLRenderer.setShader(eshader);
-                                                                                                 
-                                                                                                
-                                                                                              
+                                if(prelitTerrainFace){
+                                        oldLight=GLRenderer.globalGetLightEnabled();restoreLight=true;
+                                        GLRenderer.globalSetLightEnabled(false);GLRenderer.setColor4f(1,1,1,1);
+                                }
+
+
+                                if(!textured) GLRenderer.setColor4f(1,1,1,1);
+
+
+
                                 GLRenderer.globalSetUniforms(eshader);
                                 if (textured) {
-                                                                                               
-                                                                                                   
+
+
                                         saveAndNeutralizeLayers();
                                         try {
                                                 org.lwjgl.opengl.GL13.glActiveTexture(org.lwjgl.opengl.GL13.GL_TEXTURE0);
@@ -1168,12 +1293,12 @@ public final class LegacyGL11 {
                                 }
                                 if (textured && externalTexture != null) {
                                         bindThroughManager(externalTexture);
-                                                                                                 
-                                                                                                  
-                                                                                                  
-                                                                                             
-                                                                                                 
-                                                                                               
+
+
+
+
+
+
                                         try {
                                                 org.lwjgl.opengl.GL11.glTexParameteri(
                                                                 org.lwjgl.opengl.GL11.GL_TEXTURE_2D,
@@ -1199,8 +1324,8 @@ public final class LegacyGL11 {
                                 } catch (Throwable ignored) {
                                 }
                                 byte lb;
-                                if (entityLight != -1) {
-                                                                                                 
+                                if (entityLight != -1&&!prelitTerrainFace) {
+
                                         lb = entityLight;
                                 } else {
                                         lb = 0;
@@ -1208,30 +1333,25 @@ public final class LegacyGL11 {
                                         lb = net.minecraft.core.util.helper.LightIndexHelper.setSkyLight(lb, 15);
                                 }
                                 GLRenderer.setLightmapCoord1i(lb & 0xFF);
-                                                                                       
-                                                                                                
-                                                                                               
-                                                                                            
-                                                                                              
-                                                                                                
-                                                                                                  
+
+
+
+
+
+
+
                                 int lb$savedProgram = 0, lb$savedUnit = 0, lb$savedTex = 0;
                                 boolean lb$stateSaved = false;
                                 try {
-                                        java.nio.IntBuffer tmp = java.nio.ByteBuffer.allocateDirect(16)
-                                                        .order(java.nio.ByteOrder.nativeOrder()).asIntBuffer();
-                                        GL20C.glGetIntegerv(GL20C.GL_CURRENT_PROGRAM, tmp);
-                                        lb$savedProgram = tmp.get(0);
-                                        GL11C.glGetIntegerv(GL13C.GL_ACTIVE_TEXTURE, tmp);
-                                        lb$savedUnit = tmp.get(0);
-                                        GL11C.glGetIntegerv(GL11C.GL_TEXTURE_BINDING_2D, tmp);
-                                        lb$savedTex = tmp.get(0);
+                                        lb$savedProgram=GL11C.glGetInteger(GL20C.GL_CURRENT_PROGRAM);
+                                        lb$savedUnit=GL11C.glGetInteger(GL13C.GL_ACTIVE_TEXTURE);
+                                        lb$savedTex=GL11C.glGetInteger(GL11C.GL_TEXTURE_BINDING_2D);
                                         lb$stateSaved = true;
                                 } catch (Throwable ignored) {
                                 }
                                 gen.startDrawing(mode);
-                                                                                              
-                                                                                      
+
+
                                 try {
                                         gen.setLightmapCoord1i(lb & 0xFF);
                                 } catch (Throwable ignored) {
@@ -1260,9 +1380,9 @@ public final class LegacyGL11 {
                                 return;
                         }
                         GLRenderer.setShader(textured ? Shaders.INTERFACE : Shaders.COLOR);
-                                                                                   
-                                                                                 
-                                                                                      
+
+
+
                         if (textured && externalTexture != null) {
                                 bindThroughManager(externalTexture);
                                 String requested = com.legacybridge.LegacyGuiBridge.pathOfTexture(boundTexture);
@@ -1279,21 +1399,21 @@ public final class LegacyGL11 {
                         }
                         net.minecraft.client.render.tessellator.TessellatorShader t = GLRenderer.getTessellator();
                         t.startDrawing(mode);
-                                                                                   
-                                                                                   
-                                                                                      
-                                                                               
-                                                                 
+
+
+
+
+
                         try {
                                 GLRenderer.textureM4f().identity();
                         } catch (Throwable ignored) {
                         }
-                                                                                      
-                                                                             
-                                                                               
-                                                                                
-                                                                              
-                                                                  
+
+
+
+
+
+
                         try {
                                 byte li = net.minecraft.core.util.helper.LightIndexHelper.setBlockLight((byte) 0, 15);
                                 li = net.minecraft.core.util.helper.LightIndexHelper.setSkyLight(li, 15);
@@ -1314,21 +1434,22 @@ public final class LegacyGL11 {
                         com.legacybridge.Logger.warn("[gl11] glEnd flush failed: " + t);
                 } finally {
                         try {
+                                if(restoreLight)GLRenderer.globalSetLightEnabled(oldLight);
                                 GLRenderer.popFrame();
                         } catch (Throwable ignored) {
                         }
                 }
         }
 
-                                                                           
-                                                                             
-                                                                        
+
+
+
         public static void entDebugQuad(double x, double y, double z) {
                 try {
-                                                                                
-                                                                            
+
+
                         try {
-                                org.joml.Matrix4fStack view = stackFor(GLB_VIEW);                                    
+                                org.joml.Matrix4fStack view = stackFor(GLB_VIEW);
                                 org.joml.Matrix4fStack proj = stackFor(GL_PROJECTION);
                                 org.joml.Matrix4fStack model = stackFor(GL_MODELVIEW);
                                 com.legacybridge.Logger.info("[entdebug] model=" + (model == null ? "NULL" : diag(model))
@@ -1349,29 +1470,29 @@ public final class LegacyGL11 {
                         li = net.minecraft.core.util.helper.LightIndexHelper.setSkyLight(li, 15);
                         GLRenderer.setLightmapCoord1i(li & 0xFF);
                         g.startDrawing(DrawMode.QUADS);
-                                                                                    
-                                                                                  
+
+
                         g.setLightmapCoord1i(li & 0xFF);
                         float s = 0.6f;
                         float x0 = (float) x - s, y0 = (float) y, z0 = (float) z - s;
                         float x1 = (float) x + s, y1 = (float) y + 2 * s, z1 = (float) z + s;
-                        g.setColor1i(0xFFFF00FF);           
+                        g.setColor1i(0xFFFF00FF);
                         g.addVertex(x0, y0, z0);
                         g.addVertex(x1, y0, z0);
                         g.addVertex(x1, y1, z0);
                         g.addVertex(x0, y1, z0);
                         g.draw();
                         com.legacybridge.Logger.info("[entdebug] quad A (COLOR) drawn at " + x + "/" + y + "/" + z);
-                                                                 
-                                                             
-                                                                                  
+
+
+
                         try {
                                 GLRenderer.setShader(Shaders.ENTITY);
                                 GLRenderer.globalSetUniforms(Shaders.ENTITY);
                                 try { Shaders.ENTITY.uniformVec2f("uLightmap", 0.96875f, 0.96875f); } catch (Throwable ignored) {}
                                 g.startDrawing(DrawMode.QUADS);
                                 g.setLightmapCoord1i(li & 0xFF);
-                                g.setColor1i(0xFF00FF00);         
+                                g.setColor1i(0xFF00FF00);
                                 g.addVertex(x0, y0, z1);
                                 g.addVertex(x1, y0, z1);
                                 g.addVertex(x1, y1, z1);
@@ -1411,7 +1532,7 @@ public final class LegacyGL11 {
                 }
         }
 
-                                                                         
+
         private static String diag(org.joml.Matrix4f m) {
                 return String.format("[%.2f %.2f %.2f %.2f | %.3f %.3f %.3f]",
                                 m.m00(), m.m11(), m.m22(), m.m33(),
@@ -1446,23 +1567,25 @@ public final class LegacyGL11 {
                 }
         }
 
-                                                                                   
+
 
         public static void glEnable(int cap) {
+                if(com.legacybridge.client.LegacyBuildCraftEngineArt.activeOwned()){com.legacybridge.client.LegacyBuildCraftEngineArt.glEnable(cap);return;}
                 glEnableDisable(cap, true);
         }
 
         public static void glDisable(int cap) {
+                if(com.legacybridge.client.LegacyBuildCraftEngineArt.activeOwned()){com.legacybridge.client.LegacyBuildCraftEngineArt.glDisable(cap);return;}
                 glEnableDisable(cap, false);
         }
 
         private static void glEnableDisable(int cap, boolean on) {
                 if (!glReady()) {
-                                                                        
+
                         switch (cap) {
                                 case GL_BLEND: blendEnabled = on; break;
                                 case GL_ALPHA_TEST: alphaTestEnabled = on; break;
-                                case GL_TEXTURE_2D: texture2DEnabled = on; if (!on) externalTexture = null; break;
+                                case GL_TEXTURE_2D: texture2DEnabled = on; break;
                                 default: break;
                         }
                         return;
@@ -1501,10 +1624,9 @@ public final class LegacyGL11 {
                                 break;
                         case GL_TEXTURE_2D:
                                 texture2DEnabled = on;
-                                if (!on) externalTexture = null;
                                 break;
                         default:
-                                                                                                         
+
                                 break;
                 }
         }
@@ -1526,53 +1648,60 @@ public final class LegacyGL11 {
         public static void glBlendFunc(int s, int d) {
                 blendS = s;
                 blendD = d;
-                if (blendEnabled) GLRenderer.setBlendFunc(blendOf(s), blendOf(d));
+                if (blendEnabled && !com.legacybridge.LegacyParticleCapture.active()) GLRenderer.setBlendFunc(blendOf(s), blendOf(d));
         }
 
         public static void glAlphaFunc(int func, float ref) {
                 alphaTestRef = ref;
-                if (alphaTestEnabled) GLRenderer.setAlphaTest(ref);
+                if (alphaTestEnabled && !com.legacybridge.LegacyParticleCapture.active()) GLRenderer.setAlphaTest(ref);
         }
 
         public static void glDepthFunc(int func) {
+                if(com.legacybridge.LegacyParticleCapture.active())return;
                 GLRenderer.setDepthFunc(depthOf(func));
         }
 
         public static void glDepthMask(boolean mask) {
+                if(com.legacybridge.LegacyParticleCapture.active())return;
                 GLRenderer.setDepthMask(mask);
         }
 
         public static void glCullFace(int face) {
+                if(com.legacybridge.LegacyParticleCapture.active())return;
                 if (face == GL_FRONT) GLRenderer.setCullFace(CullFace.FRONT);
                 else if (face == GL_BACK) GLRenderer.setCullFace(CullFace.BACK);
                 else GLRenderer.setCullFace(CullFace.FRONT_AND_BACK);
         }
 
         public static void glFrontFace(int winding) {
+                if(com.legacybridge.LegacyParticleCapture.active())return;
                 GLRenderer.setFrontFace(winding == GL_CW ? FrontFace.CW : FrontFace.CCW);
         }
 
         public static void glLineWidth(float w) {
+                if(com.legacybridge.LegacyParticleCapture.active())return;
                 GLRenderer.setLineWidth(w);
         }
 
         public static void glPolygonOffset(float factor, float units) {
+                if(com.legacybridge.LegacyParticleCapture.active())return;
                 GLRenderer.setPolygonOffset(factor, units);
         }
 
         public static void glColorMask(boolean r, boolean g, boolean b, boolean a) {
+                if(com.legacybridge.LegacyParticleCapture.active())return;
                 GLRenderer.setColorMask(r, g, b, a);
         }
 
-                                                                                      
+
 
         public static void glBindTexture(int target, int id) {
                 if (target != GL_TEXTURE_2D) return;
-                if(com.legacybridge.LegacyTextureProbe.captureBind(id))return;
+                if(com.legacybridge.LegacyTextureProbe.captureBind(id)||com.legacybridge.LegacyParticleCapture.bindId(id))return;
                 boundTexture = id;
-                                                                               
-                                                                                  
-                                            
+
+
+
                 if (compilingList != 0) {
                         List<String> cmds = listNames.get(compilingList);
                         List<Float> args = listArgs.get(compilingList);
@@ -1582,6 +1711,18 @@ public final class LegacyGL11 {
                         }
                 }
                 resolveAndBind(id);
+        }
+
+
+
+
+        public static int glGetTexLevelParameteri(int target,int level,int pname) {
+                if(glReady())return GL11C.glGetTexLevelParameteri(target,level,pname);
+                if(target!=GL_TEXTURE_2D||level!=0||(pname!=4096&&pname!=4097))return 0;
+                String path=com.legacybridge.LegacyGuiBridge.textureResourcePath(com.legacybridge.LegacyGuiBridge.pathOfTexture(boundTexture));
+                if(path==null)return 0;
+                var image=com.legacybridge.LegacyTextureBridge.legacyPixelImage(com.legacybridge.BridgeRuntime.owner(null),path);
+                return image==null?0:pname==4096?image.getWidth():image.getHeight();
         }
 
         public static int glGenTextures() {
@@ -1609,7 +1750,7 @@ public final class LegacyGL11 {
                 GL11C.glTexParameteri(target, pname, value);
         }
 
-        public static void glTexEnvi(int target, int pname, int value) {                             }
+        public static void glTexEnvi(int target, int pname, int value) {   }
         public static void glTexEnvf(int target, int pname, float value) { }
         public static void glTexEnvi(int target, int pname, IntBuffer values) { }
 
@@ -1618,12 +1759,12 @@ public final class LegacyGL11 {
                 GL11C.glCopyTexSubImage2D(target, level, xoff, yoff, x, y, w, h);
         }
 
-        public static void glPixelStorei(int pname, int value) {                           }
+        public static void glPixelStorei(int pname, int value) {   }
         public static void glPixelTransferi(int pname, int value) { }
         public static void glPixelTransferf(int pname, float value) { }
         public static void glPixelZoom(float a, float b) { }
 
-                                                                                           
+
 
         public static void glClear(int mask) {
                 if (!glReady()) return;
@@ -1650,15 +1791,15 @@ public final class LegacyGL11 {
                 GL11C.glDepthRange(n, f);
         }
 
-        public static void glShadeModel(int mode) {                    }
-        public static void glColorMaterial(int face, int mode) {                    }
-        public static void glLight(int light, int pname, FloatBuffer v) {                    }
-        public static void glLightModel(int pname, FloatBuffer v) {                    }
-        public static void glLight(int light, int pname, float v) {                    }
-        public static void glLightModel(int pname, float v) {                    }
-        public static void glMaterial(int face, int pname, FloatBuffer v) {                    }
+        public static void glShadeModel(int mode) {   }
+        public static void glColorMaterial(int face, int mode) {   }
+        public static void glLight(int light, int pname, FloatBuffer v) {   }
+        public static void glLightModel(int pname, FloatBuffer v) {   }
+        public static void glLight(int light, int pname, float v) {   }
+        public static void glLightModel(int pname, float v) {   }
+        public static void glMaterial(int face, int pname, FloatBuffer v) {   }
         public static void glMaterialf(int face, int pname, float v) { }
-        public static void glFog(int pname, FloatBuffer v) {                         }
+        public static void glFog(int pname, FloatBuffer v) {   }
         public static void glFogf(int pname, float v) { }
         public static void glFogi(int pname, int v) { }
         public static void glHint(int target, int mode) { }
@@ -1666,9 +1807,9 @@ public final class LegacyGL11 {
         public static void glStencilFunc(int func, int ref, int mask) { }
         public static void glStencilOp(int fail, int zfail, int zpass) { }
         public static void glStencilMask(int mask) { }
-                                                                         
-                                                                              
-                                                                       
+
+
+
         private static final int ATTR_CURRENT=1,ATTR_LINE=4,ATTR_POLYGON=8,
             ATTR_DEPTH=0x100,ATTR_VIEWPORT=0x800,ATTR_TRANSFORM=0x1000,
             ATTR_ENABLE=0x2000,ATTR_COLOR=0x4000,ATTR_TEXTURE=0x40000,ATTR_SCISSOR=0x80000;
@@ -1795,9 +1936,9 @@ public final class LegacyGL11 {
         public static String glGetString(int pname) {
                 if(!glReady())return "";
                 try {
-                                                                       
-                                                                             
-                                                                               
+
+
+
                         if(pname==GL11C.GL_EXTENSIONS){
                                 int count=GL11C.glGetInteger(org.lwjgl.opengl.GL30C.GL_NUM_EXTENSIONS);
                                 StringBuilder result=new StringBuilder();
@@ -1813,7 +1954,7 @@ public final class LegacyGL11 {
                 }
         }
 
-                                                                                           
+
 
         public static int glGenLists(int range) {
                 int first = nextListId;
@@ -1834,6 +1975,7 @@ public final class LegacyGL11 {
 
         public static void glNewList(int list, int mode) {
                 compilingList = list;
+                listColorExplicit=false;compileR=cr;compileG=cg;compileB=cb;compileA=ca;
                 if (!listNames.containsKey(list)) {
                         listNames.put(list, new ArrayList<String>());
                         listArgs.put(list, new ArrayList<Float>());
@@ -1845,6 +1987,8 @@ public final class LegacyGL11 {
 
         public static void glEndList() {
                 compilingList = 0;
+                listColorExplicit=false;
+                glColor4f(compileR,compileG,compileB,compileA);
         }
 
         public static void glCallList(int list) {
@@ -1862,12 +2006,12 @@ public final class LegacyGL11 {
                 int ai = 0;
                 for (String c : cmds) {
                         if ("batch".equals(c)) {
-                                                                                 
-                                                                             
-                                                                                
-                                                                            
-                                                                              
-                                                                                
+
+
+
+
+
+
                                 int mode = (int) args.get(ai++).floatValue();
                                 int n = (int) args.get(ai++).floatValue();
                                 glBegin(mode);
@@ -1882,7 +2026,9 @@ public final class LegacyGL11 {
                                         if ((flags & 2) != 0) glNormal3f(nx, ny, nz);
                                         int ca8 = (color >>> 24) & 255, cr8 = (color >>> 16) & 255,
                                                         cg8 = (color >>> 8) & 255, cb8 = color & 255;
-                                        glColor4f(cr8 / 255f, cg8 / 255f, cb8 / 255f, ca8 / 255f);
+
+
+                                        if ((flags & 4) != 0) glColor4f(cr8 / 255f, cg8 / 255f, cb8 / 255f, ca8 / 255f);
                                         glVertex3f(x, y, z);
                                 }
                                 glEnd();
@@ -1906,7 +2052,7 @@ public final class LegacyGL11 {
 
         public static void glListBase(int base) { }
 
-                                                                              
+
         static void record(String cmd, float... a) {
                 if (compilingList == 0) return;
                 listNames.get(compilingList).add(cmd);
@@ -1918,22 +2064,22 @@ public final class LegacyGL11 {
                 return compilingList;
         }
 
-                                                                            
-                                                                              
+
+
         public static void enableStandardItemLighting(boolean enable) {
                 itemLighting = enable;
         }
 
         static boolean itemLighting;
 
-                                                                 
+
     public static void glTexSubImage2D(int target, int level, int xoffset, int yoffset,
                     int width, int height, int format, int type, java.nio.ByteBuffer pixels) {
         try {
             org.lwjgl.opengl.GL11.glTexSubImage2D(target, level, xoffset, yoffset,
                             width, height, format, type, pixels);
         } catch (Throwable t) {
-                                                                        
+
         }
     }
 }

@@ -1,4 +1,4 @@
-                                                                
+
 public class SettingFloat extends Setting<Float> {
     public float min, max, step;
 

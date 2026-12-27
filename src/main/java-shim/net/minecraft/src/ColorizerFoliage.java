@@ -5,27 +5,27 @@ import java.io.InputStream;
 
 import javax.imageio.ImageIO;
 
-   
-                                         
-  
-                                                                          
-                                                                         
-                                                                       
-                                                                        
-                                                                   
-   
+
+
+
+
+
+
+
+
+
 public class ColorizerFoliage {
-                                                                                 
+
         public static int getFoliageColorPine() {
                 return 0x619961;
         }
 
-                                                         
+
         public static int getFoliageColorBirch() {
                 return 0x80a755;
         }
 
-                                                                                     
+
         public static int getFoliageColorDefault() {
                 return 0x48b518;
         }
@@ -48,7 +48,7 @@ public class ColorizerFoliage {
                                 int[] px = new int[256 * 256];
                                 img.getRGB(0, 0, 256, 256, px, 0, 256);
                                 for (int i = 0; i < px.length; i++) {
-                                        px[i] = px[i] & 0xFFFFFF;              
+                                        px[i] = px[i] & 0xFFFFFF;
                                 }
                                 buffer = px;
                                 return buffer;
@@ -61,9 +61,9 @@ public class ColorizerFoliage {
                 }
         }
 
-                                                                  
-                                                                                     
-                                         
+
+
+
         public static int getFoliageColor(double temperature, double humidity) {
                 int[] b = buffer();
                 if (b == null) return getFoliageColorDefault();
@@ -77,7 +77,7 @@ public class ColorizerFoliage {
                 return b[y << 8 | x];
         }
 
-                                                                              
+
         public static void setFoliageBiomeColorizer(int[] map) {
                 if (map != null && map.length >= 256 * 256) {
                         buffer = map;

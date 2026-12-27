@@ -6,9 +6,9 @@ import java.util.HexFormat;
 import java.security.MessageDigest;
 import java.util.Map;
 
-                                                                      
-                                                                             
-                                                                               
+
+
+
 public final class LegacyBuildCraftSideCompat {
     private record Patch(String hash,Map<String,String> rendererNames,int count){}
     private static final Map<String,Patch> EXACT=Map.of(
@@ -42,9 +42,9 @@ public final class LegacyBuildCraftSideCompat {
         }catch(Exception e){Logger.warn("[buildcraft] Obsidian particle guard failed: "+e);}
         return bytes;
     }
-                                                                            
-                                                                              
-                                                                               
+
+
+
     private static byte[] remapGoldenBase(byte[] bytes,ClassReader reader) {
         try {
             if(!"b5b93920b5a2a42d97b046b387809aa658134c138cad7700864549f4a335e57a".equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes))))return bytes;
@@ -65,9 +65,9 @@ public final class LegacyBuildCraftSideCompat {
         }catch(Exception e){Logger.warn("[buildcraft] Golden Pipe base adaptation failed: "+e);}
         return bytes;
     }
-                                                                        
-                                                                               
-                                                                                
+
+
+
     private static byte[] remapEngineArt(byte[] bytes,ClassReader reader){
         try{
             if(!"25824376db4cbfc8174444cf4f43015855dd7af7a9797ff9b960be62ea460019".equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes))))return bytes;

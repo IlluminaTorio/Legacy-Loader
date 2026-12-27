@@ -7,8 +7,8 @@ import java.util.Set;
 import java.util.HexFormat;
 import java.security.MessageDigest;
 
-                                                                      
-                                                                          
+
+
 public final class LegacyMinerHelmetCompat {
  private LegacyMinerHelmetCompat(){}
  public static byte[] remapOriginal(byte[] b){

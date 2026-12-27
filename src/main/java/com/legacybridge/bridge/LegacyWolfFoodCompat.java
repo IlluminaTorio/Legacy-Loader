@@ -3,8 +3,8 @@ import com.legacybridge.LegacyContentRegistry;
 import net.minecraft.core.entity.animal.MobWolf;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.ItemStack;
-                                                                          
-                                                           
+
+
 public final class LegacyWolfFoodCompat {
  private LegacyWolfFoodCompat(){}
  public static Boolean interact(MobWolf wolf,Player player){

@@ -3,8 +3,8 @@ package com.legacybridge;
 import java.lang.reflect.Field;
 import net.minecraft.src.ItemStack;
 
-                                                                          
-                                                                  
+
+
 public final class LegacyAetherEnchanterCompat{
     private LegacyAetherEnchanterCompat(){}
     public static boolean sameRecipeSubtype(ItemStack a,ItemStack recipe){
@@ -17,8 +17,8 @@ public final class LegacyAetherEnchanterCompat{
     private static final java.util.Map<Class<?>,Fields> cache=new java.util.HashMap<>();
     private static boolean warned;
     private static Field access(Class<?> type,String n)throws ReflectiveOperationException{Field f=type.getDeclaredField(n);f.setAccessible(true);return f;}
-                                                                           
-                                                                                     
+
+
     public static void guardResult(Object tile){
         if(tile==null)return;
         try{

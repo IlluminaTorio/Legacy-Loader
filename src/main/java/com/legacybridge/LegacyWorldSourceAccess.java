@@ -3,7 +3,7 @@ import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.src.*;
 import com.legacybridge.LegacyIdMap;
-                                                                        
+
 public class LegacyWorldSourceAccess implements IBlockAccess, com.legacybridge.bridge.LegacyBuildCraftPipeCompat.RenderAccess {
     final WorldSource source;
     private final WorldChunkManager climate;
@@ -15,8 +15,8 @@ public class LegacyWorldSourceAccess implements IBlockAccess, com.legacybridge.b
     public net.minecraft.core.block.entity.TileEntity buildCraftTile(int x,int y,int z){return source.getTileEntity(new TilePos(x,y,z));}
     public net.minecraft.core.block.Block<?> buildCraftBlock(int x,int y,int z){return source.getBlockType(new TilePos(x,y,z));}
     public float getBrightness(int x,int y,int z,int minimum){return source.getBrightness(new TilePos(x,y,z),minimum);}
-    public int getBlockId(int x,int y,int z){var b=source.getBlockType(new TilePos(x,y,z)); int family=LegacyVanillaVariants.family(b);return family>0?family:LegacyIdMap.legacyBlockId(b);}
-    public int getBlockMetadata(int x,int y,int z){var p=new TilePos(x,y,z);return LegacyVanillaVariants.worldMetadata(source.getBlockType(p),source.getBlockData(p));}
+    public int getBlockId(int x,int y,int z){var p=new TilePos(x,y,z);var b=source.getBlockType(p); int family=LegacyVanillaVariants.worldFamily(source,p,b);return family>0?family:LegacyIdMap.legacyBlockId(b);}
+    public int getBlockMetadata(int x,int y,int z){var p=new TilePos(x,y,z);return LegacyVanillaVariants.worldMetadata(source,p);}
     public TileEntity getBlockTileEntity(int x,int y,int z){var t=source.getTileEntity(new TilePos(x,y,z));return t instanceof TileEntity te?te:null;}
     public Material getBlockMaterial(int x,int y,int z){
         var actual=source.getBlockType(new TilePos(x,y,z));

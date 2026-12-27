@@ -11,8 +11,8 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.util.*;
 
-                                                                            
-                                                                                 
+
+
 public final class LegacyModMenuScreen extends Screen {
  private final List<Entry> entries;
  private int page, pages, rows, left, panel,id;

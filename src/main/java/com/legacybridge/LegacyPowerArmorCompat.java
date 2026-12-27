@@ -5,8 +5,8 @@ import net.minecraft.core.item.material.ArmorMaterial;
 import net.minecraft.core.util.collection.NamespaceID;
 import net.minecraft.core.util.helper.DamageType;
 
-                                                                                          
-                                                                                              
+
+
 public final class LegacyPowerArmorCompat {
  private LegacyPowerArmorCompat() {}
  private static final Map<LegacyModContainer,Boolean> SOURCE=new WeakHashMap<>();

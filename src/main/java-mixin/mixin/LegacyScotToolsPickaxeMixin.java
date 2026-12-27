@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value=ItemToolPickaxe.class,remap=false)
 public abstract class LegacyScotToolsPickaxeMixin {
- @Inject(method="canHarvestBlock",at=@At("HEAD"),cancellable=true,require=1) private void legacybridge$scotDeclared(ItemStack stack,Mob mob,Block<?> block,CallbackInfoReturnable<Boolean> ci){Boolean result=LegacyScotToolsCompat.harvestDeclared((ItemToolPickaxe)(Object)this,block);if(result!=null)ci.setReturnValue(result);}
+ @Inject(method="canHarvestBlock",at=@At("HEAD"),cancellable=true,require=1) private void legacybridge$scotDeclared(ItemStack stack,Mob mob,Block<?> block,CallbackInfoReturnable<Boolean> ci){Boolean result=com.legacybridge.LegacyToolTags.harvestDeclared((ItemToolPickaxe)(Object)this,block);if(result==null)result=com.legacybridge.LegacyOilCompat.harvestDeclared((ItemToolPickaxe)(Object)this,block);if(result==null)result=LegacyScotToolsCompat.harvestDeclared((ItemToolPickaxe)(Object)this,block);if(result!=null)ci.setReturnValue(result);}
 }

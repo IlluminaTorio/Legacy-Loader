@@ -11,8 +11,8 @@ import net.minecraft.core.world.pos.TilePosc;
 import java.lang.reflect.*;
 import java.util.List;
 
-                                                                             
-                                                                                  
+
+
 public final class LegacySapiWorldBridge {
     private LegacySapiWorldBridge() {}
     private static volatile boolean menuActive;
@@ -30,7 +30,7 @@ public final class LegacySapiWorldBridge {
         APPLIED.remove();return success||world.getBlockType(pos)==a.block();
     }
 
-                                                                                      
+
     public static void bind() {
         var c=BridgeRuntime.ownerOfClass("SAPI");
         if(c==null)return;
@@ -50,8 +50,8 @@ public final class LegacySapiWorldBridge {
         }catch(ReflectiveOperationException|LinkageError ex){Logger.warn("[sapi] bind failed: "+ex);}
     }
 
-                                                                           
-                                                                                  
+
+
     public static Block<?> beforeSet(World world,TilePosc pos,Block<?> original) {
         Hooks h=hooks;
         if(h==null||original==null||pos==null||ACTIVE.get())return original;

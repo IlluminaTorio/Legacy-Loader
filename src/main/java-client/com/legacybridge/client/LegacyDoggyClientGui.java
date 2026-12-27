@@ -23,7 +23,7 @@ import net.minecraft.core.player.inventory.menu.MenuAbstract;
 import net.minecraft.core.player.inventory.slot.Slot;
 import org.lwjgl.input.Keyboard;
 
-                                                                                    
+
 public final class LegacyDoggyClientGui {
     private LegacyDoggyClientGui() {}
     private static final String[] LABELS={"BlackPelt", "GuardDog", "CreeperSweeper", "DogLight", "HunterDog",
@@ -123,9 +123,9 @@ public final class LegacyDoggyClientGui {
         @Override public boolean isPauseScreen() {return false;}
     }
 
-                                                                                  
-                                                                       
-       
+
+
+
     public static final class PackContainer implements Container {
         public final MobWolf wolf;
         public final State state;
@@ -147,7 +147,7 @@ public final class LegacyDoggyClientGui {
         public void setItem(int idx,ItemStack stack){if(valid(idx))state.pack[idx]=stack;}
         public String getNameTranslationKey(){return "PackPuppy";}
         public int getMaxStackSize(){return 64;}
-        public void setChanged(){}                                                     
+        public void setChanged(){}
         public boolean stillValid(Player player){
             return LegacyDoggyGui.owns(wolf,player)&&!state.incapacitated&&state.levels[8]*3>=size;
         }
@@ -203,7 +203,7 @@ public final class LegacyDoggyClientGui {
             renderWolf(x+40,y+58);
         }
         private void renderWolf(int x,int y) {
-                                                                              
+
             float body=wolf.yBodyRot,bodyOld=wolf.yBodyRotO,yaw=wolf.yRot,yawOld=wolf.yRotO,
                 pitch=wolf.xRot,pitchOld=wolf.xRotO;
             boolean shadows=EntityRenderer.renderShadows;

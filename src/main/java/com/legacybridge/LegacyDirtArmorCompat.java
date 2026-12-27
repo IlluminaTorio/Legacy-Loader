@@ -2,9 +2,9 @@ package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import java.util.WeakHashMap;import java.util.zip.ZipFile;
 import org.objectweb.asm.*;import org.objectweb.asm.commons.*;
 import net.minecraft.core.item.Item;import net.minecraft.core.item.material.ArmorMaterial;import net.minecraft.core.util.helper.DamageType;import net.minecraft.core.util.collection.NamespaceID;
-                                                                                 
-                                                                                   
-                                                                                    
+
+
+
 public final class LegacyDirtArmorCompat {
  private LegacyDirtArmorCompat(){}
  private static final String ORIGINAL="mod_Armor",RENAMED="mod_DirtArmor";

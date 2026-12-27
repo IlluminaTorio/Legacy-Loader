@@ -4,24 +4,24 @@ import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.player.inventory.container.Container;
 
-   
-                                                                         
-                                                                        
-                          
-  
-                                                                            
-                                                                             
-                                                                             
-                                                                         
-                                                                        
-                                                  
-  
-                                                                           
-                                                                          
-                                                                     
-                                                                           
-                 
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyChestContainer implements Container {
 
     private final net.minecraft.src.IInventory legacy;
@@ -81,8 +81,8 @@ public final class LegacyChestContainer implements Container {
 
     @Override
     public String getNameTranslationKey() {
-                                                                            
-                                                                             
+
+
         try {
             return yatcBackpack ? "container.yatc.backpack" : legacy == null ? "container.chest.name" : String.valueOf(legacy.getInvName());
         } catch (Throwable t) {
@@ -120,6 +120,6 @@ public final class LegacyChestContainer implements Container {
 
     @Override
     public void sort() {
-                                                                                
+
     }
 }

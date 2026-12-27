@@ -7,8 +7,8 @@ import net.minecraft.core.world.World;
 import net.minecraft.core.world.chunk.Chunk;
 import net.minecraft.core.world.generate.chunk.*;
 import net.minecraft.core.world.type.*;
-                                                                            
-                                                                          
+
+
 public final class LegacyFlatLandDimension {
  public static final int ID=105;
  private static Dimension dimension;private static LegacyModContainer owner;private static ClassLoader loader;
@@ -26,8 +26,8 @@ public final class LegacyFlatLandDimension {
   }catch(ReflectiveOperationException e){throw new IllegalStateException("original FlatLand provider unavailable",e);}
  }
  public static boolean teleport(World w,Entity e,Dimension old,Dimension target){if(!active()||(old!=dimension&&target!=dimension))return false;
-                                                                               
-                                                                             
+
+
   e.moveTo(e.x,w.getHeightValue((int)Math.floor(e.x),(int)Math.floor(e.z))+2,e.z,e.yRot,0);return true;
  }
  private static final class Type extends WorldTypeEmpty{

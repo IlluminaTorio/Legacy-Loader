@@ -10,9 +10,9 @@ import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
 import net.minecraft.src.IBlockAccess;
 
-                                                                             
-                                                                          
-                                                      
+
+
+
 public final class LegacyBlockModelEquivalentExchange<T extends BlockLogic> extends BlockModelStandard<T> {
     private final net.minecraft.src.Block shim;
     public LegacyBlockModelEquivalentExchange(Block<T> block,net.minecraft.src.Block shim){super(block);this.shim=shim;}

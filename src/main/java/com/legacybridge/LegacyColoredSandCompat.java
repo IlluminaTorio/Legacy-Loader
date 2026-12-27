@@ -12,10 +12,10 @@ import net.minecraft.core.entity.EntityFallingBlock;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 
-                                                                       
-                                                                          
-                                                                            
-                                                                         
+
+
+
+
 public final class LegacyColoredSandCompat {
  public static byte[] remapOriginal(byte[] b){
   ClassReader r=new ClassReader(b);String hash=switch(r.getClassName()){

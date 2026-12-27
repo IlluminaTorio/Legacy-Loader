@@ -6,13 +6,13 @@ import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.core.world.pos.TilePosc;
 
-   
-                                                                          
-                                                                            
-                                                                        
-                                                                             
-                                                                     
-   
+
+
+
+
+
+
+
 public class BlockSapling extends BlockFlower {
 
         public BlockSapling(int id, int texture) {
@@ -41,7 +41,7 @@ public class BlockSapling extends BlockFlower {
                 if (light >= 9 && random.nextInt(7) == 0) {
                         int data = world.getBlockData((TilePosc) new TilePos(x, y, z));
                         if ((data & 8) == 0) {
-                                                                      
+
                                 world.setBlockData((TilePosc) new TilePos(x, y, z), data + 1);
                         } else {
                                 growTree(world, x, y, z, random);
@@ -49,8 +49,8 @@ public class BlockSapling extends BlockFlower {
                 }
         }
 
-                                                                          
-                                                                     
+
+
         @Override
         public void growTree(World world, int x, int y, int z, Random random) {
                 try {

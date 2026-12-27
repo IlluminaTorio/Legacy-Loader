@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Random;
 import net.minecraft.core.world.noise.ImprovedPerlinNoise;
 
-                                                                                         
+
 public class NoiseGeneratorOctaves {
     private final ImprovedPerlinNoise[] octaves;
     public NoiseGeneratorOctaves() { this(new Random(0), 1); }

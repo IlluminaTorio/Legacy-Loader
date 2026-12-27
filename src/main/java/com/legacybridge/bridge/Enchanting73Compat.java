@@ -146,7 +146,7 @@ public final class Enchanting73Compat {
                             && "(Lcom/mojang/nbt/tags/CompoundTag;)V".equals(call.desc)
                             && (("readAdditionalData".equals(method.name) && "readFromNBT".equals(call.name))
                                 || ("writeAdditionalData".equals(method.name) && "writeToNBT".equals(call.name)))) {
-                                                                                                          
+
                         method.instructions.set(insn, new InsnNode(Opcodes.POP2));
                         changed = true;
                     }

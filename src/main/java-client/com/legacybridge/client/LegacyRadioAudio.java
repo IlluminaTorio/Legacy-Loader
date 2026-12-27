@@ -5,7 +5,7 @@ import net.minecraft.client.option.GameSettings;
 import java.nio.file.*;
 import java.util.*;
 import java.io.*;
-                                                                           
+
 public final class LegacyRadioAudio{
  private static Path root(){return FabricPaths.gameDir().resolve("resources/mod/streaming/radio");}
  private static boolean valid(Path p){

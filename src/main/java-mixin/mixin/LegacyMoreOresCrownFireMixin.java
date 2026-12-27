@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(value=Entity.class,remap=false)
 public abstract class LegacyMoreOresCrownFireMixin {
     @Shadow protected boolean fireImmune;
-                                                                         
-                                                                             
+
+
     @Redirect(method={"baseTick()V","lavaHurt()V","fireHurt(Lnet/minecraft/core/block/Block;)V","burn(ILnet/minecraft/core/block/Block;)V","isOnFire()Z"},
         at=@At(value="FIELD",target="Lnet/minecraft/core/entity/Entity;fireImmune:Z",opcode=Opcodes.GETFIELD),require=5)
     private boolean lb$moreOresEffectiveFireImmune(Entity owner){

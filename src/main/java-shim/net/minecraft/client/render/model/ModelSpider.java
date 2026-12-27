@@ -1,9 +1,9 @@
 package net.minecraft.client.render.model;
 
-   
-                                                     
-                                            
-   
+
+
+
+
 public class ModelSpider extends ModelBase {
 
     public Cube spiderHead;

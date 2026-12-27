@@ -3,9 +3,9 @@ import net.minecraft.core.item.*;
 import java.util.*;
 import java.nio.file.Files;
 import java.security.MessageDigest;
-                                                                         
-                                                                          
-                                                                             
+
+
+
 public final class LegacyStackablesCompat{
  private static volatile boolean active,allowStackedFood;
  private LegacyStackablesCompat(){}

@@ -7,11 +7,36 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-   
-                                                      
-   
+
+
+
 @Mixin(Mob.class)
 public class MobMixin implements com.legacybridge.LegacyPainState.MobAccess,com.legacybridge.LegacyE22Compat.AttackAccess {
+    @org.spongepowered.asm.mixin.injection.ModifyArg(method="moveEntityWithHeading",
+        at=@At(value="INVOKE",target="Lnet/minecraft/core/entity/Mob;moveRelative(FFF)V",ordinal=5),index=2,require=1)
+    private float ll$futureGroundSpeed(float acceleration){
+        Mob mob=(Mob)(Object)this;
+        return mob.onGround?acceleration*com.legacybridge.FuturePotions.movementFactor(mob):acceleration;
+    }
+    @Inject(method="jump",at=@At("TAIL"),require=1)
+    private void ll$futureJump(CallbackInfo ci){
+        Mob mob=(Mob)(Object)this;
+        if(!mob.hasNoPhysics())mob.yd+=.1f*com.legacybridge.FuturePotions.level(mob,8);
+    }
+    @Unique public boolean ll$futureHasPotion(net.minecraft.src.Potion potion){return com.legacybridge.FuturePotions.get((Mob)(Object)this,potion)!=null;}
+    @Unique public boolean ll$futureCanApplyPotion(net.minecraft.src.PotionEffect effect){return com.legacybridge.FuturePotions.eligible((Mob)(Object)this,effect);}
+    @Unique public net.minecraft.src.PotionEffect ll$futureGetPotion(net.minecraft.src.Potion potion){return com.legacybridge.FuturePotions.get((Mob)(Object)this,potion);}
+    @Unique public void ll$futureAddPotion(net.minecraft.src.PotionEffect effect){com.legacybridge.FuturePotions.add((Mob)(Object)this,effect);}
+    @Unique public void ll$futureClearPotions(){com.legacybridge.FuturePotions.clear((Mob)(Object)this);}
+    @Unique public java.util.Collection<net.minecraft.src.PotionEffect> ll$futureActivePotions(){return com.legacybridge.FuturePotions.active((Mob)(Object)this);}
+    @Unique public void ll$futureRemovePotion(int id){com.legacybridge.FuturePotions.remove((Mob)(Object)this,id);}
+    @Inject(method="tick",at=@At("RETURN"),require=1)
+    private void ll$futurePotionTick(CallbackInfo ci){com.legacybridge.FuturePotions.tick((Mob)(Object)this);}
+    @Inject(method="addAdditionalSaveData",at=@At("TAIL"),require=1)
+    private void ll$futurePotionSave(com.mojang.nbt.tags.CompoundTag tag,CallbackInfo ci){com.legacybridge.FuturePotions.write((Mob)(Object)this,tag);}
+    @Inject(method="readAdditionalSaveData",at=@At("TAIL"),require=1)
+    private void ll$futurePotionRead(com.mojang.nbt.tags.CompoundTag tag,CallbackInfo ci){com.legacybridge.FuturePotions.read((Mob)(Object)this,tag);}
+
     @org.spongepowered.asm.mixin.injection.Inject(method="interact",at=@org.spongepowered.asm.mixin.injection.At("HEAD"),cancellable=true,require=1)
     private void lb$yatcInteract(net.minecraft.core.entity.player.Player p,org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> ci){Boolean result=com.legacybridge.LegacyYatCCompat.interact((Mob)(Object)this,p);if(result!=null)ci.setReturnValue(result);}
 
@@ -45,6 +70,9 @@ public class MobMixin implements com.legacybridge.LegacyPainState.MobAccess,com.
         @Unique public boolean isUsingParachute;
         @Inject(method="onLivingUpdate",at=@At("HEAD"),require=1)
         private void lb$e22Motion(CallbackInfo ci){
+
+
+            if(dazed<=0&&slime<=0&&!isUsingParachute)return;
             if(!com.legacybridge.LegacyE22Compat.active())return;Mob m=(Mob)(Object)this;
             if(dazed>0){double factor=200d/(200-dazed+.01);m.xd/=factor;m.zd/=factor;--dazed;}
             if(slime>0){m.xd/=2;m.zd/=2;--slime;}
@@ -56,8 +84,8 @@ public class MobMixin implements com.legacybridge.LegacyPainState.MobAccess,com.
               }
             }
         }
-                                                                         
-                                                                             
+
+
         @Unique public int uID=-1,mobtype,team,orders,guardX=-1,guardY=-1,guardZ=-1,enhanced,guardEntID=-1,mountEntID=-1,kills,state,maxhealth,AIDelay,mineDelay,PFDelay,curBlockX,curBlockZ,noMoveTicks,nearbyMinerCount,noSeeTicks,pathfindDelay,swingTick;
         @Unique public float curBlockDmg,info,pathFollowDist=1.2f,plDist;
         @Unique public boolean mining,forcejump,canSwitchTarget,noTick,swingArm;
@@ -75,8 +103,8 @@ public class MobMixin implements com.legacybridge.LegacyPainState.MobAccess,com.
         private void lb$entPost(CallbackInfo ci){
             if((Object)this instanceof net.minecraft.core.entity.MobPathfinder m&&com.legacybridge.LegacyEntApiCompat.active())com.legacybridge.LegacyEntApiCompat.hook("onUpdate_post",new Class<?>[]{net.minecraft.core.entity.MobPathfinder.class},m);
         }
-                                                                               
-                                                                                
+
+
         @Inject(method="addAdditionalSaveData",at=@At("TAIL"))
         private void lb$entSave(com.mojang.nbt.tags.CompoundTag tag,CallbackInfo ci){
             if(!((Object)this instanceof net.minecraft.core.entity.MobPathfinder m)||!com.legacybridge.LegacyEntApiCompat.active())return;
@@ -152,17 +180,17 @@ public class MobMixin implements com.legacybridge.LegacyPainState.MobAccess,com.
         }
 
 
-                                                                              
-                                                                         
-                                                                             
-                                                                       
-                                                                          
-                                                                            
-                                                                              
-                                                                            
-                                                                      
-                                                                          
-                                                                               
+
+
+
+
+
+
+
+
+
+
+
         @Unique
         public float fKnockBack = 0.4F;
 
@@ -172,11 +200,11 @@ public class MobMixin implements com.legacybridge.LegacyPainState.MobAccess,com.
             float requested=fKnockBack; fKnockBack=stock; return requested;
         }
 
-                                                                          
-                                                                          
-                                                                     
-                                                                         
-                                                        
+
+
+
+
+
         @Unique
         public float prevLegYaw;
         @Unique
@@ -184,21 +212,21 @@ public class MobMixin implements com.legacybridge.LegacyPainState.MobAccess,com.
         @Unique
         public float legSwing;
 
-                                                                           
-                                                                            
-                                                                
+
+
+
         @Unique
         public String skinUrl;
 
-                                                                         
+
         @Unique
         public void onEntityDeath() {
         }
 
-                                                                      
+
         @Unique
         public void damageEntity(int damage) {
-                                                                                    
+
                 try {
                         Mob self = (Mob) (Object) this;
                         Object dt = Class.forName("net.minecraft.core.util.helper.DamageType")
@@ -210,7 +238,7 @@ public class MobMixin implements com.legacybridge.LegacyPainState.MobAccess,com.
                 }
         }
 
-                                                                             
+
         @Unique
         public net.minecraft.src.Vec3D getPosition(float partialTick) {
                 Mob self = (Mob) (Object) this;
@@ -230,22 +258,22 @@ public class MobMixin implements com.legacybridge.LegacyPainState.MobAccess,com.
                 if(com.legacybridge.LegacyMobDrops.drop((Mob)(Object)this))ci.cancel();
         }
 
-                                                               
+
         @Unique
         public void dropFewItems() {
         }
 
-                                                                        
-                                                                          
-                                                                            
-                                                                             
-                                                                            
-                                                                              
-                                                                           
-                                                                         
-                                                                            
-                                                                           
-                                                                       
+
+
+
+
+
+
+
+
+
+
+
         @Inject(method = "tick", at = @At("HEAD"), require = 0)
         private void lb$syncPrevBodyHead(CallbackInfo ci) {
                 Mob self = (Mob) (Object) this;
@@ -256,13 +284,13 @@ public class MobMixin implements com.legacybridge.LegacyPainState.MobAccess,com.
                 }
         }
 
-                                                                         
-                                                                         
-                                                                         
-                                                                             
-                                                                        
-                                                                          
-                     
+
+
+
+
+
+
+
         @Inject(method = "tick", at = @At("TAIL"))
         private void lb$legacyTick(CallbackInfo ci) {
                 Mob self = (Mob) (Object) this;

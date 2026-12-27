@@ -1,6 +1,6 @@
-  
-                             
-   
+
+
+
 package com.legacybridge.bridge;
 
 import com.legacybridge.LegacyEntityRegistry;

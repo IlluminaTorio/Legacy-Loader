@@ -2,13 +2,13 @@ package net.minecraft.src;
 
 
 
-   
-                                                                           
-                                                                         
-                                                        
-   
+
+
+
+
+
 public class AchievementList {
-                                        
+
         public static net.minecraft.src.Achievement openInventory;
         public static net.minecraft.src.Achievement mineWood;
         public static net.minecraft.src.Achievement buildWorkBench;

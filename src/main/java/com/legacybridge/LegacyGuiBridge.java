@@ -1,16 +1,16 @@
 package com.legacybridge;
 
-   
-                                                              
-  
-                                                                    
-                                                                           
-                                                                            
-                                                                        
-                                                                            
-                                                                            
-                              
-   
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyGuiBridge {
 
         private LegacyGuiBridge() {
@@ -24,12 +24,12 @@ public final class LegacyGuiBridge {
                         new java.util.HashMap<Integer, String>();
         private static int nextTextureId = 1000;
 
-                                                                             
-                                                                     
+
+
         private static final boolean DEBUG_GUI =
                         Boolean.getBoolean("legacybridge.debug.gui");
 
-                                                                                  
+
 
         public static void setActive(Object host) {
                 ACTIVE.set(host);
@@ -44,10 +44,10 @@ public final class LegacyGuiBridge {
                 if (ACTIVE.get() == closingHost) clearActive();
         }
 
-                                                                                 
-                                                                             
-                                                                             
-                                                                        
+
+
+
+
         public static void setGuiOrigin(int x, int y) {
                 GUI_ORIGIN.set(new int[]{x, y});
         }
@@ -57,9 +57,9 @@ public final class LegacyGuiBridge {
                 return o != null ? o : new int[]{0, 0};
         }
 
-                                                                                 
 
-                                                                            
+
+
         public static void displayGuiScreen(Object shimGui) {
                 try {
                         if (shimGui == null) {
@@ -77,23 +77,23 @@ public final class LegacyGuiBridge {
                 }
         }
 
-                                                                          
-                                                                          
-                                                                              
+
+
+
         public static void displayGuiScreen(net.minecraft.client.Minecraft mc, net.minecraft.src.GuiScreen shimGui) {
                 displayGuiScreen(shimGui);
         }
 
-                                                                             
-                                                                             
-                                                                          
+
+
+
         public static void displayGuiScreenForPlayer(net.minecraft.core.entity.player.Player player,
                                                      net.minecraft.src.GuiScreen gui) {
                 if (gui == null) return;
                 openGui(player, gui.tileEntity, gui);
         }
 
-                                                                                             
+
         public static void openGui(net.minecraft.core.entity.player.Player player,
                                                            Object tileEntity, net.minecraft.src.GuiScreen screen) {
                 if (screen == null) return;
@@ -123,13 +123,13 @@ public final class LegacyGuiBridge {
                 }
         }
 
-                                                                                      
+
         private static net.minecraft.src.GuiScreen GUI_STUB;
 
-                                                                               
-                                                                         
-                                                                                
-                                                          
+
+
+
+
         public static net.minecraft.src.GuiScreen getGuiStub(net.minecraft.client.Minecraft mc) {
                 if (GUI_STUB == null) GUI_STUB = new net.minecraft.src.GuiScreen();
                 return GUI_STUB;
@@ -140,18 +140,18 @@ public final class LegacyGuiBridge {
                 return LEGACY_RENDER_ENGINE;
         }
 
-                                                                               
-                                                                             
+
+
         public static net.minecraft.src.RenderEngine getRenderEngine(net.minecraft.client.Minecraft mc) {
                 return getRenderEngine();
         }
 
-           
-                                                                           
-                                                                            
-                                                                              
-                                          
-           
+
+
+
+
+
+
         public static net.minecraft.src.GuiScreen getCurrentScreen(net.minecraft.client.Minecraft mc) {
                 if(mc==null)return null;
                 Object screen=mc.currentScreen;
@@ -161,8 +161,8 @@ public final class LegacyGuiBridge {
                 return null;
         }
 
-                                                                       
-                                                                          
+
+
         public static void restoreRecipeViewerParent(net.minecraft.src.GuiScreen parent){
                 var mc=net.minecraft.client.Minecraft.getMinecraft();
                 if(mc==null)return;
@@ -179,18 +179,18 @@ public final class LegacyGuiBridge {
                 openGui(null,gui.tileEntity,gui);
         }
 
-                                                                            
-                                                               
+
+
         public static Object getItemRenderer() {
                 return getGuiStub(null);
         }
 
-                                                                                 
 
-                                                                                    
-                                                                                            
+
+
+
         public static int registerTexture(String path) {
-                if(LegacyTextureProbe.active())return freshTextureId(path);
+                if(LegacyTextureProbe.active()||LegacyParticleCapture.active())return freshTextureId(path);
                 Object host = ACTIVE.get();
                 if (host != null) {
                         try {
@@ -202,10 +202,10 @@ public final class LegacyGuiBridge {
                 return freshTextureId(path);
         }
 
-                                                                        
-                                                               
+
+
         public static void bindTextureId(int id) {
-                if(LegacyTextureProbe.captureBind(id))return;
+                if(LegacyTextureProbe.captureBind(id)||LegacyParticleCapture.bindId(id))return;
                 if(com.legacybridge.client.LegacyDynamicTextures.resolve(id)!=null){
                     com.legacybridge.gl.LegacyGL11.glBindTexture(3553,id);return;
                 }
@@ -231,12 +231,12 @@ public final class LegacyGuiBridge {
                 return id;
         }
 
-                                                                                  
+
         public static synchronized Integer textureIdOf(String path) {
                 return TEXTURE_IDS.get(path == null ? "" : path);
         }
 
-                                                                                
+
         public static String textureResourcePath(String path) {
                 if (path == null) return null;
                 while (path.startsWith("%blur%") || path.startsWith("%clamp%")) {
@@ -249,13 +249,13 @@ public final class LegacyGuiBridge {
                 return TEXTURE_PATHS.get(id);
         }
 
-           
-                                                                             
-                                                                          
-                                                                              
-                                                                         
-                                                                       
-           
+
+
+
+
+
+
+
         public static net.minecraft.client.render.texture.Texture resolveTexture(int id) {
                 var dynamic=com.legacybridge.client.LegacyDynamicTextures.resolve(id);
                 if(dynamic!=null)return dynamic;
@@ -271,7 +271,7 @@ public final class LegacyGuiBridge {
                 return null;
         }
 
-                                                                                 
+
 
         public static void drawTexturedModalRect(net.minecraft.src.GuiScreen gui,
                                                                                          int x, int y, int u, int v, int w, int h) {
@@ -286,9 +286,9 @@ public final class LegacyGuiBridge {
                 }
         }
 
-                                                                             
-                                                                                
-                                                                               
+
+
+
         private static final String[] BETA_TEXT_COLORS={"000000","0000aa","00aa00","00aaaa","aa0000","aa00aa","ffaa00","aaaaaa","555555","5555ff","55ff55","55ffff","ff5555","ff55ff","ffff55","ffffff"};
         public static String legacyTextColors(String text){
                 if(text==null||text.indexOf('\u00a7')<0)return text;
@@ -308,7 +308,7 @@ public final class LegacyGuiBridge {
                 drawString(text, x, y, color, centered, true);
         }
 
-                                                                                          
+
         public static void drawString(String text, int x, int y, int color, boolean centered, boolean shadow) {
                 Object host = ACTIVE.get();
                 if (DEBUG_GUI) {
@@ -326,15 +326,15 @@ public final class LegacyGuiBridge {
                     }
                     return;
                 }
-                                                                              
-                                                                         
-                                                                             
-                                                                           
-                                                                              
-                                                                            
-                                                                           
-                                                                         
-                                                          
+
+
+
+
+
+
+
+
+
                 try {
                         host.getClass().getMethod("lbDrawString",
                                         String.class, int.class, int.class, int.class, boolean.class, boolean.class)
@@ -343,18 +343,25 @@ public final class LegacyGuiBridge {
                 }
         }
 
-                                                                                            
+
         private static void drawWorldFont(net.minecraft.client.render.font.FontRenderer font,String raw,int x,int y,int color,boolean centered,boolean shadow){
                 String text=legacyTextColors(raw);
                 if(text.isEmpty())return;
                 if((color&0xfc000000)==0)color|=0xff000000;
+                int priorColor=net.minecraft.client.render.renderer.GLRenderer.getColor();
                 net.minecraft.client.render.renderer.GLRenderer.pushFrame();
                 try{
+                    net.minecraft.client.render.renderer.GLRenderer.setLightmapCoord2i(15,15);
+                    net.minecraft.client.render.renderer.GLRenderer.setLightMapStrength(0.0f);
+                    net.minecraft.client.render.renderer.GLRenderer.setColor1i(0xffffffff);
                     int left=centered?x-font.stringWidth(text)/2:x;
                     var call=font.render((CharSequence)text,left,y).setColor(color);
                     if(shadow)call.setShadow();
                     call.call();
-                }finally{net.minecraft.client.render.renderer.GLRenderer.popFrame();}
+                }finally{
+                    net.minecraft.client.render.renderer.GLRenderer.popFrame();
+                    net.minecraft.client.render.renderer.GLRenderer.setColor1i(priorColor);
+                }
         }
 
         public static void drawDefaultBackground(net.minecraft.src.GuiScreen gui) {
@@ -369,11 +376,11 @@ public final class LegacyGuiBridge {
         public static void drawRect(int x, int y, int w, int h, int color) {
                 Object host = ACTIVE.get();
                 if (host == null) return;
-                                                                            
-                                                                               
-                                                                           
-                                                                              
-                                                 
+
+
+
+
+
                 try {
                         host.getClass().getMethod("lbDrawRect",
                                         int.class, int.class, int.class, int.class, int.class)
@@ -390,7 +397,7 @@ public final class LegacyGuiBridge {
                 catch(ReflectiveOperationException e){Logger.warn("[gui] gradient draw failed: "+e);}
         }
 
-                                                                   
+
         public static void drawSlotHighlight(int x, int y) {
                 Object host = ACTIVE.get();
                 if (host == null) return;
@@ -401,9 +408,9 @@ public final class LegacyGuiBridge {
                 }
         }
 
-                                                                              
-                                                                              
-                                        
+
+
+
         public static void slotRenderSkipped(Object shimStack) {
                 try {
                         Object id = shimStack.getClass().getField("itemID").get(shimStack);
@@ -419,11 +426,11 @@ public final class LegacyGuiBridge {
         private static final java.util.Set<String> SKIPPED_LOGGED =
                         java.util.Collections.synchronizedSet(new java.util.HashSet<String>());
 
-                                                                              
+
         public static void drawButtonRect(int x, int y, int w, int h, int hoverState) {
                 int top = hoverState == 2 ? 0xffffffa0 : 0xffefefef;
                 int body = hoverState == 0 ? 0xff303030 : hoverState == 2 ? 0xff565670 : 0xff404040;
-                                                                                              
+
                 drawRect(x + 1, y + 1, x + w - 1, y + h - 1, body);
                 drawRect(x, y, x + w - 1, y + 1, top);
                 drawRect(x, y, x + 1, y + h - 1, top);
@@ -449,50 +456,75 @@ public final class LegacyGuiBridge {
                 }
         }
 
-                                                                                   
-                                                                                  
-                                                                                   
-                                           
 
-                                                                              
-                                                                           
-                                
+
+
+        public static String fitInventoryTitle(net.minecraft.client.render.font.FontRenderer font,String title,int maxWidth) {
+                if(title==null||title.isEmpty())return title;
+                if(maxWidth<=0)return "";
+                java.util.function.ToIntFunction<String> width=text->font!=null
+                        ? font.stringWidth((CharSequence)legacyTextColors(text))
+                        : stringWidth(text);
+                if(width.applyAsInt(title)<=maxWidth)return title;
+                final String ellipsis="...";
+                if(width.applyAsInt(ellipsis)>maxWidth)return "";
+                int low=0,high=title.codePointCount(0,title.length()),best=0;
+
+
+                while(low<=high){
+                        int mid=(low+high)>>>1;
+                        int end=title.offsetByCodePoints(0,mid);
+                        if(end>0&&title.charAt(end-1)=='§')end--;
+                        String candidate=title.substring(0,end)+ellipsis;
+                        if(width.applyAsInt(candidate)<=maxWidth){best=end;low=mid+1;}else high=mid-1;
+                }
+                return title.substring(0,best)+ellipsis;
+        }
+
+
+
+
+
+
+
+
+
         public static void fontDrawString(net.minecraft.client.render.font.FontRenderer font, String s, int x, int y, int color) {
                 if(com.legacybridge.client.LegacyAetherHud.drawing()&&s!=null){font.render((CharSequence)legacyTextColors(s),x,y+com.legacybridge.client.LegacyAetherHud.bossYOffset()).setZ(-90.0).setShadow().setColor(color).call();return;}
                 drawString(s, x, y, color, false, true);
         }
 
-                                                                        
-                                                                           
-                                                                           
+
+
+
         public static void fontDrawStringShadow(net.minecraft.client.render.font.FontRenderer font, String s, int x, int y, int color) {
                 drawString(s, x, y, color, false, false);
         }
 
-                                                                          
+
         public static void fontDrawStringFlag(net.minecraft.client.render.font.FontRenderer font, String s, int x, int y, int color, boolean shadow) {
                 drawString(s, x, y, color, false, shadow);
         }
 
-                                                                                   
+
         public static void fontDrawString4(net.minecraft.client.render.font.FontRenderer font, String s, int x, int y, int color, int flag) {
                 drawString(s, x, y, color, false, flag != 0);
         }
 
-                                                             
+
         public static int fontGetStringWidth(net.minecraft.client.render.font.FontRenderer font, String s) {
                 if(com.legacybridge.client.LegacyAetherHud.drawing()&&s!=null)return font.stringWidth((CharSequence)legacyTextColors(s));
                 return stringWidth(s);
         }
 
-                                                                
+
         public static int fontSplitWidth(net.minecraft.client.render.font.FontRenderer font, String s, int wrap) {
                 return stringWidth(s);
         }
 
-                                                                                 
 
-                                                                              
+
+
         public static void drawItemStack(Object btaStack, int x, int y) {
                 if (com.legacybridge.client.LegacyAetherHud.drawingBoss() && btaStack instanceof net.minecraft.core.item.ItemStack t) {com.legacybridge.client.LegacyAetherHud.bossStack(t,x,y);return;}
                 if (com.legacybridge.client.LegacyForgeHud.drawing() && btaStack instanceof net.minecraft.core.item.ItemStack s) {com.legacybridge.client.LegacyForgeHud.stack(s,x,y);return;}
@@ -505,12 +537,12 @@ public final class LegacyGuiBridge {
                 }
         }
 
-                                                         
+
         public static int mouseWheel() {
                 return 0;
         }
 
-                                                                       
+
         public static void openContainerGui(net.minecraft.core.entity.player.Player player, Object container) {
                 try {
                         player.getClass().getMethod("displayContainerScreen",
@@ -521,7 +553,7 @@ public final class LegacyGuiBridge {
                 }
         }
 
-                                                                       
+
         public static void displayGUIChest(net.minecraft.core.entity.player.Player player,
                         net.minecraft.src.IInventory inventory) {
                 try {
@@ -529,13 +561,15 @@ public final class LegacyGuiBridge {
                                 openContainerGui(player, inventory);
                                 return;
                         }
-                                                                                   
-                                                                                   
-                                                                                 
-                                                                          
+
+
+
+
                         if (inventory != null && inventory.getSizeInventory() > 0) {
-                                openContainerGui(player, new com.legacybridge.bridge.LegacyChestContainer(
-                                                (net.minecraft.src.IInventory) inventory));
+                                var chest = new com.legacybridge.bridge.LegacyChestContainer(
+                                                (net.minecraft.src.IInventory) inventory);
+                                openContainerGui(player, chest);
+                                com.legacybridge.bridge.LegacyFarChunkAccess.pinCurrentMenu(player, inventory, chest);
                                 com.legacybridge.Logger.debug("[gui] displayGUIChest: opened LegacyChestContainer for "
                                                 + inventory.getClass().getName());
                         }
@@ -544,14 +578,14 @@ public final class LegacyGuiBridge {
                 }
         }
 
-                                                                               
+
         public static void onCraftGuiOpened(Object container, Object craftingListener) {
-                                                                       
+
         }
 
-                                                                                     
+
         public static void onCraftGuiOpened(net.minecraft.src.Container container,
                         net.minecraft.src.ICrafting craftingListener) {
-                                                                       
+
         }
 }

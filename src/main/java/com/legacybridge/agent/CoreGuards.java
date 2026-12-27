@@ -22,31 +22,31 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-   
-                                                                             
-                                                                          
-                                                                        
-                                                                   
-                                                                            
-                                         
-  
-                
-                                                                   
-                                                                           
-                                                                          
-                                                             
-                                                                         
-                                                                         
-                                                                       
-                                                                          
-                                                       
-                                                                         
-                                      
-                                                                       
-                                              
-  
-                                                                       
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 final class CoreGuards {
 
     private static final Set<String> GUARD_CLASSES = new HashSet<String>(Arrays.asList(
@@ -57,26 +57,26 @@ final class CoreGuards {
             "net/minecraft/core/block/Block",
             "net/minecraft/core/block/BlockLogic"));
 
-                                                           
+
     private static final List<String> GUARD_METHODS = Arrays.asList(
             "playSoundAtEntity", "playSoundEffect", "playSound",
             "playHurtSound", "playLivingSound", "onUnload");
 
-                                                                               
+
     private static final List<String> NULL_TE_METHODS = Arrays.asList(
             "net/minecraft/core/world/World|setTileEntity");
 
-                                                                           
-                                                                         
-                                                                      
-                                                                 
+
+
+
+
     private static final List<String> DROP_ID_METHODS = Arrays.asList(
             "net/minecraft/core/entity/Entity|dropItem");
 
     private CoreGuards() {
     }
 
-                                                                                                            
+
     static byte[] apply(String className, byte[] bytes, final ClassLoader loader) {
         if (!needsGuard(className)) return bytes;
         final com.legacybridge.agent.DonorMerger.ClassBytes cb =
@@ -104,9 +104,9 @@ final class CoreGuards {
             if ("net/minecraft/core/block/Block".equals(className)) {
                 out = teDispatchPatch(out, cb);
             }
-                                                                                  
-                                                                                   
-                                                                                 
+
+
+
             if ("net/minecraft/core/block/BlockLogic".equals(className)) {
                 out = logicCompat(out);
             }
@@ -117,12 +117,12 @@ final class CoreGuards {
         }
     }
 
-                                                                           
+
     static boolean needsGuard(String className) {
         return className != null && GUARD_CLASSES.contains(className);
     }
 
-                                                                                
+
 
     private static byte[] wrapTryCatch(String cls, byte[] bytes, com.legacybridge.agent.DonorMerger.ClassBytes cb) {
         ClassNode cn = read(bytes);
@@ -133,7 +133,7 @@ final class CoreGuards {
             if (isWrapperCandidateInvalid(mn)) continue;
             String origName = mn.name;
             String rawName = origName + "$raw";
-            if (hasRawTwin(cn, rawName, mn.desc)) continue;              
+            if (hasRawTwin(cn, rawName, mn.desc)) continue;
             mn.name = rawName;
             cn.methods.add(tryCatchWrapper(cn.name, mn, origName));
             changed = true;
@@ -141,7 +141,7 @@ final class CoreGuards {
         return changed ? write(cn, cb) : bytes;
     }
 
-                                                                              
+
 
     private static byte[] wrapNullTe(String cls, byte[] bytes, com.legacybridge.agent.DonorMerger.ClassBytes cb) {
         if (!NULL_TE_METHODS.contains(cls + "|setTileEntity")) return bytes;
@@ -151,7 +151,7 @@ final class CoreGuards {
             MethodNode mn = (MethodNode) m;
             if (!"setTileEntity".equals(mn.name)) continue;
             if (isWrapperCandidateInvalid(mn)) continue;
-            if (hasRawTwin(cn, "setTileEntity$raw", mn.desc)) continue;              
+            if (hasRawTwin(cn, "setTileEntity$raw", mn.desc)) continue;
             mn.name = "setTileEntity$raw";
             cn.methods.add(nullTeWrapper(cn.name, mn, "setTileEntity"));
             changed = true;
@@ -159,10 +159,10 @@ final class CoreGuards {
         return changed ? write(cn, cb) : bytes;
     }
 
-                                                                                
 
-                                                                           
-                                                                           
+
+
+
     private static byte[] wrapDropId(String cls, byte[] bytes, com.legacybridge.agent.DonorMerger.ClassBytes cb) {
         if (!DROP_ID_METHODS.contains(cls + "|dropItem")) return bytes;
         ClassNode cn = read(bytes);
@@ -174,7 +174,7 @@ final class CoreGuards {
             if (args.length < 2 || args[0].getSort() != Type.INT || args[1].getSort() != Type.INT) continue;
             if (isWrapperCandidateInvalid(mn)) continue;
             String rawName = "dropItem$raw";
-            if (hasRawTwin(cn, rawName, mn.desc)) continue;              
+            if (hasRawTwin(cn, rawName, mn.desc)) continue;
             mn.name = rawName;
             cn.methods.add(dropIdWrapper(cn.name, mn, "dropItem"));
             changed = true;
@@ -182,7 +182,7 @@ final class CoreGuards {
         return changed ? write(cn, cb) : bytes;
     }
 
-                                                                                        
+
     private static MethodNode dropIdWrapper(String owner, MethodNode raw, String origName) {
         MethodNode w = new MethodNode(raw.access, origName, raw.desc, raw.signature, null);
         Type[] args = Type.getArgumentTypes(raw.desc);
@@ -205,26 +205,26 @@ final class CoreGuards {
         return w;
     }
 
-                                                                                  
 
-       
-                             
-                                    
-                                                                                
-              
-                                    
-                                                                                
-                                
-                                                    
-               
-       
+
+
+
+
+
+
+
+
+
+
+
+
     private static byte[] teDispatchPatch(byte[] bytes, com.legacybridge.agent.DonorMerger.ClassBytes cb) {
         ClassNode cn = read(bytes);
         int patched = 0;
         for (Object m : cn.methods.toArray()) {
             MethodNode mn = (MethodNode) m;
             if (!"onPlacedByWorld".equals(mn.name) || mn.instructions == null) continue;
-            if (hasBridgeCall(mn)) continue;              
+            if (hasBridgeCall(mn)) continue;
             AbstractInsnNode[] insns = mn.instructions.toArray();
             for (int i = 0; i + 3 < insns.length; i++) {
                 if (!(insns[i] instanceof FieldInsnNode)) continue;
@@ -294,7 +294,7 @@ final class CoreGuards {
         return false;
     }
 
-                                                                                
+
 
     private static boolean isWrapperCandidateInvalid(MethodNode mn) {
         if (mn.name.endsWith("$raw")) return true;
@@ -317,11 +317,11 @@ final class CoreGuards {
     }
 
     private static byte[] write(ClassNode cn, final com.legacybridge.agent.DonorMerger.ClassBytes cb) {
-                                                                           
-                                                                              
-                                                                             
-                                                                         
-                                                                       
+
+
+
+
+
         ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_FRAMES) {
             @Override
             protected String getCommonSuperClass(String type1, String type2) {
@@ -332,7 +332,7 @@ final class CoreGuards {
         return cw.toByteArray();
     }
 
-                                                                               
+
     private static MethodNode tryCatchWrapper(String owner, MethodNode raw, String origName) {
         MethodNode w = new MethodNode(raw.access, origName, raw.desc, raw.signature, null);
         Type[] args = Type.getArgumentTypes(raw.desc);
@@ -360,7 +360,7 @@ final class CoreGuards {
         return w;
     }
 
-                                                                                      
+
     private static MethodNode nullTeWrapper(String owner, MethodNode raw, String origName) {
         MethodNode w = new MethodNode(raw.access, origName, raw.desc, raw.signature, null);
         Type[] args = Type.getArgumentTypes(raw.desc);
@@ -408,28 +408,28 @@ final class CoreGuards {
         }
     }
 
-                                                                                        
-      
-                                                                            
-                                                                
-                                                               
-                                                                             
-                                                                           
-                                                                              
-                                                                      
-                                   
-      
-                                                                             
-                                                                         
-                                                                         
-                                                                               
-                                                 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     private static final String LOGIC_CLASS = "net/minecraft/core/block/BlockLogic";
-                                                                                  
+
     private static final String TILE_POSC = "net/minecraft/core/world/pos/TilePos";
 
-                                                                                   
+
     private static final String[][] LOGIC_FORWARDS = {
         {"updateTick", "(Lnet/minecraft/core/world/World;IIILjava/util/Random;)V",
          "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;Ljava/util/Random;Z)V", "1"},
@@ -453,7 +453,7 @@ final class CoreGuards {
          "(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;II)V", "0"},
     };
 
-                                                                          
+
     private static byte[] logicCompat(byte[] bytes) {
         ClassNode cn = read(bytes);
         int added = 0;
@@ -474,7 +474,7 @@ final class CoreGuards {
         return cw.toByteArray();
     }
 
-                                                                         
+
     private static int[] argSlots(String desc) {
         Type[] at = Type.getArgumentTypes(desc);
         int[] slots = new int[at.length];
@@ -486,19 +486,19 @@ final class CoreGuards {
         return slots;
     }
 
-       
-                                                                     
-                                                              
-                                                                             
-                                                                       
-       
+
+
+
+
+
+
     private static MethodNode genLogicForward(String owner, String name, String oldDesc,
                     String newDesc, boolean pushTrue) {
         MethodNode mn = new MethodNode(Opcodes.ACC_PUBLIC, name, oldDesc, null, null);
         InsnList il = mn.instructions;
         int[] slots = argSlots(oldDesc);
         Type[] at = Type.getArgumentTypes(oldDesc);
-                                                                            
+
         int triple = -1;
         for (int j = 1; j + 2 < at.length; j++) {
             if (at[j - 1].getSort() == Type.OBJECT

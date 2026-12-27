@@ -6,11 +6,11 @@ import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.Mob;
 import net.minecraft.core.util.helper.DamageType;
 
-                                                                               
-                                                                               
-                                                                              
-                                                                                
-                                                                             
+
+
+
+
+
 public final class LegacyMobDamageDispatch {
     private LegacyMobDamageDispatch(){}
     private static final class Frame {final DamageType type;Boolean applied;Frame(DamageType t){type=t;}}
@@ -26,7 +26,7 @@ public final class LegacyMobDamageDispatch {
             return Optional.empty();
         }
     };
-                                                                                  
+
     public static Boolean dispatch(Mob self,Entity source,int amount,DamageType type){
         Optional<Method> callback=CALLBACK.get(self.getClass());if(callback.isEmpty())return null;
         var active=ACTIVE.get();if(active.containsKey(self))return null;
@@ -38,7 +38,7 @@ public final class LegacyMobDamageDispatch {
         }catch(Throwable failure){
             Throwable cause=failure instanceof InvocationTargetException e&&e.getCause()!=null?e.getCause():failure;
             if(warned.add(self.getClass().getName()))Logger.warn("[entity] original damage callback failed "+self.getClass().getName()+": "+cause);
-            return frame.applied;                                                        
+            return frame.applied;
         }finally{
             if(owner!=null)BridgeRuntime.popOwner();active.remove(self);if(active.isEmpty())ACTIVE.remove();
         }

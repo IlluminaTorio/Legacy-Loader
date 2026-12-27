@@ -7,11 +7,11 @@ import java.util.IdentityHashMap;
 import java.util.Set;
 import net.minecraft.core.enums.MobCategory;
 
-                                                                         
-                                                                         
-                                                                             
-                                                                         
-                                                                                
+
+
+
+
+
 public final class LegacyJapaneseCompat {
     private static final String ORIGINAL="364a43bb6bf10c3936c2ffd07b563af3aaf8a0e03cc9d4e828a8dbfb31613a57";
     private static final Set<String> MOBS=Set.of("EntityNinja","EntityGNinja","EntitySam","EntityGSam");

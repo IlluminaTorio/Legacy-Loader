@@ -1,8 +1,8 @@
 package com.legacybridge;
 import org.objectweb.asm.*;import org.objectweb.asm.tree.*;import java.util.*;import java.security.MessageDigest;
-                                                                          
-                                                                          
-                                                                       
+
+
+
 public final class LegacyMultiMineCompat{
  public static byte[] remapOriginal(byte[] b){try{
   var r=new ClassReader(b);if(!r.getClassName().equals("mod_MultiMine")||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b)).equals("8f5325fa5e740ba9c41597444d44e3b9e8482a8e8cdb6436b95233420d207718"))return b;

@@ -8,9 +8,9 @@ import net.minecraft.core.entity.player.Player;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                          
-                                                                           
-                                                                
+
+
+
 public final class LegacyEquivalentExchangeCompat {
     private static final String ORIGINAL="4b0441cba670deeab6f57c3f15dd8be6eaa14989282d63756602960d3138c9b3";
     private static final Map<File,Boolean> verified=new ConcurrentHashMap<>();
@@ -18,9 +18,9 @@ public final class LegacyEquivalentExchangeCompat {
     private static final Set<Object> originalRecipes=java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>()));
     public static void registerRecipe(Object recipe){if(original())originalRecipes.add(recipe);}
     public static boolean recipe(Object recipe){return originalRecipes.contains(recipe);}
-                                                                             
-                                                                          
-                                                                     
+
+
+
     private static final ThreadLocal<Player> activePlayer=new ThreadLocal<>();
     public static boolean usesPlayerContext(net.minecraft.core.item.Item item){
         return item!=null&&item.namespaceID!=null&&"ee".equals(item.namespaceID.namespace())&&original();
@@ -31,9 +31,9 @@ public final class LegacyEquivalentExchangeCompat {
             Player current=activePlayer.get();
             if(current!=null){
                 var inventory=com.legacybridge.bridge.LegacyEngineBridge.getInventoryPlayer(current);if(inventory!=null)inventory.syncFromCore();
-                                                                         
-                                                                          
-                                                                          
+
+
+
                 for(int slot=0;slot<36;slot++){var stack=current.inventory.getItem(slot);if(stack!=null&&stack.stackSize<=0)current.inventory.setItem(slot,null);}
             }
         }finally{if(previous==null)activePlayer.remove();else activePlayer.set(previous);}
@@ -47,8 +47,8 @@ public final class LegacyEquivalentExchangeCompat {
     public static net.minecraft.src.InventoryPlayer inventory(){
         return com.legacybridge.bridge.LegacyEngineBridge.getInventoryPlayer(current());
     }
-                                                                       
-                                                                      
+
+
     public static void reagentMessage(String key){
         Player player=current();
         if(player!=null)player.sendMessageTranslated(false,net.minecraft.core.net.command.TextFormatting.Base.WHITE,key);
@@ -59,8 +59,8 @@ public final class LegacyEquivalentExchangeCompat {
         if(p.xRot>=55.0F)return 0;
         return (((int)Math.floor((double)(p.yRot*4.0F/360.0F)+.5D))&3)+2;
     }
-                                                                         
-                                                                         
+
+
     public static int count(net.minecraft.src.ItemStack stack){return stack==null?0:net.minecraft.src.ItemStack.legacyStackCount(stack);}
     public static boolean normalBlock(int id){
         return id>=0&&id<256&&net.minecraft.src.Block.blocksList[id]!=null&&net.minecraft.src.Block.blocksList[id].renderAsNormalBlock();
@@ -93,9 +93,9 @@ public final class LegacyEquivalentExchangeCompat {
                     method.instructions.set(f,new MethodInsnNode(Opcodes.INVOKESTATIC,helper,"count","(Lnet/minecraft/src/ItemStack;)I",false));
             }
             if(name.equals("ItemPhilosopherStone")&&method.name.equals("a")&&method.desc.equals("(Liz;Lgs;Lfd;IIII)Z")){
-                                                                        
-                                                                           
-                                                                   
+
+
+
                 for(AbstractInsnNode insn:method.instructions.toArray())if(insn instanceof FieldInsnNode f&&f.getOpcode()==Opcodes.GETSTATIC&&f.owner.equals("uu")&&f.name.equals("m")){
                     AbstractInsnNode a=next(f);
                     if(a!=null&&a.getOpcode()==Opcodes.ARRAYLENGTH){
@@ -134,10 +134,10 @@ public final class LegacyEquivalentExchangeCompat {
     public static boolean farmland(String mod,Object shim){
         return "ee".equals(mod)&&shim!=null&&"BlockHarvestland".equals(shim.getClass().getName())&&original();
     }
-                                                                             
-                                                                             
-                                                                            
-                                                                           
+
+
+
+
     public static int obsidianFace(Object tile,int meta,int side){
         boolean lava=false,water=false;
         if(tile!=null&&"TileEntityObsAgg".equals(tile.getClass().getName()))try{

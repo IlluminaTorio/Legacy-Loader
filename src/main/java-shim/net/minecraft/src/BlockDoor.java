@@ -11,14 +11,14 @@ import net.minecraft.core.world.pos.TilePosc;
 import org.joml.primitives.AABBd;
 import org.joml.primitives.AABBdc;
 
-   
-                                                                           
-                                                                           
-                                                                         
-                                                                          
-                                                                           
-         
-   
+
+
+
+
+
+
+
+
 public class BlockDoor extends Block {
 
         public BlockDoor(int id, int texture, Material material) {
@@ -48,7 +48,7 @@ public class BlockDoor extends Block {
 
         @Override
         public boolean blockActivated(World world, int x, int y, int z, Player player) {
-                                                                              
+
                 if (this.blockMaterial == Material.iron) return true;
                 int data = world.getBlockData(new TilePos(x, y, z));
                 onPoweredBlockChange(world, x, y, z, !isOpen(data));
@@ -70,8 +70,8 @@ public class BlockDoor extends Block {
                         return;
                 }
                 if (!upperExists || !world.isBlockNormalCube(new TilePos(x, baseY - 1, z))) {
-                                                                            
-                                                                              
+
+
                         if (lowerExists) {
                                 int lowerData = world.getBlockData(lower);
                                 world.setBlockTypeDataNotify(lower, Blocks.AIR, 0);
@@ -80,9 +80,9 @@ public class BlockDoor extends Block {
                         if (upperExists) world.setBlockTypeDataNotify(upper, Blocks.AIR, 0);
                         return;
                 }
-                                                                            
-                                                                            
-                                                      
+
+
+
                 boolean powered = world.hasNeighborSignal(lower) || world.hasNeighborSignal(upper);
                 net.minecraft.core.block.Block<?> neighbor = Blocks.getBlock(neighborId);
                 if (powered || (neighbor != null && neighbor.isSignalSource())) {
@@ -118,14 +118,26 @@ public class BlockDoor extends Block {
         }
 
         @Override
+        public int getBlockTexture(IBlockAccess world,int x,int y,int z,int side){
+
+
+
+                if(world!=null&&com.legacybridge.NetherCraftCompat.isGlowoodDoor(this))
+                        return getBlockTextureFromSideAndMetadata(side,world.getBlockMetadata(x,y,z));
+                return super.getBlockTexture(world,x,y,z,side);
+        }
+
+        @Override
         public AABBdc getBoundsFromState(WorldSource source, TilePosc pos) {
+                var originalGate=com.legacybridge.LegacyMultiuseDoorGeometryCompat.gateBounds(this,source,pos);
+                if(originalGate!=null)return originalGate;
                 int data = 0;
                 try {
                         data = source.getBlockData(pos);
                 } catch (Throwable ignored) {
                 }
-                                                                    
-                                                          
+
+
                 switch (getState(data)) {
                         case 0: return new AABBd(0, 0, 0, 1, 1, .1875);
                         case 1: return new AABBd(.8125, 0, 0, 1, 1, 1);
@@ -139,8 +151,8 @@ public class BlockDoor extends Block {
                 return isTop(meta) ? 0 : super.idDropped(meta, random, fortune);
         }
 
-                                                                         
-                                                                   
+
+
         public void setDoorRotation(int state) {
                 float f = 0.1875f;
                 if (state == 0) {
@@ -154,8 +166,8 @@ public class BlockDoor extends Block {
                 }
         }
 
-                                                                               
-                                                                             
+
+
         public int getState(int data) {
                 if ((data & 4) == 0) {
                         return (data - 1) & 3;
@@ -163,13 +175,13 @@ public class BlockDoor extends Block {
                 return data & 3;
         }
 
-                                                                           
+
         public static boolean isOpen(int data) {
                 return (data & 4) != 0;
         }
 
-                                                                          
-                                                                           
+
+
         public void onPoweredBlockChange(World world, int x, int y, int z, boolean powered) {
                 TilePos here = new TilePos(x, y, z);
                 int data = world.getBlockData(here);
@@ -180,8 +192,8 @@ public class BlockDoor extends Block {
                 int lowerData = world.getBlockData(lower);
                 if (isOpen(lowerData) == powered) return;
                 int newData = lowerData ^ 4;
-                                                                            
-                                                                             
+
+
                 world.setBlockData(lower, newData);
                 world.setBlockData(upper, newData | 8);
                 world.markBlockNeedsUpdate(lower);

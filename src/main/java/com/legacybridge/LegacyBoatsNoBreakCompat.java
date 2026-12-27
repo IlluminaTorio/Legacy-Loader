@@ -1,7 +1,7 @@
 package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import java.util.zip.ZipFile;
-                                                                        
-                                                                             
+
+
 public final class LegacyBoatsNoBreakCompat {
  private static volatile boolean active;
  private LegacyBoatsNoBreakCompat(){}

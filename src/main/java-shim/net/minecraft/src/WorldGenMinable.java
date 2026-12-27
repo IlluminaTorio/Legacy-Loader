@@ -11,7 +11,10 @@ public class WorldGenMinable extends WorldGenerator {
         private final int legacyId;
         private final int count;
 
-                                                                      
+
+        private static final boolean DIAG_RECORD = Boolean.getBoolean("legacybridge.worldgenDiagnostics")
+                        || Boolean.getBoolean("legacybridge.probe10")
+                        || Boolean.getBoolean("legacybridge.probe14");
         private static final java.util.concurrent.atomic.AtomicLong DIAG_CALLS =
                         new java.util.concurrent.atomic.AtomicLong();
         private static final java.util.concurrent.atomic.AtomicLong DIAG_PLACED =
@@ -23,23 +26,23 @@ public class WorldGenMinable extends WorldGenerator {
         private static final java.util.concurrent.atomic.AtomicLong DIAG_READFAIL =
                         new java.util.concurrent.atomic.AtomicLong();
         private static volatile boolean DIAG_FIRST_LOGGED = false;
-                                                                              
-                                                                                
-                                                                          
+
+
+
         private static final java.util.List<int[]> DIAG_SPOTS =
                         java.util.Collections.synchronizedList(new java.util.ArrayList<int[]>());
 
-                                                                           
-                                                                         
-                                                                              
-                                                                      
-                                           
+
+
+
+
+
         public static final java.util.Map<Long, java.util.List<int[]>> CHUNK_SPOTS =
                         new java.util.concurrent.ConcurrentHashMap<Long, java.util.List<int[]>>();
-                                                                                 
+
         public static final java.util.Set<String> WORLD_SEEN =
                         java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<String, Boolean>());
-                                                                                      
+
         public static final java.util.List<int[]> CALL_SITES =
                         java.util.Collections.synchronizedList(new java.util.ArrayList<int[]>());
 
@@ -60,22 +63,23 @@ public class WorldGenMinable extends WorldGenerator {
                 int btaId = com.legacybridge.LegacyWorldGen.resolveOreBlockId(legacyId);
                 if (!DIAG_FIRST_LOGGED) {
                         DIAG_FIRST_LOGGED = true;
-                        com.legacybridge.Logger.info("[worldgen] first WorldGenMinable call: legacyId=" + legacyId
+                        if (DIAG_RECORD || com.legacybridge.Logger.debugEnabled())
+                                com.legacybridge.Logger.info("[worldgen] first WorldGenMinable call: legacyId=" + legacyId
                                         + " -> btaId=" + btaId + " count=" + count + " at " + x + "/" + y + "/" + z
                                         + " world=" + (world == null ? "null" : world.getClass().getName()));
                 }
-                WORLD_SEEN.add(world.getClass().getName() + "@" + Integer.toHexString(System.identityHashCode(world)));
-                if (CALL_SITES.size() < 64) {
-                        CALL_SITES.add(new int[]{x, y, z, legacyId});
+                if (DIAG_RECORD) {
+                        WORLD_SEEN.add(world.getClass().getName() + "@" + Integer.toHexString(System.identityHashCode(world)));
+                        if (CALL_SITES.size() < 64) CALL_SITES.add(new int[]{x, y, z, legacyId});
                 }
                 Block<?> target=Blocks.getBlock(btaId);
                 if(target==null||count<=0)return false;
                 int placed=0,tries=0;
                 long call=DIAG_CALLS.incrementAndGet();
-                                                                            
-                                                                          
-                                                                           
-                                                                              
+
+
+
+
                 float angle=random.nextFloat()*(float)Math.PI;
                 double x0=(float)(x+8)+sin(angle)*count/8f,x1=(float)(x+8)-sin(angle)*count/8f;
                 double z0=(float)(z+8)+cos(angle)*count/8f,z1=(float)(z+8)-cos(angle)*count/8f;
@@ -98,18 +102,15 @@ public class WorldGenMinable extends WorldGenerator {
                                 boolean ok=hostMeta==0?world.setBlockType(pos,target):world.setBlockTypeData(pos,target,hostMeta);Block<?> back=world.getBlockType(pos);
                                 if(!ok||back!=target){DIAG_READFAIL.incrementAndGet();continue;}
                                 placed++;
-                                synchronized(DIAG_SPOTS){if(DIAG_SPOTS.size()>=256)DIAG_SPOTS.remove(0);DIAG_SPOTS.add(new int[]{px,py,pz,btaId});}
-                                long ck=((long)(px>>4)<<32)|((pz>>4)&0xffffffffL);
-                                java.util.List<int[]> lst=CHUNK_SPOTS.computeIfAbsent(ck,k->new java.util.ArrayList<>());
-                                synchronized(lst){if(lst.size()<4096)lst.add(new int[]{px,py,pz,btaId});}
+                                if(DIAG_RECORD) recordPlacement(px,py,pz,btaId);
                             }
                         }
                     }
                 }
-                                                                          
-                                                                               
-                                                                           
-                                                                        
+
+
+
+
                 if(count==1&&placed==0&&com.legacybridge.LegacyToolsNStuffCompat.singleEmerald(target)){
                         int px=(int)Math.floor(x0),py=(int)Math.floor(y0),pz=(int)Math.floor(z0);
                         if(py>=0&&py<=127){
@@ -118,15 +119,15 @@ public class WorldGenMinable extends WorldGenerator {
                                         DIAG_STONEHITS.incrementAndGet();
                                         int meta=com.legacybridge.LegacyOreHostCompat.metadata(target,cur);
                                         boolean ok=meta==0?world.setBlockType(pos,target):world.setBlockTypeData(pos,target,meta);
-                                        if(ok&&world.getBlockType(pos)==target){placed++;synchronized(DIAG_SPOTS){if(DIAG_SPOTS.size()>=256)DIAG_SPOTS.remove(0);DIAG_SPOTS.add(new int[]{px,py,pz,btaId});}
-                                                long ck=((long)(px>>4)<<32)|((pz>>4)&0xffffffffL);var lst=CHUNK_SPOTS.computeIfAbsent(ck,k->new java.util.ArrayList<>());synchronized(lst){if(lst.size()<4096)lst.add(new int[]{px,py,pz,btaId});}
+                                        if(ok&&world.getBlockType(pos)==target){
+                                                placed++;if(DIAG_RECORD) recordPlacement(px,py,pz,btaId);
                                         }else DIAG_READFAIL.incrementAndGet();
                                 }
                         }
                 }
                 DIAG_TRIES.addAndGet(tries);
                 DIAG_PLACED.addAndGet(placed);
-                if (call % 256 == 0) {
+                if (call % 256 == 0 && (DIAG_RECORD || com.legacybridge.Logger.debugEnabled())) {
                         com.legacybridge.Logger.info("[worldgen] WorldGenMinable stats: calls=" + call
                                         + " placed=" + DIAG_PLACED.get() + " stoneHits=" + DIAG_STONEHITS.get()
                                         + " readFails=" + DIAG_READFAIL.get()
@@ -134,5 +135,12 @@ public class WorldGenMinable extends WorldGenerator {
                                         + " lastBta=" + btaId);
                 }
                 return true;
+        }
+
+        private static void recordPlacement(int x,int y,int z,int id) {
+                synchronized(DIAG_SPOTS){if(DIAG_SPOTS.size()>=256)DIAG_SPOTS.remove(0);DIAG_SPOTS.add(new int[]{x,y,z,id});}
+                long ck=((long)(x>>4)<<32)|((z>>4)&0xffffffffL);
+                java.util.List<int[]> lst=CHUNK_SPOTS.computeIfAbsent(ck,k->new java.util.ArrayList<>());
+                synchronized(lst){if(lst.size()<4096)lst.add(new int[]{x,y,z,id});}
         }
 }

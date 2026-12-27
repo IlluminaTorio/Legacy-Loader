@@ -4,7 +4,7 @@ import net.minecraft.core.entity.player.Player;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 import java.util.Map;
-                                                                                                                 
+
 public final class LegacySubmarineCompat {
  private static final String SELF="com/legacybridge/LegacySubmarineCompat";
  private static final Map<String,String> HASHES=Map.of(

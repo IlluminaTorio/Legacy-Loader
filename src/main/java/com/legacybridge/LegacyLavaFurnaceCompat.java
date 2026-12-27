@@ -1,9 +1,9 @@
 package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import java.util.zip.ZipFile;
 import net.minecraft.core.block.Blocks;import net.minecraft.core.block.entity.TileEntityFurnace;import net.minecraft.core.world.pos.TilePos;
-                                                                            
-                                                                             
-                                                                          
+
+
+
 public final class LegacyLavaFurnaceCompat {
  private LegacyLavaFurnaceCompat(){}
  private static volatile boolean active;
@@ -21,8 +21,8 @@ public final class LegacyLavaFurnaceCompat {
   if(!active||!canSmelt||f==null||f.currentBurnTime!=0||f.worldObj==null||f.tilePos==null)return;
   var w=f.worldObj;var p=f.tilePos;if(w.isClientSide||w.getTileEntity(p)!=f)return;
   var below=w.getBlockType(new TilePos(p.x(),p.y()-1,p.z()));
-                                                                        
-                                                                          
+
+
   boolean heat=below==Blocks.FLUID_LAVA_FLOWING||below==Blocks.FLUID_LAVA_STILL
     ||w.getBlockType(new TilePos(p.x()-1,p.y(),p.z()))==Blocks.FLUID_LAVA_STILL
     ||w.getBlockType(new TilePos(p.x()+1,p.y(),p.z()))==Blocks.FLUID_LAVA_STILL

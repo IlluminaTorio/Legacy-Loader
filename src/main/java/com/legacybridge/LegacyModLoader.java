@@ -6,10 +6,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.zip.ZipFile;
 
-   
-                                                                                
-                                                                         
-   
+
+
+
+
 public final class LegacyModLoader {
 
     private LegacyModLoader() {
@@ -19,13 +19,15 @@ public final class LegacyModLoader {
         return loadMod(r, remapper, null);
     }
 
-                                                                       
+
     public static File prepareRemappedJar(LegacyModScanner.ScanResult r, LegacyRemapper remapper) throws Exception {
         return prepareRemappedJar(r, remapper, null);
     }
 
     static File prepareRemappedJar(LegacyModScanner.ScanResult r, LegacyRemapper remapper, Path cacheFolder)
             throws Exception {
+        if(r.future!=null && (!remapper.available() || !com.legacybridge.experimental.FutureLegacyNormalization.verifyPreparedArtifact(r.future)))
+            throw new java.io.IOException("No verified future archive/remapper");
         File loadTarget = r.jar;
         if (remapper.available()) {
             String root = r.classRoot == null ? "" : r.classRoot;
@@ -40,12 +42,19 @@ public final class LegacyModLoader {
                     targetDir = LegacyArchiveCache.remapDirectory(r.jar, root);
                 }
                 staging = Files.createTempDirectory(targetDir, ".remap-");
-                File candidate = remapper.remapJar(r.jar, staging.toFile(), root);
+                File distribution=r.dataArchive!=null?r.dataArchive:r.parentJar;
+
+
+
+                if(r.future!=null && (LegacyForestryBatchCompat.verified(r.future.original().toFile())
+                        || LegacyIC2ReleaseLoot.verified(r.future.original().toFile())))
+                    distribution=r.future.original().toFile();
+                File candidate = remapper.remapJar(r.jar, staging.toFile(), root,distribution,java.util.Set.of(),r.future!=null);
                 if (candidate == null || !candidate.isFile()
                         || !candidate.getCanonicalFile().getParentFile().equals(staging.toFile().getCanonicalFile())) {
                     throw new java.io.IOException("No freshly remapped archive in staging");
                 }
-                                                                                            
+
                 try (ZipFile checked = new ZipFile(candidate)) {
                     if (checked.size() == 0) throw new java.io.IOException("Empty remapped archive");
                 }
@@ -54,6 +63,7 @@ public final class LegacyModLoader {
                 loadTarget = output.toFile();
                 Logger.info("Remapped " + r.jar.getName() + " -> " + loadTarget.getName() + " (root '" + root + "')");
             } catch (Exception | LinkageError t) {
+                if (r.future!=null) throw new java.io.IOException("Cannot remap "+r.future.original().getFileName(),t);
                 Logger.error("Remapping failed for " + r.jar.getName() + ", loading original archive", t);
             } finally {
                 if (staging != null) {
@@ -72,11 +82,11 @@ public final class LegacyModLoader {
         return loadTarget;
     }
 
-       
-                                                                            
-                                                                             
-                                       
-       
+
+
+
+
+
     public static LegacyModContainer loadMod(LegacyModScanner.ScanResult r, LegacyRemapper remapper,
                                              ClassLoader sharedLoader) throws Exception {
         LegacyModContainer container = instantiateForBootstrap(r, remapper, sharedLoader);
@@ -84,12 +94,12 @@ public final class LegacyModLoader {
         return container;
     }
 
-                                                                                            
+
     static LegacyModContainer instantiateForBootstrap(LegacyModScanner.ScanResult r, LegacyRemapper remapper,
                                                       ClassLoader sharedLoader) throws Exception {
         String id = r.modId != null ? r.modId : LegacyModManager.sanitize(r.jar.getName());
-                                                                              
-                                                                           
+
+
         com.legacybridge.LegacyConfigManager.PatchData pd = null;
         try {
             pd = LegacyConfigManager.patchFor(id, r.jar, r.parentJar);
@@ -115,11 +125,17 @@ public final class LegacyModLoader {
         LegacyClassLoader cl = sharedLoader instanceof LegacyClassLoader
                 ? (LegacyClassLoader) sharedLoader
                 : new LegacyClassLoader(new File[]{loadTarget}, new String[]{r.classRoot}, LegacyBridge.class.getClassLoader());
-        LegacyModContainer c = new LegacyModContainer(id, r.jar.getName(), r.jar, r.kind, cl, loadTarget);
+        LegacyModContainer c = new LegacyModContainer(id, r.future==null?r.jar.getName():r.future.original().getFileName().toString(), r.jar, r.kind, cl, loadTarget);
+        c.future=r.future;
+        if(c.future!=null && !c.future.warnings().isEmpty()) {
+            int index=0;
+            for(String warning:c.future.warnings()) c.skipped.put("future-symbol:"+(++index),warning);
+            c.status="partial";
+        }
         c.classRoot = r.classRoot == null ? "" : r.classRoot;
-        c.parentJar = r.parentJar;                                                     
-                                                                              
-                                                           
+        c.parentJar = r.parentJar;
+
+
         if (pd != null && pd.meta != null) {
             if (pd.meta.name != null && pd.meta.name.length() > 0) c.displayName = pd.meta.name;
             if (pd.meta.version != null && pd.meta.version.length() > 0) c.patchVersion = pd.meta.version;
@@ -132,8 +148,8 @@ public final class LegacyModLoader {
         BridgeRuntime.bindOwner(cl, c);
         c.version = readVersion(r.jar);
 
-                                                                                
-                                                                                
+
+
         Thread previous = Thread.currentThread();
         ClassLoader oldTccl = previous.getContextClassLoader();
         previous.setContextClassLoader(cl);
@@ -153,8 +169,9 @@ public final class LegacyModLoader {
             c.status="skipped";c.skipped.put("mod_QuickHeal","exact client-only source archive on dedicated server");
             Logger.info("[QuickHeal] client-only source not initialized on dedicated server");return c;
         }
+        if(LegacyMangoBetaTweaksCompat.activate(c)||LegacyMangoWorldSettingsCompat.activate(c)){c.status="loaded";return c;}
         if (r.modClassNames.isEmpty()) {
-            c.status = (LegacyDeathChestBaseCompat.activate(c) || LegacyDoubleDoorCompat.activate(c) || LegacyLavaFurnaceCompat.activate(c) || LegacyInstaFurnaceCompat.activate(c) || LegacyRefreshingBedsCompat.activate(c) || LegacyBoatsNoBreakCompat.activate(c) || LegacyOldLaddersCompat.activate(c) || LegacyBetterFoodCompat.activate(c) || LegacyLazyMinerCompat.activate(c)) ? "loaded" : "library";
+            c.status = (LegacyDeathChestBaseCompat.activate(c) || LegacyDoubleDoorCompat.activate(c) || LegacyLavaFurnaceCompat.activate(c) || LegacyInstaFurnaceCompat.activate(c) || LegacyRefreshingBedsCompat.activate(c) || LegacyBoatsNoBreakCompat.activate(c) || LegacyOldLaddersCompat.activate(c) || LegacyBetterFoodCompat.activate(c) || LegacyLazyMinerCompat.activate(c) || LegacyArrowRecoveryCompat.activate(c) || LegacyInfiniteLavaCompat.activate(c) || LegacyMangoAnimalCompat.activate(c)) ? "loaded" : "library";
             return c;
         }
         for (String cls : r.modClassNames) {
@@ -172,25 +189,26 @@ public final class LegacyModLoader {
             Object inst = null;
             try {
                 Class<?> modClass = Class.forName(cls, false, cl);
-                                                                             
-                                                                            
+
+
                 boolean baseMod = net.minecraft.src.BaseMod.class.isAssignableFrom(modClass);
                 if (!baseMod && r.modClassNames.size() > 1) {
                     c.skipped.put(cls, "helper class");
                     continue;
                 }
+                if(c.future!=null)com.legacybridge.experimental.FutureEntryPreflight.verify(modClass,cl);
                 LegacyModProperties.apply(modClass);
                 var ctor = modClass.getDeclaredConstructor();
                 if (!ctor.canAccess(null)) ctor.setAccessible(true);
                 inst = ctor.newInstance();
                 if (baseMod) BridgeRuntime.registerMod(inst, cl);
-                else c.baseMods.add(inst);                                           
-                                                                               
-                                                                               
+                else c.baseMods.add(inst);
+
+
                 java.lang.invoke.MethodHandle method = BridgeRuntime.findLifecycleMethod(modClass, "load");
                 if (method != null) method.invoke(inst);
                 c.entryClasses.add(cls);
-                if ("?".equals(c.version)) c.version = modVersion(inst);
+                if (c.version==null || c.version.isBlank() || "?".equals(c.version)) c.version = modVersion(inst);
             } catch (Throwable t) {
                 if (t instanceof VirtualMachineError vm) throw vm;
                 if (t instanceof ThreadDeath death) throw death;
@@ -203,7 +221,7 @@ public final class LegacyModLoader {
             c.status = c.error != null ? "failed" : c.skipped.values().stream()
                     .allMatch(v -> v.startsWith("disabled")) ? "disabled" : "skipped";
         } else {
-            c.status = c.error == null ? "loaded" : "partial";
+            c.status = c.error == null && !(c.future != null && "partial".equals(c.status)) ? "loaded" : "partial";
         }
         LegacySpongesBaseCompat.activate(c);
         LegacyBRHFoodCompat.activate(c);
@@ -223,10 +241,10 @@ public final class LegacyModLoader {
         return "?";
     }
 
-       
-                                                                            
-                                                                               
-       
+
+
+
+
     static void finishLoading(LegacyModContainer c) {
         if (c == null || !c.active()) return;
         synchronized (c) {
@@ -257,7 +275,7 @@ public final class LegacyModLoader {
         }
     }
 
-                                                                       
+
     private static String readVersion(File jar) {
         try (ZipFile zip = LegacyArchiveLayout.open(jar)) {
             var manifest = zip.getEntry("META-INF/MANIFEST.MF");

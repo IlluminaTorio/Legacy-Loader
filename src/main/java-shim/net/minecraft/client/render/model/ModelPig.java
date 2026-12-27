@@ -1,9 +1,9 @@
 package net.minecraft.client.render.model;
 
-   
-                                                               
-                                                              
-   
+
+
+
+
 public class ModelPig extends ModelQuadruped {
 
     public Cube nose;

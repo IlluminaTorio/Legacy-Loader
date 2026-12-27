@@ -5,9 +5,9 @@ import java.util.*;
 import java.util.zip.ZipFile;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                           
-                                                                            
-                                                            
+
+
+
 public final class LegacyLightPillarsCompat {
  private static final String MOD_HASH="11a6037b07d0a1c01990188eebf46f7ad6063688126f84395a5e537679a73d59";
  private static final Map<String,String> HASHES=Map.of("BlockLightPillar","d2dbfca16cde55af3d649a19e3cc41f277e4401333240205523614d8b0a82063","BlockPillarLight","6ae9d8cb640a87e7853d53ac53bed545f1ed5d0a3a1473f7b7f6db1b87a787a5");
@@ -46,8 +46,8 @@ public final class LegacyLightPillarsCompat {
   for(var c:LegacyModManager.loaded())if(c.active()&&c.entryClasses.contains("mod_LightPillars")&&original(c))return true;
   return false;
  }
-                                                                          
-                                                                             
+
+
  public static net.minecraft.src.Block setResistanceExact(net.minecraft.src.Block shim,float value){
   shim.setResistance(value);String name=shim.getClass().getName();
   if(!HASHES.containsKey(name)||(name.equals("BlockLightPillar")?value!=1f:value!=.1f))return shim;

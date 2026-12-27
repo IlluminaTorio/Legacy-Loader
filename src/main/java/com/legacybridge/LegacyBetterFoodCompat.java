@@ -5,9 +5,9 @@ import java.util.HexFormat;
 import net.minecraft.core.item.*;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.world.World;
-                                                                           
-                                                                          
-                                                                                   
+
+
+
 public final class LegacyBetterFoodCompat {
  private static volatile boolean enabled;
  private static boolean applied;
@@ -30,14 +30,14 @@ public final class LegacyBetterFoodCompat {
  private static boolean sourceFood(Item item){if(!enabled||item==null)return false;for(Item f:foods())if(f==item)return true;return false;}
  public static boolean blocked(ItemStack st,Player player){
   if(st==null||!sourceFood(st.getItem()))return false;
-                                                                                  
+
   st.getItem().setMaxStackSize(64);
   return st.stackSize<=0||(st.getItem()!=Items.FOOD_COOKIE&&st.stackSize>4)||player==null||player.getHealth()>=player.getMaxHealth();
  }
  public static boolean soup(ItemStack st){return enabled&&st!=null&&st.getItem()==Items.FOOD_STEW_MUSHROOM;}
  public static void bowlForRemaining(World world,Player player,ItemStack remaining,int before){
-                                                                  
-                                                                                   
+
+
   if(world==null||world.isClientSide||player==null||before<=1||!soup(remaining)||remaining.stackSize!=before-1)return;
   var bowl=Items.BOWL.getDefaultStack();player.inventory.insertItem(bowl,true);if(bowl.stackSize>0)player.dropPlayerItem(bowl);
  }

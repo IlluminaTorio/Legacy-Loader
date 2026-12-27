@@ -6,8 +6,8 @@ import net.minecraft.core.world.World;
 import net.minecraft.src.ItemStack;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                
-                                                                                    
+
+
 public final class LegacyBookCompat {
  private static final Map<String,String> HASHES=Map.of(
  "mod_wkBookmod","2b7e8033ecb0f4074cf3422d186e3e6f6a83daa5bb6fd3ac18a40b1f55fbbd87",

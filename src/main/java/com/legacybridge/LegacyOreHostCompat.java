@@ -10,10 +10,10 @@ import javax.imageio.ImageIO;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.Blocks;
 
-                                                                         
-                                                                         
-                                                                           
-                                                                                
+
+
+
+
 public final class LegacyOreHostCompat {
     private static final String ORIGINAL_ALCHEMY = "072d591e192cf9ea54f514b584601323b7e67699d17c94ced84f03a367a186f0";
     private static final String[] ORES={"oreCopper","oreSilver","oreTin","oreLead","oreMercury"};
@@ -24,16 +24,16 @@ public final class LegacyOreHostCompat {
         "76cb91365e42056bbbf8291bcebbd5493bd52629d9433b78d7a7c25bec770efb",
         "5556398e79c1b6660370826240bfe7b5d90f06c8346b8c2830d675a3d2e8e9bc",
         "cb303711a833ba4a4aefc15ba497cbf3e927a4dc7563bbfe82b73956381da425"};
-                                                                             
+
     private static final String[] ORE_PIXELS={
         "963460e30665de9403b1094af729d133d89ce3bddaa67ab879f0eaf68a6fc50a",
         "511c45afcca7446ee5de0599161acf2a5f1110f3f05cd3067ddc7de53c876a4e",
         "33db4da576503646e0bd0271b8666e93181db9b7b9136509d890ee234f559b4a",
         "30990a9e3d943e857c8cfeefe2b0fe32bcefc50c55e95bfb22a90c9dce451819",
         "713396740e774dec6f8afa54270e7907064fb14d8154e71904e1739518ea3a80"};
-                                                                        
-                                                                             
-                                                                            
+
+
+
     private static final byte[] MASK=HexFormat.of().parseHex("00000000080c0180000006301f30000060c001e00800001800fc186000000000");
     private static final String[] ROCKS={"stone","basalt","limestone","granite","marble","permafrost"};
     private static volatile Map<Object,Boolean> tagged = new IdentityHashMap<>();
@@ -41,11 +41,12 @@ public final class LegacyOreHostCompat {
     private static final int AUTO_MARKER=0x80;
     private static final java.util.Set<String> SIMPLE_METHODS=java.util.Set.of(
         "idDropped","quantityDropped","damageDropped","getBlockTextureFromSide","getBlockTextureFromSideAndMetadata",
-        "getRenderType","isOpaqueCube","renderAsNormalBlock","getRenderBlockPass");
+        "getRenderType","isOpaqueCube","renderAsNormalBlock","getRenderBlockPass","harvestBlock",
+        "onEntityWalking","onEntityCollidedWithBlock");
     private LegacyOreHostCompat(){}
 
-                                                                            
-                                                                              
+
+
     static void prepare(Map<String,BufferedImage> original,Map<String,BufferedImage[]> sides, Map<String,BufferedImage[][]> variants) {
         Map<Object,Boolean> resolved=new IdentityHashMap<>();
         BufferedImage[] hosts=new BufferedImage[ROCKS.length];
@@ -86,7 +87,7 @@ public final class LegacyOreHostCompat {
                             var face=composite(sprite,hosts[meta]);
                             faces[meta]=new BufferedImage[6];Arrays.fill(faces[meta],face);
                         }
-                                                                                   
+
                         variants.put(key,faces);
                     }
                 }
@@ -99,9 +100,9 @@ public final class LegacyOreHostCompat {
             if(!p.registered||resolved.containsKey(p.shimBlock)||!(p.shimBlock instanceof net.minecraft.src.Block shim)
                     ||!(p.btaBlock instanceof Block<?> nativeBlock))continue;
             String key=p.modId+":"+p.slug;
-            if(variants.containsKey(key)||sides.containsKey(key)||LegacyContentRegistry.usesCustomBlockItem(p))continue;
+            if(variants.containsKey(key)||sides.containsKey(key))continue;
             var sprite=original.get(key);byte[] mask=discoverMask(p,sprite,betaStone);
-            if(mask==null||!simpleOre(shim))continue;
+            if(mask==null||!simpleOre(shim)||!singleKindBlockItem(p))continue;
             resolved.put(shim,true);resolved.put(nativeBlock,true);
             discovered.put(shim,true);discovered.put(nativeBlock,true);genericCount++;
             if(art){
@@ -129,9 +130,9 @@ public final class LegacyOreHostCompat {
         }catch(Exception e){Logger.warn("[ore hosts] original stone unavailable: "+e);return null;}
     }
     private static int maskCount(byte[] mask){int count=0;for(byte b:mask)count+=Integer.bitCount(b&255);return count;}
-                                                                                       
-                                                                              
-                                                                      
+
+
+
     private static byte[] discoverMask(LegacyContentRegistry.PendingBlock p, BufferedImage sprite,BufferedImage stone){
         if(sprite==null||sprite.getWidth()!=16||sprite.getHeight()!=16)return null;
         byte[] mask=new byte[32];int differing=0;
@@ -145,12 +146,13 @@ public final class LegacyOreHostCompat {
         String name=(p.slug+" "+p.display+" "+p.shimBlock.getClass().getSimpleName()).toLowerCase(java.util.Locale.ROOT);
         boolean oreHint=name.matches(".*(?:^|[^a-z])ore(?:[^a-z]|$).*")||name.contains("oreblock")||name.endsWith("ore");
         if(differing<=61&&oreHint)return mask;
-                                                                         
-                                                                         
-                                                                             
-                                                                            
-                                                                          
-        if(!oreHint||256-differing<112)return null;
+
+
+
+
+
+        if(!oreHint)return null;
+        if(256-differing<112)return regradedStoneMask(sprite,stone);
         java.util.Set<Integer> palette=new java.util.HashSet<>();
         for(int i=0;i<256;i++)palette.add(stone.getRGB(i%16,i/16));
         byte[] paletteMask=new byte[32];int background=0,chromatic=0;
@@ -164,9 +166,78 @@ public final class LegacyOreHostCompat {
         if(background<145||background>244||5*(256-differing)<4*background||chromatic<24)return null;
         return paletteMask;
     }
-                                                                        
-                                                                         
-                                                                             
+
+
+
+
+    private static byte[] regradedStoneMask(BufferedImage sprite,BufferedImage stone){
+        var counts=new java.util.TreeMap<Integer,Map<Integer,Integer>>();
+        for(int i=0;i<256;i++){
+            int old=stone.getRGB(i%16,i/16)&255,a=sprite.getRGB(i%16,i/16);
+            counts.computeIfAbsent(old,k->new java.util.HashMap<>()).merge(a,1,Integer::sum);
+        }
+        var dominant=new java.util.HashSet<Integer>();int alignment=0,total=0,last=-1,classes=0;
+        for(var e:counts.entrySet()){
+            int n=e.getValue().values().stream().mapToInt(Integer::intValue).sum();
+            if(n<8)continue;
+            var best=e.getValue().entrySet().stream().max(java.util.Map.Entry.comparingByValue()).orElseThrow();
+            int a=best.getKey(),grey=grey(a);
+            if(chroma(a)>4||Math.abs(grey-e.getKey())>16||grey<last||100*best.getValue()<65*n)return null;
+            last=grey;alignment+=best.getValue();total+=n;classes++;dominant.add(a);
+        }
+        if(classes<4||dominant.size()<3||alignment*100<total*75)return null;
+        var neutral=new java.util.HashMap<Integer,int[]>();
+        for(int i=0;i<256;i++){
+            int a=sprite.getRGB(i%16,i/16);if(chroma(a)>4)continue;
+            int[] n=neutral.computeIfAbsent(a,k->new int[2]);n[0]++;
+            if(Math.abs(grey(a)-(stone.getRGB(i%16,i/16)&255))<=12)n[1]++;
+        }
+        for(var e:neutral.entrySet())if(e.getValue()[0]>=2&&10*e.getValue()[1]>=9*e.getValue()[0])dominant.add(e.getKey());
+        byte[] mask=new byte[32];int background=0,chromatic=0;
+        for(int i=0;i<256;i++){
+            int a=sprite.getRGB(i%16,i/16);
+            if(dominant.contains(a)){background++;continue;}
+            if(chroma(a)>=20)chromatic++;
+            mask[i/8]|=(byte)(1<<(7-i%8));
+        }
+        return background>=145&&background<=244&&chromatic>=24?mask:null;
+    }
+    private static int grey(int a){return (((a>>>16)&255)+((a>>>8)&255)+(a&255))/3;}
+    private static int chroma(int a){int r=(a>>>16)&255,g=(a>>>8)&255,b=a&255;return Math.max(r,Math.max(g,b))-Math.min(r,Math.min(g,b));}
+
+
+
+
+
+    private static boolean singleKindBlockItem(LegacyContentRegistry.PendingBlock p){
+        if(!LegacyContentRegistry.usesCustomBlockItem(p))return true;
+        var item=LegacyContentRegistry.originalBlockItem(p.btaBlock);
+        if(item==null||item.hasSubtypes)return false;
+        var owner=BridgeRuntime.ownerOfClass(item.getClass().getName());if(owner==null)return false;
+        for(Class<?> c=item.getClass();c!=net.minecraft.src.ItemBlock.class;c=c.getSuperclass()){
+            if(c==null)return false;
+            for(var method:c.getDeclaredMethods()){
+                if(java.lang.reflect.Modifier.isStatic(method.getModifiers())||method.isSynthetic()||method.isBridge())continue;
+                if(!java.util.Set.of("onItemUse","getItemNameIS","getItemName").contains(method.getName()))return false;
+            }
+        }
+        BridgeRuntime.pushOwner(owner);
+        try{
+            String name=null;
+            for(int i=0;i<16;i++){
+                if(item.getPlacedBlockMetadata(i)!=0)return false;
+                String next=item.getItemNameIS(new net.minecraft.src.ItemStack(item,1,i));
+                if(next==null||next.isBlank()||i>0&&!next.equals(name))return false;
+                name=next;
+            }
+            return true;
+        }catch(RuntimeException|LinkageError failure){return false;}
+        finally{BridgeRuntime.popOwner();}
+    }
+
+
+
+
     private static boolean simpleOre(net.minecraft.src.Block block){
         try{
             if(block.blockMaterial!=net.minecraft.src.Material.rock||block.getRenderType()!=0
@@ -197,6 +268,21 @@ public final class LegacyOreHostCompat {
                 if((method.name.equals("a")||method.name.equals("idDropped"))&&(method.desc.equals("(ILjava/util/Random;)I")||method.desc.equals("(ILjava/util/Random;I)I")))metadata=1;
                 if((method.name.equals("b_")||method.name.equals("damageDropped"))&&method.desc.equals("(I)I"))metadata=1;
                 if((method.name.equals("a")||method.name.equals("getBlockTextureFromSideAndMetadata"))&&method.desc.equals("(II)I"))metadata=2;
+
+
+
+
+                if(method.desc.equals("(Lfd;IIILsn;)V")||method.desc.equals("(Lnet/minecraft/core/world/World;IIILnet/minecraft/core/entity/Entity;)V")){
+                    for(var ins:method.instructions.toArray()){
+                        if(ins.getOpcode()==org.objectweb.asm.Opcodes.PUTFIELD||ins.getOpcode()==org.objectweb.asm.Opcodes.PUTSTATIC)return false;
+                        if(ins instanceof org.objectweb.asm.tree.MethodInsnNode call){
+                            boolean sibling=call.owner.equals(node.name)&&call.desc.equals(method.desc);
+                            boolean entity=call.owner.equals("sn")||call.owner.equals("net/minecraft/core/entity/Entity");
+                            boolean random=call.owner.equals("java/util/Random");
+                            if(!sibling&&!entity&&!random)return false;
+                        }
+                    }
+                }
                 if(metadata>=0)for(var instruction:method.instructions.toArray()){
                     if(instruction instanceof org.objectweb.asm.tree.VarInsnNode load&&load.var==metadata
                        &&load.getOpcode()==org.objectweb.asm.Opcodes.ILOAD)return false;
@@ -239,8 +325,8 @@ public final class LegacyOreHostCompat {
         if(!automatic(block))return data&15;
         return marked(block,data)?data-AUTO_MARKER:0;
     }
-                                                                         
-                                                                                 
+
+
     public static int metadata(Block<?> target,Block<?> host){
         if(!tagged(target))return 0;
         int meta=host==Blocks.BASALT?1:host==Blocks.LIMESTONE?2:host==Blocks.GRANITE?3:host==Blocks.MARBLE?4:host==Blocks.PERMAFROST?5:0;

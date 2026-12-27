@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                          
-                                                                           
-                                                                             
+
+
+
 public final class LegacyBtwItemIds {
     private static final Map<String,Integer> COUNTS=Map.of(
         "1464cbcee1115b3e6dc356f587199085761c3fe30b94845f21089c302a813e3c",24,

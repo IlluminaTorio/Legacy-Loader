@@ -1,8 +1,8 @@
 package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import java.util.WeakHashMap;import java.util.zip.ZipFile;
 import net.minecraft.core.item.material.ArmorMaterial;import net.minecraft.core.util.helper.DamageType;
-                                                                                                
-                                                                                    
+
+
 public final class LegacyRedsArmorCompat {
  private LegacyRedsArmorCompat(){}
  private static final WeakHashMap<LegacyModContainer,Boolean> exact=new WeakHashMap<>();

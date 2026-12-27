@@ -7,9 +7,9 @@ import net.minecraft.core.enums.ArtType;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                        
-                                                                         
-                                                           
+
+
+
 public final class LegacyEarlyUtilityCompat {
     private static final String FARM="7f24f1ff93ec2dffd2db29bc03a0b31f66eab76f16a3d09fbe4ec9a9ea2dbe29";
     private static final String PAINT="8c30f08d6ac52b02e18cb010378ea1c2e89e922f58c5f7bfdb5f7d1bf990d32f";
@@ -31,8 +31,8 @@ public final class LegacyEarlyUtilityCompat {
                     }
                 }
             }else if(n.equals("mod_AutoFarmer")&&FARM.equals(hash)){
-                                                                                  
-                                                                                 
+
+
                 for(MethodNode m:c.methods){
                     if(m.name.equals("<init>"))for(AbstractInsnNode insn:m.instructions.toArray())if(insn instanceof MethodInsnNode call&&call.owner.equals("java/lang/Thread")&&call.name.equals("start")&&call.desc.equals("()V")){m.instructions.set(call,new InsnNode(Opcodes.POP));changes++;}
                     if(m.name.equals("OnTickInGame")&&m.desc.equals("(Lnet/minecraft/client/Minecraft;)Z")){

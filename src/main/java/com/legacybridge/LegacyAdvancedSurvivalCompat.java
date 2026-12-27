@@ -7,9 +7,9 @@ import java.io.File;
 import java.nio.file.Files;
 import java.security.MessageDigest;
 import java.util.HexFormat;
-                                                                                         
-                                                                             
-                                                                                
+
+
+
 public final class LegacyAdvancedSurvivalCompat {
     private static volatile boolean active;
     private static final String ORIGINAL="b6429543473c68af26d9d9370965d56d057661d7000c97cc64b0eadc52dc213b";
@@ -31,7 +31,7 @@ public final class LegacyAdvancedSurvivalCompat {
             var swordMat=ItemToolSword.class.getDeclaredField("material");swordMat.setAccessible(true);
             var swordDamage=ItemToolSword.class.getDeclaredField("weaponDamage");swordDamage.setAccessible(true);
             var maxDamage=Item.class.getDeclaredMethod("setMaxDamage",int.class);maxDamage.setAccessible(true);
-                                                                     
+
             Item[][] items=new Item[5][5];
             for(int i=0;i<5;i++)for(int j=0;j<5;j++){
                 Object found=VanillaItems.byLegacyId(ids[i][j]);

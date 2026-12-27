@@ -7,8 +7,8 @@ import net.minecraft.client.render.renderer.*;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.src.GuiContainer;
 
-                                                                            
-                                                                               
+
+
 public final class LegacyE22PlayerPreview {
     private LegacyE22PlayerPreview(){}
     public static void render(GuiContainer gui,float partial,int x,int y,float mouseX,float mouseY){

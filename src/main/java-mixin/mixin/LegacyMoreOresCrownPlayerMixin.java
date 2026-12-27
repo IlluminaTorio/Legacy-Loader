@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value=Player.class,remap=false)
 public abstract class LegacyMoreOresCrownPlayerMixin {
-                                                                             
+
     @Redirect(method={"lavaHurt()V","fireHurt()V"},
         at=@At(value="FIELD",target="Lnet/minecraft/core/entity/player/Player;fireImmune:Z",opcode=Opcodes.GETFIELD),require=2)
     private boolean lb$moreOresPlayerFireImmune(Player owner){

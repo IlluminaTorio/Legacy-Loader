@@ -2,8 +2,8 @@ package com.legacybridge;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                          
-                                                                            
+
+
 public final class LegacyAetherBossRemap{
     private LegacyAetherBossRemap(){}
     public static byte[] remap(byte[] bytes){
@@ -21,8 +21,8 @@ public final class LegacyAetherBossRemap{
         int max;
         switch(name){case "EntitySlider":max=500;break;case "EntityValkyrie":max=500;break;case "EntityFireMonster":max=50;break;default:return bytes;}
         ClassNode node=new ClassNode();reader.accept(node,0);
-                                                                             
-                                                                            
+
+
         boolean expected=node.methods.stream().anyMatch(m->m.name.equals("getBossMaxHP")&&m.desc.equals("()I"))||
                 node.fields.stream().anyMatch(f->(f.name.equals("dungeonX")||name.equals("EntityFireMonster")&&f.name.equals("flameCount"))&&f.desc.equals("I"));
         if(!expected)return bytes;
@@ -47,12 +47,12 @@ public final class LegacyAetherBossRemap{
                 }
             }
         }
-                                                                       
+
         if(node.methods.stream().noneMatch(m->m.name.equals("getMaxHealth")&&m.desc.equals("()I"))){
             MethodNode method=new MethodNode(Opcodes.ACC_PUBLIC,"getMaxHealth","()I",null,null);
             if(name.equals("EntityValkyrie")){
-                                                                              
-                                                                                    
+
+
                 if(node.fields.stream().noneMatch(f->f.name.equals("boss")&&f.desc.equals("Z")))return bytes;
                 LabelNode ordinary=new LabelNode();
                 method.instructions.add(new VarInsnNode(Opcodes.ALOAD,0));
@@ -70,10 +70,10 @@ public final class LegacyAetherBossRemap{
         if(!changed)return bytes;
         ClassWriter writer=new ClassWriter(reader,ClassWriter.COMPUTE_MAXS);node.accept(writer);return writer.toByteArray();
     }
-                                                                          
-                                                                          
-                                                                        
-                                                                      
+
+
+
+
     private static byte[] hudPhase(ClassReader reader,byte[] bytes){
         String owner=reader.getClassName();
         ClassNode node=new ClassNode();reader.accept(node,0);int edits=0;
@@ -120,11 +120,11 @@ public final class LegacyAetherBossRemap{
         if(edits==0)return bytes;
         ClassWriter writer=new ClassWriter(reader,ClassWriter.COMPUTE_MAXS);node.accept(writer);return writer.toByteArray();
     }
-                                                                            
-                                                                           
-                                                                              
-                                                                          
-                                                                      
+
+
+
+
+
     private static byte[] enchanter(ClassReader reader,byte[] bytes){
         String stack="net/minecraft/src/ItemStack",owner=reader.getClassName(),sd="L"+stack+";";
         ClassNode node=new ClassNode();reader.accept(node,0);
@@ -156,8 +156,8 @@ public final class LegacyAetherBossRemap{
                     }
                 }
             }else if(m.name.equals("<clinit>")){
-                                                                             
-                                                                           
+
+
                 for(AbstractInsnNode ins:m.instructions.toArray())if(ins instanceof MethodInsnNode call&&call.getOpcode()==Opcodes.INVOKESPECIAL&&call.owner.equals(stack)&&call.name.equals("<init>")&&call.desc.equals("(Lnet/minecraft/src/Item;II)V")){
                     AbstractInsnNode value=previousCode(call),count=previousCode(value),item=previousCode(count);
                     if(!(item instanceof FieldInsnNode f)||!f.owner.equals("AetherItems")||!f.name.equals("Bucket"))continue;
@@ -179,9 +179,9 @@ public final class LegacyAetherBossRemap{
         if(edits==0)return original;
         ClassWriter writer=new ClassWriter(reader,0);node.accept(writer);return writer.toByteArray();
     }
-                                                                              
-                                                                          
-                                                                    
+
+
+
     private static byte[] livingMax(byte[] bytes,int max,String signature){
         ClassNode node=new ClassNode();new ClassReader(bytes).accept(node,0);
         if(!signature.isEmpty()&&node.fields.stream().noneMatch(f->f.name.equals(signature)))return bytes;
@@ -195,11 +195,11 @@ public final class LegacyAetherBossRemap{
             m.instructions.add(new FieldInsnNode(Opcodes.GETFIELD,node.name,"size","I"));
             m.instructions.add(new InsnNode(Opcodes.ICONST_2));m.instructions.add(new InsnNode(Opcodes.IMUL));m.instructions.add(new InsnNode(Opcodes.IADD));
         }else{
-                                                                              
-                                                                              
-                                                                           
-                                                                           
-                                                                              
+
+
+
+
+
             Integer sourceMax=null;
             for(MethodNode ctor:node.methods)if(ctor.name.equals("<init>"))
                 for(AbstractInsnNode ins:ctor.instructions.toArray())if(ins instanceof MethodInsnNode c&&c.getOpcode()==Opcodes.INVOKESTATIC&&c.owner.equals("com/legacybridge/bridge/LegacyEntityBridge")&&c.name.equals("legacyMobHealth")&&c.desc.equals("(Lnet/minecraft/core/entity/Mob;I)V")){
@@ -213,10 +213,10 @@ public final class LegacyAetherBossRemap{
         m.instructions.add(new InsnNode(Opcodes.IRETURN));node.methods.add(m);
         ClassWriter writer=new ClassWriter(ClassWriter.COMPUTE_MAXS);node.accept(writer);return writer.toByteArray();
     }
-                                                                          
-                                                                           
-                                                                            
-                                                                                
+
+
+
+
     private static byte[] vectorLookup(ClassReader reader,byte[] original){
         ClassNode node=new ClassNode();reader.accept(node,0);
         for(MethodNode m:node.methods){
@@ -230,9 +230,9 @@ public final class LegacyAetherBossRemap{
                 if(insn instanceof MethodInsnNode call&&call.owner.equals("java/lang/Class")&&call.name.equals("forName"))reflect=true;
             }
             if(!cls||!method||!reflect)continue;
-                                                                            
-                                                                              
-                                                                               
+
+
+
             if(inlined){
                 for(AbstractInsnNode insn:m.instructions.toArray())if(insn instanceof LdcInsnNode l){
                     if("bt".equals(l.cst))l.cst="net.minecraft.src.Vec3D";

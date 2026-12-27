@@ -1,14 +1,14 @@
-  
-                             
-   
-                                        
-                                            
-                                                     
-                                         
-                                               
-                                                     
-                                               
-   
+
+
+
+
+
+
+
+
+
+
+
 package com.legacybridge;
 
 import com.legacybridge.Logger;
@@ -50,7 +50,7 @@ public final class LegacyMillenaireHeights {
     private LegacyMillenaireHeights() {
     }
 
-                                                                                  
+
     public static int chunkX(net.minecraft.core.world.chunk.Chunk chunk){return chunk.pos.x;}
     public static int chunkZ(net.minecraft.core.world.chunk.Chunk chunk){return chunk.pos.z;}
     public static int legacyChunkBlock(net.minecraft.core.world.chunk.Chunk chunk,int x,int y,int z){
@@ -59,7 +59,7 @@ public final class LegacyMillenaireHeights {
         return id>0 && (a==null||id>=a.length||a[id]==null)?0:id;
     }
 
-                                                                                    
+
     private static int remapChunkReads(MethodNode m){
         if(!m.name.equals("updateChunk")||!m.desc.equals("(II)V"))return 0;
         String chunk="net/minecraft/core/world/chunk/Chunk", bridge="com/legacybridge/LegacyMillenaireHeights";
@@ -80,9 +80,9 @@ public final class LegacyMillenaireHeights {
     }
 
     private static final Set<String> namesReported=java.util.Collections.synchronizedSet(new HashSet<>());
-                                                                              
-                                                                               
-                                                                                
+
+
+
     public static String itemName(int id,int meta){
         var stack=new net.minecraft.src.ItemStack(id,1,meta);
         var items=net.minecraft.src.Item.itemsList;

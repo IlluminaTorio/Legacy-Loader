@@ -6,9 +6,9 @@ import java.security.MessageDigest;
 import java.util.HexFormat;
 import net.minecraft.core.item.Item;
 
-                                                                        
-                                                                       
-                                                                              
+
+
+
 public final class LegacySunDialerCompat {
  private static Item applied;
  public static void ensureClock(){

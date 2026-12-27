@@ -5,7 +5,7 @@ import net.minecraft.client.render.entity.MobRendererBiped;
 import net.minecraft.core.entity.Mob;
 import org.useless.dragonfly.models.entity.StaticEntityModel;
 
-                                                                                   
+
 public final class Legacy73DirectRenderer {
     private Legacy73DirectRenderer() {}
 

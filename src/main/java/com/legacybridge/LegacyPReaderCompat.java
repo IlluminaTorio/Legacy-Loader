@@ -5,10 +5,10 @@ import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                                              
-                                                                        
-                                                                             
-                                                                              
+
+
+
+
 public final class LegacyPReaderCompat {
     private LegacyPReaderCompat(){}
     public static String gameDirectory(){return LegacyCompat.getMinecraftDir().getAbsolutePath();}

@@ -24,8 +24,8 @@ public final class LegacyNightmareCompat{
  private static void clear(MethodNode m){m.instructions.clear();m.tryCatchBlocks.clear();if(m.localVariables!=null)m.localVariables.clear();}
  public static boolean notMoving(Entity e,float tolerance){double dx=e.xo-e.x,dz=e.zo-e.z;return (float)Math.sqrt(dx*dx+dz*dz)<tolerance;}
  public static void clickSound(){
-                                                                        
-                                                                              
+
+
   BridgeRuntime.shimPlaySoundFX("random.click",1f,1f);
  }
 }

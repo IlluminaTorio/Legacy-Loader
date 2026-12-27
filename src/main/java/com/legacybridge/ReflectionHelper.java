@@ -6,19 +6,19 @@ import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.List;
 
-   
-                                                                           
-                                                                                
-                                                                              
-                                                                              
-                          
-   
+
+
+
+
+
+
+
 public final class ReflectionHelper {
 
     private ReflectionHelper() {
     }
 
-                                                               
+
     public static Class<?> classForName(String... names) {
         for (String n : names) {
             try {
@@ -29,7 +29,7 @@ public final class ReflectionHelper {
         return null;
     }
 
-                                                                                           
+
     public static Method findStaticMethod(Class<?> owner, String name, Object... args) {
         if (owner == null) return null;
         for (Method m : owner.getDeclaredMethods()) {
@@ -40,7 +40,7 @@ public final class ReflectionHelper {
         return null;
     }
 
-                                                                                     
+
     public static Method findStaticMethodByShape(Class<?> owner, Object... args) {
         if (owner == null) return null;
         List<Method> found = new ArrayList<Method>();
@@ -49,14 +49,14 @@ public final class ReflectionHelper {
             if (matches(m.getParameterTypes(), args)) found.add(m);
         }
         if (found.size() == 1) return found.get(0);
-                                                              
+
         for (Method m : found) {
             if (m.getReturnType() == int.class) return m;
         }
         return found.isEmpty() ? null : found.get(0);
     }
 
-                                                                  
+
     public static Method findMethod(Class<?> owner, String name, Object... args) {
         if (owner == null) return null;
         for (Class<?> c = owner; c != null && c != Object.class; c = c.getSuperclass()) {
@@ -67,7 +67,7 @@ public final class ReflectionHelper {
         return null;
     }
 
-                                                              
+
     public static Field findStaticField(Class<?> owner, String name, Class<?> type) {
         if (owner == null) return null;
         for (Field f : owner.getDeclaredFields()) {
@@ -118,7 +118,7 @@ public final class ReflectionHelper {
         }
     }
 
-                                                          
+
     public static Field accessible(Field f) {
         if (f != null) {
             f.setAccessible(true);

@@ -5,9 +5,9 @@ import java.util.IdentityHashMap;
 import java.util.zip.ZipFile;
 import net.minecraft.core.item.material.ArmorMaterial;
 import net.minecraft.core.util.helper.DamageType;
-                                                                        
-                                                                           
-                                                                               
+
+
+
 public final class LegacyCobbleArmorCompat {
  private LegacyCobbleArmorCompat(){}
  private static final IdentityHashMap<LegacyModContainer,Boolean> exact=new IdentityHashMap<>();

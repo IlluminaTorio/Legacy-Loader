@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                                        
-                                                                                
+
+
 public final class LegacyMakaqueItemIds {
     private LegacyMakaqueItemIds() {}
     public static byte[] remapOriginal(byte[] b) {
@@ -31,8 +31,8 @@ public final class LegacyMakaqueItemIds {
             Logger.info("[Makaque] restored 18 original shifted item IDs");return w.toByteArray();
         }catch(Exception e){Logger.warn("[Makaque] exact ID patch rejected "+e);return b;}
     }
-                                                                   
-                                             
+
+
     private static byte[] sealife(byte[] b,ClassReader r){
         try{
             if(!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b)).equals("149227697f39a6b0620d05a1cc7b3a2b4a373137fdbbd42bdd51650112a479aa"))return b;

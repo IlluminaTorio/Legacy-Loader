@@ -10,7 +10,7 @@ import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.item.block.ItemBlock;
 import java.util.*;
 
-                                                                                              
+
 public final class SteelUnifier {
     private SteelUnifier() {}
     private record Target(int id, int meta) {}
@@ -28,7 +28,7 @@ public final class SteelUnifier {
         return name.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "")
                 .replaceFirst("^(item|tile)(?=steel|ingot|block|crude|refined)", "");
     }
-                                                                                                                    
+
     static String kind(String name, boolean block) {
         String local=name==null?"":name.toLowerCase(Locale.ROOT).strip().replaceAll("\\s+", " ");
         if (block && Set.of("сталь", "стальной блок", "блок стали").contains(local)) return "block";
@@ -68,7 +68,7 @@ public final class SteelUnifier {
         stack.itemID=f.target.id;
         stack.setMetadata(f.target.meta);
     }
-                                                                                 
+
     public static synchronized void refresh() {
         if (!VanillaItems.ready() || Items.INGOT_STEEL == null || Item.itemsList==null || discovering.get()) return;
         discovering.set(true);
@@ -104,7 +104,7 @@ public final class SteelUnifier {
                             k=kind(pending!=null?pending.display:pb!=null?pb.display:null,block);
                             if(k==null)k=kind(item.namespaceID.value(),block);
                         }
-                                                                                                                    
+
                         if(meta>0 && k!=null && lang!=null && lang.equals(item.getLanguageKey(new ItemStack(item,1,0)))
                                 && (original==null || original.equals(LegacyContentRegistry.steelTranslation(item.getLanguageKey(new ItemStack(item,1,0)))))) continue;
                         Target t=target(k);
@@ -122,7 +122,7 @@ public final class SteelUnifier {
         finally{discovering.remove();}
         if(!aliases.isEmpty()) { normalizeRecipes(); normalizeGroups(); }
     }
-                                                                                                                   
+
     public static LegacyAlias legacyAlias(ItemStack core) {
         if(core==null||aliases.isEmpty()||discovering.get())return null;
         normalize(core);
@@ -147,7 +147,7 @@ public final class SteelUnifier {
         else if(v instanceof Object[] values)for(Object x:values)normalizeTree(x,seen,depth+1);
         else if(v instanceof Map<?,?> m)for(Object x:m.values())normalizeTree(x,seen,depth+1);
     }
-                                                                                                                   
+
     public static boolean redundantRecipe(RecipeEntryBase<?,?,?> e) {
         if (aliases.isEmpty() || e == null) return false;
         if (!(e instanceof net.minecraft.core.data.registry.recipe.entry.RecipeEntryCraftingShaped

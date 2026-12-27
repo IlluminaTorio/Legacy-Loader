@@ -11,9 +11,9 @@ import javax.imageio.ImageIO;
 import java.util.HashMap;
 import java.util.zip.ZipFile;
 
-                                                                            
-                                                                          
-                                                         
+
+
+
 public final class LegacyHelmetHud {
     private static Class<?> owner;
     private static final HashMap<String,TextureBuffered> TEXTURES=new HashMap<>();

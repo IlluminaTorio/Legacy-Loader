@@ -3,8 +3,8 @@ import com.legacybridge.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.render.renderer.*;
 import net.minecraft.client.render.texture.TextureBuffered;
-                                                                          
-                                                                     
+
+
 public final class LegacyXieHud{
  private static TextureBuffered texture;
  private static boolean warned;

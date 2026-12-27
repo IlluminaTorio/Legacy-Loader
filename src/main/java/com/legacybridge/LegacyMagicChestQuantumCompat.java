@@ -15,10 +15,10 @@ import net.minecraft.src.*;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                              
-                                                                        
-                                                                           
-                                                             
+
+
+
+
 public final class LegacyMagicChestQuantumCompat {
  private static final String SELF="com/legacybridge/LegacyMagicChestQuantumCompat";
  private static final String CHEST="EasyChest_TileEntityEasyChest";
@@ -32,7 +32,7 @@ public final class LegacyMagicChestQuantumCompat {
  private record State(Path path,Object[] channels,CompoundTag template){}
  private record Binding(State state,ItemStack[] personal){}
  private static boolean valid(TileEntity te){
-  return te!=null&&te.getClass().getName().equals(CHEST)&&te.worldObj!=null&&te.tilePos!=null&&!te.worldObj.isClientSide&&te.worldObj.dimension==Dimension.OVERWORLD&&te.worldObj.getTileEntity(te.tilePos)==te;
+  return te!=null&&te.getClass().getName().equals(CHEST)&&te.worldObj!=null&&te.tilePos!=null&&!te.worldObj.isClientSide&&!LegacyWorldLifecycle.isClosed(te.worldObj)&&te.worldObj.dimension==Dimension.OVERWORLD&&te.worldObj.getTileEntity(te.tilePos)==te;
  }
  private static Field field(Object o,String name)throws ReflectiveOperationException{
   for(Class<?> c=o.getClass();c!=null;c=c.getSuperclass())try{var f=c.getDeclaredField(name);f.setAccessible(true);return f;}catch(NoSuchFieldException ignored){}
@@ -58,12 +58,13 @@ public final class LegacyMagicChestQuantumCompat {
   Path p=directory.toPath().toRealPath();if(!Files.isDirectory(p))throw new IOException("invalid native world directory");return p;
  }
  private static State state(Object software,TileEntity te)throws Exception{
+  if(LegacyWorldLifecycle.isClosed(te.worldObj))throw new IOException("retired native world");
   var existing=WORLDS.get(te.worldObj);if(existing!=null){if(PATHS.get(existing.path)!=existing)throw new IOException("retired native world generation");return existing;}
   Path file=directory(te.worldObj).resolve(FILE);
   if(Files.isSymbolicLink(file))throw new IOException("unexpected symbolic link in world file");
-                                                                           
-                                                                         
-                                                                            
+
+
+
   var previous=PATHS.get(file);if(previous!=null)save(previous);
   CompoundTag template=new CompoundTag();
   Class<?> channelClass=Class.forName("EasyChest_QuantumChannel",true,software.getClass().getClassLoader());
@@ -82,9 +83,9 @@ public final class LegacyMagicChestQuantumCompat {
          !(e.getTagOrDefault("Count",null) instanceof ByteTag||e.getTagOrDefault("Count",null) instanceof ShortTag)||
          e.containsKey(NATIVE)&&!(e.getTagOrDefault(NATIVE,null) instanceof CompoundTag))throw new IOException("invalid channel item fields");
       int slot=e.getByte("slot")&255;if(slot>=54||!seen.add(slot))throw new IOException("invalid channel slot");
-                                                                          
-                                                                            
-                                                                          
+
+
+
       if(e.getTagOrDefault("Count",null) instanceof ByteTag){int count=e.getByte("Count");if(count<=0&&!e.containsKey(NATIVE))throw new IOException("invalid original byte count");e.putShort("Count",(short)count);}
      }
      channelClass.getMethod("read",ListTag.class).invoke(channels[i],entries);
@@ -101,9 +102,9 @@ public final class LegacyMagicChestQuantumCompat {
   }
   var loaded=new State(file,channels,template);
   if(previous!=null){
-                                                                          
-                                                                          
-                                                                          
+
+
+
    for(var entry:new ArrayList<>(BINDINGS.entrySet()))if(entry.getValue().state==previous){
     setContents(entry.getKey(),entry.getValue().personal);BINDINGS.remove(entry.getKey());
    }
@@ -128,8 +129,8 @@ public final class LegacyMagicChestQuantumCompat {
    for(int j=0;j<entries.tagCount();j++){
     CompoundTag e=(CompoundTag)entries.tagAt(j);int slot=e.getByte("slot")&255;var stack=half(channel,slot)[slot%27];
     if(stack==null||stack.stackSize<=0)throw new IOException("invalid channel item; previous file retained");
-                                                                      
-                                                                          
+
+
     if(stack.stackSize<=Byte.MAX_VALUE)e.putByte("Count",(byte)stack.stackSize);
     if(!safe(stack)){
      var core=stack.toCore();if(core==null||core.getItem()==null||core.stackSize<=0)throw new IOException("unavailable native item; previous file retained");
@@ -145,6 +146,21 @@ public final class LegacyMagicChestQuantumCompat {
    Files.move(temp,state.path,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
   }finally{Files.deleteIfExists(temp);}
  }
+ public static synchronized void releaseWorld(World world){
+  var state=WORLDS.remove(world);
+  if(state==null)return;
+  boolean current=PATHS.get(state.path)==state;
+  boolean committed=false;
+  if(current)try{save(state);committed=true;}catch(Throwable e){log("world close save failed",e);}
+  boolean detached=true;
+  for(var entry:new ArrayList<>(BINDINGS.entrySet())){
+   var tile=entry.getKey();var binding=entry.getValue();
+   if(tile==null||binding.state!=state||tile.worldObj!=world)continue;
+   try{setContents(tile,binding.personal);BINDINGS.remove(tile);}
+   catch(Throwable e){detached=false;log("world close personal inventory restore failed",e);}
+  }
+  if(committed&&detached)PATHS.remove(state.path,state);
+ }
  private static void log(String operation,Throwable e){Logger.warn("[magicchest-quantum] "+operation+"; original storage retained: "+e);}
  public static synchronized void init(Object software,TileEntity te){
   if(!valid(te))return;
@@ -156,11 +172,11 @@ public final class LegacyMagicChestQuantumCompat {
   }catch(Throwable failure){log("load/attach failed",failure);}
  }
  public static synchronized void select(Object software,TileEntity te){var b=binding(te);if(b==null)return;try{attach(software,te,b);}catch(Throwable e){log("channel selection failed",e);}}
- public static synchronized void writeStart(Object software,TileEntity te){}                                                                         
- public static synchronized void writeEnd(Object software,TileEntity te){var b=BINDINGS.get(te);if(b==null)return;try{save(b.state);}catch(Throwable e){log("channel save failed",e);}}
-                                                                           
-                                                                               
-                                                                                    
+ public static synchronized void writeStart(Object software,TileEntity te){}
+ public static synchronized void writeEnd(Object software,TileEntity te){if(te==null||LegacyWorldLifecycle.isClosed(te.worldObj))return;var b=BINDINGS.get(te);if(b==null)return;try{save(b.state);}catch(Throwable e){log("channel save failed",e);}}
+
+
+
  public static synchronized boolean writePersonalIfBound(TileEntity te,CompoundTag tag){
   var b=BINDINGS.get(te);if(b==null)return false;
   ListTag list=new ListTag();
@@ -170,10 +186,10 @@ public final class LegacyMagicChestQuantumCompat {
   }
   tag.putList("Items",list);return true;
  }
- public static synchronized void saveSoftware(Object software,TileEntity te){var b=BINDINGS.get(te);if(b!=null)try{save(b.state);}catch(Throwable e){log("channel save failed",e);}}
+ public static synchronized void saveSoftware(Object software,TileEntity te){if(te==null||LegacyWorldLifecycle.isClosed(te.worldObj))return;var b=BINDINGS.get(te);if(b!=null)try{save(b.state);}catch(Throwable e){log("channel save failed",e);}}
  public static synchronized void remove(Object software,TileEntity te){
   var b=BINDINGS.remove(te);if(b==null)return;
-  try{save(b.state);}catch(Throwable e){log("channel unbind save failed",e);}
+  try{if(!LegacyWorldLifecycle.isClosed(te.worldObj))save(b.state);}catch(Throwable e){log("channel unbind save failed",e);}
   try{setContents(te,b.personal);}catch(Throwable e){log("personal inventory restore failed",e);}
  }
  private static TileEntity[] halves(TileEntity te)throws ReflectiveOperationException{
@@ -207,9 +223,9 @@ public final class LegacyMagicChestQuantumCompat {
   var inv=menu.containerPlayerView();if(inv==null)inv=InventoryPlayer.viewOf(p);var carried=inv==null?null:inv.getCarried();
   return carried!=null&&(!safe(carried)||!safe(slot.getStack()));
  }
-                                                                         
-                                                                              
-                                                                          
+
+
+
  private static final Map<Class<?>,Map<String,Method>> CALLS=new WeakHashMap<>();
  private static Object original(Object o,String name,Class<?>[] types,Object... args){
   try{var methods=CALLS.computeIfAbsent(o.getClass(),k->new HashMap<>());var m=methods.get(name);
@@ -217,16 +233,16 @@ public final class LegacyMagicChestQuantumCompat {
   }catch(InvocationTargetException e){Throwable cause=e.getCause();if(cause instanceof RuntimeException r)throw r;if(cause instanceof Error error)throw error;throw new IllegalStateException(cause);}
   catch(ReflectiveOperationException e){throw new IllegalStateException(e);}
  }
- public static synchronized void tickLocked(TileEntity te){original(te,"ll$quantumTick",new Class[0]);}
- public static synchronized void sortLocked(TileEntity te){original(te,"ll$quantumSort",new Class[0]);}
- public static synchronized void majorLocked(TileEntity te){original(te,"ll$quantumMajor",new Class[0]);}
+ public static synchronized void tickLocked(TileEntity te){if(LegacyWorldLifecycle.isClosed(te.worldObj))return;original(te,"ll$quantumTick",new Class[0]);}
+ public static synchronized void sortLocked(TileEntity te){if(LegacyWorldLifecycle.isClosed(te.worldObj))return;original(te,"ll$quantumSort",new Class[0]);}
+ public static synchronized void majorLocked(TileEntity te){if(LegacyWorldLifecycle.isClosed(te.worldObj))return;original(te,"ll$quantumMajor",new Class[0]);}
  public static synchronized void writeLocked(TileEntity te,CompoundTag tag){original(te,"ll$quantumWrite",new Class[]{CompoundTag.class},tag);}
- public static synchronized void setSlotLocked(TileEntity te,int slot,ItemStack stack){original(te,"ll$quantumSetSlot",new Class[]{int.class,ItemStack.class},slot,stack);}
- public static synchronized void setContentLocked(TileEntity te,int slot,ItemStack stack){original(te,"ll$quantumSetContent",new Class[]{int.class,ItemStack.class},slot,stack);}
- public static synchronized ItemStack decrLocked(TileEntity te,int slot,int count){return (ItemStack)original(te,"ll$quantumDecr",new Class[]{int.class,int.class},slot,count);}
- public static synchronized ItemStack putLocked(TileEntity te,ItemStack stack,int start,int end,boolean filter){return (ItemStack)original(te,"ll$quantumPut",new Class[]{ItemStack.class,int.class,int.class,boolean.class},stack,start,end,filter);}
+ public static synchronized void setSlotLocked(TileEntity te,int slot,ItemStack stack){if(LegacyWorldLifecycle.isClosed(te.worldObj))return;original(te,"ll$quantumSetSlot",new Class[]{int.class,ItemStack.class},slot,stack);}
+ public static synchronized void setContentLocked(TileEntity te,int slot,ItemStack stack){if(LegacyWorldLifecycle.isClosed(te.worldObj))return;original(te,"ll$quantumSetContent",new Class[]{int.class,ItemStack.class},slot,stack);}
+ public static synchronized ItemStack decrLocked(TileEntity te,int slot,int count){if(LegacyWorldLifecycle.isClosed(te.worldObj))return null;return (ItemStack)original(te,"ll$quantumDecr",new Class[]{int.class,int.class},slot,count);}
+ public static synchronized ItemStack putLocked(TileEntity te,ItemStack stack,int start,int end,boolean filter){if(LegacyWorldLifecycle.isClosed(te.worldObj))return stack;return (ItemStack)original(te,"ll$quantumPut",new Class[]{ItemStack.class,int.class,int.class,boolean.class},stack,start,end,filter);}
  public static synchronized ItemStack clickLocked(Container menu,int slot,int button,boolean shift,Player p){
-  if(rejectMenuClick(menu,slot,shift,p))return null;
+  if(p!=null&&LegacyWorldLifecycle.isClosed(p.world)||rejectMenuClick(menu,slot,shift,p))return null;
   return (ItemStack)original(menu,"ll$quantumBaseClick",new Class[]{int.class,int.class,boolean.class,Player.class},slot,button,shift,p);
  }
  public static synchronized void updateRepair(Object software,TileEntity te){
@@ -272,7 +288,7 @@ public final class LegacyMagicChestQuantumCompat {
     if(m.desc.equals("(L"+CHEST+";)V")){
      String helper=switch(m.name){case "init"->"init";case "setContents"->"select";case "onSoftwareRemoved"->"remove";case "onWriteToNBTStart"->"writeStart";case "onWriteToNBTEnd"->"writeEnd";case "saveSoftware"->"saveSoftware";default->null;};
      if(helper!=null||Set.of("update","doInventorySpaz").contains(m.name))replace(m,helper);
-    }else if(m.name.equals("loadFromFile")&&m.desc.equals("()V"))replace(m,null);                                                            
+    }else if(m.name.equals("loadFromFile")&&m.desc.equals("()V"))replace(m,null);
    }else if(original.equals("EasyChest_ItemQuantumRepairSoftware")&&m.name.equals("update")&&m.desc.equals("(L"+CHEST+";)V"))replace(m,"updateRepair");
    else if(original.equals(CHEST)){
     boolean put=m.name.equals("putItem")&&m.desc.equals("(L"+STACK+";IIZ)L"+STACK+";");

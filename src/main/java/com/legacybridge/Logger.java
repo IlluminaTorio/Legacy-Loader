@@ -4,10 +4,10 @@ import java.io.PrintStream;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-   
-                                                        
-                                                                             
-   
+
+
+
+
 public final class Logger {
 
     private static final Object LOCK = new Object();
@@ -31,14 +31,35 @@ public final class Logger {
         }
     }
 
+
+
+    private static final String[] ROUTINE = {
+        "[heartbeat]", "[mem]", "[Tick]", "[ep-probe]", "[corepatch-probe]",
+        "[content]", "[recipe] registered ", "[remap]", "[entity]", "[armor]", "[TE]",
+        "[bta73]", "[bta73-syn]", "[bta73-model]", "[bta73-ov]", "[machine-emi]",
+        "[millenaire] Terrain height migrations ", "[worldgen] chunk coordinate strategy:",
+        "AddName[", "addOverride[", "AddRecipe[", "AddShapelessRecipe[", "AddSmelting[",
+        "RegisterBlock[", "RegisterEntityID[", "RegisterTileEntity[", "AddLocalization", "[AddLocalization]",
+        "Extracted nested mod jar:", "Detected legacy archive:", "Loading legacy mod:",
+        "Mappings loaded:", "method redirects:", "Bridge spec loaded:", "field getters loaded:",
+        "final methods loaded", "BTA superchain loaded:", "obf hierarchy loaded:", "VanillaBlocks:",
+        "VanillaItems:", "Remapped "
+    };
+    public static boolean debugEnabled() {
+        String value=System.getProperty("legacybridge.debug");
+        return value!=null && (value.isEmpty() || Boolean.parseBoolean(value));
+    }
     public static void info(String msg) {
+        if(!debugEnabled() && msg!=null) {
+            for(String prefix:ROUTINE)if(msg.startsWith(prefix))return;
+        }
         write("INFO", msg, null);
     }
 
     public static void debug(String msg) {
-                                                                           
-        if (System.getProperty("legacybridge.debug") != null) {
-            info(msg);
+
+        if (debugEnabled()) {
+            write("DEBUG",msg,null);
         }
     }
 

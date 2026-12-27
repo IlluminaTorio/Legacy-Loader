@@ -10,48 +10,50 @@ import net.minecraft.core.block.Block;
 import net.minecraft.core.block.Blocks;
 import net.minecraft.core.item.Item;
 import net.minecraft.core.item.ItemStack;
+import net.minecraft.core.item.block.ItemBlock;
+import net.minecraft.core.block.tag.BlockTags;
 
-   
-                                                 
-  
-                                                                            
-                                                                         
-                                                                            
-                                                           
-  
-                                                                            
-                                                                            
-                                                                     
-                                                                         
-                                                                          
-                                                                            
-                                                                              
-                                       
-  
-                                                                            
-                                                                          
-                                      
-                                                                       
-                                                                 
-                                                                     
-                                                                            
-                           
-                                                                          
-                                                                         
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class Legacy73ContentSync {
 
     private Legacy73ContentSync() {
     }
 
-                                                          
+
     private static final Set<String> registeredNs = new HashSet<String>();
-                                                                             
+
     private static final Set<String> appendedCreative = new HashSet<String>();
-                                                 
+
     private static boolean tmbReloaded = false;
 
-                                                                     
+
     public static synchronized void syncAll() {
         try {
             registerNamespaces();
@@ -63,16 +65,16 @@ public final class Legacy73ContentSync {
         }
     }
 
-                                                                          
-                                                                   
-                                                                     
-                                                                         
-                                                          
-                                                                 
-                                                                
-                                                                         
-                                                                          
-                       
+
+
+
+
+
+
+
+
+
+
     public static synchronized void sweepGhostItems() {
         try {
             java.lang.reflect.Field mapF = Item.class.getField("itemsMap");
@@ -86,7 +88,7 @@ public final class Legacy73ContentSync {
                 it.remove();
                 swept++;
             }
-                                                              
+
             java.lang.reflect.Field listF = Item.class.getField("itemsList");
             Item[] list = (Item[]) listF.get(null);
             for (int i = 0; i < list.length; i++) {
@@ -106,8 +108,8 @@ public final class Legacy73ContentSync {
         }
     }
 
-                                                                            
-                                                                            
+
+
     public static synchronized void registerNamespaces() {
         try {
             Set<String> want = LegacyBTA73Bridge.active73Namespaces();
@@ -151,7 +153,7 @@ public final class Legacy73ContentSync {
         }
     }
 
-                                                                             
+
     @SuppressWarnings("unchecked")
     private static void appendCreative() {
         try {
@@ -159,6 +161,10 @@ public final class Legacy73ContentSync {
             if (want.isEmpty()) return;
             Class<?> mic = Class.forName("net.minecraft.core.player.inventory.menu.MenuInventoryCreative");
             List<ItemStack> cc = (List<ItemStack>) mic.getField("creativeContents").get(null);
+
+
+
+            cc.removeIf(stack -> stack != null && hidden73BlockItem(stack.getItem(), want));
             Object notInCreativeTag = null;
             try {
                 notInCreativeTag = Class.forName("net.minecraft.core.item.tag.ItemTags")
@@ -206,6 +212,11 @@ public final class Legacy73ContentSync {
                         continue;
                     }
                     if (!want.contains(ns)) continue;
+                    if (hidden73BlockItem(it, want)) {
+                        com.legacybridge.LegacyCreativeVisibility.markAuthored73HiddenBlock(
+                                        it, ((ItemBlock<?>) it).getBlock());
+                        continue;
+                    }
                     if (notInCreativeTag != null) {
                         try {
                             Method hasTag = it.getClass().getMethod("hasTag",
@@ -225,6 +236,7 @@ public final class Legacy73ContentSync {
                     }
                 }
             }
+            Legacy73ColorCompat.appendCreative(cc);
             if (addedBlocks + addedItems > 0) {
                 com.legacybridge.Logger.info("[bta73] creative menu: appended " + addedBlocks
                                 + " block(s) + " + addedItems + " item(s) from 7.3x mods (total "
@@ -233,6 +245,14 @@ public final class Legacy73ContentSync {
         } catch (Throwable t) {
             com.legacybridge.Logger.warn("[bta73] creative append failed: " + t);
         }
+    }
+
+    private static boolean hidden73BlockItem(Item item, Set<String> namespaces) {
+        if (!(item instanceof ItemBlock<?> blockItem) || item.namespaceID == null
+                || !namespaces.contains(item.namespaceID.namespace())) return false;
+        Block<?> block = blockItem.getBlock();
+        return block != null && namespaces.contains(block.namespaceId().namespace())
+                && block.asItem() == item && block.hasTag(BlockTags.NOT_IN_CREATIVE_MENU);
     }
 
     private static boolean hasBlockTag(Block b, String tag) {
@@ -246,8 +266,8 @@ public final class Legacy73ContentSync {
         }
     }
 
-                                                                           
-                                                        
+
+
     private static void reloadTmb() {
         if (tmbReloaded) return;
         tmbReloaded = true;
@@ -258,7 +278,7 @@ public final class Legacy73ContentSync {
             reload.invoke(null);
             com.legacybridge.Logger.info("[bta73] TMB ingredient index reloaded with 7.3x content");
         } catch (ClassNotFoundException ignored) {
-                                
+
         } catch (Throwable t) {
             com.legacybridge.Logger.warn("[bta73] TMB reload failed: " + t);
         }

@@ -9,9 +9,9 @@ import com.mojang.nbt.tags.ByteTag;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                          
-                                                                             
-                                                                       
+
+
+
 public final class LegacyOAReplicatorCompat {
  private static final String HASH="4e2fb7940901acb6ec5ae92ae23ae5cf80d8d7d1397826b98bf908ab1099b185";
  private static final String TILE="ReplicatorMachineParts/TileEntityreplicatorMachine",SELF="com/legacybridge/LegacyOAReplicatorCompat",STACK="Lnet/minecraft/src/ItemStack;";
@@ -84,8 +84,8 @@ public final class LegacyOAReplicatorCompat {
     if(valid(s)&&s.stackSize==row.getShort("Count")&&(short)s.getMetadata()==row.getShort("Damage"))inv.setInventorySlotContents(slot,ItemStack.of(s));
    }
   }
-                                                                            
-                                                                         
+
+
   if(tag.getShort("AmtLeft")>0&&tag.getShort("lastCAmt")>0)try{
    var f=tile.getClass().getDeclaredField("currentItemBurnTime");f.setAccessible(true);f.setInt(tile,tag.getShort("lastCAmt"));
   }catch(ReflectiveOperationException e){throw new IllegalStateException("OA Replicator current circuit",e);}

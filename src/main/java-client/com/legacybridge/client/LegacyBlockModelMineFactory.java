@@ -5,7 +5,7 @@ import net.minecraft.client.render.texture.stitcher.TextureRegistry;
 import net.minecraft.core.block.*;
 import net.minecraft.core.util.helper.Side;
 
-                                                                              
+
 public final class LegacyBlockModelMineFactory<T extends BlockLogic> extends BlockModelStandard<T> {
     private final net.minecraft.src.Block source;
     public LegacyBlockModelMineFactory(Block<T> block,net.minecraft.src.Block source){super(block);this.source=source;}

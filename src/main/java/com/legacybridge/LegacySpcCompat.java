@@ -6,9 +6,9 @@ import java.util.Map;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                           
-                                                                          
-                                          
+
+
+
 public final class LegacySpcCompat {
  private static final Map<String,String> EXACT=Map.of("spc_PlayerBase","b758e17106de337be611ce0e75c8bf3c6b4f87a69bb4c50953695c957e755233","PlayerHelper","ee95bf3e1f00f842a5258d1508cbfffd937be3f2ca8e373204c052d3cbceb49c");
  public static java.io.File worldDirectory(net.minecraft.core.entity.player.Player p){

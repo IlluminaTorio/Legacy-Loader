@@ -13,27 +13,27 @@ import net.minecraft.core.world.pos.TilePosc;
 import org.jetbrains.annotations.NotNull;
 import org.joml.primitives.AABBdc;
 
-   
-                                                                            
-                                                 
-  
-                                                                    
-                                                                         
-                                                                          
-                                            
-                                                                             
-                                     
-  
-                                                       
-                                                                         
-                                                                           
-                                                                    
-                                                                           
-                                                                          
-                                                                         
-                                                                           
-                                         
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class LegacyBlockModelDoor<T extends BlockLogic> extends BlockModelStandard<T> {
 
     private final String textureNsid;
@@ -51,8 +51,8 @@ public class LegacyBlockModelDoor<T extends BlockLogic> extends BlockModelStanda
 
     @Override
     public IconCoordinate getBlockTextureFromSideAndMetadata(Side side, int meta) {
-                                                                       
-                                                                   
+
+
         String face = side == Side.BOTTOM ? "down" : side == Side.TOP ? "up" :
                 side == Side.NORTH ? "north" : side == Side.SOUTH ? "south" :
                 side == Side.WEST ? "west" : "east";
@@ -109,13 +109,13 @@ public class LegacyBlockModelDoor<T extends BlockLogic> extends BlockModelStanda
         return false;
     }
 
-                                                                 
-                                                                            
+
+
     protected int rotationOf(int meta) {
         int facing = meta & 3;
         boolean open = (meta & 4) != 0;
-                                                                            
-                                                                               
+
+
         return open ? facing : (facing + 3) & 3;
     }
 

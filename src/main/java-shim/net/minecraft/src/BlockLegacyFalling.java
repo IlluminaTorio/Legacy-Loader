@@ -9,7 +9,7 @@ import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.core.world.pos.TilePosc;
 import net.minecraft.core.block.material.Materials;
 
-                                                                                           
+
 public class BlockLegacyFalling extends Block {
     public BlockLegacyFalling(int id,int texture){super(id,texture,Material.sand);}
     @Override public int tickRate(){return 3;}
@@ -33,8 +33,8 @@ public class BlockLegacyFalling extends Block {
         }else{
             EntityFallingBlock e=new EntityFallingBlock(w,x+.5,y+.5,z+.5,handle().id(),meta,null);
             e.fallChecker=(world,carried,dest)->canFallBelow(world,dest);
-                                                                                         
-                                                                                 
+
+
             if(w.entityJoinedWorld(e)) {w.setBlockTypeNotify(p,Blocks.AIR);e.hasRemovedBlock=true;}
         }
     }

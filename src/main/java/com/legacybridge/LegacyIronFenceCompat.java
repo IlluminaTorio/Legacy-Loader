@@ -5,8 +5,8 @@ import java.util.*;
 import java.util.zip.ZipFile;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                        
-                                                                           
+
+
 public final class LegacyIronFenceCompat{
  private static final String MOD_HASH="b29b8fc41467831351dc5b0189825778dfbe3a8a0a9b73d1d28df6029e779299";
  private static final String BLOCK_HASH="2b94bb07a9c80c0790f054e0ba4c06f3eba88f780b3b5e830d4a8f5487dac7a9";
@@ -34,7 +34,7 @@ public final class LegacyIronFenceCompat{
   }
   return false;
  }
-                                                                              
+
  public static net.minecraft.src.Block setResistanceExact(net.minecraft.src.Block shim,float value){
   shim.setResistance(value);if(!"BlockFenceIron".equals(shim.getClass().getName())||value!=10f)return shim;
   var c=BridgeRuntime.owner(shim.getClass().getClassLoader());if(!original(c)||c.classLoader!=shim.getClass().getClassLoader())return shim;

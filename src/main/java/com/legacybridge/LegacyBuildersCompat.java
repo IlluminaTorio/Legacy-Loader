@@ -5,10 +5,10 @@ import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                         
-                                                                            
-                                                                          
-                                                                 
+
+
+
+
 public final class LegacyBuildersCompat {
     private LegacyBuildersCompat(){}
     private static void widen(java.util.List<Object> values){if(values!=null)for(int i=0;i<values.size();i++)if("ii".equals(values.get(i)))values.set(i,"ls");}

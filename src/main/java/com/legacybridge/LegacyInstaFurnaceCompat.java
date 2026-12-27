@@ -5,8 +5,8 @@ import java.util.HexFormat;
 import java.util.zip.ZipFile;
 import net.minecraft.core.block.entity.TileEntityFurnace;
 
-                                                                    
-                                                                                     
+
+
 public final class LegacyInstaFurnaceCompat {
     private LegacyInstaFurnaceCompat() {}
     private static volatile boolean active;
@@ -31,8 +31,8 @@ public final class LegacyInstaFurnaceCompat {
     public static void normalize(TileEntityFurnace f) {
         if (!applies(f)) return;
         f.maxCookTime = 2;
-                                                                             
-                                                                                 
+
+
         if (f.currentCookTime >= 2) f.currentCookTime = 1;
     }
 }

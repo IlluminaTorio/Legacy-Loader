@@ -8,14 +8,13 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.entity.Entity;
 import net.minecraft.core.entity.player.Player;
 
-                                                                                            
+
 public final class LegacyEntityTickPolicy {
     private LegacyEntityTickPolicy() {}
     private static final Set<String> TICK_FAILURES =
             Collections.newSetFromMap(new ConcurrentHashMap<String, Boolean>());
-    private static final Set<Entity> FAILED_ENTITIES=Collections.newSetFromMap(Collections.synchronizedMap(new java.util.WeakHashMap<>()));
-                                                                                                 
-    public static boolean failed(Entity entity){return entity!=null&&FAILED_ENTITIES.contains(entity);}
+
+    public static boolean failed(Entity entity){return entity instanceof com.legacybridge.LegacyEntityState s&&s.lb$legacyAttachment(LegacyEntityTickPolicy.class)!=null;}
 
 
     private static final ClassValue<Optional<Field>> MUSKET_GROUND_FLAG =
@@ -31,7 +30,7 @@ public final class LegacyEntityTickPolicy {
                                 f.setAccessible(true);
                                 return Optional.of(f);
                             } catch (NoSuchFieldException notDeclared) {
-                                                                                 
+
                             } catch (RuntimeException inaccessible) {
                                 return Optional.empty();
                             }
@@ -53,8 +52,8 @@ public final class LegacyEntityTickPolicy {
                 com.legacybridge.Logger.warn("[entity-guard] " + name
                         + ".tick() failed; this legacy entity is being removed: " + failure);
             }
-            FAILED_ENTITIES.add(entity);
-                                                                                                   
+            ((com.legacybridge.LegacyEntityState)entity).lb$setLegacyAttachment(LegacyEntityTickPolicy.class,Boolean.TRUE);
+
             entity.remove();
             return;
         }
@@ -64,7 +63,7 @@ public final class LegacyEntityTickPolicy {
         try {
             if (flag.getBoolean(entity)) entity.remove();
         } catch (IllegalAccessException incompatibleFlag) {
-                                                                                                   
+
         }
     }
 }

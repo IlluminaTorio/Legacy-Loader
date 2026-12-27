@@ -12,22 +12,28 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-   
-                                                                              
-  
-                                                                            
-                                                                           
-                                                                       
-                                                                          
-                                                                          
-  
-                                                                             
-                                                                          
-                                                                          
-                       
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 @Mixin(PlayerController.class)
 public class PlayerControllerMixin {
+        @Inject(method="useItemStackOnNothing",at=@At("RETURN"),cancellable=true,require=1)
+        private void ll$futureUseAccepted(Player player,World world,net.minecraft.core.item.ItemStack stack,
+           org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir){
+            if(com.legacybridge.FutureItemUse.consumeStarted(player,stack))cir.setReturnValue(true);
+        }
+
         @Inject(method="createPlayer",at=@At("HEAD"),cancellable=true,require=1)
         private void aether101$nativePlayer(World world,org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Player> cir) {
                 if (!((Object)this instanceof net.minecraft.client.player.controller.PlayerControllerSP)) return;
@@ -35,7 +41,7 @@ public class PlayerControllerMixin {
                 if(p!=null)cir.setReturnValue(p);
         }
 
-                                                                                  
+
         public boolean shouldDrawHUD() {
                 Minecraft mc=Minecraft.getMinecraft();
                 return mc != null && mc.thePlayer != null && !mc.thePlayer.getGamemode().hasInvulnerablePlayer();
@@ -57,11 +63,11 @@ public class PlayerControllerMixin {
                         if(logic instanceof net.minecraft.src.BlockLogicLegacy wrapped)logic=wrapped.legacyBlock;
                         if(!(logic instanceof net.minecraft.src.Block shim)||!shim.lb$legacyClickOverridden())return;
                         shim.lb$dispatchBlockClicked(world,tilePos.x(),tilePos.y(),tilePos.z(),player);
-                                                                               
-                                                                               
+
+
                         if(world.getBlockType(tilePos)!=block)ci.cancel();
                 } catch (Throwable ignored) {
-                                                                         
+
                 }
         }
 }

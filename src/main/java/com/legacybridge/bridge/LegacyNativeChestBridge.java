@@ -6,12 +6,12 @@ import net.minecraft.core.block.entity.TileEntityChest;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 
-                                                                             
-                                                                          
-                                                                               
+
+
+
 public final class LegacyNativeChestBridge {
     private LegacyNativeChestBridge(){}
-                                                                              
+
     public static TileEntity getNativeSpawner(World world,int x,int y,int z){
         if(world==null)return null;
         TilePos pos=new TilePos(x,y,z);
@@ -29,8 +29,8 @@ public final class LegacyNativeChestBridge {
         var block=world.getBlockType(pos);
         if(!LegacyContentRegistry.hasLegacyTileFactory(block))return null;
         Object created=LegacyContentRegistry.createTileEntity(block,world.getBlockData(pos));
-                                                                              
-                                                                            
+
+
         if(!(created instanceof TileEntityChest chest))return null;
         world.setTileEntity(pos,chest);
         return world.getTileEntity(pos);

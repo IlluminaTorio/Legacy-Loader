@@ -1,9 +1,9 @@
 package net.minecraft.src;
 
-   
-                                                                                          
-                                                               
-   
+
+
+
+
 public class BlockTallGrass extends Block {
 
         public BlockTallGrass(int id, int texture) {

@@ -13,12 +13,12 @@ import java.security.MessageDigest;
 import java.util.*;
 import java.util.zip.*;
 
-   
-                                                                             
-                                                                         
-                                                                        
-                                                                         
-   
+
+
+
+
+
+
 public final class LegacyExternalPatches {
     public static final String MANIFEST = "META-INF/legacybridge-patch.json";
     public static final int FORMAT = 1;
@@ -34,6 +34,11 @@ public final class LegacyExternalPatches {
     private static final String SHA256 = "[a-fA-F0-9]{64}";
     private static final String LOCALE = "[a-zA-Z]{2,3}(?:[_-][a-zA-Z0-9]{2,8}){0,2}";
     private static volatile State state = new State(Map.of(),Map.of(),"");
+    public record PatchStatus(String id,String version,String target,String file,String origin,String status,String reason,int rules,int replacements){}
+    private static volatile List<PatchStatus> menuStatuses=List.of();
+    public static List<PatchStatus> menuStatuses(){return menuStatuses;}
+    private static PatchStatus status(Patch p,String state,String reason){return new PatchStatus(p.id,p.version,p.target,p.file,p.embedded?"Built-in":"External",state,reason,p.rules.size(),p.replacements.size());}
+    private static PatchStatus invalid(String file,String origin,String reason){return new PatchStatus(file,"","",file,origin,"Rejected",reason,0,0);}
     private record State(Map<String,List<Patch>> owners, Map<String,Map<String,byte[]>> replacements,String signature){}
     private record Armor(float combat,float blast,float fire,float fall,Integer points,Float absorption,Integer durability,String material){}
     private record Rule(String kind,String className,String slug,String name,int meta,Map<String,String> descriptions,Map<String,List<String>> tips,Armor armor){
@@ -50,12 +55,13 @@ public final class LegacyExternalPatches {
     private static final Comparator<Patch> ORDER=Comparator.<Patch,Boolean>comparing(p->!p.embedded).thenComparingInt(Patch::priority).thenComparing(Patch::id);
     private LegacyExternalPatches(){}
 
-                                                                                        
+
     static synchronized void discover(Path gameDir,List<LegacyModScanner.ScanResult> candidates){
         state=new State(Map.of(),Map.of(),"");
+        List<PatchStatus> outcome=new ArrayList<>();menuStatuses=List.of();
         Path directory=gameDir.resolve("patches");
         List<Patch> archives=new ArrayList<>();
-        readEmbedded(archives);
+        readEmbedded(archives,outcome);
         try{
             if(!Files.exists(directory,LinkOption.NOFOLLOW_LINKS))Files.createDirectory(directory);
             if(!Files.isDirectory(directory,LinkOption.NOFOLLOW_LINKS)){
@@ -69,15 +75,15 @@ public final class LegacyExternalPatches {
             if(jars.size()>MAX_PATCHES){Logger.warn("[external-patch] too many JARs; only first "+MAX_PATCHES+" sorted names considered");jars=jars.subList(0,MAX_PATCHES);}
             for(Path file:jars){
                 try{archives.add(read(file,file.getFileName().toString(),false));}
-                catch(Exception|LinkageError bad){Logger.warn("[external-patch] rejected "+file.getFileName()+": "+bad.getMessage());}
+                catch(Exception|LinkageError bad){Logger.warn("[external-patch] rejected "+file.getFileName()+": "+bad.getMessage());outcome.add(invalid(file.getFileName().toString(),"External",bad.getMessage()));}
             }
-        }catch(IOException bad){Logger.warn("[external-patch] cannot read patches directory: "+bad);}
-        if(archives.isEmpty())return;
+        }catch(IOException bad){Logger.warn("[external-patch] cannot read patches directory: "+bad);outcome.add(invalid("patches/","External","Cannot read patches directory"));}
+        if(archives.isEmpty()){menuStatuses=List.copyOf(outcome);return;}
         Map<String,Integer> counts=new HashMap<>();
         for(Patch p:archives)counts.merge(p.embedded+":"+p.id,1,Integer::sum);
         Map<String,List<Target>> targets=new HashMap<>();
         for(var c:candidates){
-            if(c.modClassNames.isEmpty())continue;                                                            
+            if(c.modClassNames.isEmpty())continue;
             String id=c.modId==null?LegacyModManager.sanitize(c.jar.getName()):c.modId;
             var config=LegacyConfigManager.patchFor(id,c.jar,c.parentJar);
             String candidate=config.meta.id==null?null:config.meta.id.trim().toLowerCase(Locale.ROOT);
@@ -90,17 +96,17 @@ public final class LegacyExternalPatches {
         StringBuilder fingerprints=new StringBuilder();
         LegacyRemapper.TinyMappings mappings=null;
         for(Patch p:archives){
-            if(counts.get(p.embedded+":"+p.id)>1){Logger.warn("[external-patch] rejected duplicate id "+p.id+" ("+p.file+")");continue;}
+            if(counts.get(p.embedded+":"+p.id)>1){Logger.warn("[external-patch] rejected duplicate id "+p.id+" ("+p.file+")");outcome.add(status(p,"Rejected","Duplicate patch ID"));continue;}
             List<Target> found=targets.getOrDefault(p.target,List.of());
-            if(found.isEmpty()){Logger.info("[external-patch] "+p.id+" inactive: target "+p.target+" not installed");continue;}
-            if(found.size()!=1){Logger.warn("[external-patch] "+p.id+" inactive: ambiguous target "+p.target);continue;}
+            if(found.isEmpty()){Logger.info("[external-patch] "+p.id+" inactive: target "+p.target+" not installed");outcome.add(status(p,"Inactive","Target not installed"));continue;}
+            if(found.size()!=1){Logger.warn("[external-patch] "+p.id+" inactive: ambiguous target "+p.target);outcome.add(status(p,"Inactive","Ambiguous target"));continue;}
             Target t=found.get(0);
             try{
                 if(p.targetSha!=null&&!p.targetSha.equalsIgnoreCase(LegacyArchiveCache.fingerprint(t.scan.jar.toPath())))
                     throw new IOException("target SHA-256 mismatch (use the exact target archive)");
                 if(!p.replacements.isEmpty()&&mappings==null)mappings=LegacyRemapper.TinyMappings.loadFromOwnJar();
                 Map<String,byte[]> prepared=validateReplacements(p,t,mappings);
-                                                                                       
+
                 String archive=t.scan.jar.getCanonicalPath();
                 if(!prepared.isEmpty()){
                     Map<String,byte[]> existing=bytes.computeIfAbsent(archive,k->new LinkedHashMap<>());
@@ -111,18 +117,20 @@ public final class LegacyExternalPatches {
                     fingerprints.append(p.embedded).append(':').append(p.id).append(':').append(p.fingerprint).append('\n');
                 }
                 owners.computeIfAbsent(t.id,k->new ArrayList<>()).add(p);
+                outcome.add(status(p,"Active","Verified and applied"));
                 Logger.info("[external-patch] active "+(p.embedded?"embedded ":"external ")+p.id+" "+p.version+" -> "+t.id+" ("+p.rules.size()+" content rules, "+prepared.size()+" replacements)");
-            }catch(Exception|LinkageError bad){Logger.warn("[external-patch] rejected "+p.id+": "+bad.getMessage());}
+            }catch(Exception|LinkageError bad){Logger.warn("[external-patch] rejected "+p.id+": "+bad.getMessage());outcome.add(status(p,"Rejected",bad.getMessage()));}
         }
         Map<String,List<Patch>> immutableOwners=new HashMap<>();
         owners.forEach((id,patches)->immutableOwners.put(id,List.copyOf(patches)));
         Map<String,Map<String,byte[]>> immutableBytes=new HashMap<>();
         bytes.forEach((path,items)->immutableBytes.put(path,Map.copyOf(items)));
         state=new State(Map.copyOf(immutableOwners),Map.copyOf(immutableBytes),fingerprints.toString());
+        menuStatuses=List.copyOf(outcome);
     }
 
-                                                                         
-                                                                            
+
+
     static String remapSignature(){return state.signature;}
     static byte[] replacement(File archive,String entry){
         if(state.replacements.isEmpty())return null;
@@ -135,7 +143,7 @@ public final class LegacyExternalPatches {
         byte[] replacement=replacement(archive,e.getName());
         return replacement!=null?replacement:LegacyArchiveLayout.readClass(zip,e);
     }
-                                                                             
+
     public static List<String> activePatchIds(String target){
         if(target==null)return List.of();
         return state.owners.getOrDefault(target,List.of()).stream().map(Patch::id).distinct().toList();
@@ -147,7 +155,7 @@ public final class LegacyExternalPatches {
         String desc=null;
         List<String> tips=null;
         List<Patch> patches=state.owners.getOrDefault(modId,List.of());
-                                                                                                 
+
         for(int i=patches.size()-1;i>=0&&(desc==null||tips==null);i--){
             Rule bestDesc=null,bestTips=null;int scoreDesc=-1,scoreTips=-1;
             for(Rule r:patches.get(i).rules){
@@ -179,7 +187,7 @@ public final class LegacyExternalPatches {
             for(Rule r:patches.get(i).rules){
                 if(r.armor==null)continue;
                 int score=r.score("item",cls,slug,name,-1);
-                                                                                                              
+
                 if(score<0&&original.itemName!=null)score=r.score("item",cls,slug,original.itemName,-1);
                 if(score>bestScore){best=r;bestScore=score;}
             }
@@ -187,7 +195,7 @@ public final class LegacyExternalPatches {
             Armor a=best.armor;LegacyConfigManager.ArmorStats out=new LegacyConfigManager.ArmorStats();
             out.points=a.points==null?original.damageReduceAmount:a.points;
             out.absorptionPercent=a.absorption==null?out.points*4f:a.absorption;
-                                                                                                 
+
             out.durability=a.durability==null?0:a.durability;
             out.material=a.material==null?"":a.material;
             out.combat=a.combat;out.blast=a.blast;out.fire=a.fire;out.fall=a.fall;
@@ -213,9 +221,9 @@ public final class LegacyExternalPatches {
     }
     private static String locale(String s){return s.replace('-','_').toLowerCase(Locale.ROOT);}
 
-                                                                       
-                                                                               
-    private static void readEmbedded(List<Patch> archives){
+
+
+    private static void readEmbedded(List<Patch> archives,List<PatchStatus> outcome){
         try(InputStream index=LegacyExternalPatches.class.getResourceAsStream(EMBEDDED_ROOT+"index.txt")){
             if(index==null)return;
             byte[] data=index.readNBytes(65537);if(data.length>65536)throw new IOException("embedded patch index too large");
@@ -236,10 +244,10 @@ public final class LegacyExternalPatches {
                         }
                     }
                     archives.add(read(temporary,name,true));
-                }catch(Exception|LinkageError bad){Logger.warn("[external-patch] rejected embedded "+name+": "+bad.getMessage());}
+                }catch(Exception|LinkageError bad){Logger.warn("[external-patch] rejected embedded "+name+": "+bad.getMessage());outcome.add(invalid(name,"Built-in",bad.getMessage()));}
                 finally{if(temporary!=null)try{Files.deleteIfExists(temporary);}catch(IOException ignored){}}
             }
-        }catch(IOException bad){Logger.warn("[external-patch] invalid embedded index: "+bad.getMessage());}
+        }catch(IOException bad){Logger.warn("[external-patch] invalid embedded index: "+bad.getMessage());outcome.add(invalid("Embedded patch index","Built-in",bad.getMessage()));}
     }
     private static Patch read(Path jar,String displayFile,boolean embedded)throws Exception{
         if(!Files.isRegularFile(jar,LinkOption.NOFOLLOW_LINKS)||Files.size(jar)>MAX_JAR)throw new IOException("not a regular JAR or exceeds size limit");
@@ -350,7 +358,7 @@ public final class LegacyExternalPatches {
                     if(!Objects.equals(originalClass.getSuperName(),replacement.getSuperName())||
                         !Arrays.equals(originalClass.getInterfaces(),replacement.getInterfaces()))
                         throw new IOException("replacement changes class hierarchy "+name);
-                                                                                                           
+
                     replacement.accept(new ClassNode(),0);
                 }else {
                     if(!png(original)||!png(r.bytes))throw new IOException("invalid PNG "+r.path);

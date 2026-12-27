@@ -12,9 +12,9 @@ import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.entity.EntityItem;
 import net.minecraft.core.enums.EnumDropCause;
 import net.minecraft.core.item.*;
-                                                                             
-                                                                            
-                                                                                  
+
+
+
 public final class LegacyCocoaTreesCompat {
  private static final String H="com/legacybridge/LegacyCocoaTreesCompat", B="net/minecraft/src/Block";
  private static final String W="Lnet/minecraft/core/world/World;", P="Lnet/minecraft/core/world/pos/TilePosc;", C="Lnet/minecraft/core/enums/EnumDropCause;", T="Lnet/minecraft/core/block/entity/TileEntity;", U="Lnet/minecraft/core/entity/player/Player;", I="[Lnet/minecraft/core/item/ItemStack;";

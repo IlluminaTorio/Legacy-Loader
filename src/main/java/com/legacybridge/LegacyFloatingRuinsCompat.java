@@ -1,7 +1,7 @@
 package com.legacybridge;
 import org.objectweb.asm.*;import org.objectweb.asm.tree.*;import java.security.MessageDigest;import java.util.HexFormat;
-                                                                       
-                                                                               
+
+
 public final class LegacyFloatingRuinsCompat {
  private LegacyFloatingRuinsCompat(){}
  public static byte[] remapOriginal(byte[] b){var r=new ClassReader(b);if(!r.getClassName().equals("mod_floatingRuins"))return b;

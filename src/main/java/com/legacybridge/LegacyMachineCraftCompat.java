@@ -6,10 +6,10 @@ import net.minecraft.core.util.helper.DyeColor;
 import net.minecraft.src.ItemStack;
 import org.objectweb.asm.*;import org.objectweb.asm.tree.*;
 
-                                                                          
-                                                                              
-                                                                             
-                                                          
+
+
+
+
 public final class LegacyMachineCraftCompat {
  private static final String SELF="com/legacybridge/LegacyMachineCraftCompat",W="Lnet/minecraft/core/world/World;",P="Lnet/minecraft/core/entity/player/Player;",M="Lnet/minecraft/core/entity/Mob;",S="Lnet/minecraft/src/ItemStack;";
  private static final String ARCHIVE="b07156eba4d1a4c214fbbaf41b62987b8d5b37ddc639215eba3b9b553ed64e98";
@@ -69,9 +69,9 @@ public final class LegacyMachineCraftCompat {
        else if(f.name.equals("cloning")){m.instructions.set(i,new InsnNode(Opcodes.ICONST_0));count++;}
       }
     }else if(n.startsWith("xBlock")&&m.desc.startsWith("("+W+"III")){
-                                                                             
-                                                                          
-                                                                         
+
+
+
       for(var i:m.instructions.toArray())if(i instanceof FieldInsnNode f&&f.getOpcode()==Opcodes.GETFIELD&&f.owner.equals(n)&&f.name.equals("powered")&&f.desc.equals("Z")&&i.getPrevious() instanceof VarInsnNode recv&&recv.getOpcode()==Opcodes.ALOAD&&recv.var==0){
         m.instructions.insertBefore(recv,new VarInsnNode(Opcodes.ALOAD,1));for(int a=2;a<=4;a++)m.instructions.insertBefore(recv,new VarInsnNode(Opcodes.ILOAD,a));m.instructions.remove(recv);m.instructions.set(i,new MethodInsnNode(Opcodes.INVOKESTATIC,SELF,"powered","("+W+"III)Z",false));count++;
       }
@@ -111,8 +111,8 @@ public final class LegacyMachineCraftCompat {
   int start=90,bed=0;for(int a=127;a>=2;a--){var p=new TilePos(x,a,z);var b=w.getBlockType(p);if(b!=Blocks.AIR&&w.canBlockSeeTheSky(x,a,z))start=a;if(b==Blocks.BEDROCK){bed=a;break;}}
   if(start<=bed)return;var states=new HashMap<Integer,State>();
   for(int a=bed+1;a<=start+height;a++){var p=new TilePos(x,a,z);var b=w.getBlockType(p);if(w.getTileEntity(p)!=null||b==Blocks.BEDROCK||a>start&&b!=Blocks.AIR)return;states.put(a,new State(b,w.getBlockData(p)));}
-                                                                              
-                                                             
+
+
   for(int a=start+height;a>bed;a--){var p=new TilePos(x,a,z);var old=states.get(a-height);w.setBlockTypeDataRaw(p,old==null?Blocks.AIR:old.block(),old==null?0:old.data());}
   for(int a=bed+1;a<=start+height;a++){var p=new TilePos(x,a,z);var old=states.get(a-height);if(w.getBlockType(p)!=(old==null?Blocks.AIR:old.block())||w.getBlockData(p)!=(old==null?0:old.data())){
    for(var e:states.entrySet())w.setBlockTypeDataRaw(new TilePos(x,e.getKey(),z),e.getValue().block(),e.getValue().data());return;}}
@@ -140,8 +140,8 @@ public final class LegacyMachineCraftCompat {
   if(stack==null||target==null||attacker==null||target instanceof Player||!auth(target.world)||attacker.world!=target.world||target.isRemoved()||target.getHealth()<=0)return false;
   Integer before=CLONE_COOLDOWN.get(attacker);int tick=attacker.tickCount;if(before!=null&&tick>=before&&tick-before<100)return false;
   try{
-                                                                          
-                                                              
+
+
    var ctor=target.getClass().getConstructor(World.class);var clone=(Mob)ctor.newInstance(target.world);if(clone==target||clone.isRemoved())return false;
    clone.moveTo(target.x,target.y,target.z,target.yRot,target.xRot);clone.setHealthRaw(Math.min(clone.getMaxHealth(),target.getHealth()));
    if(clone instanceof MobSheep a&&target instanceof MobSheep b){a.setFleeceColor(b.getFleeceColor());a.setSheared(b.getSheared());}

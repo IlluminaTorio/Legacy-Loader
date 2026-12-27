@@ -3,8 +3,8 @@ import java.security.MessageDigest;
 import java.util.HexFormat;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                            
-                                                                       
+
+
 public final class LegacyArmorStandRemap implements Opcodes {
  private LegacyArmorStandRemap(){}
  public static boolean matches(byte[] b){try{return new ClassReader(b).getClassName().equals("TileEntityArmor")&&HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b)).equals("0cf086e6897839f0c9ed01ca1e5e5926cfa68a865283f2333d37ad44e8dea972");}catch(Exception e){return false;}}

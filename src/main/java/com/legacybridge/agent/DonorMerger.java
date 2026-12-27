@@ -26,31 +26,31 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-   
-                                                                             
-                                                                        
-                                                  
-  
-                                                                        
-                                                 
-                                                                               
-                                                                              
-                                                                              
-                                                                      
-                                                                    
-  
-                                                                               
-                                                                           
-                                     
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class DonorMerger implements Opcodes {
 
-                                                                     
+
     public interface ClassBytes {
         byte[] bytes(String internalName);
     }
 
-                                                        
+
     public interface Exists {
         boolean exists(String name, String desc, boolean isMethod);
     }
@@ -58,23 +58,23 @@ public final class DonorMerger implements Opcodes {
     private DonorMerger() {
     }
 
-                                                                               
-                                                                       
-                                                                               
-                                                                           
-                                                                           
-                                                                         
-                                                                         
-                                                                        
-                                                                        
-                                                                             
-                                                  
+
+
+
+
+
+
+
+
+
+
+
     private static final java.util.Set<String> ENGINE_SHADOW_DENY = new java.util.HashSet<String>(
                     java.util.Arrays.asList(
                     "net/minecraft/core/world/World\u0001getBlockId\u0001(III)I",
                     "net/minecraft/core/world/World\u0001isBlockNormalCube\u0001(III)Z"));
 
-                                                                               
+
     static boolean returnsShimConstructsCore(MethodNode mn) {
         String ret = mn.desc.substring(mn.desc.indexOf(')') + 1);
         if (!ret.startsWith("Lnet/minecraft/src/")) return false;
@@ -91,19 +91,19 @@ public final class DonorMerger implements Opcodes {
         return false;
     }
 
-                                                                             
-                                                                        
+
+
     private static boolean hasSelfSpecial(MethodNode m, String targetName) {
         return hasSelfSpecial(m, targetName, null);
     }
 
-                                                                           
-                                                                              
-                                                                            
-                                                                      
-                                                                       
-                                                                           
-                                          
+
+
+
+
+
+
+
     private static boolean hasSelfSpecial(MethodNode m, String targetName, java.util.Set<String> chain) {
         if (m.instructions == null) return false;
         for (AbstractInsnNode insn : m.instructions.toArray()) {
@@ -111,7 +111,7 @@ public final class DonorMerger implements Opcodes {
                 MethodInsnNode mi = (MethodInsnNode) insn;
                 if (mi.getOpcode() == org.objectweb.asm.Opcodes.INVOKESPECIAL) {
                     if (mi.owner.equals(targetName)) return true;
-                    if (mi.name.equals("<init>")) continue;                                   
+                    if (mi.name.equals("<init>")) continue;
                     if (chain != null && !chain.contains(mi.owner)) return true;
                 }
             }
@@ -124,11 +124,11 @@ public final class DonorMerger implements Opcodes {
         return merge(targetBytes, donorBytes, exists, classBytes, report, false);
     }
 
-                                                                          
-                                                                               
 
-                                                                             
-                                                                        
+
+
+
+
 
 
     public static byte[] merge(byte[] targetBytes, byte[] donorBytes, final Exists exists,
@@ -136,11 +136,11 @@ public final class DonorMerger implements Opcodes {
         return merge(targetBytes, donorBytes, exists, classBytes, report, dropClinit, false);
     }
 
-                                                                              
-                                                                          
-                                                                           
-                                                                          
-                                                                 
+
+
+
+
+
     public static byte[] merge(byte[] targetBytes, byte[] donorBytes, final Exists exists,
                                final ClassBytes classBytes, StringBuilder report, boolean dropClinit, boolean noFrames) {
         ClassNode target = new ClassNode();
@@ -148,19 +148,19 @@ public final class DonorMerger implements Opcodes {
         ClassNode donor = new ClassNode();
         new ClassReader(donorBytes).accept(donor, 0);
 
-                                                                            
-                                                                             
-                                                                              
-                                                             
+
+
+
+
         final boolean targetIsInterface = (target.access & ACC_INTERFACE) != 0;
 
         int addedF = 0, addedM = 0, skippedF = 0, skippedM = 0;
         final java.util.Set<String> addedStatics = new java.util.HashSet<String>();
 
-                           
+
         for (FieldNode df : donor.fields) {
             if (targetIsInterface) {
-                                                             
+
                 skippedF++;
                 continue;
             }
@@ -177,8 +177,8 @@ public final class DonorMerger implements Opcodes {
             }
         }
 
-                            
-                                                                           
+
+
         final java.util.Set<String> targetChain = new java.util.HashSet<String>();
         {
             String cur = target.superName;
@@ -198,19 +198,19 @@ public final class DonorMerger implements Opcodes {
         for (MethodNode dm : donor.methods) {
             if (dm.name.equals("<init>")) continue;
             if (dm.name.equals("<clinit>")) { donorInits.add(dm); continue; }
-                                                                              
-                                                                              
-                                                                        
-                                                                             
-                                                                        
+
+
+
+
+
             if (hasSelfSpecial(dm, target.name, targetChain)) {
                 skippedM++;
                 continue;
             }
-                                                                              
-                                                                         
-                                                                          
-                                                                
+
+
+
+
             if (returnsShimConstructsCore(dm)) {
                 skippedM++;
                 continue;
@@ -225,12 +225,12 @@ public final class DonorMerger implements Opcodes {
             }
             if (!ex && !own) {
                 if (targetIsInterface) {
-                                                                             
+
                     dm.access = (dm.access & ~(ACC_PRIVATE | ACC_PROTECTED | ACC_FINAL
                             | ACC_SYNCHRONIZED | ACC_BRIDGE)) | ACC_PUBLIC;
-                                                                               
-                                                                             
-                                                                          
+
+
+
                     if ((dm.access & ACC_ABSTRACT) != 0 && dm.instructions == null) {
                         skippedM++;
                         continue;
@@ -243,19 +243,19 @@ public final class DonorMerger implements Opcodes {
             }
         }
 
-                                  
+
         int clinitAdded = 0;
         for (MethodNode dClinit : donorInits) {
             if (dropClinit) {
-                                                                            
-                                                                              
-                                                                            
-                                                                               
-                                                                        
-                                                                            
-                                                                               
-                                                                              
-                                                                       
+
+
+
+
+
+
+
+
+
                 InsnList salvaged = salvageSafeStaticInits(dClinit, addedStatics);
                 MethodNode tClinit = null;
                 for (MethodNode m : target.methods) {
@@ -265,7 +265,7 @@ public final class DonorMerger implements Opcodes {
                     MethodNode fresh = new MethodNode(ACC_STATIC, "<clinit>", "()V", null, null);
                     fresh.instructions.add(salvaged);
                     fresh.instructions.add(new InsnNode(RETURN));
-                    fresh.maxStack = 1;                                     
+                    fresh.maxStack = 1;
                     fresh.maxLocals = 0;
                     target.methods.add(fresh);
                     clinitAdded++;
@@ -283,7 +283,7 @@ public final class DonorMerger implements Opcodes {
             }
             tClinit.instructions.add(safe);
             if (tClinit.tryCatchBlocks == null) tClinit.tryCatchBlocks = new ArrayList<TryCatchBlockNode>();
-                                                                                         
+
             tClinit.tryCatchBlocks.addAll(dClinit.tryCatchBlocks);
             clinitAdded++;
         }
@@ -304,20 +304,20 @@ public final class DonorMerger implements Opcodes {
         return cw.toByteArray();
     }
 
-       
-                                                                             
-                                                                          
-                                                                          
-                                                                             
-                                                                          
-                                                                     
-       
+
+
+
+
+
+
+
+
     private static InsnList salvageSafeStaticInits(MethodNode clinit, java.util.Set<String> addedStatics) {
         InsnList out = new InsnList();
         java.util.List<AbstractInsnNode> pending = new ArrayList<AbstractInsnNode>();
         for (AbstractInsnNode insn : clinit.instructions.toArray()) {
             int op = insn.getOpcode();
-            if (op == -1) continue;                                  
+            if (op == -1) continue;
             if (op == PUTSTATIC) {
                 FieldInsnNode fin = (FieldInsnNode) insn;
                 if (addedStatics.contains(fin.name + "\u0001" + fin.desc) && sliceIsSafe(pending)) {
@@ -333,7 +333,7 @@ public final class DonorMerger implements Opcodes {
         return out.size() > 0 ? out : null;
     }
 
-                                                                      
+
     private static boolean sliceIsSafe(java.util.List<AbstractInsnNode> slice) {
         for (AbstractInsnNode n : slice) {
             int op = n.getOpcode();
@@ -343,7 +343,7 @@ public final class DonorMerger implements Opcodes {
                     if (!(cst instanceof String || cst instanceof Integer || cst instanceof Float
                             || cst instanceof Long || cst instanceof Double || cst instanceof Short
                             || cst instanceof Byte || cst instanceof Character || cst instanceof Boolean)) {
-                        return false;                                                   
+                        return false;
                     }
                     break;
                 case ICONST_0: case ICONST_1: case ICONST_2: case ICONST_3: case ICONST_4: case ICONST_5:
@@ -354,8 +354,8 @@ public final class DonorMerger implements Opcodes {
                     break;
                 case ANEWARRAY: {
                     String desc = ((TypeInsnNode) n).desc;
-                                                                           
-                                                                             
+
+
                     if (!(desc.equals("[Z") || desc.equals("[B") || desc.equals("[C") || desc.equals("[S")
                             || desc.equals("[I") || desc.equals("[J") || desc.equals("[F") || desc.equals("[D")
                             || desc.equals("java/lang/String"))) {
@@ -369,22 +369,22 @@ public final class DonorMerger implements Opcodes {
                 case BASTORE: case CASTORE: case SASTORE:
                     break;
                 default:
-                    return false;                                            
+                    return false;
             }
         }
         return true;
     }
 
-                                                                                      
+
     private static InsnList neutralize(InsnList list, Exists exists) {
         for (AbstractInsnNode insn : list.toArray()) {
             if (insn.getOpcode() == PUTSTATIC) {
                 FieldInsnNode fin = (FieldInsnNode) insn;
-                                                                               
+
                 boolean cat2 = "J".equals(fin.desc) || "D".equals(fin.desc);
                 boolean preExisting = exists.exists(fin.name, fin.desc, false)
-                                                                                             
-                                                                                                       
+
+
                         ;
                 if (preExisting) {
                     list.set(insn, new InsnNode(cat2 ? POP2 : POP));
@@ -404,32 +404,32 @@ public final class DonorMerger implements Opcodes {
         return false;
     }
 
-                                                                                      
+
     static String manualCommonSuper(String type1, String type2, ClassBytes cb) {
         if (type1.equals(type2)) return type1;
         Set<String> chain1 = superChain(type1, cb);
         Set<String> chain2 = superChain(type2, cb);
         if (chain1.contains(type2)) return type2;
         if (chain2.contains(type1)) return type1;
-                                                       
+
         for (String c1 : chain1) {
             if (chain2.contains(c1) && isClass(c1, cb)) return c1;
         }
-                                                                                        
+
         return "java/lang/Object";
     }
 
     private static boolean isClass(String internal, ClassBytes cb) {
         byte[] b = cb.bytes(internal);
-        if (b == null) return true;                                              
-        return (b[0] & 0xFF) == 0xCA && (readU2(b, 0) & 0x0200) == 0;                     
+        if (b == null) return true;
+        return (b[0] & 0xFF) == 0xCA && (readU2(b, 0) & 0x0200) == 0;
     }
 
     private static int readU2(byte[] b, int off) {
         return ((b[off] & 0xFF) << 8) | (b[off + 1] & 0xFF);
     }
 
-                                                                       
+
     static Set<String> superChain(String internal, ClassBytes cb) {
         Set<String> out = new java.util.LinkedHashSet<String>();
         collect(internal, cb, out, 0);

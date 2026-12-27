@@ -6,7 +6,7 @@ import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 import com.legacybridge.bridge.LegacyEngineBridge;
 
-                                                                                
+
 public class ItemHoe extends Item {
     public ItemHoe(int legacyId, EnumToolMaterial material) {
         super(legacyId, 1);
@@ -21,7 +21,7 @@ public class ItemHoe extends Item {
         TilePos pos = new TilePos(x,y,z);
         var soil = world.getBlockType(pos);
         int legacy = com.legacybridge.LegacyIdMap.legacyBlockId(soil);
-                                                                      
+
         if (!(side != 0 && world.getBlockType(new TilePos(x,y+1,z)) == Blocks.AIR && legacy == 2 || legacy == 3))
             return false;
         Object target = com.legacybridge.VanillaBlocks.byLegacyId(60);

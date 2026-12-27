@@ -6,9 +6,9 @@ import java.util.Map;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                        
-                                                                         
-                                
+
+
+
 public final class LegacyRopePlusCompat {
  private static final Map<String,String> EXACT=Map.ofEntries(
   Map.entry("mod_Arrows303","db4e2fe0dd3ef56157311862e33476ff8ceb8913be8bdbc33086c13820beea1d"),

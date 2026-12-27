@@ -1,5 +1,5 @@
 package com.legacybridge;
-                                                                                 
+
 public final class LegacyPainState{
  private LegacyPainState(){}
  public interface MobAccess{double lb$pain();int lb$hitTime();void lb$clearPain();}

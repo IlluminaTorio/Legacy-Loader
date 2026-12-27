@@ -1,35 +1,38 @@
 package net.minecraft.src;
 
-                                                                         
+
 public class RenderEngine {
         public int getTexture(String path) {
+                Integer captured=com.legacybridge.client.LegacyInventoryFaces.requestTexture(path);
+                if(captured!=null)return captured;
                 return com.legacybridge.LegacyGuiBridge.registerTexture(path);
         }
 
-                              
+
         public int getTextureFor(String path) {
                 return getTexture(path);
         }
 
-                                                                              
-                                                                    
-                                                      
+
+
+
         public int a(String path) {
                 return getTexture(path);
         }
 
-                                                                              
-                                                                               
+
+
         public void b(int id) {
+                if(com.legacybridge.client.LegacyInventoryFaces.bindTexture(id))return;
                 com.legacybridge.LegacyGuiBridge.bindTextureId(id);
         }
 
-                                                                          
+
         public void bindTexture(int id) {
                 b(id);
         }
 
-                                                                        
+
         private final java.util.Map<String,int[]> legacyPixels=new java.util.HashMap<>();
         public synchronized int[] func_28149_a(String request){
                 if(request==null)return null;
@@ -51,14 +54,14 @@ public class RenderEngine {
         }
         public synchronized void refreshTextures(){legacyPixels.clear();}
 
-                                     
 
-                                                                            
-                                                                               
-                                                                             
+
+
+
+
         public java.util.List textureList = new java.util.ArrayList();
 
-                                                                            
+
         public void registerTextureFX(TextureFX fx) {
                 if (fx == null) return;
                 if(textureList.contains(fx))return;
@@ -73,7 +76,7 @@ public class RenderEngine {
                 }
         }
 
-                                                                      
+
         public void updateDynamicTextures() {
                 for (int i = 0; i < textureList.size(); i++) {
                         Object fx = textureList.get(i);
@@ -84,12 +87,12 @@ public class RenderEngine {
                 }
         }
 
-                                                                               
+
         public int allocateAndSetupTexture(java.awt.image.BufferedImage image) {
                 return com.legacybridge.client.LegacyDynamicTextures.allocate(image);
         }
 
-                                                                  
+
         public ImageBuffer obtainImageData(String path, ImageBuffer buffer) {
                 return buffer;
         }

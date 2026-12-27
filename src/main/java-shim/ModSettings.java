@@ -15,7 +15,7 @@ import java.util.HashSet;
 import java.util.Properties;
 import java.util.Set;
 
-                                                                                               
+
 public class ModSettings {
     public ArrayList<Setting> Settings = new ArrayList<Setting>();
     public static ArrayList<ModSettings> all = new ArrayList<ModSettings>();
@@ -32,7 +32,7 @@ public class ModSettings {
         synchronized (all) { all.add(this); }
     }
 
-                                                                           
+
     public SettingBoolean addSetting(ModSettingScreen screen, String nicename, String backendname, boolean value) {
         SettingBoolean s = new SettingBoolean(backendname, value);
         var w = new WidgetBoolean(s, nicename);
@@ -149,7 +149,7 @@ public class ModSettings {
         try {
             Path path = configuration(key);
             if (path == null) return;
-                                                                                            
+
             Properties props = read(path);
             for (Setting setting : Settings) {
                 if (setting.backendname != null) props.setProperty(setting.backendname, setting.toString(key));
@@ -194,8 +194,8 @@ public class ModSettings {
     private Path configuration(String key) throws IOException {
         String directory = contextDatadirs.get(key);
         if (directory == null || backendname == null || backendname.trim().isEmpty()) return null;
-                                                                                      
-                                                                                                       
+
+
         Path root = FabricPaths.gameDir().toRealPath();
         Path location = Paths.get(directory);
         Path component = Paths.get(backendname);

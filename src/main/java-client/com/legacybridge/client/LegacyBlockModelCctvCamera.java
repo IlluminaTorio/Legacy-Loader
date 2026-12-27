@@ -6,8 +6,8 @@ import net.minecraft.core.block.*;
 import net.minecraft.core.util.helper.Side;
 import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
-                                                                          
-                                                                               
+
+
 public final class LegacyBlockModelCctvCamera<T extends BlockLogic> extends BlockModelStandard<T>{
  private final String base;
  public LegacyBlockModelCctvCamera(Block<T> block,String base){super(block);this.base=base;}

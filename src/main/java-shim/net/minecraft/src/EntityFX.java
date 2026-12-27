@@ -4,17 +4,17 @@ import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.src.hook.EntityHook;
 
-                                                                       
-                                                                            
-                                                                                 
+
+
+
 public class EntityFX extends EntityHook {
-    protected int b;                    
-    protected float c,d;             
-    protected int e,f;                 
-    protected float g,h,i,j,k;                                    
-    public static double l,m,n;                                            
+    protected int b;
+    protected float c,d;
+    protected int e,f;
+    protected float g,h,i,j,k;
+    public static double l,m,n;
     protected final java.util.Random bs = new java.util.Random();
-    protected boolean bq;                   
+    protected boolean bq;
     public final World particleWorld;
     public boolean particleDead;
 
@@ -30,6 +30,8 @@ public class EntityFX extends EntityHook {
         f=(int)(4/(bs.nextFloat()*.9f+.1f));
     }
     public int getFXLayer(){return 0;}
+    public void ll$futureTextureIndex(int index){b=index;}
+    public int ll$futureGetTextureIndex(){return b;}
     public int particleAge(){return e;}
     public int particleLifetime(){return f;}
     public EntityFX multiplyVelocity(float factor){xd*=factor;yd=(yd-.1)*factor+.1;zd*=factor;return this;}
@@ -37,14 +39,14 @@ public class EntityFX extends EntityHook {
     @Override public void remove(){particleDead=true;super.remove();}
     @Override public void onUpdate(){xo=x;yo=y;zo=z;if(e++>=f)remove();yd-=.04*h;moveParticle(xd,yd,zd);xd*=.98;yd*=.98;zd*=.98;if(onGround){xd*=.7;zd*=.7;}}
     protected void moveParticle(double dx,double dy,double dz){if(bq)setPos(x+dx,y+dy,z+dz);else move(dx,dy,dz);}
-                                                                           
-                                                                                 
+
+
     public float particleBrightness(float pt){if(particleWorld==null)return 1;return particleWorld.getLightBrightness(new TilePos((int)Math.floor(x),(int)Math.floor(y),(int)Math.floor(z)));}
     public void renderParticle(Tessellator tess,float pt,float qx,float qy,float qz,float px,float pz){
         float u0=(b%16)/16f,u1=u0+.0624375f,v0=(b/16)/16f,v1=v0+.0624375f,s=.1f*g;
         double cx=xo+(x-xo)*pt-l,cy=yo+(y-yo)*pt-m,cz=zo+(z-zo)*pt-n;
-                                                                             
-                                                                                 
+
+
         tess.setColorOpaque_F(i,j,k);
         tess.addVertexWithUV(cx-qx*s-px*s,cy-qy*s,cz-qz*s-pz*s,u1,v1);
         tess.addVertexWithUV(cx-qx*s+px*s,cy+qy*s,cz-qz*s+pz*s,u1,v0);

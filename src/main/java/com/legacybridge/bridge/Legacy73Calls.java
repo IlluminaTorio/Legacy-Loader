@@ -3,18 +3,18 @@ package com.legacybridge.bridge;
 import java.util.HashMap;
 import java.util.Map;
 
-   
-                                                                            
-  
-                                                                         
-                                                                     
-                                                                           
-                                                                       
-                                                                            
-                                                                         
-                                                                           
-                 
-   
+
+
+
+
+
+
+
+
+
+
+
+
 public final class Legacy73Calls {
 
         private static final Map<String, String> NAMES = new HashMap<String, String>();
@@ -493,6 +493,10 @@ public final class Legacy73Calls {
         return target.getDirection(a0, new net.minecraft.core.world.pos.TilePos(x0, y0, z0));
     }
 
+    public static net.minecraft.core.player.inventory.container.Container net_minecraft_core_block_BlockLogicChest_getInventory_d581ffbb(net.minecraft.core.world.World world, int x, int y, int z) {
+        return net.minecraft.core.block.BlockLogicChest.getInventory(world,new net.minecraft.core.world.pos.TilePos(x,y,z));
+    }
+
     public static net.minecraft.core.player.inventory.container.Container net_minecraft_core_block_BlockLogicChest_getInventory_d581ffbb(net.minecraft.core.block.BlockLogicChest target, net.minecraft.core.world.World a0, int x0, int y0, int z0) {
         return target.getInventory(a0, new net.minecraft.core.world.pos.TilePos(x0, y0, z0));
     }
@@ -528,6 +532,12 @@ public final class Legacy73Calls {
 
     public static void net_minecraft_core_block_BlockLogicChest_setType_7540a6dd(net.minecraft.core.block.BlockLogicChest target, net.minecraft.core.world.World a0, int x0, int y0, int z0, net.minecraft.core.block.BlockLogicChest.Type a1) {
         target.setType(a0, new net.minecraft.core.world.pos.TilePos(x0, y0, z0), a1);
+    }
+
+
+    public static void net_minecraft_core_block_BlockLogicChest_setType_7540a6dd(
+            net.minecraft.core.world.World world, int x, int y, int z, net.minecraft.core.block.BlockLogicChest.Type type) {
+        net.minecraft.core.block.BlockLogicChest.setType(world, new net.minecraft.core.world.pos.TilePos(x,y,z), type);
     }
 
     public static boolean net_minecraft_core_block_BlockLogicChestLegacy_isLegacyChest_d8ad275c(net.minecraft.core.block.BlockLogicChestLegacy target, net.minecraft.core.world.World a0, int x0, int y0, int z0) {

@@ -1,6 +1,6 @@
 package com.legacybridge;
-                                                                          
-                                                                        
+
+
 public final class LegacyUsefulTntCompat {
  private static java.io.File checkedJar;
  private static boolean verified;
@@ -18,7 +18,7 @@ public final class LegacyUsefulTntCompat {
   }return verified;}
  }
  public static boolean tnt(net.minecraft.src.Block block){return block!=null&&(block==net.minecraft.src.Block.tnt||block instanceof net.minecraft.src.BlockTNT);}
-                                                                                                                                                                                             
+
  public static boolean betaOre(net.minecraft.src.Block b){return b==net.minecraft.src.Block.bedrock||b==net.minecraft.src.Block.oreGold||b==net.minecraft.src.Block.oreIron||b==net.minecraft.src.Block.oreCoal||b==net.minecraft.src.Block.oreLapis||b==net.minecraft.src.Block.oreDiamond;}
  private record ContainerAt(net.minecraft.core.world.World world,net.minecraft.core.world.pos.TilePos pos,net.minecraft.core.block.entity.TileEntityDispenser tile){}
  private static final ThreadLocal<ContainerAt> clusterContents=new ThreadLocal<>();

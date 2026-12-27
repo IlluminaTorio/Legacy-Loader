@@ -8,9 +8,9 @@ import net.minecraft.core.enums.EnumDropCause;
 import net.minecraft.core.item.Item;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.world.World;
-                                                                         
-                                                                          
-                                                                               
+
+
+
 public final class LegacyDragonFruitCompat {
  private static final String MOD="63b2843947019ae8fac8413bef560445415be7c98b659b7284ecc2780f7af614";
  private static final String CACTUS="a278edb2c7c3645b15f6168ddc709ff0cec7f4957145e3e1684f6fb4a35b59a6";

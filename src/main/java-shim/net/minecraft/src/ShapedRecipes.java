@@ -1,17 +1,17 @@
 package net.minecraft.src;
 
-   
-                                      
-  
-                                                                             
-                                                                              
-                                                                   
-                                               
-                                                                         
-                                                                          
-                                                                       
-                                                                        
-   
+
+
+
+
+
+
+
+
+
+
+
+
 public class ShapedRecipes implements IRecipe {
         public int recipeWidth;
         public int recipeHeight;
@@ -30,7 +30,7 @@ public class ShapedRecipes implements IRecipe {
         }
 
         public boolean matches(InventoryCrafting inventory) {
-                return false;                                                        
+                return false;
         }
 
         public ItemStack getCraftingResult(InventoryCrafting inventory) {

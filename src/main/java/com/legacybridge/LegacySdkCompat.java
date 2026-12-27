@@ -8,8 +8,8 @@ import net.minecraft.core.item.ItemStack;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                       
-                                                                                    
+
+
 public final class LegacySdkCompat {
  private static final Map<String,String> HASHES=Map.of(
   "SdkTools","74d5c90ddb688ebcd38246ed29a0ac1c4508430d80eed8e0a872042f1e80d600",
@@ -52,7 +52,7 @@ public final class LegacySdkCompat {
   System.arraycopy(saved.armor(),0,current.inventory.armorInventory,0,saved.armor().length);
   com.legacybridge.bridge.LegacyEngineBridge.getInventoryPlayer(current).syncFromCore();
  }
-                                                                                  
+
  public static org.joml.primitives.AABBdc plaqueBounds(int meta){
   return switch(meta){case 2->new org.joml.primitives.AABBd(0,0,.875,1,1,1);case 3->new org.joml.primitives.AABBd(0,0,0,1,1,.125);case 4->new org.joml.primitives.AABBd(.875,0,0,1,1,1);case 5->new org.joml.primitives.AABBd(0,0,0,.125,1,1);default->null;};
  }
@@ -66,8 +66,8 @@ public final class LegacySdkCompat {
    for(var m:c.methods)for(var i:m.instructions.toArray())if(i instanceof LdcInsnNode l&&l.cst instanceof Type t&&t.getInternalName().equals("net/minecraft/client/Minecraft")){l.cst=Type.getObjectType(name);changed++;}
    if(changed!=2)return data;changed=1;
   }else if(name.equals("SdkTools")){
-                                                                         
-                                                                
+
+
    for(var m:c.methods)if(m.name.equals("replaceInventory")&&m.desc.equals("(Lgs;)V")){
     m.instructions.clear();m.localVariables=null;m.tryCatchBlocks.clear();m.instructions.add(new InsnNode(Opcodes.RETURN));changed++;}
    for(var m:c.methods)if(m.name.equals("setUtilityArmour")&&m.desc.equals("(Lwa;)V")){m.instructions.clear();m.localVariables=null;m.tryCatchBlocks.clear();m.instructions.add(new VarInsnNode(Opcodes.ALOAD,0));m.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC,"com/legacybridge/LegacySdkCompat","utilityArmor","(Lwa;)V",false));m.instructions.add(new InsnNode(Opcodes.RETURN));changed++;}

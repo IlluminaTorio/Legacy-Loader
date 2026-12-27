@@ -3,12 +3,12 @@ package com.legacybridge;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                        
-                                                                             
-                                                                               
-                                                                               
-                                                                                    
-                                                          
+
+
+
+
+
+
 final class LegacyMobInitialHealth {
     private static AbstractInsnNode prior(AbstractInsnNode n){
         do { n=n.getPrevious(); } while(n!=null&&n.getOpcode()<0);return n;
@@ -36,8 +36,8 @@ final class LegacyMobInitialHealth {
                 if(health!=null&&!health.equals(value))return bytes;
                 health=value;
             }
-                                                                             
-                                                                        
+
+
             if(writes!=1)return bytes;
         }
         if(ctorCount==0||health==null)return bytes;

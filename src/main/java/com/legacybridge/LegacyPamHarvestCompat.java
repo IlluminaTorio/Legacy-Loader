@@ -15,7 +15,7 @@ import net.minecraft.core.block.Blocks;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePosc;
 
-                                                                                           
+
 public final class LegacyPamHarvestCompat {
     private static final String ORIGINAL_MOD="44e91e05069be2514c1c329cdb361e8a2e2fcb15f05e97a7b23731e42f6e3897";
     private static final String ORIGINAL_CROP="ac41d85c4ebb99a44b10bd6e07a31c90287e2b4bd83faecb9b55d9c175572863";
@@ -47,8 +47,8 @@ public final class LegacyPamHarvestCompat {
         }
         checked.put(crop,exact);return exact;
     }
-                                                                                 
-                                                                                                    
+
+
     private static synchronized Item[] seeds() {
         if(originalSeeds!=null)return originalSeeds;
         for(var c:LegacyModManager.loaded()) {
@@ -78,8 +78,8 @@ public final class LegacyPamHarvestCompat {
         for(int n=0;n<seeds.length;n++)if(world.rand.nextInt(136)==n+1)return new ItemStack[]{new ItemStack(seeds[n],1,0)};
         return new ItemStack[0];
     }
-                                                                                        
-                                                                              
+
+
     public static Boolean fertilize(Object crop,ItemStack stack,Player player,World world,TilePosc pos){
         if(crop==null||!original(crop))return null;
         var pending=LegacyContentRegistry.blockOf(crop);

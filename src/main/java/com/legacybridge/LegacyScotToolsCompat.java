@@ -9,9 +9,9 @@ import net.minecraft.core.block.Block;
 import net.minecraft.core.item.Items;
 import net.minecraft.core.item.tool.ItemToolPickaxe;
 
-                                                                            
-                                                                               
-                                                                               
+
+
+
 public final class LegacyScotToolsCompat {
     private static final String ORIGINAL="18c215c710fe281553725fb198ea44c44a75f6ebf32da7f3fb82b0241a5d449f";
     private static final Set<Integer> SOURCE_SPECIAL=Set.of(49,56,57,14,41,15,42,21,22,73,74);

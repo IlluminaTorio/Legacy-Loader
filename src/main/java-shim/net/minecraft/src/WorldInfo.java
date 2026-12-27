@@ -2,10 +2,10 @@ package net.minecraft.src;
 
 import java.lang.reflect.Method;
 
-   
-                                                                         
-                                                                                                                      
-   
+
+
+
+
 public class WorldInfo {
         private java.lang.ref.WeakReference<net.minecraft.core.world.World> nativeWorld;
         public void bindWorld(net.minecraft.core.world.World world){
@@ -25,7 +25,7 @@ public class WorldInfo {
                 var m=weather();if(m!=null)m.overrideWeather(m.getCurrentWeather(),m.getNextWeather(),Math.max(0,ticks),m.getWeatherIntensity(),m.getWeatherPower());
         }
 
-        private Object levelData;                                             
+        private Object levelData;
         private long randomSeed;
         private String worldName = "New World";
         private int spawnX, spawnY, spawnZ;
@@ -39,7 +39,7 @@ public class WorldInfo {
                 bind(levelData);
         }
 
-                                                                                 
+
         public void bind(Object levelData) {
                 this.levelData = levelData;
                 if (levelData != null) {
@@ -54,14 +54,14 @@ public class WorldInfo {
                 }
         }
 
-                                                                                   
 
-                                       
+
+
         public long getRandomSeed() {
                 return randomSeed;
         }
 
-                                      
+
         public long getWorldTime() {
                 var w=nativeWorld==null?null:nativeWorld.get();
                 if(w!=null)return w.getWorldTime();
@@ -69,19 +69,19 @@ public class WorldInfo {
                 return t != null ? t : 0L;
         }
 
-                                       
+
         public void setWorldTime(long t) {
                 var w=nativeWorld==null?null:nativeWorld.get();
                 if(w!=null){w.setWorldTime(t);return;}
                 invoke("setWorldTime", t);
         }
 
-                                                       
+
         public String getWorldName() {
                 return worldName;
         }
 
-                                                                                   
+
 
         public int getSpawnX() {
                 return spawnX;
@@ -91,40 +91,40 @@ public class WorldInfo {
                 return spawnY;
         }
 
-                                   
+
         public int getSpawnZ() {
                 return spawnZ;
         }
 
-                                                                                    
 
-                                    
+
+
         public boolean getRaining() {
                 var m=weather();return m==null?raining:wet(m.getCurrentWeather());
         }
 
-                                     
+
         public void setRaining(boolean r) {
                 this.raining=r;var m=weather();if(m!=null&&getRaining()!=r)
                     m.overrideWeather(r?net.minecraft.core.world.weather.Weathers.OVERWORLD_RAIN:net.minecraft.core.world.weather.Weathers.OVERWORLD_CLEAR,Math.max(1,m.getWeatherDuration()),1f);
         }
 
-                                     
+
         public int getRainTime() {
                 var m=weather();return m==null?rainTime:(int)Math.min(Integer.MAX_VALUE,m.getWeatherDuration());
         }
 
-                                      
+
         public void setRainTime(int t) {
                 this.rainTime=t;nativeDuration(t);
         }
 
-                                       
+
         public boolean getThundering() {
                 var m=weather();return m==null?thundering:m.getCurrentWeather()==net.minecraft.core.world.weather.Weathers.OVERWORLD_STORM;
         }
 
-                                        
+
         public void setThundering(boolean t) {
                 this.thundering=t;var m=weather();if(m!=null&&getThundering()!=t)
                     m.overrideWeather(t?net.minecraft.core.world.weather.Weathers.OVERWORLD_STORM:
@@ -132,17 +132,17 @@ public class WorldInfo {
                         Math.max(1,m.getWeatherDuration()),1f);
         }
 
-                                        
+
         public int getThunderTime() {
                 var m=weather();return m==null?thunderTime:(int)Math.min(Integer.MAX_VALUE,m.getWeatherDuration());
         }
 
-                                         
+
         public void setThunderTime(int t) {
                 this.thunderTime=t;nativeDuration(t);
         }
 
-                                                                                   
+
 
         private Object call(String name, Object dflt) {
                 if (levelData == null) return dflt;

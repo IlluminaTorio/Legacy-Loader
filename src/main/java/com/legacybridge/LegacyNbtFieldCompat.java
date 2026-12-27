@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Map;
 import org.objectweb.asm.*;
 
-                                                                           
-                                                                            
-                                                                       
+
+
+
 public final class LegacyNbtFieldCompat{
     private LegacyNbtFieldCompat(){}
     public static double getDouble(DoubleTag t){return t.getValue();}

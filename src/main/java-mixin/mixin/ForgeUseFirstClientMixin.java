@@ -21,4 +21,10 @@ public abstract class ForgeUseFirstClientMixin {
                                            Side side, double hx, double hy, CallbackInfoReturnable<Boolean> ci) {
         if (ForgeHooks.onUseNativeItemFirst(player, world, stack, pos.x(), pos.y(), pos.z(), side)) ci.setReturnValue(true);
     }
+    @Inject(method="useOrPlaceItemStackOnTile",at=@At(value="INVOKE",target="Lnet/minecraft/core/entity/player/Player;isSneaking()Z",ordinal=1),cancellable=true,require=1)
+    private void legacybridge$futureSneakHeld(Player player,World world,ItemStack stack,TilePosc pos,Side side,double hx,double hy,CallbackInfoReturnable<Boolean> ci){
+
+
+        if(com.legacybridge.experimental.FutureLegacyInteraction.allowSneakHeld(player,world,stack,pos)&&world.getBlockType(pos).onInteracted(world,pos,player,side,hx,hy))ci.setReturnValue(true);
+    }
 }

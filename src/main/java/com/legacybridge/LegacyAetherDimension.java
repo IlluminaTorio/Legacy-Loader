@@ -26,8 +26,8 @@ import net.minecraft.src.BiomeGenBase;
 import net.minecraft.src.IChunkProvider;
 import net.minecraft.src.WorldChunkManager;
 
-                                                                                      
-                                                                               
+
+
 public final class LegacyAetherDimension {
     public static final int ID=3;
     private static volatile Dimension dimension;
@@ -60,15 +60,15 @@ public final class LegacyAetherDimension {
         try{
             portal=actualBlock("Portal");
             try{currentBossField=original("mod_Aether").getField("currentBoss");}
-            catch(NoSuchFieldException absent){}                              
-                                                                                          
+            catch(NoSuchFieldException absent){}
+
             Class<?> provider = original("WorldProviderAether"); original("WorldChunkManagerAether"); original("ChunkProviderAether");original("TeleporterAether");
             if(Dimension.getDimensionList().containsKey(ID))throw new IllegalStateException("Native dimension ID 3 already belongs to another mod");
             Object descriptor = provider.getConstructor().newInstance();
             boolean respawn = (Boolean)provider.getMethod("canRespawnHere").invoke(descriptor);
             Method celestial = provider.getMethod("calculateCelestialAngle",long.class,float.class);
-                                                                                
-                                                                                   
+
+
             nativeBiome=Biomes.register("legacybridge:aether",new AetherBiome()
                     .withDebugColor(0xC0C0FF).withPlacementDefaults(1f,0f,1f)
                     .withBlockedWeathers(Weathers.OVERWORLD_RAIN,Weathers.OVERWORLD_STORM,Weathers.OVERWORLD_SNOW,Weathers.OVERWORLD_FOG));
@@ -82,8 +82,8 @@ public final class LegacyAetherDimension {
         }catch(Throwable failure){throw new IllegalStateException("Aether dimension registration failed",failure);}
     }
     public static void clearStaleBoss(World current){
-                                                                               
-                                                                                
+
+
         Field field=currentBossField;if(field==null)return;
         try{Object boss=field.get(null);
             if(boss instanceof Entity e&&(current==null||e.world!=current||e.isRemoved()||
@@ -102,9 +102,23 @@ public final class LegacyAetherDimension {
             }catch(ReflectiveOperationException e){throw new IllegalStateException("Original Aether biome manager unavailable",e);}
         });
     }
-                                                                          
+    private static final ThreadLocal<Boolean> VOID_RETURN = ThreadLocal.withInitial(()->false);
+    public static void beginVoidReturn(){VOID_RETURN.set(true);}
+    public static void endVoidReturn(){VOID_RETURN.remove();}
+    public static double safeFallArrivalY(World world,double x,double z){
+        int surface=world.getHeightValue((int)Math.floor(x),(int)Math.floor(z));
+        return Math.max(127d, surface+64d);
+    }
+
     public static boolean teleport(World world, Entity entity, Dimension oldDim, Dimension newDim){
         if(!isAether(oldDim)&&!isAether(newDim))return false;
+        if(VOID_RETURN.get()&&isAether(oldDim)&&newDim==Dimension.OVERWORLD){
+
+
+
+            entity.moveTo(entity.x,safeFallArrivalY(world,entity.x,entity.z),entity.z,entity.yRot,0f);
+            return true;
+        }
         withOwner(()->{
             try {
                 Object teleporter=original("TeleporterAether").getConstructor().newInstance();
@@ -135,8 +149,8 @@ public final class LegacyAetherDimension {
         @Override public BiomeProvider createBiomeProvider(World world){return new BiomeProviderSingleBiome(world,nativeBiome,1d,0d,1d);}
         @Override public Biome[] allBiomes(){return new Biome[]{nativeBiome};}
         @Override public float getCelestialAngle(World world,long tick,float partialTick){
-                                                                         
-                                                                           
+
+
             try{return ((Number)celestial.invoke(descriptor,tick,partialTick)).floatValue();}
             catch(ReflectiveOperationException|RuntimeException ex){
                 if(!celestialWarning){celestialWarning=true;Logger.warn("[aether] original celestial callback unavailable: "+ex);}
@@ -154,7 +168,7 @@ public final class LegacyAetherDimension {
         final int[] nativeIds=new int[256];
         Provider(World world){
             this.world=world;
-            java.util.Arrays.fill(nativeIds,-1);                                                             
+            java.util.Arrays.fill(nativeIds,-1);
             try{
                 Class<?> cls=original("ChunkProviderAether");
                 provider=(IChunkProvider)cls.getConstructor(World.class,long.class).newInstance(world,world.getRandomSeed());

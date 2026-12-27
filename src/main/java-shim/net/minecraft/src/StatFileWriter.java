@@ -1,6 +1,6 @@
 package net.minecraft.src;
 
-                                                                                       
+
 public class StatFileWriter {
         private net.minecraft.core.achievement.stat.StatsCounter counter() {
                 var mc = net.minecraft.client.Minecraft.getMinecraft();

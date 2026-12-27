@@ -25,9 +25,9 @@ public final class LegacyBuildCraftPipeCompat {
 
     public static World sourceWorld(TileEntity tile) {return tile==null?null:tile.worldObj;}
 
-                                                                              
-                                                                            
-                                                                 
+
+
+
     public interface RenderAccess {
         net.minecraft.core.block.entity.TileEntity buildCraftTile(int x,int y,int z);
         net.minecraft.core.block.Block<?> buildCraftBlock(int x,int y,int z);
@@ -78,10 +78,10 @@ public final class LegacyBuildCraftPipeCompat {
         public ItemStack getStackInSlot(int slot) {
             net.minecraft.core.item.ItemStack stack = chest.getItem(slot);
             if(!canRepresent(stack))return null;
-                                                                         
-                                                                        
-                                                                              
-                                                                           
+
+
+
+
             var view=ItemStack.of(stack);if(view!=null)view.liveInventoryView=true;
             return view;
         }
@@ -101,9 +101,9 @@ public final class LegacyBuildCraftPipeCompat {
         public boolean isUseableByPlayer(Player player) { return canInteractWith(player); }
     }
 
-                                                                         
-                                                                        
-                                                                      
+
+
+
     private static int legacyId(net.minecraft.core.item.ItemStack stack){
         if(stack==null)return -1;
         var item=stack.getItem();
@@ -142,10 +142,10 @@ public final class LegacyBuildCraftPipeCompat {
         }
     }
 
-                                                                           
-                                                                               
-                                                                            
-                                                                                 
+
+
+
+
     public static boolean nativeRawMining(TileEntity source,ItemStack stack){
         if(source==null||stack==null||stack.stackSize<=0)return false;
         String type=source.getClass().getName();
@@ -289,10 +289,10 @@ public final class LegacyBuildCraftPipeCompat {
     private static int patchTryAdding(MethodNode m) {
         AbstractInsnNode target=null;
         int count=0;
-                                                                         
-                                                                        
-                                                                             
-                                                                     
+
+
+
+
         for(AbstractInsnNode insn:m.instructions.toArray()) {
             boolean write=insn instanceof FieldInsnNode field&&field.getOpcode()==Opcodes.PUTFIELD
                     &&field.owner.equals("net/minecraft/src/ItemStack")&&field.name.equals("stackSize")&&field.desc.equals("I");

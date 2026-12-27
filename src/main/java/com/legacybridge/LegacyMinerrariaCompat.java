@@ -6,9 +6,9 @@ import java.util.*;
 import java.security.MessageDigest;
 import net.minecraft.core.world.World;
 
-                                                                           
-                                                                             
-                                                                               
+
+
+
 public final class LegacyMinerrariaCompat {
  private LegacyMinerrariaCompat(){}
  private static final Set<World> STARTED=Collections.newSetFromMap(new WeakHashMap<>());

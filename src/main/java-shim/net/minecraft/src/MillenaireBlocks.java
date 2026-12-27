@@ -4,7 +4,7 @@ import net.minecraft.core.block.entity.TileEntity;
 import net.minecraft.core.world.World;
 import org.joml.primitives.AABBd;
 
-                                                                                         
+
 public final class MillenaireBlocks {
     private MillenaireBlocks() {}
 
@@ -13,17 +13,58 @@ public final class MillenaireBlocks {
             super(id, 26, Material.wood);
         }
 
+
+
+        @Override public int getBlockTextureFromSide(int side) {
+            return side==0||side==1?blockIndexInTexture-1:side==3?blockIndexInTexture+1:blockIndexInTexture;
+        }
+        @Override public int getBlockTexture(IBlockAccess a,int x,int y,int z,int side) {
+            int tex=blockIndexInTexture;
+            if(side==0||side==1)return tex-1;
+            int n=a.getBlockId(x,y,z-1),s=a.getBlockId(x,y,z+1),w=a.getBlockId(x-1,y,z),e=a.getBlockId(x+1,y,z);
+            boolean on=a.isBlockOpaqueCube(x,y,z-1),os=a.isBlockOpaqueCube(x,y,z+1),ow=a.isBlockOpaqueCube(x-1,y,z),oe=a.isBlockOpaqueCube(x+1,y,z);
+            if(n==legacyId||s==legacyId){
+                if(side==2||side==3)return tex;
+                int dz=n==legacyId?-1:1,half=n==legacyId?-1:0;
+                if(side==4)half=-1-half;
+                int front=5;
+                boolean nw=a.isBlockOpaqueCube(x-1,y,z+dz),ne=a.isBlockOpaqueCube(x+1,y,z+dz);
+                if((oe||ne)&&!ow&&!nw)front=4;
+                return (side==front?tex+16:tex+32)+half;
+            }
+            if(w==legacyId||e==legacyId){
+                if(side==4||side==5)return tex;
+                int dx=w==legacyId?-1:1,half=w==legacyId?-1:0;
+                if(side==3)half=-1-half;
+                int front=3;
+                boolean nn=a.isBlockOpaqueCube(x+dx,y,z-1),ns=a.isBlockOpaqueCube(x+dx,y,z+1);
+                if((os||ns)&&!on&&!nn)front=2;
+                return (side==front?tex+16:tex+32)+half;
+            }
+            int front=3;
+            if(on&&!os)front=3;if(os&&!on)front=2;if(ow&&!oe)front=5;if(oe&&!ow)front=4;
+            return side==front?tex+1:tex;
+        }
+
         @Override public TileEntity createNewBlockEntity() {
             return lb$getBlockEntityShim();
         }
 
         @Override public TileEntity lb$getBlockEntityShim() {
-            return null;                                                           
+            return null;
         }
     }
 
     public static class BuildingTile extends net.minecraft.core.block.entity.TileEntityChest implements IInventory {
+        public com.legacybridge.LegacyMillenaireMaterials.Reservation lb$constructionReservation;
         public BuildingTile() { com.legacybridge.BridgeRuntime.shimTrackTileEntity(this); }
+        @Override public void writeAdditionalData(com.mojang.nbt.tags.CompoundTag tag) {
+            super.writeAdditionalData(tag); com.legacybridge.LegacyMillenaireMaterials.write(this,tag);
+        }
+        @Override public void readAdditionalData(com.mojang.nbt.tags.CompoundTag tag) {
+            super.readAdditionalData(tag); com.legacybridge.LegacyMillenaireMaterials.read(this,tag);
+        }
+
         @Override public int getSizeInventory() { return getContainerSize(); }
         @Override public ItemStack getStackInSlot(int slot) { return ItemStack.of(getItem(slot)); }
         @Override public ItemStack decrStackSize(int slot,int amount) { return ItemStack.of(removeItem(slot,amount)); }
@@ -70,6 +111,8 @@ public final class MillenaireBlocks {
             this.panelType = tileType.asSubclass(TileEntity.class);
             setBlockBounds(.25F,0F,.25F,.75F,1F,.75F);
         }
+
+        public boolean lb$isStandingPanel() { return standing; }
 
         @Override public TileEntity getBlockEntity(int metadata) {
             try {

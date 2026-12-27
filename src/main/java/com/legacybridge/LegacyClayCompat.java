@@ -10,8 +10,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.util.helper.DyeColor;
 
-                                                                              
-                                                                                 
+
+
 public final class LegacyClayCompat {
     private static final Set<String> SOURCES=Set.of("341f4121cf1b2eae34505e2d341c6af16209dbbefa282e7be6da62d69b72b04e","a4844449e97f392185fb726549f56ac72f00bd471d14f202f51666673bb42c42");
     private static final Map<String,String> EXACT=Map.of(
@@ -26,10 +26,10 @@ public final class LegacyClayCompat {
         catch(Exception ignored){return null;}
     }
     private static AbstractInsnNode next(AbstractInsnNode insn){if(insn==null)return null;insn=insn.getNext();while(insn!=null&&insn.getOpcode()<0)insn=insn.getNext();return insn;}
-                                                                            
-                                                                          
-                                                                           
-                                                                             
+
+
+
+
     private static byte[] serverParticles(byte[] bytes){
         if(net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()!=net.fabricmc.api.EnvType.SERVER)return bytes;
         ClassNode node=new ClassNode();new ClassReader(bytes).accept(node,0);int skipped=0;
@@ -49,8 +49,8 @@ public final class LegacyClayCompat {
         if(skipped==0)return bytes;
         ClassWriter writer=new ClassWriter(ClassWriter.COMPUTE_MAXS);node.accept(writer);Logger.info("[clay] dedicated skipped "+skipped+" original client-only particle expressions in "+node.name);return writer.toByteArray();
     }
-                                                                          
-                                                                              
+
+
     public static net.minecraft.src.ItemStack liveDroppedItemStack(net.minecraft.core.entity.EntityItem entity){
         if(entity==null||entity.item==null)return null;
         var stack=net.minecraft.src.ItemStack.of(entity.item);
@@ -77,10 +77,10 @@ public final class LegacyClayCompat {
     private static boolean tickResolved;
     private static Object tickOwner;
     private static java.lang.reflect.Method tickHook;
-                                                                             
-                                                                            
-                                                                             
-                                                                
+
+
+
+
     public static void serverTick(){
         try{
             if(!tickResolved){

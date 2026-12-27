@@ -5,19 +5,19 @@ import java.util.Random;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.world.World;
 
-   
-                                                                  
-  
-                                                                     
-                                                                          
-   
+
+
+
+
+
+
 public abstract class BaseMod {
 
     public BaseMod() {
 
     }
 
-                                                                        
+
 
     public void load() {
     }
@@ -31,7 +31,7 @@ public abstract class BaseMod {
         return "?";
     }
 
-                                                                        
+
 
     public void GenerateSurface(World world, Random rand, int chunkX, int chunkZ) {
     }
@@ -39,15 +39,15 @@ public abstract class BaseMod {
     public void GenerateNether(World world, Random rand, int chunkX, int chunkZ) {
     }
 
-                                                                        
+
 
     public void addRenderer(java.util.Map renderers) {
     }
 
-                                                                     
 
-                                                                           
-                                                                         
+
+
+
     public boolean DispenseEntity(World world, double x, double y, double z,
                                   int xVel, int zVel, ItemStack item) {
         return false;
@@ -59,7 +59,10 @@ public abstract class BaseMod {
     public void takenFromFurnace(Player player, ItemStack item) {
     }
 
-                                                                           
+
     public void ModsLoaded() {
     }
+
+    public String getName() { return getClass().getSimpleName(); }
+    public String getPriorities() { return ""; }
 }

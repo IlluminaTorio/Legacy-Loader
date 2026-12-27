@@ -13,10 +13,10 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.imageio.ImageIO;
 
-                                                                           
-                                                                                 
-                                                                             
-                                                                       
+
+
+
+
 public final class AdvizeCurtainModels {
     private static final String ORIGINAL_SHA = "b9810085b27aa6d38d2113392a5e4645be59a01bf74bea9d46b4370135b8c3c3";
     private static final String[] FACES={"down","up","north","south","west","east"};
@@ -85,8 +85,8 @@ public final class AdvizeCurtainModels {
         Files.writeString(out.toPath(),object.toString());
     }
 
-                                                                                   
-                                                                        
+
+
     static float[] bounds(int meta,boolean inventory) {
         if(inventory)return new float[]{0,0,0,3,16,16};
         if(meta>=12)return null;
@@ -101,8 +101,8 @@ public final class AdvizeCurtainModels {
 
     private static JsonArray array(float... nums){JsonArray a=new JsonArray();for(float n:nums)a.add(n);return a;}
 
-                                                                             
-                                                                      
+
+
     static float[] uv(float[] b,int side) {
         float x0=b[0],y0=b[1],z0=b[2],x1=b[3],y1=b[4],z1=b[5];
         return switch(side){
@@ -131,8 +131,8 @@ public final class AdvizeCurtainModels {
             for(int s=0;s<6;s++){
                 JsonObject face=new JsonObject();face.addProperty("texture","#"+FACES[s]);
                 face.add("uv",array(uv(b,s)));
-                                                                              
-                                                                         
+
+
                 faces.add(FACES[s],face);
             }
             element.add("faces",faces);elements.add(element);
@@ -140,9 +140,9 @@ public final class AdvizeCurtainModels {
         model.add("elements",elements);return model;
     }
 
-                                                                           
-                                                                      
-                                                                                
+
+
+
     public static boolean write(File root,LegacyContentRegistry.PendingBlock p,String id) {
         if(!supports(p))return false;
         try{

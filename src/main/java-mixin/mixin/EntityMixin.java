@@ -7,26 +7,88 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-   
-                                                                                
-                                                                              
-                                                          
-  
-                                                                             
-                                                                           
-                                                                            
-                                                                      
-                                                                        
-                                                                          
-   
+
+
+
+
+
+
+
+
+
+
+
+
 @Mixin(Entity.class)
-public class EntityMixin {
+public class EntityMixin implements com.legacybridge.LegacyEntityState {
+    @Unique private net.minecraft.src.DataWatcher lb$watcher;
+    @org.spongepowered.asm.mixin.Shadow protected boolean fireImmune;
+
+
+    @Unique public boolean ll$futureDamage(net.minecraft.src.DamageSource source,int amount){
+        if(source!=null&&source.isFireDamage()&&fireImmune)return false;
+        return com.legacybridge.FutureDamage.hurt((Entity)(Object)this,source,amount);
+    }
+
+
+
+    @Unique public void ll$futureSetFire(int seconds){
+        Entity e=(Entity)(Object)this;
+        int ticks=seconds*20;
+        if(e.remainingFireTicks<ticks)e.remainingFireTicks=ticks;
+    }
+
+    @Unique private int lb$poison,lb$poisonTicks;
+    @Unique private volatile java.util.concurrent.ConcurrentHashMap<Class<?>,Object> lb$attachments;
+    @Override public Object lb$legacyAttachment(Class<?> key){
+        var attachments=lb$attachments;
+        return attachments==null?null:attachments.get(key);
+    }
+    @Override public Object lb$setLegacyAttachment(Class<?> key,Object value){
+        var attachments=lb$attachments;
+        if(attachments==null){
+            if(value==null)return null;
+            synchronized(com.legacybridge.LegacyEntityState.class){
+                attachments=lb$attachments;
+                if(attachments==null)lb$attachments=attachments=new java.util.concurrent.ConcurrentHashMap<>();
+            }
+        }
+        return value==null?attachments.remove(key):attachments.put(key,value);
+    }
+    @Override public net.minecraft.src.DataWatcher lb$legacyDataWatcher(){
+        if(lb$watcher==null)lb$watcher=new net.minecraft.src.DataWatcher((Entity)(Object)this);
+        return lb$watcher;
+    }
+    @Override public int lb$sickness(){return lb$poison;}
+    @Override public int lb$sicknessTimer(){return lb$poisonTicks;}
+    @Override public void lb$setSickness(int value){lb$poison=value;}
+    @Override public void lb$setSicknessTimer(int value){lb$poisonTicks=value;}
+
+
+
+
+
+
+
+    @Unique public boolean isInRangeToRenderDist(double squaredDistance){
+        Entity e=(Entity)(Object)this;
+        var b=e.bb;
+        double range=((b.maxX-b.minX)+(b.maxY-b.minY)+(b.maxZ-b.minZ))/3.0;
+        range*=64.0*e.viewScale;
+        return squaredDistance<range*range;
+    }
+
+    @Inject(method="shouldRenderAtSqrDistance",at=@At("HEAD"),cancellable=true,require=1)
+    private void legacybridge$originalRenderDistance(double distance,double modifier,org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> ci){
+        Boolean result=com.legacybridge.LegacyRenderDistance.override((Entity)(Object)this,distance,modifier);
+        if(result!=null)ci.setReturnValue(result);
+    }
 
     @Inject(method="thunderHit",at=@At("TAIL"),require=1)
     private void lb$yatcLightning(net.minecraft.core.entity.EntityLightning bolt,CallbackInfo ci){if((Object)this instanceof net.minecraft.core.entity.player.Player p)com.legacybridge.LegacyYatCCompat.lightning(p);}
     @org.spongepowered.asm.mixin.Shadow protected java.util.Random random;
-                                                                        
-                                                                      
+
+
     @Unique
     public boolean pushOutOfBlocks(double x,double y,double z){
         Entity e=(Entity)(Object)this;
@@ -45,12 +107,12 @@ public class EntityMixin {
         return block!=null&&block.isSolidRender();
     }
 
-                                                                          
+
     @org.spongepowered.asm.mixin.Unique
     public float getCollisionBorderSize(){return ((net.minecraft.core.entity.Entity)(Object)this).getPickRadius();}
 
 
-                                                                                       
+
         @Unique
         public net.minecraft.core.entity.EntityItem dropItem(net.minecraft.src.ItemStack stack, float offset) {
                 if (stack == null || stack.toCore() == null) return null;
@@ -58,15 +120,15 @@ public class EntityMixin {
                 return self.dropItem(stack.toCore(), offset);
         }
 
-                                                                          
-                                                                       
-                                                                        
-                                                                         
-                                                                         
-                                                                        
-                                                                         
-                                                                         
-                                                                              
+
+
+
+
+
+
+
+
+
         @Inject(method = "tick", at = @At("HEAD"), require = 0)
         private void legacybridge$syncPrevForLegacyTick(org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
                 Entity self = (Entity) (Object) this;
@@ -82,19 +144,53 @@ public class EntityMixin {
                 }
         }
 
-           
-                                                                           
-                                                                              
-                                                                          
-                                                                              
-                                                                             
-                                                                               
-          
-                                                                         
-                                                                              
-                                                                             
-                                                                            
-           
+
+
+
+
+
+
+
+
+
+
+
+
+
+        @Unique private net.minecraft.core.world.IVehicle legacybridge$positionedVehicle;
+
+        @Inject(method="rideTick", at=@At(value="INVOKE",
+                        target="Lnet/minecraft/core/world/IVehicle;positionRider()V",
+                        shift=At.Shift.BEFORE), cancellable=true, require=1)
+        private void legacybridge$rememberRidePositionVehicle(CallbackInfo ci) {
+                Entity rider=(Entity)(Object)this;
+                legacybridge$positionedVehicle=rider.vehicle;
+                if(legacybridge$positionedVehicle==null)ci.cancel();
+        }
+
+        @Inject(method="rideTick", at=@At(value="INVOKE",
+                        target="Lnet/minecraft/core/world/IVehicle;positionRider()V",
+                        shift=At.Shift.AFTER), cancellable=true, require=1)
+        private void legacybridge$skipStaleRideRotation(CallbackInfo ci) {
+                Entity rider=(Entity)(Object)this;
+                net.minecraft.core.world.IVehicle positioned=legacybridge$positionedVehicle;
+                legacybridge$positionedVehicle=null;
+                if(rider.vehicle==null||rider.vehicle!=positioned)ci.cancel();
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         @Inject(method = "positionRider", at = @At("HEAD"), cancellable = true)
         private void legacybridge$positionMoCFurniture(CallbackInfo ci) {
                 Entity carrier = (Entity) (Object) this;
@@ -109,10 +205,10 @@ public class EntityMixin {
                                 double carriedOffset = player.getRideHeight()
                                         + passenger.getRidingHeight() + correction;
                                 passenger.setPos(player.x, player.y + carriedOffset, player.z);
-                                                                              
-                                                                                
-                                                                            
-                                                                             
+
+
+
+
                                 passenger.xo = player.xo;
                                 passenger.yo = player.yo + carriedOffset;
                                 passenger.zo = player.zo;
@@ -120,12 +216,24 @@ public class EntityMixin {
                         ci.cancel();
                 } else if (passenger instanceof net.minecraft.core.entity.player.Player
                         && legacybridge$isMoCFurniture(carrier)) {
-                                                                            
-                                                                               
-                                                                                
+
+
+
                         passenger.startRiding(null);
                         ci.cancel();
                 }
+        }
+
+        @org.spongepowered.asm.mixin.injection.ModifyArg(method="positionRider",
+                at=@At(value="INVOKE",target="Lnet/minecraft/core/entity/Entity;setPos(DDD)V"),index=1,require=1)
+        private double legacybridge$legacyPlayerPassengerOrigin(double y) {
+                Entity carrier=(Entity)(Object)this;
+                Entity passenger=carrier.getPassenger();
+                if(carrier instanceof net.minecraft.core.entity.player.Player player
+                        && passenger!=null && passenger.vehicle==carrier
+                        && passenger.getClass().getClassLoader() instanceof com.legacybridge.LegacyClassLoader)
+                        return y+player.getHeadHeight()-player.heightOffset;
+                return y;
         }
 
         @Unique
@@ -145,40 +253,40 @@ public class EntityMixin {
                 return com.legacybridge.bridge.LegacyEntityBridge.isUnderLegacyLiquid((Entity) (Object) this, material);
         }
 
-                                                                          
+
         @Unique
         public void entityInit() {
         }
 
-                                                                           
-                                                                             
-                                                       
+
+
+
         @Unique
         public void onUpdate() {
         }
 
-                                                                               
 
-           
-                                                                       
-                                                                          
-                                                                        
-                                                                           
-                                                                           
-                                                                    
-          
-                                                                         
-                                                                      
-           
+
+
+
+
+
+
+
+
+
+
+
+
         @Inject(method = "dropItem(II)Lnet/minecraft/core/entity/EntityItem;",
                         at = @At("HEAD"), cancellable = true, require = 0)
         private void legacybridge$guardDropItemII(int id, int count,
                         org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.core.entity.EntityItem> cir) {
-                                                                              
-                                                                              
-                                                                               
-                                                                            
-                                                                        
+
+
+
+
+
                 int scoped = com.legacybridge.bridge.LegacyDropBridge.translateCallerScoped(id);
                 if (scoped > 0 && scoped != id && legacybridge$itemSlotLive(scoped)) {
                         cir.setReturnValue(((Entity) (Object) this).dropItem(scoped, count));
@@ -200,7 +308,7 @@ public class EntityMixin {
                         at = @At("HEAD"), cancellable = true, require = 0)
         private void legacybridge$guardDropItemIIF(int id, int count, float offset,
                         org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.core.entity.EntityItem> cir) {
-                                                                           
+
                 int scoped = com.legacybridge.bridge.LegacyDropBridge.translateCallerScoped(id);
                 if (scoped > 0 && scoped != id && legacybridge$itemSlotLive(scoped)) {
                         cir.setReturnValue(((Entity) (Object) this).dropItem(scoped, count, offset));
@@ -224,14 +332,14 @@ public class EntityMixin {
                         net.minecraft.core.item.Item[] arr = net.minecraft.core.item.Item.itemsList;
                         return arr != null && id >= 0 && id < arr.length && arr[id] != null;
                 } catch (Throwable t) {
-                        return true;                                             
+                        return true;
                 }
         }
 
-                                                                                
-                                                                             
-                                                                              
-                                                                               
+
+
+
+
         @Inject(method = "<init>", at = @At(value = "INVOKE",
                         target = "Lnet/minecraft/core/entity/Entity;defineSynchedData()V"))
         private void legacybridge$initLegacyDataWatcher(CallbackInfo ci) {
@@ -244,16 +352,16 @@ public class EntityMixin {
                 }
         }
 
-                                                                                 
-                                                                                
-                                                                               
-                                                                               
-                                                                               
-                                                                            
-                                                                            
-                                                                            
-                                                                            
-                                                 
+
+
+
+
+
+
+
+
+
+
 
         private static java.lang.reflect.Field findField(Class<?> c, String name) {
                 for (; c != null; c = c.getSuperclass()) {

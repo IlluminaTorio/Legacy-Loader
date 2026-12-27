@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                  
-                                                                           
+
+
 public final class LegacyBaconItemIds {
     private LegacyBaconItemIds() {}
     public static byte[] remapOriginal(byte[] b) {

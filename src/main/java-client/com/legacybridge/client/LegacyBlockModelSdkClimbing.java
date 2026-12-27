@@ -8,8 +8,8 @@ import net.minecraft.core.block.BlockLogic;
 import net.minecraft.core.util.helper.Side;
 import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
-                                                               
-                                                                           
+
+
 public final class LegacyBlockModelSdkClimbing<T extends BlockLogic> extends BlockModelStandard<T>{
  private final String sprite;private final boolean hook;
  public LegacyBlockModelSdkClimbing(Block<T> b,String sprite,boolean hook){super(b);this.sprite=sprite;this.hook=hook;}

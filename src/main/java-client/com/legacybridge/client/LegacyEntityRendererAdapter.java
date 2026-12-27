@@ -7,27 +7,27 @@ import net.minecraft.core.entity.Mob;
 import net.minecraft.core.util.helper.MathHelper;
 import net.minecraft.core.world.World;
 
-   
-                                                                    
-                                                                        
-                                                                            
-                     
-   
+
+
+
+
+
+
 public final class LegacyEntityRendererAdapter extends EntityRenderer {
 
     private final net.minecraft.src.Render legacy;
 
-                                                                       
+
     public static final java.util.concurrent.atomic.AtomicLong RENDER_CALLS =
             new java.util.concurrent.atomic.AtomicLong();
     public static volatile String lastRenderedEntity = "-";
 
-                                                                               
-                                                                           
-                                                                           
-                                                                           
-                                                                         
-                                          
+
+
+
+
+
+
     public static volatile int suppressDraws = 0;
 
     private LegacyEntityRendererAdapter(net.minecraft.src.Render legacy, float shadowSize) {
@@ -35,7 +35,9 @@ public final class LegacyEntityRendererAdapter extends EntityRenderer {
         this.legacy = legacy;
     }
 
-                                                                                      
+    public boolean usesLegacyRenderer(Object source) { return legacy == source; }
+
+
     public static LegacyEntityRendererAdapter create(Class<?> entityClass, Object legacyRender) {
         if (!(legacyRender instanceof net.minecraft.src.Render)) return null;
         net.minecraft.src.Render legacy = (net.minecraft.src.Render) legacyRender;
@@ -54,10 +56,10 @@ public final class LegacyEntityRendererAdapter extends EntityRenderer {
             com.legacybridge.Logger.info("[entity] adapter render " + entity.getClass().getSimpleName()
                     + " offset=" + String.format("%.1f", x) + "/" + String.format("%.1f", y)
                     + "/" + String.format("%.1f", z) + " yaw=" + yaw + " pt=" + partialTick);
-                                                                                 
-                                                                                  
-                                                                              
-                                                                
+
+
+
+
             try {
                 java.lang.reflect.Method m = legacy.getClass().getMethod("doRender",
                                 net.minecraft.core.entity.Entity.class,
@@ -75,18 +77,18 @@ public final class LegacyEntityRendererAdapter extends EntityRenderer {
         }
         if (Boolean.getBoolean("legacybridge.norender")) return;
         final boolean millenaireLabel=legacy.getClass().getName().equals("MLRenderVillager");
-        if(millenaireLabel)LegacyMillenaireLabels.clear();                   
+        if(millenaireLabel)LegacyMillenaireLabels.clear();
         if(LegacyUsefulTntClient.render(tessellator,entity,legacy,x,y,z,partialTick))return;
         if (suppressDraws > 0) {
             suppressDraws--;
-            return;                                            
+            return;
         }
-                                                                              
-                                                                            
-                                                                              
-                                                                              
-                                                                          
-                                                                    
+
+
+
+
+
+
         byte entityLight = 15;
         try {
             entityLight = entity.getLightIndex(partialTick);
@@ -98,9 +100,10 @@ public final class LegacyEntityRendererAdapter extends EntityRenderer {
             } catch (RuntimeException | LinkageError ignored) {
             }
         }
-                                                                            
-                                                                                
+
+
         entityLight=com.legacybridge.LegacyYatCCompat.light(entity,entityLight);
+        var renderScope=com.legacybridge.gl.LegacyGL11.isolateEntityRender();
         com.legacybridge.gl.LegacyGL11.beginEntityDraw(tessellator, entityLight);
         net.minecraft.client.render.renderer.State cull = net.minecraft.client.render.renderer.State.CULL_FACE;
         Boolean wasCulling = null;
@@ -109,9 +112,9 @@ public final class LegacyEntityRendererAdapter extends EntityRenderer {
             if(com.legacybridge.LegacySubmarineCompat.renderer(entity,legacy))net.minecraft.client.render.renderer.GLRenderer.enableState(cull);else net.minecraft.client.render.renderer.GLRenderer.disableState(cull);
         } catch (RuntimeException | LinkageError ignored) {
         }
-                                                                                
-                                                                             
-                                                                             
+
+
+
         if (ENT_DEBUG && n <= 60 && Math.abs(x) < 40 && Math.abs(y) < 40 && Math.abs(z) < 40
                         && java.util.concurrent.atomic.AtomicLong.class != null) {
             try {
@@ -121,20 +124,20 @@ public final class LegacyEntityRendererAdapter extends EntityRenderer {
             }
         }
         try {
-                                                                               
-                                                                          
-                                                                          
-                                                        
-                                                                           
-                                                                               
-                                                                                
-                                                                       
-                                                                               
-                                                                   
+
+
+
+
+
+
+
+
+
+
             try {
                 net.minecraft.src.RenderManager rm = legacy.renderManager!=null?legacy.renderManager:net.minecraft.src.RenderManager.instance;
-                                                                        
-                                                                      
+
+
                 var nativeMc=net.minecraft.client.Minecraft.getMinecraft();
                 rm.lb$bindClient(nativeMc);
                 double camX = entity.x - x, camY = entity.y - y, camZ = entity.z - z;
@@ -148,8 +151,8 @@ public final class LegacyEntityRendererAdapter extends EntityRenderer {
                         camZ = (Double) camera.getClass().getMethod("getZ", float.class).invoke(camera, (float) partialTick);
                         double xRot = (Double) camera.getClass().getMethod("getXRot", float.class).invoke(camera, (float) partialTick);
                         double yRot = (Double) camera.getClass().getMethod("getYRot", float.class).invoke(camera, (float) partialTick);
-                        viewX = (float) -xRot;                                       
-                        viewY = (float) yRot;                
+                        viewX = (float) -xRot;
+                        viewY = (float) yRot;
                     }
                 } catch (Throwable ignored) {
                 }
@@ -180,10 +183,10 @@ public final class LegacyEntityRendererAdapter extends EntityRenderer {
                 if (legacy.renderManager == null) legacy.renderManager = rm;
             } catch (Throwable ignored) {
             }
-                                                                         
-                                                                             
-                                                                              
-                                                                           
+
+
+
+
             int[] depthMark = com.legacybridge.gl.LegacyGL11.markDepth();
             var textureOwner=com.legacybridge.BridgeRuntime.ownerOfClass(legacy.getClass().getName());
             if(textureOwner==null)textureOwner=com.legacybridge.BridgeRuntime.ownerOfClass(entity.getClass().getName());
@@ -202,27 +205,31 @@ public final class LegacyEntityRendererAdapter extends EntityRenderer {
             try {
                 com.legacybridge.gl.LegacyGL11.endEntityDraw();
             } finally {
-                if (wasCulling != null) {
-                    try {
-                        if (wasCulling) net.minecraft.client.render.renderer.GLRenderer.enableState(cull);
-                        else net.minecraft.client.render.renderer.GLRenderer.disableState(cull);
-                    } catch (RuntimeException | LinkageError ignored) {
+                try {
+                    if (wasCulling != null) {
+                        try {
+                            if (wasCulling) net.minecraft.client.render.renderer.GLRenderer.enableState(cull);
+                            else net.minecraft.client.render.renderer.GLRenderer.disableState(cull);
+                        } catch (RuntimeException | LinkageError ignored) {
+                        }
                     }
+                } finally {
+                    renderScope.close();
                 }
             }
         }
         if(millenaireLabel)try{
             LegacyMillenaireLabels.draw(tessellator,renderDispatcher,getFont());
         }catch(RuntimeException|LinkageError failure){com.legacybridge.Logger.warn("[millenaire] label render "+failure);}
-                                                                                
-                                                                               
+
+
         if(entity.getClass().getName().equals("EntityVillager")&&legacy.getClass().getName().equals("RenderVillager")&&com.legacybridge.bridge.LegacyClientBridge.legacyGuiVisible())try{
             Object label=entity.getClass().getField("name").get(entity);
             if(label instanceof String name&&!name.isBlank())renderLivingLabel(tessellator,entity,name,x,y,z,64,false);
         }catch(ReflectiveOperationException|RuntimeException failure){com.legacybridge.Logger.warn("[villagermob] name label "+failure);}
     }
 
-                                                                                  
+
     public static final boolean ENT_DEBUG = Boolean.getBoolean("legacybridge.entdebug");
 
     @Override

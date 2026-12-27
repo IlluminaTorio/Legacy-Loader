@@ -1,7 +1,7 @@
 package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import org.objectweb.asm.*;import org.objectweb.asm.tree.*;
-                                                                             
-                                                                                  
+
+
 public final class LegacyKillBlockCompat {
  public static boolean isCreature(net.minecraft.core.entity.Entity e){return e instanceof net.minecraft.core.entity.MobPathfinder||e instanceof net.minecraft.src.EntityCreature;}
  static byte[] remapOriginal(byte[] b){try{ClassReader r=new ClassReader(b);if(!r.getClassName().equals("KB_BlockKill")||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b)).equals("bc4faf1d3b1adcc5a3c653cfb1ed65651fe5bb32a702dc56aa274de3995b5cd1"))return b;

@@ -9,10 +9,10 @@ import java.nio.charset.StandardCharsets;
 import java.io.*;
 import java.util.*;
 
-                                                                              
-                                                                                
-                                                                                
-                                                                 
+
+
+
+
 public final class LegacyCocoaConfig {
     private LegacyCocoaConfig(){}
     public static final class Line {
@@ -26,7 +26,7 @@ public final class LegacyCocoaConfig {
         private final String version;
         public Reader(String version){this.version=version;}
         public Boolean LoadFile(String path,Line[] defaults){
-                                                                                     
+
             if(!"/config/CocoaTree.properties".equals(path))return false;
             Path dir=FabricPaths.gameDir().resolve("config"), file=dir.resolve("CocoaTree.properties");
             entries.clear();for(Line l:defaults)if(!l.comment)entries.put(l.key,l);

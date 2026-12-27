@@ -8,9 +8,9 @@ import net.minecraft.core.block.Block;
 import net.minecraft.core.block.BlockLogic;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePosc;
-                                                                          
-                                                                        
-                                                                               
+
+
+
 public final class LegacyClimbVinesCompat {
  private static final String MOD="ae09c4ff4387a2754f4d5d496d2cdb4793ea4ce08d291917c2c91844a74f6eb8";
  private static final String VINE="a5490a55de5232fe7e2717ea9fdda7f6892d5050c9b2d715d3d166c15e2dc3a2";
@@ -29,8 +29,8 @@ public final class LegacyClimbVinesCompat {
   }
   String d="(Lfd;III)Leq;";
   for(MethodNode m:c.methods)if(m.name.equals("e")&&m.desc.equals(d))return b;
-                                                                       
-                                                                               
+
+
   MethodNode m=new MethodNode(Opcodes.ACC_PUBLIC|Opcodes.ACC_SYNTHETIC,"e",d,null,null);
   m.instructions.add(new VarInsnNode(Opcodes.ALOAD,0));m.instructions.add(new VarInsnNode(Opcodes.ALOAD,1));
   for(int i=2;i<=4;i++)m.instructions.add(new VarInsnNode(Opcodes.ILOAD,i));

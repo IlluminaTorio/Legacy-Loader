@@ -1,34 +1,34 @@
 package net.minecraft.src;
 
-   
-                                                                              
-                                                                             
-                                                                    
-   
+
+
+
+
+
 public class GuiButton {
-                             
+
         public int width;
-                              
+
         public int height;
-                                 
+
         public int xPosition;
-                                 
+
         public int yPosition;
-                                                      
+
         public String displayString;
-                          
+
         public int id;
-                               
+
         public boolean enabled = true;
-                                                              
+
         public boolean enabled2 = true;
 
-                                                                   
+
         public GuiButton(int id, int x, int y, String label) {
                 this(id, x, y, 200, 20, label);
         }
 
-                                                                                 
+
         public GuiButton(int id, int x, int y, int w, int h, String label) {
                 this.id = id;
                 this.xPosition = x;
@@ -38,13 +38,13 @@ public class GuiButton {
                 this.displayString = label;
         }
 
-                                                                         
+
         public int getHoverState(boolean mouseOver) {
                 if (!this.enabled) return 0;
                 return mouseOver ? 2 : 1;
         }
 
-                                                                      
+
         public void drawButton(net.minecraft.client.Minecraft mc, int mouseX, int mouseY) {
                 if (!this.enabled2) return;
                 boolean hover = mouseX >= this.xPosition && mouseY >= this.yPosition
@@ -58,20 +58,20 @@ public class GuiButton {
                 }
         }
 
-                                                                        
+
         public boolean mousePressed(net.minecraft.client.Minecraft mc, int mouseX, int mouseY) {
                 return this.enabled && mouseX >= this.xPosition && mouseY >= this.yPosition
                                 && mouseX < this.xPosition + this.width && mouseY < this.yPosition + this.height;
         }
 
-                                         
+
         public void mouseReleased(int mouseX, int mouseY) {
         }
 
-                                                                        
+
         public void mouseDragged(net.minecraft.client.Minecraft mc, int mouseX, int mouseY) {
         }
-                                                                           
+
         public void drawString(net.minecraft.client.render.font.FontRenderer font,String text,int x,int y,int color){
                 com.legacybridge.LegacyGuiBridge.drawString(text,x,y,color,false,false);
         }

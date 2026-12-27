@@ -3,10 +3,10 @@ import java.security.MessageDigest;
 import java.util.HexFormat;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                         
-                                                                           
-                                                                            
-                                                                               
+
+
+
+
 public final class LegacyCaveFlowerCompat {
  private static final String ORIGINAL="f1261991c8e1da7458b638b9d81e0b8d891a0c7b9b4d0d0c348c1b8c9922ee54";
  private LegacyCaveFlowerCompat(){}

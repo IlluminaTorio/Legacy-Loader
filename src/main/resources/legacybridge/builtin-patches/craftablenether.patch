@@ -1,0 +1,7 @@
+# Original arms' Craftable Nether, Beta 1.7.3. Only three native recipes,
+# no new items or blocks. Exact archive 98f80236d8682d5c645c52fbd94c259e029f2d69abb3032ed2faa346ffe9ef85.
+[meta]
+id = "craftablenether"
+name = "arms' Craftable Nether"
+version = "1.7.3"
+description = "Adds crafting recipes for glowstone dust, soul sand and netherrack."

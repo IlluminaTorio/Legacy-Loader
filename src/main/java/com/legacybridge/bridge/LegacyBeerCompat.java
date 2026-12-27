@@ -6,10 +6,10 @@ import java.util.Set;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                              
-                                                                              
-                                                                               
-                                                                        
+
+
+
+
 public final class LegacyBeerCompat {
     private LegacyBeerCompat() {}
     public static byte[] remapOriginal(byte[] bytes) {
@@ -47,9 +47,9 @@ public final class LegacyBeerCompat {
         com.legacybridge.Logger.info("[beer] restored 21 Beta item constructor IDs, separate from block IDs");
         return writer.toByteArray();
     }
-                                                                                
-                                                                               
-                                                         
+
+
+
     private static byte[] remapTonneau(byte[] bytes,ClassReader reader) {
         final String expected="268ed9defe0de872066866d1a06ca0cb451c0caf88ef021bdc36499315dfd9db";
         try {

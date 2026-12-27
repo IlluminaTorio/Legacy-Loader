@@ -1,9 +1,9 @@
 package net.minecraft.src;
 
-   
-                                                                           
-                                                               
-   
+
+
+
+
 public class Loc {
     public double x;
     public double y;
@@ -15,16 +15,16 @@ public class Loc {
         this.z = z;
     }
 
-                             
+
     public int x() { return (int) Math.floor(x); }
 
-                             
+
     public int y() { return (int) Math.floor(y); }
 
-                             
+
     public int z() { return (int) Math.floor(z); }
 
-                                                          
+
     public Loc[] adjacent() {
         return new Loc[]{
                 new Loc(x + 1, y, z), new Loc(x - 1, y, z),
@@ -33,7 +33,7 @@ public class Loc {
         };
     }
 
-                                           
+
     public int distSimple(Loc other) {
         int dx = x() - other.x();
         int dy = y() - other.y();
@@ -41,12 +41,12 @@ public class Loc {
         return dx * dx + dy * dy + dz * dz;
     }
 
-                                                  
+
     public int getBlock(IBlockAccess access) {
         return access.getBlockId(x(), y(), z());
     }
 
-                                                 
+
     public int getMeta(IBlockAccess access) {
         return access.getBlockMetadata(x(), y(), z());
     }

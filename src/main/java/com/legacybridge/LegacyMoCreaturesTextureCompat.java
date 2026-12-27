@@ -3,10 +3,10 @@ package com.legacybridge;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                                        
-                                                                            
-                                                                              
-                                                                             
+
+
+
+
 public final class LegacyMoCreaturesTextureCompat {
     private LegacyMoCreaturesTextureCompat() {}
 
@@ -73,17 +73,41 @@ public final class LegacyMoCreaturesTextureCompat {
                 } else if (n instanceof MethodInsnNode call && call.getOpcode() == Opcodes.INVOKEVIRTUAL
                         && "ls".equals(call.owner) && "q_".equals(call.name)
                         && "()Ljava/lang/String;".equals(call.desc)) {
-                                                                        
-                                                                            
+
+
                     m.instructions.set(call, textureGetter());
                     edits++;
                 }
             }
         }
+
+
+
+
+
+        if (addAquaticMaximum(node)) edits++;
         if (edits == 0) return bytes;
         ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS);
         node.accept(writer);
         return writer.toByteArray();
+    }
+
+    private static boolean addAquaticMaximum(ClassNode node) {
+        if (!java.util.Set.of("EntityDolphin", "EntityShark").contains(node.name)
+                || node.fields.stream().noneMatch(f -> f.name.equals("maxhealth") && f.desc.equals("I")
+                        && (f.access & Opcodes.ACC_STATIC) == 0)
+                || node.methods.stream().anyMatch(m -> m.name.equals("getMaxHealth") && m.desc.equals("()I"))) {
+            return false;
+        }
+        MethodNode maximum = new MethodNode(Opcodes.ACC_PUBLIC, "getMaxHealth", "()I", null, null);
+        maximum.visitVarInsn(Opcodes.ALOAD, 0);
+        maximum.visitFieldInsn(Opcodes.GETFIELD, node.name, "maxhealth", "I");
+        maximum.visitIntInsn(Opcodes.BIPUSH, 10);
+        maximum.visitMethodInsn(Opcodes.INVOKESTATIC, "java/lang/Math", "max", "(II)I", false);
+        maximum.visitInsn(Opcodes.IRETURN);
+        maximum.visitMaxs(2, 1);
+        node.methods.add(maximum);
+        return true;
     }
 
     private static MethodInsnNode textureGetter() {

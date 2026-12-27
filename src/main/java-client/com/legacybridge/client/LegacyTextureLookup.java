@@ -3,11 +3,11 @@ package com.legacybridge.client;
 import net.minecraft.client.render.texture.stitcher.IconCoordinate;
 import net.minecraft.client.render.texture.stitcher.TextureRegistry;
 
-   
-                                                                         
-                                                                       
-                                                                
-   
+
+
+
+
+
 public final class LegacyTextureLookup {
     private LegacyTextureLookup(){}
     public static IconCoordinate find(String id) {

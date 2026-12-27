@@ -1,9 +1,9 @@
 package net.minecraft.src;
 
-   
-                                                                                                       
-                                                               
-   
+
+
+
+
 public class BlockFluid extends Block {
 
         public BlockFluid(int id, int texture) {

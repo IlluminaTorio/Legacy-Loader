@@ -21,47 +21,83 @@ import net.minecraft.core.world.chunk.ChunkCoordinates;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
-   
-                                                                          
-                                                                             
-                                                                          
-   
+
+
+
+
+
 public final class LegacyWorldBridge {
 
         private LegacyWorldBridge() {}
 
-                                                                             
+
         public static boolean setBlockMetadata(World w, int x, int y, int z, int meta) {
-                return w.setBlockData(new TilePos(x, y, z), meta);
+                if(w==null)return false;
+                TilePos p=new TilePos(x,y,z);
+                return LegacyFarChunkAccess.ensure(w,p,false) && w.setBlockData(p,LegacyStationState.preserveLegacyData(w,p,meta));
         }
 
-                                                                                     
+
         public static void scheduleBlockUpdate(World w, int x, int y, int z, int blockId, int delay) {
-                w.scheduleBlockUpdate(x, y, z, com.legacybridge.LegacyIdMap.blockBta(blockId), (long) delay);
+                if(w==null||blockId<=0)return;
+                TilePos pos=new TilePos(x,y,z);
+                int mapped=com.legacybridge.LegacyIdMap.blockBta(blockId);
+                Block<?> target=net.minecraft.core.block.Blocks.getBlock(mapped);
+
+
+                Block<?> current=w.isBlockLoaded(pos)?w.getBlockType(pos):null;
+                if(current!=target||com.legacybridge.LegacyIdMap.blockIdConflicted(blockId)){
+
+
+
+
+                        var owner=com.legacybridge.BridgeRuntime.owner(null);
+                        Object owned=owner==null?null:com.legacybridge.LegacyIdMap.blockHandleById(owner.id,blockId);
+                        if(owned instanceof Block<?> b)target=b;
+                        else if(current!=null){
+
+
+
+
+                                int family=com.legacybridge.LegacyVanillaVariants.worldFamily(w,pos,current);
+                                int actual=family>0?family:com.legacybridge.LegacyIdMap.blockLegacy(current.id());
+                                if(actual==blockId)target=current;
+                        }
+                }
+                if(target!=null&&target!=net.minecraft.core.block.Blocks.AIR)
+                        w.scheduleBlockUpdate(pos,target,(long)delay);
         }
 
-                                                                         
+
         public static void removeTileEntity(World w, int x, int y, int z) {
-                w.removeTileEntity(new TilePos(x, y, z));
+                if(w==null)return;
+                TilePos p=new TilePos(x,y,z);
+                if(!LegacyFarChunkAccess.ensure(w,p,false))return;
+                var chunk=w.getChunk(p);
+                var previous=w.getTileEntity(p);
+                w.removeTileEntity(p);
+
+
+                if(previous!=null && !LegacyEngineBridge.spIsRemote(w) && chunk!=null && w.isChunkLoaded(Math.floorDiv(x,16),Math.floorDiv(z,16))) chunk.isModified=true;
         }
 
-                                                                                                   
+
         public static Explosion createExplosion(World w, Entity src, double x, double y, double z, float power, boolean flame) {
-                                                                                             
+
                 return w.createExplosion(src, x, y, z, power, flame, false);
         }
 
-                                                                               
+
         public static void spawnParticle(World w, String name, double x, double y, double z, double vx, double vy, double vz) {
                 w.spawnParticle(name, x, y, z, vx, vy, vz, 0, false);
         }
 
-                                                                     
+
         public static void playRecord(World w, String record, int x, int y, int z) {
                 w.playRecord(record, null, x, y, z);
         }
 
-                                                                 
+
         public static void unloadEntities(World w, List<Entity> list) {
                 try {
                         java.lang.reflect.Field f = World.class.getDeclaredField("entitiesToRemove");
@@ -72,36 +108,36 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                                                          
+
         public static void noopVoid(World w) {
         }
 
-                                                                         
+
         public static boolean isBlockProvidingPowerTo(World w,int x,int y,int z,int side) {
                 return w!=null && side>=0 && side<=5 && w.hasDirectSignal(new TilePos(x,y,z),net.minecraft.core.util.helper.Side.fromId(side));
         }
 
-                                                                                   
+
         public static boolean isBlockIndirectlyGettingPowered(World w, int x, int y, int z) {
                 return w.hasNeighborSignal(new TilePos(x, y, z));
         }
 
-                                                                
-                                                                                                 
+
+
         static ChunkProvider coreChunkProvider(World w) {
                 return w.getChunkProvider();
         }
 
-                                                                                                            
-                                                                                                     
+
+
         public static net.minecraft.src.MovingObjectPosition rayTraceBlocks(World w, net.minecraft.src.Vec3D from, net.minecraft.src.Vec3D to) {
                 return toMop(hit(w, from, to, false));
         }
 
-                                                                                     
-                                                                                
-                                                                      
-                                                       
+
+
+
+
         public static float getBlockDensity(World w, net.minecraft.src.Vec3D vec, AABBd box) {
                 if (w == null || vec == null || box == null) return 1.0F;
                 try {
@@ -117,22 +153,28 @@ public final class LegacyWorldBridge {
         }
 
         public static net.minecraft.src.MovingObjectPosition rayTraceBlocks3(World w, net.minecraft.src.Vec3D from, net.minecraft.src.Vec3D to, boolean stopOnLiquid, boolean ignoreBlocks) {
-                return toMop(hit(w, from, to, stopOnLiquid));
+
+
+                return toMop(hit(w, from, to, stopOnLiquid, ignoreBlocks));
         }
 
         private static Object hit(World w, net.minecraft.src.Vec3D from, net.minecraft.src.Vec3D to, boolean stopOnLiquid) {
+                return hit(w,from,to,stopOnLiquid,false);
+        }
+
+        private static Object hit(World w, net.minecraft.src.Vec3D from, net.minecraft.src.Vec3D to, boolean stopOnLiquid, boolean ignoreNonColliderBlocks) {
                 if (w == null || from == null || to == null) return null;
                 try {
                         return w.checkBlockCollisionBetweenPoints(
                                 new org.joml.Vector3d(from.xCoord, from.yCoord, from.zCoord),
-                                new org.joml.Vector3d(to.xCoord, to.yCoord, to.zCoord), stopOnLiquid);
+                                new org.joml.Vector3d(to.xCoord, to.yCoord, to.zCoord), stopOnLiquid,ignoreNonColliderBlocks,false);
                 } catch (Throwable t) {
                         return null;
                 }
         }
 
-                                                                             
-                                                                                    
+
+
         public static net.minecraft.src.MovingObjectPosition toMop(Object hit) {
                 if (!(hit instanceof HitResult result)) return null;
                 net.minecraft.src.MovingObjectPosition mop;
@@ -148,7 +190,7 @@ public final class LegacyWorldBridge {
                 return mop;
         }
 
-                                                                                   
+
         private static ChunkCoordinates legacy(TilePos p) {
                 return p == null ? null : new ChunkCoordinates(p.x, p.y, p.z);
         }
@@ -198,7 +240,7 @@ public final class LegacyWorldBridge {
                 return w!=null&&p!=null&&w.canMineBlock(p,new TilePos(x,y,z));
         }
 
-                                                                                       
+
         private static final java.util.Map<World, net.minecraft.src.WorldInfo> WORLD_INFO_CACHE =
                         new java.util.WeakHashMap<World, net.minecraft.src.WorldInfo>();
 
@@ -218,19 +260,26 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                                              
-                                                                            
-                                                         
+
+
+
         private static final java.util.Map<World, java.lang.ref.WeakReference<net.minecraft.src.WorldProvider>>
                 PROVIDERS = new java.util.WeakHashMap<>();
 
         public static synchronized net.minecraft.src.WorldProvider getWorldProvider(World w) {
                 if (w == null) return null;
+                var twilight=com.legacybridge.LegacyMangoTwilightDimension.originalProvider(w);if(twilight!=null)return twilight;
                 var cached = PROVIDERS.get(w);
                 var provider = cached == null ? null : cached.get();
                 if (provider == null) {
                         var dim = w.getDimension();
-                        provider = net.minecraft.src.WorldProvider.getProviderForDimension(dim == null ? 0 : com.legacybridge.LegacyNamekDimension.logicalDimension(com.legacybridge.LegacyMoonDimension.logicalDimension(dim.id)));
+
+
+
+
+                        int logical = dim == Dimension.NETHER ? -1 : dim == null ? 0
+                                : com.legacybridge.LegacyNamekDimension.logicalDimension(com.legacybridge.LegacyMoonDimension.logicalDimension(dim.id));
+                        provider = net.minecraft.src.WorldProvider.getProviderForDimension(logical);
                         provider.worldObj = w;
                         provider.worldChunkMgr = new net.minecraft.src.WorldChunkManager(w);
                         PROVIDERS.put(w, new java.lang.ref.WeakReference<>(provider));
@@ -242,28 +291,28 @@ public final class LegacyWorldBridge {
                 return w.getDimension();
         }
 
-           
-                                                                  
-                                                                                
-                                                                                
-                                                                             
-                                                              
-           
+
+
+
+
+
+
+
         public static boolean isHellWorld(Dimension dim) {
                 return dim != null && (dim == Dimension.NETHER || dim.id == -1);
         }
 
-                                                                                   
+
         public static boolean isNether(Dimension dim) {
                 return isHellWorld(dim);
         }
 
-           
-                                                                              
-                                                                                   
-                                                                                
-                                                            
-           
+
+
+
+
+
+
         public static boolean isNether(Object provider) {
                 if (provider instanceof Dimension) return isNether((Dimension) provider);
                 if (provider instanceof net.minecraft.src.WorldProvider) {
@@ -272,7 +321,7 @@ public final class LegacyWorldBridge {
                 return false;
         }
 
-                                                                        
+
         public static boolean isHellWorld(Object provider) {
                 if (provider instanceof Dimension) return isHellWorld((Dimension) provider);
                 if (provider instanceof net.minecraft.src.WorldProvider) {
@@ -281,24 +330,24 @@ public final class LegacyWorldBridge {
                 return false;
         }
 
-           
-                                                                               
-                                                                               
-                                                                           
-                                         
-           
+
+
+
+
+
+
         public static boolean canRespawnHere(Dimension dim) {
                 if (dim == null) return true;
                 return dim == Dimension.OVERWORLD || dim.homeDim == dim;
         }
 
-           
-                                                                            
-                                                                             
-                                                                          
-                                                                              
-                                                                           
-           
+
+
+
+
+
+
+
         public static boolean canRespawnHere(Object provider) {
                 if (provider instanceof Dimension) return canRespawnHere((Dimension) provider);
                 return !(provider instanceof net.minecraft.src.WorldProvider shim) || shim.canRespawnHere();
@@ -308,9 +357,9 @@ public final class LegacyWorldBridge {
                 return new ArrayList<Player>(w.players);
         }
 
-                                                                        
-                                                                              
-                                                                            
+
+
+
         private static final java.util.Map<World,Integer> LEGACY_AUTOSAVE=java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
         private static volatile Integer LEGACY_AUTOSAVE_DEFAULT;
         private static Integer legacyAutosave(World w){
@@ -325,9 +374,9 @@ public final class LegacyWorldBridge {
         }
         public static void setAutosavePeriod(World w,int ticks){
                 int value=Math.max(0,ticks);
-                                                                             
-                                                                           
-                                                                      
+
+
+
                 if(w==null)LEGACY_AUTOSAVE_DEFAULT=value;else LEGACY_AUTOSAVE.put(w,value);
         }
         public static int effectiveAutosavePeriod(World w,int nativeTicks){
@@ -338,15 +387,11 @@ public final class LegacyWorldBridge {
                 return w.getDifficulty().ordinal();
         }
 
-           
-                                                                         
-                                                                    
-                                                                             
-                                                                            
-                                                                           
-           
+
+
+
         public static boolean isRemote(World w) {
-                return false;
+                return LegacyEngineBridge.spIsRemote(w);
         }
 
         public static int getSkylightSubtracted(World w) {
@@ -363,7 +408,7 @@ public final class LegacyWorldBridge {
                 return w.getLevelStorage();
         }
 
-                                                                             
+
         public static int tickEntryX(net.minecraft.core.NextTickListEntry e) {
                 return e.tilePos.x;
         }
@@ -381,11 +426,11 @@ public final class LegacyWorldBridge {
                 return b == null ? 0 : b.id();
         }
 
-                                                                            
-                                   
-                                                                            
 
-                                                                           
+
+
+
+
         public static int getFirstUncoveredBlock(World w, int x, int z) {
                 try {
                         return w.findTopSolidBlock(x, z);
@@ -394,7 +439,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                                         
+
         public static int getSavedLightValue(World w, Object layer, int x, int y, int z) {
                 try {
                     net.minecraft.core.enums.LightLayer ll;
@@ -414,7 +459,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                           
+
         public static float getLightBrightness(World w, int x, int y, int z) {
                 try {
                         return w.getLightBrightness(new net.minecraft.core.world.pos.TilePos(x, y, z));
@@ -423,15 +468,15 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                                                     
+
         public static net.minecraft.src.Material getBlockMaterial(World w, int x, int y, int z) {
                 try {
-                                                                                
-                                                                              
+
+
                         net.minecraft.core.block.material.Material m =
                                         w.getBlockMaterial(new net.minecraft.core.world.pos.TilePos(x, y, z));
-                                                                               
-                                                                                   
+
+
                         var actual=w.getBlockType(new net.minecraft.core.world.pos.TilePos(x,y,z));
                         if(actual!=null) {
                             var logic=actual.getLogic();
@@ -443,9 +488,9 @@ public final class LegacyWorldBridge {
                             var b=net.minecraft.src.Block.blocksList[legacy];
                             if(b!=null&&b.vanillaStatic&&b.blockMaterial!=null)return b.blockMaterial;
                         }
-                                                                               
-                                                                                       
-                                                                                     
+
+
+
                         if (m instanceof net.minecraft.src.Material) return (net.minecraft.src.Material)m;
                         if (m == net.minecraft.core.block.material.Materials.AIR) return net.minecraft.src.Material.air;
                         if (m == net.minecraft.core.block.material.Materials.GRASS) return net.minecraft.src.Material.grass;
@@ -485,13 +530,13 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                                                                 
+
         public static net.minecraft.src.MovingObjectPosition rayTraceServer(World w,
                         net.minecraft.src.Vec3D from, net.minecraft.src.Vec3D to) {
                 return rayTraceBlocks(w, from, to);
         }
 
-                                             
+
         public static boolean editingBlocks(World w) {
                 try {
                         return w.noNeighborUpdate;
@@ -507,7 +552,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                            
+
         public static Object worldProvider(World w) {
                 try {
                         return w.getDimension();
@@ -516,7 +561,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                        
+
         public static boolean isStatic(World w) {
                 try {
                         return w.isClientSide;
@@ -525,7 +570,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                                           
+
         public static int spawnMonsters(World w) {
                 try {
                         return w.getDifficulty().ordinal();
@@ -534,7 +579,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                               
+
         public static boolean suppressPhysics(World w) {
                 try {
                         return w.noNeighborUpdate;
@@ -550,16 +595,29 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                   
+
+
+
+
+        public static boolean joinLegacySpawn(World w, Entity e) {
+                if (e != null && LegacyEngineBridge.spIsRemote(w)
+                        && e.getClass().getClassLoader() instanceof com.legacybridge.LegacyClassLoader) {
+                        var tracked = net.minecraft.core.net.entity.NetEntityHandler.getTrackedEntry(e);
+                        if (tracked != null && tracked.getAppliedClass() == e.getClass()) return false;
+                }
+                return w.entityJoinedWorld(e);
+        }
+
+
         public static boolean addEntity(World w, Entity e) {
                 try {
-                        return w.entityJoinedWorld(e);
+                        return joinLegacySpawn(w,e);
                 } catch (Throwable t) {
                         return false;
                 }
         }
 
-                                                                       
+
         public static java.util.List<Entity> getEntities(World w, Entity exclude, AABBd box) {
                 return getEntities(w, exclude, net.minecraft.src.AxisAlignedBB.getBoundingBox(
                                 box.minX, box.minY, box.minZ, box.maxX, box.maxY, box.maxZ));
@@ -589,12 +647,12 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                               
+
         public static boolean containsEntity(World w, net.minecraft.src.AxisAlignedBB box) {
                 return !getEntities(w, null, box).isEmpty();
         }
 
-                                                                           
+
         public static boolean isBoxColliding(World w, net.minecraft.src.AxisAlignedBB box) {
                 try {
                         org.joml.primitives.AABBd joml = new org.joml.primitives.AABBd(
@@ -605,7 +663,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                
+
         public static boolean isEmpty(World w, int x, int y, int z) {
                 try {
                         return w.isAirBlock(x, y, z);
@@ -614,7 +672,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                              
+
         public static int getTypeId(World w, int x, int y, int z) {
                 try {
                         net.minecraft.core.block.Block b = w.getBlockType(new net.minecraft.core.world.pos.TilePos(x, y, z));
@@ -624,33 +682,35 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                            
+
         public static int getData(World w, int x, int y, int z) {
                 try {
-                        return w.getBlockData(new net.minecraft.core.world.pos.TilePos(x, y, z));
+                        TilePos p=new TilePos(x,y,z);
+                        return LegacyFarChunkAccess.ensure(w,p,false)?w.getBlockData(p):0;
                 } catch (Throwable t) {
                         return 0;
                 }
         }
 
-                                                                  
+
         public static void setData(World w, int x, int y, int z, int data) {
                 try {
-                        w.setBlockData(new net.minecraft.core.world.pos.TilePos(x, y, z), data);
+                        setBlockMetadata(w,x,y,z,data);
                 } catch (Throwable ignored) {
                 }
         }
 
-                                                                      
+
         public static boolean setTypeId(World w, int x, int y, int z, int id) {
                 try {
-                        return w.setBlockRaw(x, y, z, id);
+                        TilePos p=new TilePos(x,y,z);
+                        return LegacyFarChunkAccess.ensure(w,p,false)&&w.setBlockRaw(x,y,z,id);
                 } catch (Throwable t) {
                         return false;
                 }
         }
 
-                                                      
+
         public static int getHighestBlockYAt(World w, int x, int z) {
                 try {
                         return w.getTopBlock(x, z);
@@ -659,7 +719,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                  
+
         public static int getLightLevel(World w, int x, int y, int z) {
                 try {
                         return w.getBlockLightValue(x, y, z);
@@ -668,7 +728,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                   
+
         public static boolean isBlockPowered(World w, int x, int y, int z) {
                 try {
                         return w.hasNeighborSignal(x, y, z);
@@ -677,7 +737,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                     
+
         public static boolean areChunksLoaded(World w, int x, int y, int z, int radius) {
                 try {
                         return w.areBlocksLoaded(x, y, z, radius);
@@ -686,7 +746,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                  
+
         public static boolean isChunkLoaded(World w, int x, int y, int z) {
                 try {
                         return w.isBlockLoaded(x, y, z);
@@ -695,7 +755,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                                     
+
         public static void applyPhysics(World w, int x, int y, int z, int blockId) {
                 try {
                         w.notifyBlocksOfNeighborChange(x, y, z, blockId);
@@ -703,7 +763,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                         
+
         public static boolean strikeLightning(World w, Entity at) {
                 try {
                         net.minecraft.core.entity.EntityLightning bolt =
@@ -714,7 +774,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                              
+
         public static void setTileEntity(World w, int x, int y, int z, net.minecraft.src.TileEntity te) {
                 try {
                         if (te instanceof net.minecraft.core.block.entity.TileEntity) {
@@ -725,12 +785,12 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                                                  
+
         public static Object getServer(World w) { return null; }
 
         public static Object getBukkitWorld(World w) { return null; }
 
-                                   
+
         public static boolean isRaining(World w) {
                 var weather = w.getCurrentWeather();
                 return weather != null && weather.isDamp();
@@ -741,16 +801,16 @@ public final class LegacyWorldBridge {
                 return weather instanceof net.minecraft.core.world.weather.WeatherStorm;
         }
 
-                                                                                  
+
         public static void setLightValue(World w, int layer, int x, int y, int z, int value) {
-                                                                         
+
         }
 
         public static int getLightValue(World w, int layer, int x, int y, int z) {
                 return getLightLevel(w, x, y, z);
         }
 
-                                                      
+
         public static int serverSkylightSubtracted(World w) {
                 try {
                         return w.skyDarken;
@@ -759,7 +819,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                         
+
         public static long getSeed(World w) {
                 try {
                         return w.getRandomSeed();
@@ -768,7 +828,7 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                         
+
         public static long getTime(World w) {
                 try {
                         return w.getWorldTime();
@@ -777,20 +837,19 @@ public final class LegacyWorldBridge {
                 }
         }
 
-                                                
+
         public static boolean setRawDataZ(World w, int x, int y, int z, int data) {
-                setData(w, x, y, z, data);
-                return true;
+                try{return setBlockMetadata(w,x,y,z,data);}catch(Throwable error){return false;}
         }
 
-                                                  
+
         public static boolean setRawTypeIdZ(World w, int x, int y, int z, int id) {
                 return setTypeId(w, x, y, z, id);
         }
 
-                                                                                   
 
-                                                                                                  
+
+
         public static void noopVoid(World w, net.minecraft.core.entity.player.Player p,
                         int a, int b, int c, int d, int e) {
         }
@@ -805,17 +864,17 @@ public final class LegacyWorldBridge {
         public static void noopVoid(World w, int a, int b, int c, int d) {
         }
 
-                                                                                      
+
         public static net.minecraft.src.IChunkProvider getChunkProvider(World w) {
                 return ChunkProviderAdapter.of(w.getChunkProvider());
         }
 
-                                                                             
+
         public static int getSavedLightValue(World w, net.minecraft.src.EnumSkyBlock layer, int x, int y, int z) {
                 return getSavedLightValue(w, (Object) layer, x, y, z);
         }
 
-                                                                              
+
         public static net.minecraft.src.MovingObjectPosition rayTraceBlocks(World w,
                         net.minecraft.src.Vec3D from, net.minecraft.src.Vec3D to, boolean stopOnLiquid) {
                 return rayTraceBlocks2(w, from, to, stopOnLiquid);
@@ -827,12 +886,12 @@ public final class LegacyWorldBridge {
                 return rayTraceBlocks3(w, from, to, stopOnLiquid, ignoreBlockWithoutBoundingBox);
         }
 
-                                                                 
+
         public static int getLightValue(World w, int x, int y, int z) {
                 return getLightLevel(w, x, y, z);
         }
 
-                                                                            
+
         public static final class ChunkProviderAdapter implements net.minecraft.src.IChunkProvider {
                 private final net.minecraft.core.world.chunk.provider.ChunkProvider core;
 

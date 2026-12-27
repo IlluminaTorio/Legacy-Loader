@@ -15,10 +15,10 @@ import net.minecraft.core.world.pos.TilePosc;
 import net.minecraft.core.player.inventory.container.Container;
 import net.minecraft.src.IInventory;
 
-                                                                             
-                                                                             
-                                                                             
-                                                                          
+
+
+
+
 public final class LegacySteelChestCompat {
  private record Exact(Block<?> block,Class<?> tile){}
  private static final IdentityHashMap<Object,Exact> exact=new IdentityHashMap<>();
@@ -46,8 +46,8 @@ public final class LegacySteelChestCompat {
   }
   return null;
  }
-                                                                           
-                                                                            
+
+
  private static final String EXT="LegacyBridgeNativeStack";
  public static CompoundTag writeOriginal(net.minecraft.src.ItemStack s,CompoundTag tag){
   s.writeToNBT(tag);var core=s.toCore();
@@ -101,7 +101,7 @@ public final class LegacySteelChestCompat {
   if(world==null||world.isClientSide||player==null)return null;
   var e=resolve(shim);if(e==null)return null;
   try {
-                                                                                       
+
    String type=player.getClass().getName();
    if(!"net.minecraft.server.entity.player.PlayerServer".equals(type)&&!"net.minecraft.client.entity.player.PlayerLocal".equals(type))return null;
    var tile=world.getTileEntity(pos);

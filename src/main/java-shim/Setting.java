@@ -1,7 +1,7 @@
 import de.matthiasmann.twl.Widget;
 import java.util.HashMap;
 
-                                                                                      
+
 public class Setting<T> extends Widget {
     public HashMap<String,T> values = new HashMap<String,T>();
     public T defvalue;

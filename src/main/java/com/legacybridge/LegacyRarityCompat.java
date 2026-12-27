@@ -10,9 +10,9 @@ import java.util.Map;
 import net.minecraft.core.item.Item;
 import net.minecraft.core.item.ItemStack;
 
-                                                                     
-                                                                              
-                                                                     
+
+
+
 public final class LegacyRarityCompat {
  private static final String[] COLORS={"","§a","§b","§5","§e","§c"};
  private static final Map<Item,Integer> types=new IdentityHashMap<>();

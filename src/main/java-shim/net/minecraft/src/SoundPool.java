@@ -1,7 +1,7 @@
 package net.minecraft.src;
 import net.minecraft.client.sound.SoundRepository;
 import java.io.File;
-                                                                         
+
 public class SoundPool {
  public SoundPoolEntry getRandomSoundFromSoundPool(String key){
   var repo=SoundRepository.SOUNDS;if(repo==null||key==null)return null;var entry=repo.getSoundEntry(com.legacybridge.LegacySoundAssets.nativeKey(key));if(entry==null||entry.getURL()==null)return null;return new SoundPoolEntry(entry.name,entry.getURL());

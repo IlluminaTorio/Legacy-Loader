@@ -10,10 +10,10 @@ import net.minecraft.core.util.helper.Side;
 import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
 
-                                                                     
-                                                                       
-                                                                           
-                                                                           
+
+
+
+
 public class LegacyBlockModelTrainSignal<T extends BlockLogic> extends BlockModelStandard<T> {
     private final String sprite;
     public LegacyBlockModelTrainSignal(Block<T> block, String sprite) {
@@ -26,10 +26,10 @@ public class LegacyBlockModelTrainSignal<T extends BlockLogic> extends BlockMode
         return icon != null ? icon : super.getBlockTextureFromSideAndMetadata(side, data);
     }
 
-                                                                            
-                                                                            
-                                                                         
-                                                               
+
+
+
+
     public static double[][] vertices(int data) {
         if (data == 4 || data == 5) {
             return new double[][] {{.4,2,1},{.4,0,1},{.4,0,0},{.4,2,0}};

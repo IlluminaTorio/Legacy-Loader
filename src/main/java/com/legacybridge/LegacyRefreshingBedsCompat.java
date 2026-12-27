@@ -7,8 +7,8 @@ import java.util.zip.ZipFile;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.enums.EnumSleepStatus;
 
-                                                                            
-                                                                      
+
+
 public final class LegacyRefreshingBedsCompat {
     private LegacyRefreshingBedsCompat(){}
     private static volatile boolean active;
@@ -47,7 +47,7 @@ public final class LegacyRefreshingBedsCompat {
     public static boolean active(){return active;}
     public static void onSuccessfulBed(Player player,EnumSleepStatus status){
         if(!active||status!=EnumSleepStatus.OK||player==null||player.world==null||player.world.isClientSide)return;
-                                                                                 
+
         int health=player.getHealth(),max=player.getMaxHealth();
         if(health<20&&health<max)player.heal(Math.min(healAmount,max-health));
     }

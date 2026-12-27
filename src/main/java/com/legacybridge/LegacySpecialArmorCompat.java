@@ -11,8 +11,8 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 import com.legacybridge.bridge.LegacyEntityBridge;
 
-                                                                                      
-                                                                       
+
+
 public final class LegacySpecialArmorCompat {
  private LegacySpecialArmorCompat() {}
  private static final String HASH="9b8ae40eac822280b1e3201291681ec7ebc68b2a0a124e20562c9c199555e74c";

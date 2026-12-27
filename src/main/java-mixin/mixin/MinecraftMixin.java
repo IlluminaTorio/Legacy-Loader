@@ -7,38 +7,38 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-   
-                                                                                
-  
-                                                                              
-                                                                               
-                                                                                
-                                                                              
-                                                                             
-                                                                    
-   
+
+
+
+
+
+
+
+
+
+
 @Mixin(targets = "net.minecraft.client.Minecraft")
 public abstract class MinecraftMixin {
     @org.spongepowered.asm.mixin.Shadow public net.minecraft.client.gui.Screen currentScreen;
     @org.spongepowered.asm.mixin.Shadow public abstract void displayScreen(net.minecraft.client.gui.Screen screen);
 
-       
-                                                                            
-                                                                         
-                                                                               
-                                                                              
-                                                                            
-                                                                              
-                                                               
-       
+
+
+
+
+
+
+
+
+
     private static net.minecraft.client.Minecraft a;
 
     @Inject(method = "startGame()V", at = @At("HEAD"), require = 1)
     private void lb$beforeStartGame(CallbackInfo ci) {
-                                                                                 
-                                                                         
-                                                                              
-                                                                     
+
+
+
+
         try {
             com.legacybridge.bridge.LegacyBTA73Bridge.dispatchBeforeGameStart();
         } catch (Throwable t) {
@@ -48,11 +48,12 @@ public abstract class MinecraftMixin {
 
     @Inject(method = "startGame()V", at = @At("TAIL"), require = 1)
     private void lb$afterStartGame(CallbackInfo ci) {
-                                                                      
-                                                                         
-                                                                             
-                                                        
+
+
+
+
         try {
+            com.legacybridge.bridge.LegacyStationRecipes.dispatch();
             com.legacybridge.bridge.LegacyBTA73Bridge.dispatchAfterGameStart();
         } catch (Throwable t) {
             Logger.warn("[bta73] afterGameStart dispatch failed: " + t);
@@ -75,23 +76,31 @@ public abstract class MinecraftMixin {
     @Inject(method="run()V",at=@At(value="INVOKE",target="Lnet/minecraft/client/render/Renderer;beginRenderGame(F)V"),require=1)
     private void legacy$dynamicLightFrame(CallbackInfo ci){com.legacybridge.bridge.LegacyDynamicLightCompat.frame();}
 
-                                                                              
-                                                                          
-                                                            
+
+
+
     @Inject(method = "runTick()V", at = @At("TAIL"), require = 1)
     private void lb$gameTick(CallbackInfo ci) {
         try {
+            com.legacybridge.client.FutureClientItemUse.tick((net.minecraft.client.Minecraft)(Object)this);
             com.legacybridge.LegacyTicker.onClientTick();
+            com.legacybridge.client.LegacyLoadWarnings.tick((net.minecraft.client.Minecraft)(Object)this);
         } catch (Throwable t) {
             Logger.warn("[Tick] client dispatch failed: " + t);
         }
     }
 
+    @Inject(method="clickMouse(IZZ)V",at=@At("HEAD"),cancellable=true,require=1)
+    private void ll$futureSuppressRepeat(int button,boolean swing,boolean repeat,CallbackInfo ci){
+        net.minecraft.client.Minecraft mc=(net.minecraft.client.Minecraft)(Object)this;
+        if((button==0||button==1)&&com.legacybridge.FutureItemUse.active(mc.thePlayer))ci.cancel();
+    }
+
     @org.spongepowered.asm.mixin.Unique
     private String lb$saveBlocked;
 
-                                                                          
-                                                                       
+
+
     @Inject(method = "runTick()V", at = @At("HEAD"), require = 1)
     private void lb$showSaveBlocker(CallbackInfo ci) {
         String reason = lb$saveBlocked;
@@ -107,18 +116,17 @@ public abstract class MinecraftMixin {
                 .closeOnEsc(0).closeOnEnter(0).build());
     }
 
-                                                                              
-                                                                     
+
+
     @Inject(method = "runTick()V", at = @At("HEAD"), require = 1)
     private void lb$frameBeat(CallbackInfo ci) {
         com.legacybridge.LegacyWatchdog.frameBeat();
     }
 
-                                                                             
+
     @Inject(method = {
-            "createAndStartWorld(Lnet/minecraft/core/world/settings/WorldConfiguration;)V",
-            "startWorld(Ljava/lang/String;)V"
-    }, at = @At("HEAD"), cancellable = true, require = 2)
+            "createAndStartWorld(Lnet/minecraft/core/world/settings/WorldConfiguration;)V"
+    }, at = @At("HEAD"), cancellable = true, require = 1)
     private void lb$armWatchdog(CallbackInfo ci) {
         String reason = com.legacybridge.LegacyIdMap.worldLoadBlocker();
         if (reason != null) {
@@ -133,22 +141,43 @@ public abstract class MinecraftMixin {
         }
     }
 
-                                                                        
-                                                                          
-                                                                      
-                                                                         
-                                                                        
-                                                                            
-                                                                         
-                                                                     
-                                     
-      
-                                                                            
-                                                                           
-                                                                           
-                                                                         
-                                                                             
-                                                              
+
+
+    @Inject(method="startWorld(Ljava/lang/String;)V",at=@At("HEAD"),cancellable=true,require=1)
+    private void lb$startImportedBetaWorld(String name, CallbackInfo ci) {
+        String reason=com.legacybridge.LegacyIdMap.worldLoadBlocker();
+        if(reason!=null){lb$saveBlocked=reason;ci.cancel();return;}
+        var mc=(net.minecraft.client.Minecraft)(Object)this;
+        java.nio.file.Path saves=mc.getMinecraftDir().toPath().resolve("saves");
+        String copy=null;
+        try {
+            if(com.legacybridge.LegacyBetaWorldImport.needsImport(saves.resolve(name)))
+                copy=com.legacybridge.LegacyBetaWorldImport.importWorld(saves,name,mc.session.username,mc.session.uuid);
+        } catch(java.io.IOException|RuntimeException|LinkageError failure){
+            ci.cancel();lb$saveBlocked="Beta world import stopped: "+failure.getMessage();
+            Logger.warn("[world-import] "+failure);
+            return;
+        }
+        if(copy!=null){ci.cancel();mc.startWorld(copy);return;}
+        try{com.legacybridge.LegacyWatchdog.armWorldLoad();}catch(Throwable ignored){}
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     @Inject(method = "checkBoundInputs(Lnet/minecraft/client/input/InputDevice;)Z",
                     at = @At("HEAD"), cancellable = true, require = 0)
     private void lb$squelchGuidebookInLegacyVehicle(net.minecraft.client.input.InputDevice device,

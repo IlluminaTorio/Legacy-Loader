@@ -4,8 +4,8 @@ import net.minecraft.core.world.World;
 import com.mojang.nbt.tags.CompoundTag;
 import com.mojang.nbt.tags.ListTag;
 
-                                                                        
-                                                                            
+
+
 public final class LegacySkillsState {
     private LegacySkillsState(){}
     public interface Access{

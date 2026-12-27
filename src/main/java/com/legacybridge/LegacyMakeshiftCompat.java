@@ -1,8 +1,8 @@
 package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import java.util.zip.ZipFile;
 import net.minecraft.core.block.*;import net.minecraft.core.entity.Entity;import net.minecraft.core.entity.EntityDispatcher;import net.minecraft.core.enums.EnumDropCause;import net.minecraft.core.item.*;import net.minecraft.core.world.World;
-                                                                             
-                                                                            
+
+
 public final class LegacyMakeshiftCompat{
  private LegacyMakeshiftCompat(){}
  private static final String ORIGINAL="b32b6c15761fd7d60dea2a217f4d8bd1f22499eef4b87ffc819a392c431147dc";
@@ -23,9 +23,9 @@ public final class LegacyMakeshiftCompat{
   if(it==null||w==null||logic==null||logic.id()!=Blocks.DIRT.id()||cause==EnumDropCause.PICK_BLOCK||cause==EnumDropCause.SILK_TOUCH||stock==null||stock.length!=1||stock[0]==null||stock[0].getItem()!=Blocks.DIRT.asItem()||stock[0].stackSize!=1||w.rand.nextInt(5)!=0)return null;
   return new ItemStack[]{new ItemStack(it,1,0)};
  }
-                                                                            
-                                                                             
-                                                                               
+
+
+
  public static byte[] transform(byte[] raw){var reader=new org.objectweb.asm.ClassReader(raw);if(!"RenderRock".equals(reader.getClassName()))return raw;try{if(!RENDER.equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw))))return raw;var node=new org.objectweb.asm.tree.ClassNode();reader.accept(node,0);int count=0;
   for(var m:node.methods)if("a".equals(m.name)&&"(Lsn;DDDFF)V".equals(m.desc))for(var ins:m.instructions.toArray())if(ins instanceof org.objectweb.asm.tree.LdcInsnNode value&&Float.valueOf(256f).equals(value.cst)){value.cst=16f;count++;}
   if(count!=4)throw new IllegalStateException("Makeshift renderer UV count "+count);var out=new org.objectweb.asm.ClassWriter(0);node.accept(out);return out.toByteArray();

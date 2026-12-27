@@ -4,8 +4,8 @@ import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.world.World;
 import net.minecraft.core.enums.EnumDropCause;
-                                                                           
-                                                                            
+
+
 public final class LegacyShardsCompat {
  private static volatile Item glass,ice;
  private static volatile boolean scanned,recyclingGlass;

@@ -1,6 +1,6 @@
 package com.legacybridge;
 
-                                                                                      
+
 public final class LegacyBetaBlockTextures {
     private static final int[][] TABLE=read();
     private static int[][] read(){

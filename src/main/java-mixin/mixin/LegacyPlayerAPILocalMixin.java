@@ -9,6 +9,13 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value=PlayerLocal.class,remap=false)
 public abstract class LegacyPlayerAPILocalMixin {
+    @Inject(method="checkAndPushInTile",at=@At("HEAD"),cancellable=true,require=1)
+    private void legacy$pushOut(double x,double y,double z,org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir){
+        if(com.legacybridge.LegacyPlayerAPIMovement.pushOut((Player)(Object)this,x,y,z))cir.setReturnValue(false);
+    }
+    @Inject(method="updateAI",at=@At("HEAD"),cancellable=true,require=1)
+    private void legacy$input(CallbackInfo ci){if(com.legacybridge.LegacyPlayerAPIMovement.updateInput((Player)(Object)this))ci.cancel();}
+
     @Inject(method="<init>",at=@At("TAIL"))
     private void legacy$attach(CallbackInfo ci){LegacyPlayerBases.initialize((Player)(Object)this);com.legacybridge.LegacySkillsState.initialize((Player)(Object)this);}
     @Inject(method="onLivingUpdate",at=@At("TAIL"))

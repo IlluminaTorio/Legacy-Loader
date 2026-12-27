@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                              
-                                                                                 
+
+
 public final class LegacyMineralManiacsIds {
  private LegacyMineralManiacsIds(){}
  public static byte[] remapOriginal(byte[] b){

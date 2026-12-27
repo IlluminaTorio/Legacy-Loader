@@ -9,8 +9,8 @@ import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.*;
 import net.minecraft.src.ItemStack;
 
-                                                                           
-                                                                                 
+
+
 public final class LegacySecretSwitchModel<T extends BlockLogic> extends BlockModelStandard<T>{
  public LegacySecretSwitchModel(Block<T> b){super(b);}
  @Override public IconCoordinate getBlockTexture(WorldSource source,TilePosc p,Side side){

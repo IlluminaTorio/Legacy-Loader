@@ -17,9 +17,19 @@ final class LegacyNativeModelEntrypoints {
         }
     }
 
-    static boolean ownsFabricMain(String modId, String className) {
+
+
+
+    static boolean ownsFabricLifecycle(String key, String method, String modId, String className) {
+        boolean fabricPhase = switch (key) {
+            case "main" -> "onInitialize".equals(method);
+            case "client" -> "onInitializeClient".equals(method);
+            case "preLaunch" -> "onPreLaunch".equals(method);
+            default -> false;
+        };
+        if (!fabricPhase) return false;
         try {
-            return owns(FabricLoader.getInstance().getEntrypointContainers("main", Object.class), modId, className);
+            return owns(FabricLoader.getInstance().getEntrypointContainers(key, Object.class), modId, className);
         } catch (IllegalStateException unavailable) {
             return false;
         }

@@ -2,13 +2,13 @@ package net.minecraft.src;
 
 import net.minecraft.client.model.ModelPart;
 
-   
-                                                                     
-                                                                           
-                                                                            
-                                                                      
-                                   
-   
+
+
+
+
+
+
+
 public class ModelBiped extends ModelBase {
 
         public ModelPart bipedHead;
@@ -21,7 +21,7 @@ public class ModelBiped extends ModelBase {
         public ModelPart bipedEars;
         public ModelPart bipedCloak;
 
-                                                                         
+
         public int heldItemRight;
         public int heldItemLeft;
         public boolean aimedBow;
@@ -80,12 +80,12 @@ public class ModelBiped extends ModelBase {
                 bipedHeadwear.render(scale);
         }
 
-                                                                     
+
         public void renderEars(float scale) {
                 bipedEars.render(scale);
         }
 
-                                         
+
         public void renderCloak(float scale) {
                 bipedCloak.render(scale);
         }

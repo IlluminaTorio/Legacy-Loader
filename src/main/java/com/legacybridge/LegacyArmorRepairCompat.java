@@ -1,9 +1,9 @@
 package com.legacybridge;
 import java.security.MessageDigest;import java.util.HexFormat;import java.util.WeakHashMap;import java.util.zip.ZipFile;import java.util.Objects;
 import net.minecraft.core.item.*;import net.minecraft.core.player.inventory.container.ContainerCrafting;import net.minecraft.core.data.registry.recipe.RecipeSymbol;import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCraftingShaped;
-                                                                         
-                                                                                
-                                                                                   
+
+
+
 public final class LegacyArmorRepairCompat {
  private LegacyArmorRepairCompat(){}
  private static final WeakHashMap<LegacyModContainer,Boolean> exact=new WeakHashMap<>();
@@ -23,7 +23,7 @@ public final class LegacyArmorRepairCompat {
    Object data=null;
    for(int i=0;i<grid.getContainerSize();i++){
     var s=grid.getItem(i);if(!tagged(s))continue;
-    if(s.getItem()!=repaired)return false;                                                                  
+    if(s.getItem()!=repaired)return false;
     Object next=s.getData().getValue();if(data!=null&&!Objects.equals(data,next))return false;data=next;
    }
    return true;

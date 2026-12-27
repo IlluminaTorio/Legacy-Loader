@@ -1,12 +1,12 @@
 package com.legacybridge.client;
 
-   
-                                                                              
-                                                                                          
-                                                                           
-                                                                             
-                                                                
-   
+
+
+
+
+
+
+
 public final class RealMinecraftHolder {
 
 	private RealMinecraftHolder() {

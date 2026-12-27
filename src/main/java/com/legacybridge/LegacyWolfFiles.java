@@ -31,10 +31,10 @@ final class LegacyWolfFiles {
             int copied = 0;
             for (String path : PATHS) {
                 ZipEntry entry = zip.getEntry(PREFIX + dir + path);
-                                                                                  
-                                                                                  
-                                                                                    
-                                                                                  
+
+
+
+
                 if (entry == null && path.equals("Clothing/Collars/spiked_Collar.txt")) {
                     ZipEntry list=zip.getEntry(PREFIX+dir+"Clothing/Clothes_List.txt");
                     if(list!=null)try(InputStream in=zip.getInputStream(list)){

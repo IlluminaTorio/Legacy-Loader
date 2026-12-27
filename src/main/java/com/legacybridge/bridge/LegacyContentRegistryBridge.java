@@ -8,26 +8,26 @@ import net.minecraft.core.block.BlockLogic;
 import net.minecraft.core.block.BlockLogicSupplier;
 import net.minecraft.core.block.Blocks;
 
-   
-                                                                        
-                                                                           
-                                                                            
-  
-                                                                           
-                                                                           
-                                                                           
-                                                                             
-                                                                       
-                                                                        
-                                                                      
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyContentRegistryBridge {
 
         private static String key(String ownerId, int legacyId) {
                 return (ownerId == null ? "?" : ownerId) + "#" + legacyId;
         }
 
-                                                                           
+
         private static String ownerId() {
                 try {
                     com.legacybridge.LegacyModContainer c = com.legacybridge.BridgeRuntime.owner(null);
@@ -44,9 +44,9 @@ public final class LegacyContentRegistryBridge {
 
         private LegacyContentRegistryBridge() {}
 
-                                                  
+
         public static synchronized int allocItemSlot(int legacyId) {
-                                                                          
+
                 int normalized = legacyId < 0 ? legacyId + 256 : legacyId;
                 String owner = ownerId();
                 String k = key(owner, normalized);
@@ -55,12 +55,12 @@ public final class LegacyContentRegistryBridge {
                         s = com.legacybridge.LegacyIdMap.allocItem(owner, normalized);
                         ITEM_SLOTS.put(k, s);
                 }
-                                                                              
-                                                                               
-                                                                             
-                                                                             
-                                                                              
-                                                                  
+
+
+
+
+
+
                 int verified = com.legacybridge.LegacyIdMap.verifyItemSlotFree(s.intValue());
                 if (verified != s.intValue()) {
                         ITEM_SLOTS.put(k, Integer.valueOf(verified));
@@ -69,27 +69,27 @@ public final class LegacyContentRegistryBridge {
         }
 
 
-                                                                              
+
         private static int nextVanillaSlot = 30000;
 
-                                                                       
+
         public static synchronized int nextVanillaItemSlot() {
                 return nextVanillaSlot++;
         }
 
         public static String genItemKey(int legacyId, int slot) {
-                if (legacyId < 0) legacyId += 256;                              
+                if (legacyId < 0) legacyId += 256;
                 String owner = ownerId();
                 return "legacybridge.hook.item." + (owner == null ? "" : owner + ".") + legacyId + "." + slot;
         }
 
         public static String genItemNsid(int legacyId, int slot) {
-                if (legacyId < 0) legacyId += 256;                              
+                if (legacyId < 0) legacyId += 256;
                 String owner = ownerId();
                 return "legacybridge:item/hook/" + (owner == null ? "" : owner + "/") + legacyId + "/" + slot;
         }
 
-                                                   
+
         public static synchronized int allocBlockId(int legacyId) {
                 String owner = ownerId();
                 String k = key(owner, legacyId);
@@ -111,7 +111,7 @@ public final class LegacyContentRegistryBridge {
                 return "legacybridge:block/hook/" + (owner == null ? "" : owner + "/") + legacyId;
         }
 
-                                                                                                 
+
         public static Block createBlockWrapper(final int legacyId) {
                 final int id = allocBlockId(legacyId);
                 Block existing = BLOCK_WRAPPERS.get(id);
@@ -119,7 +119,13 @@ public final class LegacyContentRegistryBridge {
                 Block wrapper = Blocks.register(genBlockKey(legacyId), genBlockNsid(legacyId), id, new BlockLogicSupplier() {
                         @Override
                         public BlockLogic get(net.minecraft.core.block.Block block) {
-                                return PENDING_LOGIC.remove(id);
+                                BlockLogic pending=PENDING_LOGIC.remove(id);
+
+
+
+                                if(pending instanceof net.minecraft.src.Block shim&&shim.lb$isRailBlock())
+                                        return new net.minecraft.src.LegacyRailLogic(block,shim);
+                                return pending;
                         }
                 });
                 BLOCK_WRAPPERS.put(id, wrapper);

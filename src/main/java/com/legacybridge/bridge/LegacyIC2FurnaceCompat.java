@@ -5,7 +5,7 @@ import org.objectweb.asm.tree.*;
 import java.util.ArrayList;
 import java.util.List;
 
-                                                                                          
+
 public final class LegacyIC2FurnaceCompat {
     private static final String STACK="net/minecraft/src/ItemStack";
     private static final String RECIPE="net/minecraft/src/FurnaceRecipes";
@@ -32,8 +32,8 @@ public final class LegacyIC2FurnaceCompat {
                     || !"I".equals(((FieldInsnNode)code.get(3)).desc)
                     || !call(code.get(4),Opcodes.INVOKEVIRTUAL,RECIPE,"getSmeltingResult","(I)L"+STACK+";")
                     || code.get(5).getOpcode()!=Opcodes.ARETURN) continue;
-                                                                                 
-                                                                                          
+
+
             method.instructions.remove(code.get(2));
             method.instructions.set(code.get(3),new FieldInsnNode(Opcodes.GETFIELD,STACK,"itemID","I"));
             ClassWriter writer=new ClassWriter(0);

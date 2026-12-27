@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.world.World;
 import net.minecraft.core.entity.player.Player;
 
-                                                                                       
+
 public final class LegacyReiMinimapClient {
  public static boolean multiplayer(Object player) {
   Minecraft mc=Minecraft.getMinecraft();

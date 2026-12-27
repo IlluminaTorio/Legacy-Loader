@@ -1,0 +1,356 @@
+# Original Colored Wood 1.7.3. BTA oak painted-plank description template; exact source dye metadata.
+[meta]
+id = "coloredwood"
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 0
+description = "Wooden planks, stained black."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 1
+description = "Wooden planks, stained red."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 2
+description = "Wooden planks, stained green."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 3
+description = "Wooden planks, stained brown."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 4
+description = "Wooden planks, stained blue."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 5
+description = "Wooden planks, stained purple."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 6
+description = "Wooden planks, stained cyan."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 7
+description = "Wooden planks, stained light gray."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 8
+description = "Wooden planks, stained gray."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 9
+description = "Wooden planks, stained pink."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 10
+description = "Wooden planks, stained lime."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 11
+description = "Wooden planks, stained yellow."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 12
+description = "Wooden planks, stained light blue."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 13
+description = "Wooden planks, stained magenta."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 14
+description = "Wooden planks, stained orange."
+
+[[blocks]]
+legacyName = "BlockColoredWood"
+matchMeta = 15
+description = "Wooden planks, stained white."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 0
+description = "Wooden planks, stained black."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 1
+description = "Wooden planks, stained red."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 2
+description = "Wooden planks, stained green."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 3
+description = "Wooden planks, stained brown."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 4
+description = "Wooden planks, stained blue."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 5
+description = "Wooden planks, stained purple."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 6
+description = "Wooden planks, stained cyan."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 7
+description = "Wooden planks, stained light gray."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 8
+description = "Wooden planks, stained gray."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 9
+description = "Wooden planks, stained pink."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 10
+description = "Wooden planks, stained lime."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 11
+description = "Wooden planks, stained yellow."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 12
+description = "Wooden planks, stained light blue."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 13
+description = "Wooden planks, stained magenta."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 14
+description = "Wooden planks, stained orange."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Wood"
+matchMeta = 15
+description = "Wooden planks, stained white."
+# Colored Wood 2 original stairs retain dye color in their TileEntity.
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 0
+description = "Wooden steps, stained black."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 1
+description = "Wooden steps, stained red."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 2
+description = "Wooden steps, stained green."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 3
+description = "Wooden steps, stained brown."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 4
+description = "Wooden steps, stained blue."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 5
+description = "Wooden steps, stained purple."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 6
+description = "Wooden steps, stained cyan."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 7
+description = "Wooden steps, stained light gray."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 8
+description = "Wooden steps, stained gray."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 9
+description = "Wooden steps, stained pink."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 10
+description = "Wooden steps, stained lime."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 11
+description = "Wooden steps, stained yellow."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 12
+description = "Wooden steps, stained light blue."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 13
+description = "Wooden steps, stained magenta."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 14
+description = "Wooden steps, stained orange."
+
+[[blocks]]
+legacyName = "BlockColoredStairs"
+matchMeta = 15
+description = "Wooden steps, stained white."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 0
+description = "Wooden steps, stained black."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 1
+description = "Wooden steps, stained red."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 2
+description = "Wooden steps, stained green."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 3
+description = "Wooden steps, stained brown."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 4
+description = "Wooden steps, stained blue."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 5
+description = "Wooden steps, stained purple."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 6
+description = "Wooden steps, stained cyan."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 7
+description = "Wooden steps, stained light gray."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 8
+description = "Wooden steps, stained gray."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 9
+description = "Wooden steps, stained pink."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 10
+description = "Wooden steps, stained lime."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 11
+description = "Wooden steps, stained yellow."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 12
+description = "Wooden steps, stained light blue."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 13
+description = "Wooden steps, stained magenta."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 14
+description = "Wooden steps, stained orange."
+
+[[items]]
+legacyName = "ItemColoredWood"
+matchName = "Colored Stairs"
+matchMeta = 15
+description = "Wooden steps, stained white."

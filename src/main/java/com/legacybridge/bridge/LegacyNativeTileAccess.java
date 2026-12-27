@@ -5,7 +5,7 @@ import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.TilePos;
 import net.minecraft.src.IBlockAccess;
 
-                                                                                
+
 public final class LegacyNativeTileAccess {
     private LegacyNativeTileAccess(){}
     public static TileEntity getNative(World world,int x,int y,int z) {

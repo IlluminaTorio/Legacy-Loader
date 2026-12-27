@@ -1,11 +1,11 @@
 package net.minecraft.src;
 
-   
-                                                                          
-                                       
-   
+
+
+
+
 public class SoundManager {
-                                                         
+
         public void playSoundFX(String sound, float volume, float pitch) {
                 com.legacybridge.BridgeRuntime.shimPlaySoundFX(sound, volume, pitch);
         }

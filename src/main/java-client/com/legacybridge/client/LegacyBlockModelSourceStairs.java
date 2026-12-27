@@ -5,7 +5,7 @@ import net.minecraft.client.render.texture.stitcher.TextureRegistry;
 import net.minecraft.core.block.*;
 import net.minecraft.core.util.helper.Side;
 
-                                                                           
+
 public final class LegacyBlockModelSourceStairs<T extends BlockLogic> extends LegacyBlockModelStairs<T> {
     private final net.minecraft.src.Block legacy;
     private final String rawNamespace;

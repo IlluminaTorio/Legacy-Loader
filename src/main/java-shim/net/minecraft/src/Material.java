@@ -3,36 +3,36 @@ package net.minecraft.src;
 import net.minecraft.core.block.material.MaterialColor;
 import net.minecraft.core.block.material.Materials;
 
-                                                                            
-                                                                           
-                                                                       
-                                                                        
-                                                                         
-                                                                       
+
+
+
+
+
+
 public class Material extends net.minecraft.core.block.material.Material {
         public boolean getIsSolid() { return this.isSolid(); }
-                                                                               
-                                                                             
-                                                                          
+
+
+
         @Override public boolean isLiquid() {return coreWrapped!=null?coreWrapped.isLiquid():super.isLiquid();}
         public boolean getIsLiquid() {return isLiquid();}
 
 
-                                                                            
-                                                                            
-                                                                      
-                                                                     
-                                                   
+
+
+
+
+
         private final net.minecraft.core.block.material.Material coreWrapped;
 
-                                                                     
+
         public net.minecraft.core.block.material.Material coreMaterial() {
                 return coreWrapped;
         }
 
-                                                                            
-                                                                              
-                                                                                
+
+
+
         public static net.minecraft.core.block.material.Material engineMaterial(Material material) {
                 if(material==null)return new Material();
                 return material.coreWrapped==null?material:material.coreWrapped;
@@ -43,8 +43,8 @@ public class Material extends net.minecraft.core.block.material.Material {
                 this.coreWrapped = null;
         }
 
-                                                                                 
-                                                                              
+
+
         public Material(MapColor color) {
                 super(null);
                 this.coreWrapped = null;
@@ -94,19 +94,25 @@ public class Material extends net.minecraft.core.block.material.Material {
         public static final Material piston = wrap(Materials.STONE);
         public static final Material cakeMaterial = cake;
 
-                                     
 
-                                        
+
+
         public static final Material grassMaterial = grass;
 
-                                          
+
         public boolean getIsTranslucent() {
                 return false;
         }
 
-                                                                        
-                                                                   
-                                                                       
+
+
+
+        public static Material lb$nativeMaterial(net.minecraft.core.block.material.Material core){
+                if(core==Materials.AIR)return air;
+                for(Material known:new Material[]{grass,ground,wood,rock,water,lava,leaves,plant,sponge,cloth,fire,sand,circuits,glass,tnt,snow,ice,snowLayer,cactus,clay,portal,iron,web,cake})if(known.coreMaterial()==core)return known;
+                return wrap(core);
+        }
+
         private static Material wrap(net.minecraft.core.block.material.Material core) {
                 Material m = new Material(core, true);
                 if (core == null) {
@@ -131,15 +137,15 @@ public class Material extends net.minecraft.core.block.material.Material {
                 return m;
         }
 
-                                                                       
-                                                              
-                                                                         
-                                                                           
-                                                                             
-                                                                             
-                                                                              
-                                                                         
-                                                                         
+
+
+
+
+
+
+
+
+
         public boolean isSolid() {
                 return this.isSolidBlocking();
         }

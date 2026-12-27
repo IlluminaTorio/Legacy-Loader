@@ -13,10 +13,10 @@ import java.nio.ByteBuffer;
 import java.util.*;
 import java.util.zip.CRC32;
 
-                                                                      
-                                                                        
-                                                                       
-                                                                    
+
+
+
+
 public final class LegacyCCTVFeed{
  private static boolean rendering,failed;
  private static Object world;
@@ -46,12 +46,12 @@ public final class LegacyCCTVFeed{
     double yaw=((double[])c.getField("cctvYaw").get(null))[index],pitch=((double[])c.getField("cctvPitch").get(null))[index];
     if(!m.currentWorld.isChunkLoaded((int)Math.floor(x/16),(int)Math.floor(z/16)))return;
     double ox=((double[])c.getField("cctvOffsetX").get(null))[index],oy=((double[])c.getField("cctvOffsetY").get(null))[index],oz=((double[])c.getField("cctvOffsetZ").get(null))[index];
-                                                                       
-                                                                     
+
+
     m.activeCamera=new Fixed(x+.5+ox*.51,y+.5+oy*.51,z+.5+oz*.51,yaw,pitch);
    }
    rendering=true;
-                                                                           
+
    renderer.renderWorld(delta,0L);
    int w=m.gameWindow.getWidthPixels(),h=m.gameWindow.getHeightPixels(),size=Math.min(w,h);
    if(size<1||size>4096)return;
@@ -69,13 +69,13 @@ public final class LegacyCCTVFeed{
     int off=(sy*size+sx)*4,r=pixels.get(off)&255,g=pixels.get(off+1)&255,b=pixels.get(off+2)&255;
     int rgb=(r<<16)|(g<<8)|b;output[yy*n+xx]=0xff000000|rgb;crc.update(r);crc.update(g);crc.update(b);if(base<0)base=rgb;else if(rgb!=base)seen++;
    }
-                                                                                 
+
    if(seen<4)return;
    int[][] slots=(int[][])c.getField("cctvIndex").get(null);
    for(int k=0;k<16;k++){
     int target=slots[index][k],tx=(target&15)*tile,ty=(target>>4)*tile;
     int sx=(3-k%4)*tile,sy=(k/4)*tile;
-                                                                         
+
     for(int row=0;row<tile;row++)atlas.setRGB(tx,ty+row,tile,1,output,(sy+row)*n+sx,n);
    }
    buffer.init();synchronized(LegacyCCTVFeed.class){hashes.put(index,crc.getValue());if(captured.add(index))Logger.info("[CCTV] captured actual native camera "+index+" frame "+n+"x"+n+" crc="+crc.getValue());}

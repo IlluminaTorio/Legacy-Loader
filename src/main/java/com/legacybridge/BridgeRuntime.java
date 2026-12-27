@@ -6,38 +6,38 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-   
-                                                                              
-                                                                           
-                                                                         
-   
+
+
+
+
+
 public final class BridgeRuntime {
 
     private BridgeRuntime() {
     }
 
-                                                                          
+
     public static final List<Object> REGISTERED_MODS = new ArrayList<Object>();
 
-                                                           
+
     public static final List<String[]> REGISTRY_LOG = new ArrayList<String[]>();
 
     private static final StackWalker CALLERS = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
-                                                                             
-                                                                              
-                                                                           
-                                                 
+
+
+
+
     private static final ThreadLocal<java.util.Deque<LegacyModContainer>> CURRENT = new ThreadLocal<>();
 
     private static LegacyRegistryBridge registry = new LegacyRegistryBridge();
     private static LegacyTextureBridge textures = new LegacyTextureBridge();
 
-                                                                                   
+
     public static void bindOwner(ClassLoader legacyClassLoader, LegacyModContainer c) {
         if (legacyClassLoader instanceof LegacyClassLoader loader) loader.bind(c);
     }
 
-                                                                             
+
     public static void pushOwner(LegacyModContainer c) {
         var owners = CURRENT.get();
         if (owners == null) CURRENT.set(owners = new java.util.ArrayDeque<>());
@@ -50,9 +50,9 @@ public final class BridgeRuntime {
         if (owners == null || owners.isEmpty()) CURRENT.remove();
     }
 
-                                                                        
-                                                                            
-                                                            
+
+
+
     public static LegacyModContainer ownerOfClass(String className) {
         if (className == null) return null;
         try {
@@ -63,6 +63,8 @@ public final class BridgeRuntime {
     }
 
     public static LegacyModContainer owner(ClassLoader legacyModClassLoader) {
+        LegacyModContainer stationOwner=com.legacybridge.bridge.LegacyStationContent.currentConstructionOwner();
+        if(stationOwner!=null)return stationOwner;
         var owners = CURRENT.get();
         LegacyModContainer cur = owners == null ? null : owners.peek();
         if (cur != null) return LegacyRedPowerCompat.moduleOwner(cur);
@@ -72,13 +74,19 @@ public final class BridgeRuntime {
             LegacyModContainer sole = legacy.soleOwner();
             if (sole != null) return sole;
         }
-                                                                           
-                                                                         
-        return CALLERS.walk(frames -> frames.limit(40)
-                .map(StackWalker.StackFrame::getDeclaringClass)
-                .filter(c -> c.getClassLoader() instanceof LegacyClassLoader)
-                .map(c -> ((LegacyClassLoader) c.getClassLoader()).ownerOf(c.getName()))
-                .filter(java.util.Objects::nonNull).findFirst().orElse(null));
+
+
+        return CALLERS.walk(frames -> {
+            var iterator = frames.iterator();
+            for (int i = 0; i < 40 && iterator.hasNext(); i++) {
+                Class<?> caller = iterator.next().getDeclaringClass();
+                if (caller.getClassLoader() instanceof LegacyClassLoader legacy) {
+                    LegacyModContainer owner = legacy.ownerOf(caller.getName());
+                    if (owner != null) return owner;
+                }
+            }
+            return null;
+        });
     }
 
     public static LegacyRegistryBridge registry() {
@@ -89,9 +97,9 @@ public final class BridgeRuntime {
         return textures;
     }
 
-                                                                               
 
-                                                                    
+
+
     public static void registerMod(Object mod, ClassLoader loader) {
         for (Object current : REGISTERED_MODS) if (current == mod) return;
         REGISTERED_MODS.add(mod);
@@ -104,20 +112,20 @@ public final class BridgeRuntime {
             REGISTERED_MODS.removeIf(candidate -> candidate == mod);
             c.baseMods.removeIf(candidate -> candidate == mod);
         }
-                                                                              
-                                                                           
+
+
         IN_GAME_HOOKS.removeIf(candidate -> candidate != null && name.equals(candidate.getClass().getName())
                 && candidate.getClass().getClassLoader() == c.classLoader);
         com.legacybridge.bridge.LegacyInputBridge.unregister(c.classLoader, name);
     }
 
-                                                                                             
+
     static java.lang.invoke.MethodHandle findLifecycleMethod(Class<?> c, String name) {
-                                                                           
-                                                                              
-                                                                               
-                                                                              
-                                                                           
+
+
+
+
+
         String alt = Character.isUpperCase(name.charAt(0))
                 ? Character.toLowerCase(name.charAt(0)) + name.substring(1)
                 : Character.toUpperCase(name.charAt(0)) + name.substring(1);
@@ -133,9 +141,9 @@ public final class BridgeRuntime {
                 } catch (IllegalAccessException failed) {
                     throw new IllegalStateException("Legacy lifecycle method not accessible",failed);
                 } catch (LinkageError resolution) {
-                                                                                  
-                                                                                
-                                                                                 
+
+
+
                     try(var in=k.getClassLoader().getResourceAsStream(k.getName().replace('.','/')+".class")){
                         if(in==null)throw resolution;
                         var node=new org.objectweb.asm.tree.ClassNode();
@@ -152,36 +160,40 @@ public final class BridgeRuntime {
     }
 
     public static void shimAddName(ClassLoader cl, Object instance, String name) {
-                                                                                
+
         LegacyContentRegistry.addName(instance, name);
         registry.addName(owner(cl), instance, name);
     }
 
-                                                   
+
     public static void shimTrackItem(Object shimItem, int legacyId) {
         LegacyModContainer c = owner(null);
         LegacyContentRegistry.trackItem(c == null ? "unknown" : c.id, shimItem, legacyId);
     }
 
-                                                    
+
     public static void shimTrackBlock(Object shimBlock, int legacyId) {
         LegacyModContainer c = owner(null);
         LegacyContentRegistry.trackBlock(c == null ? "unknown" : c.id, shimBlock, legacyId);
     }
 
-                                                                             
+
     public static void shimTrackHookItem(Object hook, int legacyId, int slot) {
         LegacyModContainer c = owner(null);
-        LegacyContentRegistry.trackHookItem(c == null ? "unknown" : c.id, hook, legacyId, slot);
+        boolean success=false;
+        try {LegacyContentRegistry.trackHookItem(c == null ? "unknown" : c.id, hook, legacyId, slot);success=true;}
+        finally {com.legacybridge.bridge.LegacyStationContent.finishConstruction(hook,legacyId,true,success);}
     }
 
-                                                                               
+
     public static void shimTrackHookBlock(Object hook, int legacyId, int id) {
         LegacyModContainer c = owner(null);
-        LegacyContentRegistry.trackHookBlock(c == null ? "unknown" : c.id, hook, legacyId, id);
+        boolean success=false;
+        try {LegacyContentRegistry.trackHookBlock(c == null ? "unknown" : c.id, hook, legacyId, id);success=true;}
+        finally {com.legacybridge.bridge.LegacyStationContent.finishConstruction(hook,legacyId,false,success);}
     }
 
-                                                                       
+
     public static void shimTrackTileEntity(Object te) {
     }
 
@@ -216,7 +228,7 @@ public final class BridgeRuntime {
         LegacySpawnOverlay.invalidateFactories();
     }
 
-                                                                      
+
     public static void shimAddRenderer(ClassLoader cl, Class<?> entityClass, Object render) {
         LegacyEntityRegistry.addRenderer(entityClass, render);
     }
@@ -236,11 +248,11 @@ public final class BridgeRuntime {
     }
 
     public static int shimAddOverride(ClassLoader cl, String file, String texture) {
-                                                                                 
+
         return textures.addOverride(owner(cl), null, file, texture);
     }
 
-                                                                          
+
     public static void shimAddOverrideAt(ClassLoader cl, String file, String texture, int index) {
         textures.addOverrideAt(owner(cl), null, file, texture, index);
     }
@@ -260,24 +272,30 @@ public final class BridgeRuntime {
         }
     }
 
-                                                                                   
+
     public static final List<Object> IN_GAME_HOOKS = new ArrayList<Object>();
 
-                                                                               
 
-                                                                            
-                                                                              
-                                                                              
+
+
+
+
     private static volatile java.util.List<Object> legacyRecipeList;
     private static volatile int legacyRecipeStamp = -1;
 
-                                                                      
-                                                                           
-                                                            
+
+
+
     public static java.util.List<Object> buildLegacyRecipeList() {
         try {
-            Class<?> recipesCls = Class.forName("net.minecraft.core.data.registry.Registries");
-            Object registry = recipesCls.getField("RECIPES").get(null);
+
+
+
+
+            if (net.minecraft.core.data.registry.Registries.RECIPES == null
+                    || net.minecraft.core.data.registry.Registries.RECIPES.WORKBENCH == null) {
+                return new ArrayList<Object>();
+            }
             java.util.Collection<?> all = net.minecraft.core.data.registry.Registries.RECIPES.WORKBENCH.getAllRecipes();
             int stamp = all == null ? 0 : all.size();
             java.util.List<Object> cached = legacyRecipeList;
@@ -304,7 +322,7 @@ public final class BridgeRuntime {
                         if (outShim == null || outShim.itemID <= 0) { skipped++; continue; }
                         if (shapedCls.isInstance(e)) {
                             int w = fW.getInt(e), h = fH.getInt(e);
-                            Object grid = getInput.invoke(e);                  
+                            Object grid = getInput.invoke(e);
                             int n = w * h;
                             net.minecraft.src.ItemStack[] items = new net.minecraft.src.ItemStack[n];
                             for (int i = 0; i < n && grid != null; i++) {
@@ -314,7 +332,7 @@ public final class BridgeRuntime {
                             out.add(new net.minecraft.src.ShapedRecipes(w, h, items, outShim));
                             shaped++;
                         } else if (shapelessCls.isInstance(e)) {
-                            Object list = getInput.invoke(e);                      
+                            Object list = getInput.invoke(e);
                             java.util.List<Object> items = new ArrayList<Object>();
                             if (list instanceof java.util.List) {
                                 for (Object sym : (java.util.List<?>) list) {
@@ -343,8 +361,8 @@ public final class BridgeRuntime {
         }
     }
 
-                                                                         
-                                                                          
+
+
     private static net.minecraft.src.ItemStack symbolToShim(Object sym,
             java.lang.reflect.Method mGetStack, java.lang.reflect.Method mResolve) {
         if (sym == null) return null;
@@ -365,7 +383,7 @@ public final class BridgeRuntime {
         return null;
     }
 
-                                                                              
+
     public static Object shimGetSmelting(int legacyItemId) {
         try {
             return com.legacybridge.LegacyRecipeBridge.getSmeltingResult(legacyItemId);
@@ -374,7 +392,7 @@ public final class BridgeRuntime {
         }
     }
 
-                                                                               
+
     public static void shimPlaySoundFX(String sound, float volume, float pitch) {
         if (sound == null || sound.isBlank()) return;
         try {
@@ -386,8 +404,8 @@ public final class BridgeRuntime {
         }
     }
 
-                                                                             
-                                                                   
+
+
     public static void shimAddChatMessage(String message) {
         if (message == null) return;
         try {
@@ -400,8 +418,8 @@ public final class BridgeRuntime {
         }
     }
 
-                                                                           
-                                                                                
+
+
     private static Object findLocalPlayer() {
         Object mc = findMinecraftInstance();
         if (mc == null) return null;
@@ -413,8 +431,8 @@ public final class BridgeRuntime {
         }
     }
 
-                                                                               
-                                                                          
+
+
     public static Object findMinecraftInstance() {
         ClassLoader[] loaders = {
                 Thread.currentThread().getContextClassLoader(),
@@ -431,7 +449,7 @@ public final class BridgeRuntime {
                     }
                     f.setAccessible(true);
                     Object inst = f.get(null);
-                    if (inst == null || inst.getClass() != mc) continue;                   
+                    if (inst == null || inst.getClass() != mc) continue;
                     return inst;
                 }
             } catch (Throwable ignored) {
@@ -440,7 +458,7 @@ public final class BridgeRuntime {
         return null;
     }
 
-                                                                            
+
 
     public static void shimAddSpawnBiomes(ClassLoader cl, Class<?> entityClass, int weightedProb,
                     Object type, Object[] biomes) {
@@ -452,8 +470,8 @@ public final class BridgeRuntime {
     }
 
     public static void shimAddAnimation(ClassLoader cl, Object anim) {
-                                                                              
-                                                                         
+
+
         try {
             registry().noteAnimation(anim,owner(cl));
         } catch (Throwable t) {
@@ -467,22 +485,22 @@ public final class BridgeRuntime {
         return nextBlockModelId++;
     }
 
-                                                                         
-                                                                         
-                         
+
+
+
     private static volatile java.lang.reflect.Method sGetMinecraft;
     private static volatile java.lang.reflect.Field sCurrentScreen;
 
     public static boolean shimIsGuiOpen(ClassLoader cl, Class<?> screenClass) {
-                                                                             
-                                                                          
-                                                                            
-                                                                 
-                                                      
-                                                             
-                                                                             
-                                                                        
-                                          
+
+
+
+
+
+
+
+
+
         try {
             java.lang.reflect.Method gm = sGetMinecraft;
             if (gm == null) {
@@ -492,7 +510,7 @@ public final class BridgeRuntime {
                 sGetMinecraft = gm;
             }
             Object mc = gm.invoke(null);
-            if (mc == null) return screenClass == null;                               
+            if (mc == null) return screenClass == null;
             java.lang.reflect.Field cs = sCurrentScreen;
             if (cs == null) {
                 cs = mc.getClass().getField("currentScreen");
@@ -510,9 +528,9 @@ public final class BridgeRuntime {
     public static void shimAddTileRenderer(ClassLoader cl, Class<?> tileClass, Object renderer) {
         try {
             LegacyEntityRegistry.registerTileRenderer(tileClass, renderer);
-                                                                              
-                                                                            
-                                                                      
+
+
+
             com.legacybridge.bridge.LegacyEntityBridge.noteTileSpecialRenderer(tileClass, renderer);
         } catch (Throwable t) {
             Logger.debug("[bridge] tile renderer: " + t);
@@ -527,7 +545,7 @@ public final class BridgeRuntime {
         return null;
     }
 
-                                                                                    
+
     public static net.minecraft.server.MinecraftServer shimMinecraftServer2() {
         return null;
     }

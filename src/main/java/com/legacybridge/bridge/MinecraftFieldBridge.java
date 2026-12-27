@@ -2,18 +2,18 @@ package com.legacybridge.bridge;
 
 import java.lang.reflect.Field;
 
-   
-                                                                               
-                                                                             
-                                                         
-  
-                                                                           
-                                                                          
-                                                                           
-                                                            
-   
+
+
+
+
+
+
+
+
+
+
 public final class MinecraftFieldBridge {
-                                                                          
+
     public static boolean legacyAmbientOcclusion(){return Boolean.TRUE.equals(net.minecraft.client.option.GameSettings.AMBIENT_OCCLUSION.value);}
 
 
@@ -37,22 +37,22 @@ public final class MinecraftFieldBridge {
         return null;
     }
 
-                                                                            
+
     public static net.minecraft.core.world.World theWorld(net.minecraft.client.Minecraft mc) {
         return (net.minecraft.core.world.World) f(mc, "currentWorld");
     }
 
-                                                                             
+
     public static net.minecraft.core.entity.Mob renderViewEntity(net.minecraft.client.Minecraft mc) {
         return (net.minecraft.core.entity.Mob) f(mc, "thePlayer");
     }
 
-                                
+
     public static long prevFrameTime(net.minecraft.client.Minecraft mc) {
         return System.currentTimeMillis();
     }
 
-                                      
+
     public static long frameTime(net.minecraft.client.Minecraft mc) {
         return System.currentTimeMillis();
     }
@@ -79,7 +79,7 @@ public final class MinecraftFieldBridge {
         return renderGlobalInstance;
     }
 
-                                                                               
+
     private static net.minecraft.src.EffectRenderer effectRendererInstance;
 
     public static net.minecraft.src.EffectRenderer effectRenderer(net.minecraft.client.Minecraft mc) {
@@ -99,8 +99,8 @@ public final class MinecraftFieldBridge {
     private static net.minecraft.src.GameSettings gameSettingsInstance;
 
     public static net.minecraft.src.GameSettings gameSettings(net.minecraft.client.Minecraft mc) {
-                                                                                
-                                                                                
+
+
         synchronized (MinecraftFieldBridge.class) {
             if (gameSettingsInstance == null) {
                 gameSettingsInstance = new net.minecraft.src.GameSettings();
@@ -112,9 +112,9 @@ public final class MinecraftFieldBridge {
         return gameSettingsInstance;
     }
 
-                                                                              
-                                                                             
-                                                                   
+
+
+
     public static net.minecraft.src.GameSettings gameSettings(Object anyReceiver) {
         return gameSettings((net.minecraft.client.Minecraft) null);
     }
@@ -127,8 +127,8 @@ public final class MinecraftFieldBridge {
     private static net.minecraft.src.GuiIngame ingameGuiInstance;
 
     public static net.minecraft.src.GuiIngame ingameGUI(net.minecraft.client.Minecraft mc) {
-                                                                                
-                                                                              
+
+
         synchronized (MinecraftFieldBridge.class) {
             if (ingameGuiInstance == null) {
                 ingameGuiInstance = new net.minecraft.src.GuiIngame(mc);

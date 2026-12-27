@@ -9,16 +9,16 @@ import net.minecraft.client.render.tessellator.TessellatorGeneral;
 import net.minecraft.core.entity.player.Player;
 import org.useless.dragonfly.models.entity.StaticEntityModel;
 
-                                                                            
-                                                                   
+
+
 public final class LegacyE22Visuals {
     private static final java.util.Set<String> reported=new java.util.HashSet<>();
     private static final ModelPart CAPE=new ModelPart(0,0);
     static{CAPE.addBox(-5,0,-1,10,16,1,0);}
     private LegacyE22Visuals(){}
-                                                                             
-                                                                               
-                                                                                       
+
+
+
     public static void slingPose(Player player,net.minecraft.core.item.ItemStack stack){
         if(!LegacyE22Compat.active()||player==null||stack==null)return;
         try{
@@ -108,7 +108,7 @@ public final class LegacyE22Visuals {
         GLRenderer.pushFrame();int[] mark=LegacyGL11.markDepth();
         try{
             model.translateToBone("leftArm");GLRenderer.modelM4f().scale(16,-16,16);
-                                                                             
+
             LegacyGL11.glTranslatef(-.0625f,.4375f,.0625f);
             LegacyGL11.glTranslatef(.5f,.1875f,-.1875f);
             LegacyGL11.glScalef(.375f,.375f,.375f);
@@ -151,8 +151,8 @@ public final class LegacyE22Visuals {
         quad(t,U,u,V,v,new double[][]{{0,0,0},{1,0,0},{1,1,0},{0,1,0}});
         u=back%16/16d;v=back/16/16d;U=u+15.99/256;V=v+15.99/256;
         quad(t,U,u,v,V,new double[][]{{0,1,-.0625},{1,1,-.0625},{1,0,-.0625},{0,0,-.0625}});
-                                                                           
-                                                                           
+
+
         u=icon%16/16d;v=icon/16/16d;U=u+15.99/256;V=v+15.99/256;
         for(int n=0;n<16;n++){double x=n/16d,xx=x+1/16d,us=U+(u-U)*x-.001953125,vs=V+(v-V)*x-.001953125;
             quad(t,us,us,V,v,new double[][]{{x,0,-.0625},{x,0,0},{x,1,0},{x,1,-.0625}});

@@ -4,9 +4,9 @@ import java.util.HexFormat;
 import org.objectweb.asm.*;
 import org.objectweb.asm.commons.*;
 import org.objectweb.asm.tree.*;
-                                                                           
-                                                                             
-                                                                            
+
+
+
 public final class LegacyMagicChestTypeCompat {
  private static final String OLD="net/minecraft/core/block/entity/TileEntityChest";
  private static final String SHIM="net/minecraft/src/LegacyChestTile";
@@ -21,9 +21,9 @@ public final class LegacyMagicChestTypeCompat {
  public static byte[] remapOriginal(byte[] bytes){
   var cr=new ClassReader(bytes);if(!cr.getClassName().equals("EasyChest_TileEntityEasyChest"))return bytes;
   var node=new ClassNode();cr.accept(node,0);
-                                                                            
-                                                                           
-                                                                   
+
+
+
   for(var m:node.methods)if(m.name.equals("getNearbyChest")||m.name.equals("dropEverything")){
    for(var i:m.instructions.toArray())if(i instanceof MethodInsnNode c&&c.owner.equals("ModLoader")&&c.name.equals("getMinecraftInstance")){
     var next=i.getNext();
@@ -37,8 +37,8 @@ public final class LegacyMagicChestTypeCompat {
  }
  public static byte[] remapMapped(byte[] bytes){
   var cr=new ClassReader(bytes);var node=new ClassNode();cr.accept(node,0);
-                                                                              
-                                                                           
+
+
   if(node.name.equals("EasyChest_TileEntityEasyChest"))for(var m:node.methods)if(m.name.equals("setChestContents"))for(var i:m.instructions)if(i instanceof LdcInsnNode l&&"a".equals(l.cst))l.cst="chestContents";
   var cw=new ClassWriter(0);
   node.accept(new ClassRemapper(cw,new Remapper(){@Override public String map(String n){return OLD.equals(n)?SHIM:n;}}));

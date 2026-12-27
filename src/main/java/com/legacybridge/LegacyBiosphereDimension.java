@@ -12,15 +12,14 @@ import net.minecraft.core.world.biome.*;
 import net.minecraft.core.world.biome.provider.BiomeProvider;
 import net.minecraft.src.*;
 
-                                                                        
-                                                                             
+
+
 public final class LegacyBiosphereDimension {
-                                                                                            
+
     public static final int ID=4;
     private static volatile Dimension dimension;
     private static LegacyModContainer owner;
     private static ClassLoader loader;
-    private static final Map<World,WorldChunkManager> weather=new WeakHashMap<>();
     private LegacyBiosphereDimension(){}
     static Class<?> original(String n)throws ReflectiveOperationException{return Class.forName(n,true,loader);}
     static void withOwner(Runnable r){BridgeRuntime.pushOwner(owner);try{r.run();}finally{BridgeRuntime.popOwner();}}
@@ -34,7 +33,7 @@ public final class LegacyBiosphereDimension {
         try{
             original("WorldProviderBiosphere"); original("BiosphereWeather"); original("BiosphereGen"); original("TeleporterBiosphere");
             if(Dimension.getDimensionList().containsKey(ID))throw new IllegalStateException("Native dimension ID "+ID+" is occupied");
-                                                                           
+
             if(BiomeGenBase.desert!=null){BiomeGenBase.desert.topBlock=12;BiomeGenBase.desert.fillerBlock=12;}
             var type=WorldTypes.register("legacybridge:biosphere",new Type());
             var d=new Dimension("biosphere",Dimension.OVERWORLD,1f,null,type);Dimension.registerDimension(ID,d);
@@ -43,8 +42,15 @@ public final class LegacyBiosphereDimension {
         }catch(ReflectiveOperationException failure){throw new IllegalStateException("Biosphere dimension registration failed",failure);}
     }
     static synchronized WorldChunkManager weather(World w){
-        return weather.computeIfAbsent(w,key->{try{return (WorldChunkManager)original("BiosphereWeather").getConstructor(World.class).newInstance(w);}
-            catch(ReflectiveOperationException e){throw new IllegalStateException(e);}});
+        LegacyWorldBiomeState state=(LegacyWorldBiomeState)w;
+        WorldChunkManager manager=state.lb$originalBiomeManager();
+        if(manager==null){
+            try{
+                manager=(WorldChunkManager)original("BiosphereWeather").getConstructor(World.class).newInstance(w);
+                state.lb$setOriginalBiomeManager(manager);
+            }catch(ReflectiveOperationException e){throw new IllegalStateException(e);}
+        }
+        return manager;
     }
     public static WorldChunkManager originalBiomes(World w){return w!=null&&isBiosphere(w.getDimension())?weather(w):null;}
     public static boolean teleport(World w,Entity e,Dimension old,Dimension target){

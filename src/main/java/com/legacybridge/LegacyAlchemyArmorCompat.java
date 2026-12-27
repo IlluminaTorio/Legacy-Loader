@@ -7,12 +7,12 @@ import net.minecraft.core.item.ItemStack;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
-   
-                                                                         
-                                                                        
-                                                                           
-                                                                       
-   
+
+
+
+
+
+
 public final class LegacyAlchemyArmorCompat {
     private static final String ORIGINAL_BASE = "2777f11ab850d105d8df6bab237368172ffbbbe5b44d351fa251479dddd408e8";
     private static final String ORIGINAL_MOD = "072d591e192cf9ea54f514b584601323b7e67699d17c94ced84f03a367a186f0";
@@ -67,9 +67,9 @@ public final class LegacyAlchemyArmorCompat {
     private static ItemStack equipped(Player p, HumanArmorShape slot, Effect effect) {
         ItemStack stack = p.getItemInArmorSlot(slot);
         if (stack == null || stack.stackSize <= 0) return null;
-                                                                       
-                                                                        
-                                                                  
+
+
+
         Object item = stack.getItem();
         if (item == null || !item.getClass().getName().equals("ItemElementalArmor")) return null;
         return resolve(item.getClass()).get(item) == effect ? stack : null;
@@ -78,10 +78,10 @@ public final class LegacyAlchemyArmorCompat {
     private static boolean wears(Player p, HumanArmorShape slot, Effect effect) {
         return equipped(p, slot, effect) != null;
     }
-                                                                        
-                                                                        
-                                                                           
-                                                               
+
+
+
+
     public static boolean authoritative(Player p) {
         if (p.world == null) return false;
         for (Class<?> c = p.world.getClass(); c != null; c = c.getSuperclass()) {
@@ -94,15 +94,15 @@ public final class LegacyAlchemyArmorCompat {
 
     private static void wear(Player p, HumanArmorShape slot, ItemStack stack, int amount) {
         if (amount <= 0 || !authoritative(p)) return;
-                                                                             
-                                                                      
+
+
         stack.damageItem(amount, null);
         if (stack.stackSize <= 0 && p.getItemInArmorSlot(slot) == stack) p.setItemInArmorSlot(slot, null);
     }
 
-                                                                             
-                                                                          
-                                                                           
+
+
+
     public static int tick(Player p, int injuredTicks) {
         if (!authoritative(p) || !p.isAlive()) return injuredTicks;
         ItemStack chest = equipped(p, HumanArmorShape.CHEST, Effect.FIRE_CHEST);
@@ -124,8 +124,8 @@ public final class LegacyAlchemyArmorCompat {
         return injuredTicks;
     }
 
-                                                                             
-                                                                               
+
+
     static int fallWear(float distance) {
         int damage = (int)Math.ceil(distance - 3.0F);
         if (damage <= 0) return 0;
@@ -138,19 +138,19 @@ public final class LegacyAlchemyArmorCompat {
         return true;
     }
 
-                                                                         
+
     public static boolean fireTrailBoots(Player p) {
         return wears(p, HumanArmorShape.BOOTS, Effect.FIRE_BOOTS);
     }
 
-                                                                            
+
     public static double waterDrag(Player p, double stock) {
         return wears(p, HumanArmorShape.LEGS, Effect.WATER_LEGGINGS) ? (double)0.91F : stock;
     }
 
-                                                                             
-                                                                             
-                                                                        
+
+
+
     public static boolean climb(Player p) {
         if (!p.horizontalCollision || p.hasNoPhysics() || p.vehicle != null
                 || p.isInAcid() || p.isInLava()

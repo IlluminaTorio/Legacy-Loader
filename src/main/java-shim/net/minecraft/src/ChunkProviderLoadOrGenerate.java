@@ -1,12 +1,12 @@
 package net.minecraft.src;
 
-   
-                                                                       
-                                                                  
-                          
-   
+
+
+
+
+
 public class ChunkProviderLoadOrGenerate implements IChunkProvider {
-                                               
+
         public void setCurrentChunkOver(int x, int z) {
         }
 

@@ -1,0 +1,29 @@
+# Original Paxels StationAPI 1.1.0, five unconditional source tools.
+[meta]
+id = "paxels"
+targetSha256 = "6e950869c16b06052edcae3595acd1766e2a31adffcf3b50c13c8665abb46098"
+
+[[items]]
+legacyName = "io.github.kaosreven.paxels.items.ItemGenericPaxel"
+matchSlug = "wood_paxel"
+description = "Pick some stone, chop some trees and dig up the dirt with this wooden tool."
+
+[[items]]
+legacyName = "io.github.kaosreven.paxels.items.ItemGenericPaxel"
+matchSlug = "stone_paxel"
+description = "Pick some stone, chop some trees and dig up the dirt with this stone tool."
+
+[[items]]
+legacyName = "io.github.kaosreven.paxels.items.ItemGenericPaxel"
+matchSlug = "iron_paxel"
+description = "Pick some stone, chop some trees and dig up the dirt with this iron tool."
+
+[[items]]
+legacyName = "io.github.kaosreven.paxels.items.ItemGenericPaxel"
+matchSlug = "gold_paxel"
+description = "Pick some stone, chop some trees and dig up the dirt with this golden tool."
+
+[[items]]
+legacyName = "io.github.kaosreven.paxels.items.ItemGenericPaxel"
+matchSlug = "diamond_paxel"
+description = "Pick some stone, chop some trees and dig up the dirt with this diamond tool."

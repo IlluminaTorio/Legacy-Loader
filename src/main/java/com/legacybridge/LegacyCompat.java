@@ -2,32 +2,41 @@ package com.legacybridge;
 
 import java.io.File;
 
-   
-                                                    
-  
-                                                              
-                                                                  
-                                                                               
-                                                                          
-                                                                  
-   
+
+
+
+
+
+
+
+
+
 public final class LegacyCompat {
 
         private LegacyCompat() {
         }
 
-                                                             
-                                                                                     
+
+
         public static File b(net.minecraft.client.Minecraft minecraftClient) {
                 return b();
         }
 
-                                                                                 
+
         public static File a(String path) {
-                return new File(b(), path == null ? "" : path);
+                File directory = new File(b(), path == null ? "" : path);
+
+
+
+                try {
+                        var root = b().toPath().toAbsolutePath().normalize();
+                        var target = directory.toPath().toAbsolutePath().normalize();
+                        if (target.startsWith(root)) java.nio.file.Files.createDirectories(target);
+                } catch (java.io.IOException | RuntimeException ignored) { }
+                return directory;
         }
 
-                                                     
+
         public static File a(net.minecraft.client.Minecraft minecraftClient, String path) {
                 return a(path);
         }
@@ -36,54 +45,54 @@ public final class LegacyCompat {
                 return FabricPaths.gameDir().toFile();
         }
 
-                                                                                
-                                                                                  
+
+
         public static boolean isClientMultiplayer(net.minecraft.client.Minecraft mc) {
                 return false;
         }
 
-                                           
+
         public static File getMinecraftDir() {
                 return b();
         }
 
-                                                                                
-                                                                               
+
+
         public static float bucketEyeCorrection(net.minecraft.core.entity.player.Player player) {
                 return 1.62F - player.getHeadHeight();
         }
 
-                                                                               
-                                                                               
-                                                                               
 
-                                                                              
-                                                                                  
+
+
+
+
+
         public static net.minecraft.src.ItemStack stackOf(net.minecraft.core.item.ItemStack bta) {
-                                                                        
-                                                                       
+
+
                 try{return net.minecraft.src.ItemStack.of(bta);}
                 catch(RuntimeException|LinkageError unavailable){return null;}
         }
 
-                                                                                 
-                                                                             
+
+
         public static void syncBack(net.minecraft.src.ItemStack legacyView) {
                 if (legacyView != null) legacyView.syncToBacking();
         }
 
-                                                                    
+
         public static net.minecraft.core.item.ItemStack btaStackOf(net.minecraft.src.ItemStack legacy) {
                 if(legacy==null)return null;
                 try{return legacy.toCore();}
                 catch(RuntimeException|LinkageError unavailable){return null;}
         }
 
-                                                                            
-                                          
-                                                                            
 
-                                                                                                  
+
+
+
+
         public static net.minecraft.core.achievement.Achievement setSpecial(
                         net.minecraft.core.achievement.Achievement achievement) {
                 try {
@@ -97,24 +106,24 @@ public final class LegacyCompat {
                 return achievement;
         }
 
-                                                       
+
         public static net.minecraft.core.achievement.stat.Stat initIndependentStat(
                         net.minecraft.core.achievement.stat.Stat stat) {
                 return stat;
         }
 
-                                                                  
+
         public static void usePortal(Object dimensionBase, int dim, Object player) {
-                                                                             
+
         }
 
-                                                        
+
         @SuppressWarnings({"unchecked", "rawtypes"})
         public static Enum addEnum(Object helper, Class enumClass, String name, Class[] types, Object[] values) {
                 return net.minecraft.src.DimensionBase.EnumHelper.addEnum(enumClass, name, types, values);
         }
 
-                                                                                          
+
         public static void tileEntityChestSetItem(net.minecraft.core.block.entity.TileEntityChest chest,
                         int slot, net.minecraft.src.ItemStack stack) {
                 try {
@@ -124,15 +133,15 @@ public final class LegacyCompat {
                 }
         }
 
-                                                                             
-                                                                                 
-                                                                                  
-                                                                             
-                                                                           
 
-                                                                  
-                                                                                
-                                                                                
+
+
+
+
+
+
+
+
         public static net.minecraft.core.net.entity.EntityTracker getTracker(
                         net.minecraft.server.MinecraftServer server, int dimension) {
                 try {
@@ -152,7 +161,7 @@ public final class LegacyCompat {
                 return null;
         }
 
-                                                                                        
+
         public static void entityTrackerSend(net.minecraft.core.net.entity.EntityTracker tracker,
                         net.minecraft.core.entity.Entity entity,
                         net.minecraft.core.net.packet.Packet packet) {
@@ -162,8 +171,8 @@ public final class LegacyCompat {
                 }
         }
 
-                                                                                    
-                                                
+
+
         public static net.minecraft.core.entity.player.Player getPlayerByName(
                         net.minecraft.server.net.PlayerList playerList, String name) {
                 try {
@@ -176,41 +185,41 @@ public final class LegacyCompat {
                 }
         }
 
-                                                                           
+
         public static org.bukkit.entity.Entity getBukkitEntity(net.minecraft.core.entity.Entity entity) {
                 return null;
         }
 
-                                                                      
+
         public static java.util.logging.Logger serverLog(net.minecraft.server.MinecraftServer server) {
                 return java.util.logging.Logger.getLogger("LegacyBridge");
         }
 
-                                                                                   
+
         public static org.bukkit.craftbukkit.CraftServer craftServer(net.minecraft.server.MinecraftServer server) {
                 return null;
         }
 
-                                                                              
-                                                                                    
-                                                                                   
-                                                                         
+
+
+
+
         public static net.minecraft.server.MinecraftServer worldServerServer(
                         net.minecraft.server.world.WorldServer worldServer) {
                 return null;
         }
 
-                                                      
+
         public static java.util.List<Object> worldServerEntityList(Object worldServer) {
                 return new java.util.ArrayList<Object>();
         }
 
-                                                                                    
+
         public static Object itemInWorldManager(net.minecraft.core.entity.player.Player player) {
                 return null;
         }
 
-                                                                                       
+
         public static Object netServerHandler(net.minecraft.core.entity.player.Player player) {
                 try {
                         Class<?> ps = Class.forName("net.minecraft.server.entity.player.PlayerServer");
@@ -228,29 +237,29 @@ public final class LegacyCompat {
                 return null;
         }
 
-                                                                            
-                                                                             
+
+
         public static net.minecraft.server.MinecraftServer playerMcServer(
                         net.minecraft.core.entity.player.Player player) {
                 return null;
         }
 
-                                                                                      
+
         public static net.minecraft.src.Container defaultContainer(
                         net.minecraft.core.entity.player.Player player) {
-                                                                                
-                                                                            
+
+
                 return null;
         }
 
-                                                                        
+
         public static float playerBs(Object player) { return 0.0f; }
 
         public static java.util.List<Object> playerBases(Object player) {
                 return new java.util.ArrayList<Object>();
         }
 
-                                                                                                     
+
         public static int maxNoDamageTicks(Object player) { return 20; }
 
         public static int noDamageTicks(Object player) { return 0; }
@@ -271,7 +280,7 @@ public final class LegacyCompat {
                 }
         }
 
-                                                                                           
+
         public static int fireTicks(Object entity) {
                 try {
                         return entity.getClass().getField("remainingFireTicks").getInt(entity);
@@ -318,21 +327,21 @@ public final class LegacyCompat {
                 }
         }
 
-                                                            
+
         public static int achievementE(net.minecraft.core.achievement.Achievement achievement) {
                 return 0;
         }
 
-                                                     
+
         public static net.minecraft.core.achievement.Achievement achievementC(
                         net.minecraft.core.achievement.Achievement achievement) {
                 return achievement;
         }
 
-                                                                
+
         public static boolean creatureD(Object creature) { return false; }
 
-                                                                  
+
         public static void creatureV(Object creature) {
                 try {
                         net.minecraft.core.entity.Entity e = (net.minecraft.core.entity.Entity) creature;
@@ -341,7 +350,7 @@ public final class LegacyCompat {
                 }
         }
 
-                                                                            
+
         public static void readEntityNbt(Object entity, com.mojang.nbt.tags.CompoundTag tag) {
                 try {
                         ((net.minecraft.core.entity.Entity) entity).readAdditionalSaveData(tag);
@@ -356,7 +365,7 @@ public final class LegacyCompat {
                 }
         }
 
-                                                                     
+
         public static double nbtDoubleValue(Object tag) {
                 try {
                         Object v = tag.getClass().getField("value").get(tag);
@@ -375,18 +384,18 @@ public final class LegacyCompat {
                 return 0.0f;
         }
 
-                                                                  
+
         public static void setGraphicsLevel(Object leaves, boolean fancy) {
-                                                                    
+
         }
 
-                                                                                    
+
         public static void harvestBlockLeaves(Object logic, Object world, Object player,
                         int x, int y, int z, int meta) {
-                                                                                   
+
         }
 
-                                                                      
+
         public static int blockLogicId(Object logic) {
                 try {
                         return logic.getClass().getMethod("id").invoke(logic) instanceof Integer
@@ -396,14 +405,14 @@ public final class LegacyCompat {
                 }
         }
 
-                                                          
 
-                                                                               
+
+
         public static net.minecraft.server.MinecraftServer shimMinecraftServerTyped() {
                 return null;
         }
 
-                                                  
+
         public static Object distanceStatType(Object stat) {
                 try {
                         return stat.getClass().getField("statTypeDistance").get(stat);
@@ -412,7 +421,7 @@ public final class LegacyCompat {
                 }
         }
 
-                                                    
+
         public static int arrowShake(Object arrow) {
                 try {
                         return arrow.getClass().getField("shake").getInt(arrow);
@@ -421,7 +430,7 @@ public final class LegacyCompat {
                 }
         }
 
-                                                     
+
         public static int minecartType(Object minecart) {
                 try {
                         Object t = minecart.getClass().getMethod("getType").invoke(minecart);
@@ -431,7 +440,7 @@ public final class LegacyCompat {
                 }
         }
 
-                                                                  
+
         public static Object serverConfigurationManager(Object server) {
                 try {
                         return server.getClass().getField("playerList").get(server);
@@ -440,7 +449,7 @@ public final class LegacyCompat {
                 }
         }
 
-                                                                                               
+
         public static Object worldServerServerField(Object worldServer) {
                 return worldServerServerTyped(worldServer);
         }
@@ -459,7 +468,7 @@ public final class LegacyCompat {
 
         public static Object craftServerField(Object server) { return null; }
 
-                                                   
+
         public static int tileEntityChestGetSize(Object chest) {
                 try {
                         return (Integer) chest.getClass().getMethod("getContainerSize").invoke(chest);
@@ -472,21 +481,21 @@ public final class LegacyCompat {
                 }
         }
 
-                                      
+
         public static boolean blockCanPlace(Object logic, Object world, int x, int y, int z) {
                 return true;
         }
 
-                                                                    
-                                                                         
-                                                                    
+
+
+
         public static void openContainerGuiServer(net.minecraft.core.entity.player.Player player, int guiId,
                         Object inventory, Object container) {
-                                                                               
-                                                                  
+
+
         }
 
-                                                                 
+
         public static void setPrivateValueSrv(Class<?> clazz, Object instance, String name, Object value) {
                 try {
                         java.lang.reflect.Field f = null;
@@ -505,32 +514,32 @@ public final class LegacyCompat {
                 }
         }
 
-                                                                     
-                                                                        
-                                                         
 
-           
-                                                                                   
-                                                                            
-                                                                            
-                                                                              
-                                                                           
-                                                                            
-                                                
-           
+
+
+
+
+
+
+
+
+
+
+
+
         public static void nbtPutString(com.mojang.nbt.tags.CompoundTag tag, String key, String value) {
                 if (tag == null || key == null || value == null) return;
                 tag.putString(key, value);
         }
 
-           
-                                                                     
-                                                                           
-                                                                             
-                                                                          
-                                                                          
-                                                
-           
+
+
+
+
+
+
+
+
         public static int achievementStatId(Object achievement) {
                 if (achievement == null) return 0;
                 try {
@@ -543,23 +552,23 @@ public final class LegacyCompat {
                 }
         }
 
-                                                                            
+
 
         private static net.minecraft.core.achievement.stat.Stat[] MINE_BLOCK_STATS;
 
-                                                                           
-                                                                                
-                                                                                 
-                                                                               
-                                                                             
-                                                                                 
+
+
+
+
+
+
         public static net.minecraft.core.achievement.stat.Stat[] mineBlockStatArray() {
                 if (MINE_BLOCK_STATS == null) {
                         net.minecraft.core.achievement.stat.Stat[] arr =
                                         new net.minecraft.core.achievement.stat.Stat[4096];
                         int found = 0;
                         try {
-                                                                                       
+
                                 for (int legacyId = 0; legacyId < arr.length; legacyId++) {
                                         Object v = VanillaBlocks.byLegacyId(legacyId);
                                         if (v instanceof net.minecraft.core.block.Block) {
@@ -567,7 +576,7 @@ public final class LegacyCompat {
                                                 if (arr[legacyId] != null) found++;
                                         }
                                 }
-                                                                                                    
+
                                 for (LegacyContentRegistry.PendingBlock p : LegacyContentRegistry.blocks()) {
                                         if (p.legacyId >= 0 && p.legacyId < arr.length
                                                         && p.btaBlock instanceof net.minecraft.core.block.Block) {
@@ -619,7 +628,7 @@ public final class LegacyCompat {
                 return null;
         }
 
-                                                                       
+
         public static org.bukkit.craftbukkit.CraftServer craftServerNull(Object world) { return null; }
 
         public static org.bukkit.craftbukkit.CraftWorld craftWorldNull(Object world) { return null; }

@@ -8,26 +8,26 @@ import net.minecraft.core.block.Blocks;
 import net.minecraft.core.item.Item;
 import net.minecraft.core.util.collection.NamespaceID;
 
-   
-                                                           
-  
-                                                                       
-                                                                       
-                                                                
-                                                                         
-                                                                          
-                                                        
-  
-                                                                        
-                                                                    
-                                                                           
-                                                              
-  
-                                                                         
-                                                                          
-                                                                            
-                                                      
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyIdentity {
 
     private static Object unsafe;
@@ -83,22 +83,22 @@ public final class LegacyIdentity {
         if (mapObj instanceof Map) ((Map<Object, Object>) mapObj).put(key, value);
     }
 
-                                                                               
 
-                                                                                   
+
+
     public static boolean renameItem(Item item, String namespace, String slug, String nsidValue) {
         try {
             NamespaceID oldId = item.namespaceID;
             if (oldId != null && namespace.equals(oldId.namespace()) && nsidValue.equals(oldId.value())) {
-                return true;                   
+                return true;
             }
             NamespaceID newId = new NamespaceID(namespace, nsidValue).makePermanent();
 
-                                     
+
             mapRemove(Item.itemsMap, oldId);
             mapPut(Item.itemsMap, newId, item);
 
-                                                 
+
             String oldKey = null;
             Field keyField = findField(Item.class, "key");
             if (keyField != null) {
@@ -108,7 +108,7 @@ public final class LegacyIdentity {
             if (oldKey != null) mapRemove(Item.nameToIdMap, oldKey);
             mapPut(Item.nameToIdMap, "item." + namespace + "." + slug, item.id);
 
-                                                                 
+
             Field nsField = findField(Item.class, "namespaceID");
             if (nsField == null) throw new NoSuchFieldException("Item.namespaceID");
             putObject(item, nsField, newId);
@@ -119,9 +119,9 @@ public final class LegacyIdentity {
         }
     }
 
-                                                                               
 
-                                                                                    
+
+
     public static boolean renameBlock(Block<?> block, String namespace, String slug, String nsidValue) {
         try {
             Field nsField = findField(Block.class, "namespaceID");

@@ -1,0 +1,79 @@
+# WildCraft V0.3 exact source items and blocks.
+[meta]
+id = "wildcraft"
+
+[[items]]
+legacyName = "seed_water_158"
+description = "Seeds that can be planted in tilled soil to grow water bubbles."
+
+[[items]]
+legacyName = "water_bubble_155"
+description = "A drop of water used to fuel the bottler."
+
+[[items]]
+legacyName = "botte_empty_159"
+description = "An empty glass bottle, ready to be filled."
+
+[[items]]
+legacyName = "content_111"
+description = "A filled bottle that can fuel the bottler and tool upgrading machine."
+
+[[blocks]]
+legacyName = "crop_water_166"
+description = "A ripening water crop, plucked from the ground."
+
+[[items]]
+legacyName = "crop_water_166"
+description = "A ripening water crop, plucked from the ground."
+
+[[items]]
+legacyName = "block_166"
+description = "A ripening water crop, plucked from the ground."
+
+[[blocks]]
+legacyName = "bottler_on_167"
+description = "A machine that fills empty glass bottles with water."
+
+[[items]]
+legacyName = "bottler_on_167"
+description = "A machine that fills empty glass bottles with water."
+
+[[items]]
+legacyName = "block_167"
+description = "A machine that fills empty glass bottles with water."
+
+[[blocks]]
+legacyName = "bottler_off_168"
+description = "A machine that fills empty glass bottles with water."
+
+[[items]]
+legacyName = "bottler_off_168"
+description = "A machine that fills empty glass bottles with water."
+
+[[items]]
+legacyName = "block_168"
+description = "A machine that fills empty glass bottles with water."
+
+[[blocks]]
+legacyName = "a_bottler_on_169"
+description = "A machine that upgrades tools to the next material."
+
+[[items]]
+legacyName = "a_bottler_on_169"
+description = "A machine that upgrades tools to the next material."
+
+[[items]]
+legacyName = "block_169"
+description = "A machine that upgrades tools to the next material."
+
+[[blocks]]
+legacyName = "a_bottler_off_170"
+description = "A machine that upgrades tools to the next material."
+
+[[items]]
+legacyName = "a_bottler_off_170"
+description = "A machine that upgrades tools to the next material."
+
+[[items]]
+legacyName = "block_170"
+description = "A machine that upgrades tools to the next material."

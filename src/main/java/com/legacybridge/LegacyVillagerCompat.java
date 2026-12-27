@@ -4,11 +4,11 @@ import java.nio.file.*;
 import java.util.zip.ZipFile;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                             
+
 public final class LegacyVillagerCompat {
  static void install(LegacyModScanner.ScanResult source)throws IOException{
   if(source==null||!source.modClassNames.contains("mod_VillagerMob")||source.parentJar==null)return;
-                                                                                        
+
   try(ZipFile verify=new ZipFile(source.jar)){
    var cls=verify.getEntry("mod_VillagerMob.class");if(cls==null)return;
    byte[] data;try(var in=verify.getInputStream(cls)){data=in.readNBytes(65536);}
@@ -30,7 +30,7 @@ public final class LegacyVillagerCompat {
   try{Files.createDirectory(path);}catch(FileAlreadyExistsException ignored){if(!Files.isDirectory(path,LinkOption.NOFOLLOW_LINKS))throw new IOException("Villager name configuration location is not a directory");}
  }
  public static void greet(net.minecraft.core.entity.player.Player player,String message){
-                                                                            
+
   if(player!=null)player.sendMessage(message);
  }
  public static void dropHeld(net.minecraft.core.entity.Entity entity){
@@ -64,8 +64,8 @@ public final class LegacyVillagerCompat {
     continue;
    }
    if(m.name.equals("f_")&&m.desc.equals("()V")){
-                                                                                       
-                                                                                    
+
+
     LabelNode wander=new LabelNode();InsnList guard=new InsnList();
     guard.add(new VarInsnNode(Opcodes.ALOAD,0));guard.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL,"EntityVillager","isVillagerWaiting","()Z",false));
     guard.add(new JumpInsnNode(Opcodes.IFEQ,wander));guard.add(new VarInsnNode(Opcodes.ALOAD,0));

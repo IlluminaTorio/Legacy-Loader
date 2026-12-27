@@ -1,8 +1,8 @@
 package com.legacybridge;
 import java.util.*;import java.security.MessageDigest;import org.objectweb.asm.*;import org.objectweb.asm.tree.*;
-                                                                         
-                                                                          
-                                                                          
+
+
+
 public final class LegacyNeonCompat{
  private static final Map<String,String> HASHES=Map.ofEntries(
  Map.entry("BlockBase","826a048c44b6916d3e3ca72e7cf5ec4c2a9779d42b35da5f358490a468223d02"),

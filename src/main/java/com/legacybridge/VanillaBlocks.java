@@ -4,30 +4,30 @@ import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.Map;
 
-   
-                                                                             
-                                                                
-                                                                         
-                                             
-                                                                            
-                                      
-                                                               
-  
-                                                                          
-                                                         
-   
+
+
+
+
+
+
+
+
+
+
+
+
 public final class VanillaBlocks {
 
     private static final Map<Integer, String> ID_TO_FIELD = new HashMap<Integer, String>();
-                                                                     
-                                                                              
-                                                                             
-                                                                             
-                                                                       
-                                                                    
-                                                                     
-                                                                       
-                                                                             
+
+
+
+
+
+
+
+
+
     private static final Map<Integer, Object> RESOLVED = new java.util.concurrent.ConcurrentHashMap<Integer, Object>();
     private static final Map<Object, Integer> REVERSE = new java.util.concurrent.ConcurrentHashMap<Object, Integer>();
     private static final Map<Integer, Integer> BTA_TO_LEGACY = new java.util.concurrent.ConcurrentHashMap<Integer, Integer>();
@@ -35,7 +35,7 @@ public final class VanillaBlocks {
     private static volatile boolean initialized;
 
     static {
-                       
+
         put(1, "STONE");            put(2, "GRASS");            put(3, "DIRT");
         put(4, "COBBLE_STONE");     put(5, "PLANKS_OAK");       put(6, "SAPLING_OAK");
         put(7, "BEDROCK");          put(8, "FLUID_WATER_FLOWING"); put(9, "FLUID_WATER_STILL");
@@ -46,24 +46,24 @@ public final class VanillaBlocks {
         put(79, "ICE");             put(80, "BLOCK_SNOW");      put(78, "LAYER_SNOW");
         put(87, "NETHERRACK");      put(88, "SOULSAND");        put(89, "GLOWSTONE");
         put(82, "BLOCK_CLAY");
-                                
+
         put(14, "ORE_GOLD_STONE");  put(15, "ORE_IRON_STONE");  put(16, "ORE_COAL_STONE");
         put(21, "ORE_LAPIS_STONE"); put(56, "ORE_DIAMOND_STONE");
         put(73, "ORE_REDSTONE_STONE"); put(74, "ORE_REDSTONE_STONE");
-                                                                         
-                                                                         
-                                                                               
-                                                                          
+
+
+
+
         put(22, "BLOCK_LAPIS");     put(41, "BLOCK_GOLD");      put(42, "BLOCK_IRON");
         put(57, "BLOCK_DIAMOND");
-                 
+
         put(31, "TALLGRASS");       put(32, "DEADBUSH");
         put(37, "FLOWER_YELLOW");   put(38, "FLOWER_RED");
         put(39, "MUSHROOM_BROWN");  put(40, "MUSHROOM_RED");
         put(59, "CROPS_WHEAT");     put(60, "FARMLAND_DIRT");
         put(81, "CACTUS");          put(83, "SUGARCANE");       put(35, "WOOL");
         put(86, "PUMPKIN");         put(91, "PUMPKIN_CARVED_ACTIVE");
-                     
+
         put(23, "DISPENSER_COBBLE_STONE"); put(25, "NOTEBLOCK");
         put(26, "BED");             put(27, "RAIL_POWERED");    put(28, "RAIL_DETECTOR");
         put(29, "PISTON_BASE_STICKY"); put(33, "PISTON_BASE");
@@ -82,11 +82,11 @@ public final class VanillaBlocks {
         put(90, "PORTAL_NETHER");          put(92, "CAKE");
         put(93, "REPEATER_IDLE"); put(94, "REPEATER_ACTIVE");
         put(96, "TRAPDOOR_PLANKS_OAK");
-                                
+
         put(43, "SLAB_STONE_POLISHED"); put(44, "SLAB_STONE_POLISHED");
     }
 
-                                                                              
+
     private static final String[][] PREFIX_FALLBACKS = {
             {"NOTE_BLOCK_", "NOTE_BLOCK", "NOTEBLOCK", "BLOCK_NOTE"},
             {"REPEATER_", "REPEATER", "REDSTONE_REPEATER"},
@@ -104,7 +104,7 @@ public final class VanillaBlocks {
         try {
             Class<?> blocks = ReflectionHelper.classForName("net.minecraft.core.block.Blocks");
             if (blocks == null) return;
-                                 
+
             int mapped = 0;
             java.lang.reflect.Method idOf = null;
             for (Map.Entry<Integer, String> e : ID_TO_FIELD.entrySet()) {
@@ -127,7 +127,35 @@ public final class VanillaBlocks {
                     mapped++;
                 }
             }
+
+
+
+            int aliases=0;
+            String[] hostRocks={"STONE","BASALT","GRANITE","LIMESTONE","PERMAFROST"};
+            String[] ores={"GOLD","IRON","COAL","LAPIS","DIAMOND","REDSTONE","REDSTONE_GLOWING"};
+            int[] oreIds={14,15,16,21,56,73,74};
+            for(int i=0;i<ores.length;i++)for(String host:hostRocks){
+                Object block=fieldOrNull(blocks,"ORE_"+ores[i]+"_"+host);
+                if(block==null)continue;
+                REVERSE.put(block,oreIds[i]);
+                if(idOf!=null)try{
+                    int btaId=((Number)idOf.invoke(block)).intValue();
+                    BTA_TO_LEGACY.put(btaId,oreIds[i]);
+                }catch(ReflectiveOperationException ignored){}
+                aliases++;
+            }
+
+
+
+
+            String[] doorTops={"DOOR_PLANKS_OAK_TOP","DOOR_IRON_TOP"};int[] doorIds={64,71};
+            for(int i=0;i<doorTops.length;i++){
+                Object block=fieldOrNull(blocks,doorTops[i]);if(block==null)continue;
+                REVERSE.put(block,doorIds[i]);
+                if(idOf!=null)try{BTA_TO_LEGACY.put(((Number)idOf.invoke(block)).intValue(),doorIds[i]);}catch(ReflectiveOperationException ignored){}
+            }
             if (mapped > 0) initialized = true;
+            if(aliases>0)Logger.info("VanillaBlocks: "+aliases+" exact stock ore host identities mapped for legacy reads");
             Logger.info("VanillaBlocks: " + mapped + "/" + ID_TO_FIELD.size()
                     + " b1.7.3 vanilla blocks mapped to BTA");
         } catch (Throwable t) {
@@ -170,13 +198,13 @@ public final class VanillaBlocks {
         return initialized;
     }
 
-                                                                     
+
     public static Object byLegacyId(int legacyId) {
         if (!initialized) init();
         return RESOLVED.get(legacyId);
     }
 
-                                                                   
+
     public static int legacyIdOf(Object btaBlock) {
         if (!initialized) init();
         if (btaBlock == null) return -1;
@@ -184,19 +212,25 @@ public final class VanillaBlocks {
         return i == null ? -1 : i.intValue();
     }
 
-                                                                 
-                                                                      
+
+
     public static int btaIdOf(int legacyId) {
         if (!initialized) init();
         Integer i = LEGACY_TO_BTA.get(legacyId);
         return i == null ? -1 : i.intValue();
     }
 
-                                                                     
+
     public static int legacyIdByBtaId(int btaId) {
         if (!initialized) init();
         Integer i = BTA_TO_LEGACY.get(btaId);
         return i == null ? -1 : i.intValue();
+    }
+
+
+    public static int stockOreId(Object block){
+        int id=legacyIdOf(block);
+        return switch(id){case 14,15,16,21,56,73,74->id;default->-1;};
     }
 
     public static boolean isVanillaBlock(int legacyId) {

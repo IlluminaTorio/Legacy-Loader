@@ -16,21 +16,21 @@ import net.minecraft.core.world.World;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
 
-   
-                                                                           
-                                                                          
-                
-   
+
+
+
+
+
 public final class LegacyEntityBridge {
-                                                                            
-                                                                              
+
+
         public static net.minecraft.src.MovingObjectPosition rayTrace(Mob mob,double distance,float partialTick) {
                 if(mob==null)return null;
                 return LegacyWorldBridge.toMop(mob.rayCast(distance,partialTick,false,false,false));
         }
 
-                                                                               
-                                                                                      
+
+
         private static java.lang.reflect.Method playerSoundMethod(String name) {
             for (Class<?> c=Player.class;c!=null;c=c.getSuperclass()) try {
                 var m=c.getDeclaredMethod(name);m.setAccessible(true);return m;
@@ -49,9 +49,9 @@ public final class LegacyEntityBridge {
             catch (ReflectiveOperationException e) { throw new IllegalStateException(e); }
         }
 
-                                                                        
-                                                                          
-                                                                                 
+
+
+
         private static java.lang.reflect.Method mobSoundMethod(String name){try{var m=Mob.class.getDeclaredMethod(name);m.setAccessible(true);return m;}catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
         private static final class MobSounds {
             static final java.lang.reflect.Method HURT=mobSoundMethod("getHurtSound"), LIVING=mobSoundMethod("getLivingSound"), DEATH=mobSoundMethod("getDeathSound"), VOLUME=mobSoundMethod("getSoundVolume");
@@ -62,12 +62,12 @@ public final class LegacyEntityBridge {
         public static String legacyMobDeathSound(Mob mob){return (String)mobSound(MobSounds.DEATH,mob);}
         public static float legacyMobSoundVolume(Mob mob){return ((Number)mobSound(MobSounds.VOLUME,mob)).floatValue();}
         private static final class MobLoot {static final java.lang.reflect.Method DROP=mobSoundMethod("dropDeathItems");}
-                                                                            
-                                                                             
+
+
         public static void legacyMobDropDeathItems(Mob mob){mobSound(MobLoot.DROP,mob);}
 
-                                                                         
-                                                                             
+
+
         private static final class EntityBurn {
             static final java.lang.reflect.Method METHOD = method();
             static java.lang.reflect.Method method() {
@@ -80,8 +80,8 @@ public final class LegacyEntityBridge {
             catch(ReflectiveOperationException e){throw new IllegalStateException(e);}
         }
 
-                                                                
-                                                                                
+
+
         private static final float[][] LEGACY_FLEECE = {
             {1f,1f,1f},{.95f,.7f,.2f},{.9f,.5f,.85f},{.6f,.7f,.95f},
             {.9f,.9f,.2f},{.5f,.8f,.1f},{.95f,.7f,.8f},{.3f,.3f,.3f},
@@ -93,9 +93,9 @@ public final class LegacyEntityBridge {
 
         private LegacyEntityBridge() {}
 
-                                                                               
-                                                                              
-                                                                               
+
+
+
         private static final class MovementFields {
                 static final java.lang.reflect.Field STRAFE=field("moveStrafing"), FORWARD=field("moveForward");
                 static java.lang.reflect.Field field(String name) {
@@ -109,20 +109,62 @@ public final class LegacyEntityBridge {
         private static void writeMove(Mob mob, java.lang.reflect.Field f,float value) {
                 try {f.setFloat(mob,value);} catch(IllegalAccessException e){throw new IllegalStateException(e);}
         }
-        public static float moveStrafing(Mob mob){return readMove(mob,MovementFields.STRAFE);}
+        private static boolean legacyMobRider(Entity entity) {
+                return entity instanceof Player && entity.vehicle instanceof Mob &&
+                        entity.vehicle.getClass().getClassLoader() instanceof com.legacybridge.LegacyClassLoader;
+        }
+
+        private static net.minecraft.src.MovementInput liveRiderInput(Entity entity) {
+                if (!legacyMobRider(entity) || net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType() != net.fabricmc.api.EnvType.CLIENT)
+                        return null;
+                return LegacyClientBridge.liveLocalMovementInput((Player) entity);
+        }
+
+        private static double legacyRiderMotion(Entity entity, boolean xAxis) {
+                if (!legacyMobRider(entity) || Math.hypot(entity.xd, entity.zd) > 1E-4)
+                        return xAxis ? entity.xd : entity.zd;
+                net.minecraft.src.MovementInput local = liveRiderInput(entity);
+                Mob rider = (Mob)entity;
+                double strafe = local == null ? readMove(rider, MovementFields.STRAFE) : local.moveStrafe;
+                double forward = local == null ? readMove(rider, MovementFields.FORWARD) : local.moveForward;
+                if (Math.abs(strafe) + Math.abs(forward) < 1E-4) return xAxis ? entity.xd : entity.zd;
+                double yaw = Math.toRadians(entity.yRot);
+                double speed = 0.0182 / Math.max(1.0, Math.hypot(strafe, forward));
+                return speed * (xAxis ? strafe * Math.cos(yaw) - forward * Math.sin(yaw) : forward * Math.cos(yaw) + strafe * Math.sin(yaw));
+        }
+
+        public static double legacyRiderMotionX(Entity entity) { return legacyRiderMotion(entity, true); }
+        public static double legacyRiderMotionZ(Entity entity) { return legacyRiderMotion(entity, false); }
+        public static boolean legacyRiderJumping(Mob mob) {
+                net.minecraft.src.MovementInput local = liveRiderInput(mob);
+                return local != null ? local.jump : mob.isJumping();
+        }
+
+        public static float moveStrafing(Mob mob){var local=liveRiderInput(mob);return local==null?readMove(mob,MovementFields.STRAFE):local.moveStrafe;}
         public static void moveStrafing(Mob mob,float value){writeMove(mob,MovementFields.STRAFE,value);}
-        public static float moveForward(Mob mob){return readMove(mob,MovementFields.FORWARD);}
+        public static float moveForward(Mob mob){var local=liveRiderInput(mob);return local==null?readMove(mob,MovementFields.FORWARD):local.moveForward;}
         public static void moveForward(Mob mob,float value){writeMove(mob,MovementFields.FORWARD,value);}
 
-                                                                                      
+
         public static EntityItem dropLegacyStack(Entity entity,net.minecraft.src.ItemStack stack,float offset) {
                 if(entity==null||stack==null)return null;
                 ItemStack nativeStack=stack.toCore();
                 return nativeStack==null||nativeStack.stackSize<=0?null:entity.dropItem(nativeStack,offset);
         }
 
-                                                                           
-                                                                     
+
+
+
+        public static double legacyPlayerOriginY(Entity entity) {
+                return entity instanceof Player p ? entity.y + p.getHeadHeight() - p.heightOffset : entity.y;
+        }
+        public static void setLegacyPlayerOriginPos(Entity entity,double x,double y,double z) {
+                double offset=entity instanceof Player p ? p.getHeadHeight()-p.heightOffset : 0.0;
+                entity.setPos(x,y-offset,z);
+        }
+
+
+
         public static void legacySetSize(Entity entity,float width,float height){
                 try{var method=Entity.class.getDeclaredMethod("setSize",float.class,float.class);method.setAccessible(true);method.invoke(entity,width,height);}
                 catch(ReflectiveOperationException e){throw new IllegalStateException("native entity resize",e);}
@@ -131,21 +173,21 @@ public final class LegacyEntityBridge {
         public static boolean noClip(Entity e) { return e.hasNoPhysics(); }
         public static void setNoClip(Entity e, boolean value) { e.setNoPhysics(value); }
 
-                                                                                            
+
         public static boolean attackEntityFrom(Entity e, Entity source, int damage) {
                 boolean result=e.hurt(source, damage, com.legacybridge.LegacyMobDamageDispatch.typeFor(e));
                 com.legacybridge.LegacyMobDamageDispatch.recordNativeResult(e,result);
                 return result;
         }
 
-                                                                              
+
         public static void setVelocity(Entity e, double vx, double vy, double vz) {
                 e.xd = vx;
                 e.yd = vy;
                 e.zd = vz;
         }
 
-                                                                                 
+
         public static net.minecraft.src.Vec3D getLookVec(Entity e) {
                 if (e == null) return new net.minecraft.src.Vec3D(0, 0, 0);
                 try {
@@ -156,7 +198,7 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                                      
+
         public static boolean handleWaterMovement(Entity e) {
                 return e.checkAndHandleWater(true);
         }
@@ -172,15 +214,15 @@ public final class LegacyEntityBridge {
                 return entity.isUnderLiquid(engineMaterial == null ? material : engineMaterial);
         }
 
-                                                                           
+
         public static void handleHealthUpdate(Entity e, byte state) {
                 e.handleEntityEvent(state, 0.0F);
         }
 
-                                                                                              
+
         public static void setArrowHeading(Entity e, double vx, double vy, double vz, float speed, float spread) {
-                                                                                   
-                                                                             
+
+
                 if(e instanceof net.minecraft.core.entity.projectile.Projectile projectile){
                         projectile.setHeading(vx,vy,vz,speed,spread);
                         return;
@@ -188,7 +230,7 @@ public final class LegacyEntityBridge {
                 e.fling(vx, vy, vz, speed);
         }
 
-                                                                                         
+
         public static void attackEntity(Mob mob, Entity target, float power) {
                 if (target != null && mob != null) {
                         target.hurt(mob, (int) Math.max(1.0F, power * 4.0F), DamageType.COMBAT);
@@ -212,6 +254,7 @@ public final class LegacyEntityBridge {
 
         public static void setTarget(Mob mob, Entity target) {
                 if (mob == null) return;
+                if(mob instanceof net.minecraft.src.EntityCreature c){c.playerToAttack=target;return;}
                 try {
                         java.lang.reflect.Field field = mob instanceof MobPathfinder ? TargetFields.PATH : TargetFields.LOOK;
                         field.set(mob, target);
@@ -220,7 +263,7 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                                                                 
+
         public static void faceEntity(Mob mob, Entity target, float maxYaw, float maxPitch) {
                 if (target == null || mob == null) return;
                 double dx = target.x - mob.x;
@@ -237,7 +280,7 @@ public final class LegacyEntityBridge {
                 return com.legacybridge.LegacyAngles.stepToward(current, target, maxDelta);
         }
 
-                                                                                       
+
         public static net.minecraft.src.Vec3D getLook(Mob mob, float partialTick) {
                 if (mob == null) return new net.minecraft.src.Vec3D(0, 0, 0);
                 try {
@@ -248,8 +291,8 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                                                        
-                                                                               
+
+
 
         public static float getLimbSwing(Mob mob, float partialTick) {
                 if (mob == null) return 0.0F;
@@ -258,8 +301,8 @@ public final class LegacyEntityBridge {
 
         public static float getLimbYaw(Mob mob, float partialTick) {
                 if (mob == null) return 0.0F;
-                return net.minecraft.core.util.helper.MathHelper.lerp(partialTick,
-                                mob.walkAnimSpeedO, mob.walkAnimSpeed);
+                return Math.min(1.0F, net.minecraft.core.util.helper.MathHelper.lerp(
+                                mob.walkAnimSpeedO, mob.walkAnimSpeed, partialTick));
         }
 
         public static float getAge(Mob mob, float partialTick) {
@@ -269,42 +312,42 @@ public final class LegacyEntityBridge {
 
         public static float getBodyYaw(Mob mob, float partialTick) {
                 if (mob == null) return 0.0F;
-                                                                              
-                                                                                
-                                                                               
-                                                                                
-                                                  
+
+
+
+
+
                 return wrapLerpDegrees(partialTick, mob.yBodyRotO, mob.yBodyRot);
         }
 
         public static float getHeadYaw(Mob mob, float partialTick) {
                 if (mob == null) return 0.0F;
-                                                                              
-                                                                      
+
+
                 return wrapLerpDegrees(partialTick, mob.yRotO, mob.yRot);
         }
 
-                                                                            
-                                                                          
-                                                                         
-                                                                      
+
+
+
+
         public static float wrapLerpDegrees(float t, float from, float to) {
                 return com.legacybridge.LegacyAngles.wrapLerp(t, from, to);
         }
 
         public static float getHeadPitch(Mob mob, float partialTick) {
                 if (mob == null) return 0.0F;
-                return net.minecraft.core.util.helper.MathHelper.lerp(partialTick, mob.xRotO, mob.xRot);
+                return net.minecraft.core.util.helper.MathHelper.lerp(mob.xRotO, mob.xRot, partialTick);
         }
 
-                                                                                  
-                                                                         
-                                                                         
-                                                                          
-                                                                            
-                                                                              
-                                                                           
-                                                                        
+
+
+
+
+
+
+
+
 
         private static final java.util.Set<Class<?>> LEGACY_ENTITY_CLASSES =
                         java.util.Collections.newSetFromMap(new java.util.concurrent.ConcurrentHashMap<Class<?>, Boolean>());
@@ -313,8 +356,8 @@ public final class LegacyEntityBridge {
                 if (c != null && c != Object.class) LEGACY_ENTITY_CLASSES.add(c);
         }
 
-                                                                              
-                                                                        
+
+
         public static boolean isLegacyEntity(Object o) {
                 if (o == null) return false;
                 for (Class<?> k = o.getClass(); k != null && k != Object.class; k = k.getSuperclass()) {
@@ -322,8 +365,8 @@ public final class LegacyEntityBridge {
                 }
                 ClassLoader cl = o.getClass().getClassLoader();
                 while (cl != null) {
-                        if (cl instanceof com.legacybridge.LegacyClassLoader) return true;          
-                        if (cl instanceof LegacyBTA73Bridge.BridgeClassLoader) return true;        
+                        if (cl instanceof com.legacybridge.LegacyClassLoader) return true;
+                        if (cl instanceof LegacyBTA73Bridge.BridgeClassLoader) return true;
                         cl = cl.getParent();
                 }
                 return false;
@@ -338,10 +381,10 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                                             
-                                                                                
-                                                                     
-                                                                           
+
+
+
+
         public static net.minecraft.core.entity.Entity getRidingEntity(net.minecraft.core.entity.Entity e) {
                 if (e == null) return null;
                 try {
@@ -353,9 +396,9 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                                            
-                                                                              
-                                                      
+
+
+
         public static net.minecraft.core.entity.Entity getPassenger(net.minecraft.core.entity.Entity e) {
                 if (e == null) return null;
                 try {
@@ -365,13 +408,53 @@ public final class LegacyEntityBridge {
                 }
         }
 
-        private static final java.util.Map<Entity,net.minecraft.src.DataWatcher> LEGACY_WATCHERS = java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
+        public static void setLegacyPassenger(Entity carrier,Entity rider){
+                java.util.Objects.requireNonNull(carrier);
+                Entity previous=carrier.getPassenger();
+                if(previous!=null&&previous!=rider&&previous.vehicle==carrier)previous.vehicle=null;
+                if(rider!=null){
+                        var oldVehicle=rider.vehicle;
+                        if(oldVehicle!=null&&oldVehicle!=carrier&&oldVehicle.getPassenger()==rider)oldVehicle.setPassenger(null);
+                        rider.vehicle=carrier;
+                }
+                if(previous!=rider)carrier.setPassenger(rider);
+        }
+        public static void setLegacyRidingEntity(Entity rider,Entity carrier){
+                java.util.Objects.requireNonNull(rider);
+                var previous=rider.vehicle;
+                if(carrier==null){
+                        if(previous!=null&&previous.getPassenger()==rider)previous.setPassenger(null);
+                        rider.vehicle=null;
+                }else setLegacyPassenger(carrier,rider);
+        }
+
         public static net.minecraft.src.DataWatcher legacyDataWatcher(Entity entity) {
-                return LEGACY_WATCHERS.computeIfAbsent(entity,net.minecraft.src.DataWatcher::new);
+                return entity instanceof com.legacybridge.LegacyEntityState state
+                        ? state.lb$legacyDataWatcher() : new net.minecraft.src.DataWatcher(entity);
         }
 
         public static String legacyMobTexture(Mob mob){if(mob==null)return null;String assigned=com.legacybridge.NetherCraftRemap.selectTexture(null,mob);return assigned!=null?assigned:mob.getEntityTexture();}
         public static void legacyMobTexture(Mob mob,String path){com.legacybridge.NetherCraftRemap.setTexture(mob,path);}
+
+
+
+        private static final class LegacyProtectedEntity {
+            static final java.lang.reflect.Field DEAD;
+            static final java.lang.reflect.Method FALL;
+            static{
+                try{
+                    DEAD=Mob.class.getDeclaredField("dead");DEAD.setAccessible(true);
+                    FALL=Entity.class.getDeclaredMethod("causeFallDamage",float.class);FALL.setAccessible(true);
+                }catch(ReflectiveOperationException e){throw new ExceptionInInitializerError(e);}
+            }
+        }
+        public static boolean legacyDead(Mob mob){try{return LegacyProtectedEntity.DEAD.getBoolean(mob);}catch(IllegalAccessException e){throw new IllegalStateException(e);}}
+        public static void legacyDead(Mob mob,boolean value){try{LegacyProtectedEntity.DEAD.setBoolean(mob,value);}catch(IllegalAccessException e){throw new IllegalStateException(e);}}
+        public static void legacyFall(Entity entity,float distance){
+            try{LegacyProtectedEntity.FALL.invoke(entity,distance);}
+            catch(java.lang.reflect.InvocationTargetException e){Throwable cause=e.getCause();if(cause instanceof RuntimeException err)throw err;if(cause instanceof Error err)throw err;throw new IllegalStateException(cause);}
+            catch(IllegalAccessException e){throw new IllegalStateException(e);}
+        }
         public static int legacyMobHealth(Mob mob){return mob.getHealth();}
         public static void legacyMobHealth(Mob mob,int hp){com.legacybridge.NetherCraftRemap.writeHealth(mob,hp);}
 
@@ -389,21 +472,21 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                                                  
-                                                                           
-                                                                           
-                                                                             
-                                                                          
-                                                                        
-                                                                             
-                                                                      
+
+
+
+
+
+
+
+
         private static final java.util.Map<Class<?>, String> RENDERER_TEX =
                         new java.util.HashMap<Class<?>, String>();
         private static final java.util.Set<Class<?>> RENDERER_TEX_SCANNED =
                         new java.util.HashSet<Class<?>>();
 
         public static String modEntityTexture(Object renderer, Mob mob) {
-                if(mob instanceof Player)return "/mob/char.png";                                                
+                if(mob instanceof Player)return "/mob/char.png";
                 String dynamic=com.legacybridge.LegacyEntityTextureSelector.select(mob);
                 if(dynamic!=null)return dynamic;
                 if (renderer == null) return com.legacybridge.NetherCraftRemap.selectTexture(getEntityTexture(mob), mob);
@@ -422,9 +505,9 @@ public final class LegacyEntityBridge {
                 return com.legacybridge.NetherCraftRemap.selectTexture(getEntityTexture(mob), mob);
         }
 
-                                                                           
-                                                                       
-                                               
+
+
+
         private static String scanRendererTexture(Class<?> rc) {
                 try {
                         String res = rc.getName().replace('.', '/') + ".class";
@@ -491,7 +574,7 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                                          
+
         public static World renderWorld() {
                 try {
                         Object mc = Class.forName("net.minecraft.client.Minecraft")
@@ -509,53 +592,185 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                             
+
         public static net.minecraft.src.Render getRendererFor(Class<?> entityClass) {
                 Object r = com.legacybridge.LegacyEntityRegistry.rendererFor(entityClass);
                 return r instanceof net.minecraft.src.Render ? (net.minecraft.src.Render) r : null;
         }
 
-                                                                                          
-                                                                                
-                                                                          
 
-                                                                           
-                                                                             
-                                                                            
-                                                            
+
+
+
+
+
+
+
         public static void bindLegacyPlayerSkin(Player player) { ClientTextures.bindLegacyPlayerSkin(player); }
         public static net.minecraft.client.render.texture.Texture resolveModTexture(String path) {
                 return ClientTextures.resolveModTexture(path);
         }
         public static void bindModTexture(String path) { ClientTextures.bindModTexture(path); }
+        public static void bindLegacyItemAtlas(){ClientTextures.bindLegacyItemAtlas();}
+        public record TerrainFace(net.minecraft.client.render.texture.Texture previous,net.minecraft.client.render.texture.Texture wanted,boolean singleTile,boolean translucent){}
+        public static TerrainFace terrainFace(net.minecraft.src.Block block,int tile,boolean forced){
+                return ClientTextures.terrainFace(block,tile,forced);
+        }
+        public static void bindFaceTexture(net.minecraft.client.render.texture.Texture texture){
+                ClientTextures.bindResolvedTexture(texture);
+        }
 
-                                                                           
+
+
         private static final java.util.Map<String, Object> TEXTURE_CACHE =
                         new java.util.LinkedHashMap<String, Object>();
         private static final class ClientTextures {
-                                                                                           
+
         private static final java.util.Set<String> TEXTURE_MISS =
                         new java.util.HashSet<String>();
         private static Object textureManager;
+        private static final int HOT_TEXTURE_SLOTS=16;
+        private record HotTexture(String owner,String path,net.minecraft.client.render.texture.Texture texture,int generation){}
+        private static final HotTexture[] HOT_TEXTURES=new HotTexture[HOT_TEXTURE_SLOTS];
+        private static volatile int hotTextureGeneration=-1;
+        private static int hotTextureGeneration(){
+                int generation=net.minecraft.client.render.texture.stitcher.TextureRegistry.reloadGeneration;
+                if(generation!=hotTextureGeneration){
+                        java.util.Arrays.fill(HOT_TEXTURES,null);
+                        hotTextureGeneration=generation;
+                }
+                return generation;
+        }
+        private record TerrainStamp(long revision,int atlasGeneration){}
+        private record TerrainTexture(net.minecraft.client.render.texture.Texture texture,TerrainStamp stamp,java.util.BitSet translucent){}
+        private static final java.util.Map<String,TerrainTexture> TERRAIN_SHEETS=new java.util.LinkedHashMap<>(16,.75f,true);
+        private static final java.util.Map<net.minecraft.client.render.texture.Texture,String> TERRAIN_OWNERS=new java.util.IdentityHashMap<>();
+        private static final java.util.Map<String,TerrainTexture> TERRAIN_TILES=new java.util.LinkedHashMap<>(32,.75f,true);
+        private static TerrainStamp terrainStamp(String owner){
+                return new TerrainStamp(com.legacybridge.BridgeRuntime.textures().terrainRevision(owner),
+                        net.minecraft.client.render.texture.stitcher.TextureRegistry.reloadGeneration);
+        }
+        private static net.minecraft.client.render.texture.Texture loadAtlasImage(java.awt.image.BufferedImage image){
+                if(image==null)return null;
+                return new net.minecraft.client.render.texture.TextureBuffered(image,false,false,false);
+        }
+        private static String terrainKey(String owner){return owner==null?"stock":owner;}
+        private static java.util.BitSet alphaCells(java.awt.image.BufferedImage image,boolean atlas){
+                java.util.BitSet cells=new java.util.BitSet(atlas?256:1);
+                int w=atlas?image.getWidth()/16:image.getWidth(),h=atlas?image.getHeight()/16:image.getHeight();
+                if(w<1||h<1)return cells;
+                for(int y=0;y<image.getHeight();y++)for(int x=0;x<image.getWidth();x++){
+                        int alpha=image.getRGB(x,y)>>>24;
+                        if(alpha>0&&alpha<255)cells.set(atlas?(x/w)+(y/h)*16:0);
+                }
+                return cells;
+        }
 
-        private record PlayerSkin(java.awt.image.BufferedImage image,net.minecraft.client.render.texture.Texture texture){}
-        private static final java.util.Map<String,PlayerSkin> PLAYER_SKINS=new java.util.HashMap<>();
-                                                                          
-                                                                           
-                                                                              
+        private static net.minecraft.client.render.texture.Texture sheet(String owner){
+                String key=terrainKey(owner);TerrainStamp stamp=terrainStamp(owner);
+                TerrainTexture cached=TERRAIN_SHEETS.get(key);
+                if(cached!=null&&stamp.equals(cached.stamp))return cached.texture;
+                var image=com.legacybridge.BridgeRuntime.textures().composeTerrainSheet(owner);
+                var texture=loadAtlasImage(uvGrid("/terrain.png",image));
+                if(texture==null)return null;
+                if(cached!=null){TERRAIN_OWNERS.remove(cached.texture);cached.texture.delete();}
+                TERRAIN_SHEETS.put(key,new TerrainTexture(texture,stamp,alphaCells(image,true)));TERRAIN_OWNERS.put(texture,key);
+                if(TERRAIN_SHEETS.size()>64){var it=TERRAIN_SHEETS.entrySet().iterator();var oldest=it.next();it.remove();TERRAIN_OWNERS.remove(oldest.getValue().texture);oldest.getValue().texture.delete();}
+                com.legacybridge.Logger.info("[entity atlas] owner="+key+" composed terrain "+image.getWidth()+"x"+image.getHeight());
+                return texture;
+        }
+        private record ItemAtlas(net.minecraft.client.render.texture.Texture texture,long revision,int generation){}
+        private static final java.util.Map<String,ItemAtlas> ITEM_SHEETS=new java.util.LinkedHashMap<>(16,.75f,true);
+        private static void bindLegacyItemAtlas(){
+                if(!com.legacybridge.gl.LegacyGL11.glReady())return;
+                try{
+                        var owner=com.legacybridge.BridgeRuntime.owner(null);
+                        String ownerId=owner==null?null:owner.id;
+                        String key=terrainKey(ownerId);
+                        long revision=com.legacybridge.BridgeRuntime.textures().itemRevision(ownerId);
+                        int generation=net.minecraft.client.render.texture.stitcher.TextureRegistry.reloadGeneration;
+                        ItemAtlas cache=ITEM_SHEETS.get(key);
+                        if(cache==null||cache.revision!=revision||cache.generation!=generation){
+                                var image=com.legacybridge.BridgeRuntime.textures().composeItemSheet(ownerId);
+                                var tex=loadAtlasImage(image);
+                                if(tex==null)return;
+                                if(cache!=null)cache.texture.delete();
+                                cache=new ItemAtlas(tex,revision,generation);ITEM_SHEETS.put(key,cache);
+                                if(ITEM_SHEETS.size()>64){var it=ITEM_SHEETS.entrySet().iterator();var oldest=it.next();it.remove();oldest.getValue().texture.delete();}
+                        }
+                        bindResolvedTexture(cache.texture);
+                }catch(RuntimeException|LinkageError failure){com.legacybridge.Logger.warn("[entity atlas] item binding failed: "+failure);}
+        }
+        private static net.minecraft.client.render.texture.Texture tile(String owner,int tile){
+                String key=terrainKey(owner)+":"+tile;TerrainStamp stamp=terrainStamp(owner);
+                TerrainTexture cached=TERRAIN_TILES.get(key);
+                if(cached!=null&&stamp.equals(cached.stamp))return cached.texture;
+                var image=com.legacybridge.BridgeRuntime.textures().terrainTile(owner,tile);
+                var texture=loadAtlasImage(image);if(texture==null)return null;
+                if(cached!=null)cached.texture.delete();
+                TERRAIN_TILES.put(key,new TerrainTexture(texture,stamp,alphaCells(image,false)));
+                if(TERRAIN_TILES.size()>64){var it=TERRAIN_TILES.entrySet().iterator();var oldest=it.next();it.remove();oldest.getValue().texture.delete();}
+                return texture;
+        }
+        private static TerrainFace terrainFace(net.minecraft.src.Block block,int tile,boolean forced){
+                if(!com.legacybridge.gl.LegacyGL11.canSwitchTerrainFace())return null;
+                var previous=com.legacybridge.gl.LegacyGL11.currentExternalTexture();
+                String current=TERRAIN_OWNERS.get(previous);if(current==null)return null;
+                String owner="stock".equals(current)?null:current;
+                if(!forced&&block!=null){
+                    var registered=com.legacybridge.LegacyContentRegistry.blockOf(block);
+                    if(registered!=null&&registered.registered)owner=registered.modId;
+                }
+                boolean extended=tile>=256;
+                var wanted=extended?tile(owner,tile):terrainKey(owner).equals(current)?previous:sheet(owner);
+                if(wanted==null)return null;
+                TerrainTexture source=extended?TERRAIN_TILES.get(terrainKey(owner)+":"+tile):TERRAIN_SHEETS.get(terrainKey(owner));
+                boolean translucent=source!=null&&source.translucent.get(extended?0:tile);
+                return new TerrainFace(previous,wanted,extended,translucent);
+        }
+        private static void bindResolvedTexture(net.minecraft.client.render.texture.Texture texture){
+                if(texture==null)return;
+                net.minecraft.client.Minecraft.getMinecraft().textureManager.bindTexture(texture);
+                com.legacybridge.gl.LegacyGL11.noteExternalTexture(texture);
+        }
+
+
+        private record PlayerSkin(java.awt.image.BufferedImage image,net.minecraft.client.render.texture.Texture texture,long pixels){}
+        private static final java.util.LinkedHashMap<String,PlayerSkin> PLAYER_SKINS=new java.util.LinkedHashMap<>(16,.75f,true);
+        private static final int MAX_LEGACY_SKINS=128;
+        private static final long MAX_LEGACY_SKIN_PIXELS=8_388_608L;
+        private static long playerSkinPixels;
+        private static void forgetPlayerSkin(PlayerSkin skin){
+                if(skin!=null){playerSkinPixels-=skin.pixels();skin.texture().delete();}
+        }
+        private static PlayerSkin resolvePlayerSkin(String url,java.awt.image.BufferedImage img){
+                long size=(long)img.getWidth()*img.getHeight();
+                if(size<=0||size>4_194_304L)return null;
+                PlayerSkin cached=PLAYER_SKINS.get(url);
+                if(cached!=null&&cached.image()==img&&cached.texture().isGenerated())return cached;
+                forgetPlayerSkin(PLAYER_SKINS.remove(url));
+                while(!PLAYER_SKINS.isEmpty()&&(PLAYER_SKINS.size()>=MAX_LEGACY_SKINS||playerSkinPixels+size>MAX_LEGACY_SKIN_PIXELS)){
+                        var it=PLAYER_SKINS.entrySet().iterator();var old=it.next();forgetPlayerSkin(old.getValue());it.remove();
+                }
+                int h=Math.max(1,Math.min(img.getHeight(),img.getWidth()/2));
+                var cropped=img.getSubimage(0,0,img.getWidth(),h);
+
+
+                var texture=new net.minecraft.client.render.texture.TextureBuffered(cropped,false,false,false);
+                cached=new PlayerSkin(img,texture,size);PLAYER_SKINS.put(url,cached);playerSkinPixels+=size;
+                return cached;
+        }
+
+
+
         public static void bindLegacyPlayerSkin(Player player){
                 try {
                         var mc=net.minecraft.client.Minecraft.getMinecraft();
                         var manager=mc.textureManager;
                         var downloaded=player.skinURL==null?null:manager.downloadedTextures.get(player.skinURL);
                         if(downloaded!=null&&downloaded.image!=null){
-                                var img=downloaded.image;PlayerSkin cached=PLAYER_SKINS.get(player.skinURL);
-                                if(cached==null||cached.image()!=img){
-                                        int h=Math.max(1,Math.min(img.getHeight(),img.getWidth()/2));
-                                        var cropped=img.getSubimage(0,0,img.getWidth(),h);
-                                        cached=new PlayerSkin(img,manager.loadBufferedTexture(cropped));PLAYER_SKINS.put(player.skinURL,cached);
-                                }
-                                manager.bindTexture(cached.texture());com.legacybridge.gl.LegacyGL11.noteExternalTexture(cached.texture());return;
+                                PlayerSkin cached=resolvePlayerSkin(player.skinURL,downloaded.image);
+                                if(cached!=null){manager.bindTexture(cached.texture());com.legacybridge.gl.LegacyGL11.noteExternalTexture(cached.texture());return;}
                         }
                 }catch(Throwable ignored){}
                 var texture=resolveModTexture("/mob/char.png",false);
@@ -578,10 +793,16 @@ public final class LegacyEntityBridge {
                         }
                         var owner=ownerScoped?com.legacybridge.BridgeRuntime.owner(null):null;
                         String resource = com.legacybridge.LegacyGuiBridge.textureResourcePath(path);
-                        String cacheKey=(owner==null?"stock":owner.id)+"\t"+path;
+                        if(com.legacybridge.LegacyTextureBridge.terrainSheet(resource))return sheet(owner==null?null:owner.id);
+                        String ownerKey=owner==null?"stock":owner.id;
+                        int hotGeneration=hotTextureGeneration();
+                        int hotSlot=(31*ownerKey.hashCode()+path.hashCode())&(HOT_TEXTURE_SLOTS-1);
+                        HotTexture hot=HOT_TEXTURES[hotSlot];
+                        if(hot!=null&&hot.generation==hotGeneration&&ownerKey.equals(hot.owner)&&path.equals(hot.path))return hot.texture;
+                        String cacheKey=ownerKey+"\t"+path;
                         Object texture = TEXTURE_CACHE.get(cacheKey);
                         if (texture == null) {
-                                if (TEXTURE_MISS.contains(cacheKey)) return null;                          
+                                if (TEXTURE_MISS.contains(cacheKey)) return null;
                                 java.awt.image.BufferedImage img = owner==null?null:com.legacybridge.BridgeRuntime.textures().loadImageForModStrict(owner.id,resource);
                                 if(img==null)img=loadImageFromMods(resource);
                                 if (img == null) {
@@ -592,7 +813,7 @@ public final class LegacyEntityBridge {
                                         com.legacybridge.Logger.warn("[entity] texture not found in any mod: " + path);
                                         return null;
                                 }
-                                                                                                       
+
                                 Class<?> tmClass = textureManager.getClass();
                                 java.lang.reflect.Method load = null;
                                 for (java.lang.reflect.Method m : tmClass.getMethods()) {
@@ -611,7 +832,11 @@ public final class LegacyEntityBridge {
                                 com.legacybridge.Logger.info("[entity] texture loaded: " + path
                                                 + " (" + img.getWidth() + "x" + img.getHeight() + ")");
                         }
-                        return texture instanceof net.minecraft.client.render.texture.Texture t ? t : null;
+                        if(texture instanceof net.minecraft.client.render.texture.Texture t){
+                                HOT_TEXTURES[hotSlot]=new HotTexture(ownerKey,path,t,hotGeneration);
+                                return t;
+                        }
+                        return null;
                 } catch (Throwable t) {
                         com.legacybridge.Logger.warn("[entity] resolveModTexture(" + path + ") failed: " + t);
                 }
@@ -622,8 +847,7 @@ public final class LegacyEntityBridge {
                 net.minecraft.client.render.texture.Texture texture = resolveModTexture(path);
                 if (texture == null) return;
                 try {
-                        textureManager.getClass().getMethod("bindTexture", net.minecraft.client.render.texture.Texture.class)
-                                .invoke(textureManager, texture);
+                        ((net.minecraft.client.render.TextureManager) textureManager).bindTexture(texture);
                         com.legacybridge.gl.LegacyGL11.noteExternalTexture(texture);
                 } catch (Throwable t) {
                         com.legacybridge.Logger.warn("[entity] bindModTexture(" + path + ") failed: " + t);
@@ -632,11 +856,11 @@ public final class LegacyEntityBridge {
 
         }
 
-                                                                               
-                                                                             
-                                                                          
-                                                                            
-                                                                                
+
+
+
+
+
         private static java.awt.image.BufferedImage uvGrid(String path, java.awt.image.BufferedImage img) {
                 if (!Boolean.getBoolean("legacybridge.uvgrid")) return img;
                 try {
@@ -650,14 +874,14 @@ public final class LegacyEntityBridge {
                         g.setColor(new java.awt.Color(255, 255, 0, 160));
                         for (int x = 0; x <= w; x += 16) g.drawLine(x, 0, x, h - 1);
                         for (int y = 0; y <= h; y += 16) g.drawLine(0, y, w - 1, y);
-                                                  
+
                         g.setColor(new java.awt.Color(255, 0, 255, 200));
                         for (int x = 0; x <= w; x += 64) g.drawLine(x, 0, x, h - 1);
                         for (int y = 0; y <= h; y += 64) g.drawLine(0, y, w - 1, y);
                         g.setFont(new java.awt.Font("Monospaced", java.awt.Font.BOLD, 9));
                         for (int cy = 0; cy * 16 < h; cy++) {
                                 for (int cx = 0; cx * 16 < w; cx++) {
-                                                                                                
+
                                         g.setColor(new java.awt.Color(0, 0, 0, 220));
                                         g.drawString(cx * 16 + "," + cy * 16, cx * 16 + 2, cy * 16 + 10);
                                         g.setColor(new java.awt.Color(255, 255, 255, 220));
@@ -675,11 +899,11 @@ public final class LegacyEntityBridge {
 
         private static java.awt.image.BufferedImage loadImageFromMods(String path) {
                 String p = path.startsWith("/") ? path.substring(1) : path;
-                                                                         
-                                                                               
-                                                                              
-                                                                             
-                                                                        
+
+
+
+
+
                 try {
                         java.io.InputStream in = com.legacybridge.LegacyBridge.class
                                         .getClassLoader().getResourceAsStream("b173assets/" + p);
@@ -692,10 +916,10 @@ public final class LegacyEntityBridge {
                         }
                 } catch (Throwable ignored) {
                 }
-                                                                            
-                                                                              
-                                                                            
-                                                                                
+
+
+
+
                 try {
                         ClassLoader modCl = com.legacybridge.LegacyClassLoader.sharedOrNull();
                         if (modCl != null) {
@@ -739,7 +963,7 @@ public final class LegacyEntityBridge {
                 return null;
         }
 
-                                                                                          
+
         public static net.minecraft.src.ItemStack getHeldItem(Mob mob) {
                 if(mob!=null&&mob.getClass().getName().equals("EntityVillager")){
                         try{return (net.minecraft.src.ItemStack)mob.getClass().getField("heldItem").get(mob);}
@@ -748,15 +972,15 @@ public final class LegacyEntityBridge {
                 return com.legacybridge.LegacyHeldItem.get(mob);
         }
 
-                                                                             
+
         public static int getItemIcon(Mob mob, net.minecraft.src.ItemStack stack) {
                 return 0;
         }
 
-                                                                            
-                                                                     
-                                                                      
-                                                                            
+
+
+
+
 
         private static Mob asMob(Object o) { return o instanceof Mob ? (Mob) o : null; }
 
@@ -805,11 +1029,12 @@ public final class LegacyEntityBridge {
 
         private static Entity asEnt(Object o) { return o instanceof Entity ? (Entity) o : null; }
 
-                                                                               
+
 
         public static Entity getTarget(Object mob) {
                 Mob m = asMob(mob);
                 if (m == null) return null;
+                if(m instanceof net.minecraft.src.EntityCreature c)return c.playerToAttack;
                 if (!(m instanceof MobPathfinder)) return m.getCurrentTarget();
                 try {
                         return (Entity) TargetFields.PATH.get(m);
@@ -818,16 +1043,35 @@ public final class LegacyEntityBridge {
                 }
         }
 
+        public static Player getClosestHostilePlayer(World world, Entity source, double radius) {
+                return source == null ? null : getClosestHostilePlayer(world, source.x, source.y, source.z, radius);
+        }
+
+        public static Player getClosestHostilePlayer(World world, double x, double y, double z, double radius) {
+                if (world == null) return null;
+                double best = radius < 0 ? Double.POSITIVE_INFINITY : radius * radius;
+                Player result = null;
+                for (Player player : world.players) {
+                        if (player == null || player.getHealth() <= 0 || !player.getGamemode().hasHostileMobs()) continue;
+                        double distance = player.distanceToSqr(x, y, z);
+                        if (distance < best) {
+                                result = player;
+                                best = distance;
+                        }
+                }
+                return result;
+        }
+
         public static Entity findPlayerToAttack(Object mob) {
                 if (!(mob instanceof MobMonster)) return null;
                 MobMonster monster = (MobMonster) mob;
                 if (monster.world == null) return null;
-                Player player = monster.world.getClosestPlayerToEntity(monster, 16.0);
+                Player player = getClosestHostilePlayer(monster.world, monster, 16.0);
                 return player != null && monster.canEntityBeSeen(player) && player.getGamemode().hasHostileMobs()
                         ? player : null;
         }
 
-                                                                            
+
 
         public static boolean isInWater(Object e) {
                 Entity en = asEnt(e);
@@ -857,9 +1101,9 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                                       
-                                                                         
-                                                                  
+
+
+
         private static final class AirFields {
                 static final java.lang.reflect.Field MAX=airField("airMaxSupply"), AIR=airField("airSupply");
                 private static java.lang.reflect.Field airField(String name){
@@ -957,7 +1201,7 @@ public final class LegacyEntityBridge {
                 catch(IllegalAccessException ex){throw new IllegalStateException("Legacy entity random assignment unavailable",ex);}
         }
 
-                                                                                    
+
 
         public static float animField9365p(Object mob) { return 0.0f; }
 
@@ -1043,53 +1287,37 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                         
+
         public static float t(Object mob) { return health(mob); }
 
-                                                                                              
 
-        private static final java.util.Map<Integer, int[]> SICKNESS = new java.util.HashMap<Integer, int[]>();
 
         public static int sickness(Object mob) {
-                Entity en = asEnt(mob);
-                if (en == null) return 0;
-                int[] v = SICKNESS.get(en.id);
-                return v != null ? v[0] : 0;
+                return asEnt(mob) instanceof com.legacybridge.LegacyEntityState state ? state.lb$sickness() : 0;
         }
 
         public static int sicknessTimer(Object mob) {
-                Entity en = asEnt(mob);
-                if (en == null) return 0;
-                int[] v = SICKNESS.get(en.id);
-                return v != null ? v[1] : 0;
+                return asEnt(mob) instanceof com.legacybridge.LegacyEntityState state ? state.lb$sicknessTimer() : 0;
         }
 
         public static void setSickness(Object mob, int value) {
-                Entity en = asEnt(mob);
-                if (en == null) return;
-                int[] v = SICKNESS.containsKey(en.id) ? SICKNESS.get(en.id) : new int[2];
-                v[0] = value;
-                SICKNESS.put(en.id, v);
+                if(asEnt(mob) instanceof com.legacybridge.LegacyEntityState state) state.lb$setSickness(value);
         }
 
         public static void setSicknessTimer(Object mob, int value) {
-                Entity en = asEnt(mob);
-                if (en == null) return;
-                int[] v = SICKNESS.containsKey(en.id) ? SICKNESS.get(en.id) : new int[2];
-                v[1] = value;
-                SICKNESS.put(en.id, v);
+                if(asEnt(mob) instanceof com.legacybridge.LegacyEntityState state) state.lb$setSicknessTimer(value);
         }
 
-                                                                  
 
-                                                
+
+
         public static void mountEntity(Object rider, Object target) {
                 if (target == null || target instanceof Entity) {
                         mountEntity(asEnt(rider), asEnt(target));
                 }
         }
 
-                                                                                      
+
         public static void dropPlayerItemWithRandomChoice(Object player, Object stack, boolean around) {
                 Player p = player instanceof Player ? (Player) player : null;
                 if(p==null||stack==null)return;
@@ -1098,10 +1326,10 @@ public final class LegacyEntityBridge {
                 if(core!=null&&core.stackSize>0)p.dropItem(core,around);
         }
 
-                                                                                  
 
-                                                                        
-                                                                                
+
+
+
         public static EntityItem dropLegacyNumeric(Entity e,int id,int count){
                 return dropLegacyNumeric(e,id,count,0f);
         }
@@ -1118,11 +1346,11 @@ public final class LegacyEntityBridge {
                 return stack==null?null:e.dropItem(stack,offset);
         }
 
-                                                                            
-                                                                               
-                                                                          
-                                                                               
-                                                                                 
+
+
+
+
+
         public static EntityItem dropItemSafe(Entity entity, int id, int count) {
                 return dropItemSafe(entity, id, count, 0.0F);
         }
@@ -1137,8 +1365,8 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                                              
-                                                                 
+
+
         private static Item resolveDropItem(int id) {
                 try {
                         Object[] itemsList = (Object[]) Item.class.getField("itemsList").get(null);
@@ -1162,8 +1390,8 @@ public final class LegacyEntityBridge {
                 return null;
         }
 
-                                                                            
-                                                                             
+
+
         private static final class AttackStrengthField {
             static final java.lang.reflect.Field field=find();
             private static java.lang.reflect.Field find(){try{var f=MobMonster.class.getDeclaredField("attackStrength");f.setAccessible(true);return f;}catch(ReflectiveOperationException e){throw new ExceptionInInitializerError(e);}}
@@ -1171,31 +1399,28 @@ public final class LegacyEntityBridge {
         public static int legacyAttackStrength(MobMonster mob){try{return AttackStrengthField.field.getInt(mob);}catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
         public static void legacyAttackStrength(MobMonster mob,int value){try{AttackStrengthField.field.setInt(mob,value);}catch(ReflectiveOperationException e){throw new IllegalStateException(e);}}
 
-                                                                         
-                                                                           
-                                                                               
+
+
+
         public static double legacySeatOffset(Entity rider){
                 return rider instanceof Player?rider.heightOffset:rider.getRidingHeight();
         }
 
-                                                                          
+
         public static int getFleeceColor(Object sheep) {
-                try {
-                        Object dye = sheep.getClass().getMethod("getFleeceColor").invoke(sheep);
-                        java.lang.reflect.Method id = dye.getClass().getMethod("getId");
-                        return (Integer) id.invoke(dye);
-                } catch (Throwable t) {
-                        return 0;
+                if (sheep instanceof net.minecraft.core.entity.animal.MobSheep nativeSheep) {
+                        return nativeSheep.getFleeceColor().blockMeta;
                 }
+                return 0;
         }
 
-                                             
+
         public static int getDropItemId(Object mob) { return 0; }
 
-                                                    
+
         public static int getVerticalFaceSpeed(Object mob) { return 40; }
 
-                                                                                 
+
         public static String getEntityString(Entity entity) { return getEntityString((Object)entity); }
         public static String getEntityString(Object entity) {
                 Entity en = asEnt(entity);
@@ -1206,7 +1431,7 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                               
+
         public static void addStat(Object player, net.minecraft.core.achievement.stat.Stat stat, int amount) {
                 Player p = player instanceof Player ? (Player) player : null;
                 if (p == null) return;
@@ -1216,7 +1441,7 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                                
+
         public static double distanceToSq(Object player, double x, double y, double z) {
                 Entity en = asEnt(player);
                 if (en == null) return 0.0;
@@ -1224,7 +1449,7 @@ public final class LegacyEntityBridge {
                 return dx * dx + dy * dy + dz * dz;
         }
 
-                                                                  
+
         public static void setPositionRotation(Object entity, double x, double y, double z, float yaw, float pitch) {
                 Entity en = asEnt(entity);
                 if (en == null) return;
@@ -1235,7 +1460,7 @@ public final class LegacyEntityBridge {
                 en.xRot = pitch;
         }
 
-                                                                              
+
         public static void onStruckByLightning(Object entity, Object storm) {
                 Entity en = asEnt(entity);
                 if (en == null) return;
@@ -1246,15 +1471,15 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                                                  
+
         public static Object currentItem(Object player) {
                 return null;
         }
 
-                                                                                   
-                                                                                  
 
-                                                                            
+
+
+
         public static boolean attackEntityFrom(Mob self, Entity source, int damage) {
                 return attackEntityFrom((Entity) self, source, damage);
         }
@@ -1271,63 +1496,63 @@ public final class LegacyEntityBridge {
                 return attackEntityFrom((Entity) self, source, damage);
         }
 
-                                                                                    
+
         public static void dropPlayerItemWithRandomChoice(Player self, net.minecraft.src.ItemStack stack, boolean around) {
                 dropPlayerItemWithRandomChoice((Object) self, (Object) stack, around);
         }
 
-                                                 
+
         public static int getFleeceColor(net.minecraft.core.entity.animal.MobSheep sheep) {
                 return getFleeceColor((Object) sheep);
         }
 
-                                                           
+
         public static Entity findPlayerToAttack(net.minecraft.core.entity.monster.MobMonster mob) {
                 return findPlayerToAttack((Object) mob);
         }
 
-                                                          
+
         public static Entity getTarget(net.minecraft.src.EntityCreature mob) {
                 return getTarget((Object) mob);
         }
 
-                                           
+
         public static int getDropItemId(Mob mob) {
                 return getDropItemId((Object) mob);
         }
 
-                                                  
+
         public static int getVerticalFaceSpeed(Mob mob) {
                 return getVerticalFaceSpeed((Object) mob);
         }
 
-                                                                            
+
         public static void onStruckByLightning(Entity self, net.minecraft.src.EntityWeatherStorm storm) {
                 onStruckByLightning((Object) self, (Object) storm);
         }
 
-                                                                 
+
         public static java.util.Random entityRandom(Player player) {
                 return entityRandom((Object) player);
         }
 
-                                                               
+
         public static double distanceToSq(Player player, double x, double y, double z) {
                 return distanceToSq((Object) player, x, y, z);
         }
 
-                                                             
+
         public static void setPositionRotation(net.minecraft.core.entity.monster.MobCreeper entity,
                         double x, double y, double z, float yaw, float pitch) {
                 setPositionRotation((Object) entity, x, y, z, yaw, pitch);
         }
 
-                                                              
+
         public static float t(Mob mob) {
                 return t((Object) mob);
         }
 
-                                                                                           
+
         public static String getEntityString(net.minecraft.core.entity.EntityDispatcher dispatcher, Entity entity) {
                 return getEntityString((Object) entity);
         }
@@ -1336,41 +1561,40 @@ public final class LegacyEntityBridge {
                 return getEntityString((Object) entity);
         }
 
-                                                                             
-                                                                    
-                                                                    
-                                                                            
-                                                                        
-                                                                        
-                                                                           
-                                                                         
-                                                                             
 
-        private static final java.util.Map<Class<?>, java.lang.reflect.Field> PATH_FIELD_CACHE =
-                        java.util.Collections.synchronizedMap(new java.util.HashMap<Class<?>, java.lang.reflect.Field>());
+
+
+
+
+
+
+
+
+
+        private static final ClassValue<java.util.Optional<java.lang.reflect.Field>> PATH_FIELD_CACHE =
+                new ClassValue<>() {
+                        @Override protected java.util.Optional<java.lang.reflect.Field> computeValue(Class<?> cls) {
+                                try {
+                                        java.lang.reflect.Field field=cls.getField("pathToEntity");
+                                        return net.minecraft.src.PathEntity.class.isAssignableFrom(field.getType())
+                                                ? java.util.Optional.of(field) : java.util.Optional.empty();
+                                } catch (NoSuchFieldException ignored) {
+                                        return java.util.Optional.empty();
+                                }
+                        }
+                };
 
         private static java.lang.reflect.Field pathField(Class<?> cls) {
-                java.lang.reflect.Field f = PATH_FIELD_CACHE.get(cls);
-                if (f != null) return f;
-                try {
-                        f = cls.getField("pathToEntity");
-                        if (!net.minecraft.src.PathEntity.class.isAssignableFrom(f.getType())) {
-                                f = null;                                      
-                        }
-                } catch (Throwable t) {
-                        f = null;
-                }
-                PATH_FIELD_CACHE.put(cls, f);
-                return f;
+                return PATH_FIELD_CACHE.get(cls).orElse(null);
         }
 
-                                                                      
-                                                                          
-                                                                        
-                                                                           
-                                                                          
-                                                                              
-                                                                                    
+
+
+
+
+
+
+
         public static void setLegacyPath(Entity e, net.minecraft.src.PathEntity path) {
                 try {
                         if (e == null) return;
@@ -1385,7 +1609,7 @@ public final class LegacyEntityBridge {
                 }
         }
 
-                                                                                               
+
         public static Entity legacyTarget(Mob mob) {
                 return getTarget((Object) mob);
         }
@@ -1394,8 +1618,8 @@ public final class LegacyEntityBridge {
                 setTarget(mob, target);
         }
 
-                                                                           
-                                                               
+
+
         public static void legacyMobTick(Mob m) {
                 try {
                         if (m.noAI || !m.isAlive()) return;
@@ -1416,34 +1640,34 @@ public final class LegacyEntityBridge {
                         double dx = vec.xCoord - m.x;
                         double dz = vec.zCoord - m.z;
                         if (dx * dx + dz * dz < 1.0D) {
-                                                                                   
+
                                 path.incrementPathIndex();
                                 return;
                         }
-                                                                               
-                                                                               
-                                                                       
-                                                                               
-                                                                           
-                                                                                
+
+
+
+
+
+
                         float target = (float) ((Math.atan2(dz, dx) * 180.0D) / Math.PI) - 90.0F;
                         if (!Float.isFinite(target)) return;
                         m.yRot = com.legacybridge.LegacyAngles.stepToward(m.yRot, target, 0.0F);
                         float delta = com.legacybridge.LegacyAngles.shortestDelta(m.yRot, target);
                         if (Math.abs(delta) > 135.0F) {
-                                                                             
+
                                 path.incrementPathIndex();
                                 return;
                         }
                         if (Math.abs(delta) < 5.0F) {
-                                delta = 0.0F;                             
+                                delta = 0.0F;
                         } else {
                                 if (delta > 12.0F) delta = 12.0F;
                                 if (delta < -12.0F) delta = -12.0F;
                         }
                         m.yRot += delta;
                         setMobFloat(m, "moveForward", mobFloat(m, "moveSpeed"));
-                                                                                    
+
                         if (m.horizontalCollision && m.onGround) {
                                 setMobBool(m, "isJumping", true);
                         }
@@ -1496,13 +1720,13 @@ public final class LegacyEntityBridge {
                 return f;
         }
 
-                                                                                            
 
-                                                                         
-                                                                         
-                                                                        
-                                                                       
-                                                                      
+
+
+
+
+
+
         private static final java.util.Map<Class<?>, Object> TILE_SPECIAL_RENDERERS =
                         new java.util.LinkedHashMap<Class<?>, Object>();
 

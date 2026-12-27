@@ -8,7 +8,7 @@ import net.minecraft.core.achievement.stat.Stat;
 import net.minecraft.core.achievement.stat.StatValueFormatter;
 import net.minecraft.core.util.collection.NamespaceID;
 
-                                                                                            
+
 public class StatBasic extends net.minecraft.core.achievement.stat.StatBasic {
     private static final Set<StatBasic> PENDING = new LinkedHashSet<>();
     private boolean registered;

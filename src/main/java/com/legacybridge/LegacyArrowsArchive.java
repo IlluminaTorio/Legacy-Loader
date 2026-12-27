@@ -8,10 +8,10 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.commons.*;
 import org.objectweb.asm.tree.*;
 
-                                                                             
-                                                                            
-                                                                               
-                                                                    
+
+
+
+
 public final class LegacyArrowsArchive {
     private final String BOW,ARROW;
     private final boolean combat,plasma;
@@ -53,8 +53,8 @@ public final class LegacyArrowsArchive {
                 for(AbstractInsnNode x:m.instructions.toArray())if(x instanceof IntInsnNode v&&v.operand==256&&x.getNext()!=null&&x.getNext().getOpcode()==Opcodes.ISUB&&x.getPrevious() instanceof FieldInsnNode f&&f.owner.equals("mod_Arrows")&&f.name.endsWith("ID")){
                     v.operand=0;shifted++;
                 }
-                                                                            
-                                                                                 
+
+
                 for(AbstractInsnNode x:m.instructions.toArray())if(x.getOpcode()==Opcodes.RETURN){
                     InsnList p=new InsnList();p.add(new LdcInsnNode(Type.getObjectType("sl")));p.add(new LdcInsnNode("LegacyHomingArrow"));
                     p.add(new MethodInsnNode(Opcodes.INVOKESTATIC,"ModLoader","getUniqueEntityId","()I",false));

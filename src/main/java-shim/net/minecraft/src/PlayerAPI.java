@@ -4,8 +4,8 @@ import java.util.List;
 import com.legacybridge.LegacyPlayerBases;
 import net.minecraft.core.entity.player.Player;
 
-                                                                             
-                                                                                    
+
+
 public final class PlayerAPI {
     private PlayerAPI(){}
     public static void RegisterPlayerBase(Class<?> baseClass){LegacyPlayerBases.register(baseClass);}

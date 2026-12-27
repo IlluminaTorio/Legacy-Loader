@@ -6,9 +6,9 @@ import java.util.HexFormat;
 import java.security.MessageDigest;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                            
-                                                                         
-                                               
+
+
+
 public final class LegacyFriendOffline {
  private LegacyFriendOffline(){}
  public static InputStream local(URL url)throws IOException{

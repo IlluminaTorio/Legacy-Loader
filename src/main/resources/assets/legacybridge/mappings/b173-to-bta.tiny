@@ -54,7 +54,7 @@ c	cz	net/minecraft/client/net/thread/ThreadDownloadResources
 c	da	net/minecraft/src/GuiScreen
 c	db	net/minecraft/src/Block
 c	dc	net/minecraft/core/entity/player/Player
-c	dd	net/minecraft/src/Block
+c	dd	net/minecraft/src/BlockMobSpawner
 c	de	net/minecraft/src/GuiScreen
 c	dg	net/minecraft/src/Render
 c	dk	net/minecraft/src/WorldRenderer
@@ -2446,7 +2446,7 @@ m	nu	(Ljava/lang/String;S)V	a	putShort
 m	nu	(Ljava/lang/String;Z)V	a	putBoolean
 m	nu	(Ljava/lang/String;[B)V	a	putByteArray
 m	nu	(Ljava/lang/String;)Z	b	containsKey
-m	nu	()Ljava/util/Collection;	c	getTags
+m	nu	()Ljava/util/Collection;	c	getValues
 m	nu	(Ljava/lang/String;)B	c	getByte
 m	nu	(Ljava/lang/String;)S	d	getShort
 m	nu	(Ljava/lang/String;)I	e	getInteger

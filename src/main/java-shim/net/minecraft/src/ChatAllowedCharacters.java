@@ -1,10 +1,10 @@
 package net.minecraft.src;
 
-   
-                                              
-   
+
+
+
 public class ChatAllowedCharacters {
-                                                          
+
         public static final String allowedCharacters = net.minecraft.src.ChatAllowedCharacters.getAllowedCharacters();
 
         static String getAllowedCharacters() {
@@ -14,7 +14,7 @@ public class ChatAllowedCharacters {
                 return sb.toString();
         }
 
-                                             
+
         public static boolean isAllowedCharacter(char c) {
                 return allowedCharacters.indexOf(c) >= 0;
         }

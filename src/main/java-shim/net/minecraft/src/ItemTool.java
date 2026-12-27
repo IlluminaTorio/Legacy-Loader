@@ -9,35 +9,35 @@ import net.minecraft.core.block.tag.BlockTags;
 import net.minecraft.core.data.tag.Tag;
 import net.minecraft.core.util.helper.Side;
 
-   
-                                                                            
-                                                                          
-                                                                        
-                                                                            
-                                                                              
-                 
-   
+
+
+
+
+
+
+
+
 public class ItemTool extends Item {
-                                                                            
-                                                                                
-                                                                               
-                                                                      
+
+
+
+
         public Block[] blocksEffective;
-        protected final EnumToolMaterial material;
+        protected EnumToolMaterial material;
         protected int maxUses;
         public int damageVsEntity;
         protected float efficiencyOnProperMaterialField = 1.0F;
 
-                                                                                       
+
         protected net.minecraft.core.item.ItemStack lastBtaStack;
         protected net.minecraft.core.block.Block lastBtaBlock;
 
-                                                                             
-                                                                            
-                                                                             
-                                                                              
-                                                                           
-                                                               
+
+
+
+
+
+
         private static final int CAT_PICKAXE = 1;
         private static final int CAT_AXE = 2;
         private static final int CAT_SHOVEL = 4;
@@ -47,8 +47,8 @@ public class ItemTool extends Item {
                 super(legacyId);
                 this.material = material;
                 this.blocksEffective = blocksEffective == null ? new Block[0] : blocksEffective;
-                                                                          
-                                                                     
+
+
                 this.maxUses = material == null ? 0 : material.getMaxUses();
                 this.damageVsEntity = baseDamage + (material == null ? 0 : material.getDamageVsEntity());
                 super.setMaxStackSize(1);
@@ -60,15 +60,15 @@ public class ItemTool extends Item {
                 return LegacyContentRegistryBridge.genItemKey(legacyId, LegacyContentRegistryBridge.allocItemSlot(legacyId));
         }
 
-                                                                                    
+
 
         public EnumToolMaterial getToolMaterial() {
                 return this.material;
         }
 
-                                                                                    
 
-                                                                                   
+
+
         private int inferCategories() {
                 if (this.toolCategories >= 0) return this.toolCategories;
                 int cats = 0;
@@ -100,7 +100,7 @@ public class ItemTool extends Item {
                 return cats;
         }
 
-                                                                                 
+
         private static boolean coreBlockHasTag(net.minecraft.core.block.Block block, String tagField) {
                 try {
                         java.lang.reflect.Field f = BlockTags.class.getField(tagField);
@@ -113,9 +113,9 @@ public class ItemTool extends Item {
                 return false;
         }
 
-                                                                        
-                                                                             
-                                             
+
+
+
         private boolean isCategoryFast(net.minecraft.core.block.Block block) {
                 if (block == null) return false;
                 int cats = inferCategories();
@@ -150,59 +150,68 @@ public class ItemTool extends Item {
                 return this;
         }
 
-                                                                                    
+
 
         @Override
         public float getStrVsBlock(net.minecraft.core.item.ItemStack stack, net.minecraft.core.block.Block block) {
                 this.lastBtaStack = stack;
                 this.lastBtaBlock = block;
-                float legacy = getStrVsBlock(LegacyCompat.stackOf(stack), Block.shimOf(block));
+                Block actual = Block.shimOf(block);
+                float legacy = getStrVsBlock(LegacyCompat.stackOf(stack), actual);
                 if (legacy >= 0.0F && legacy != 1.0F) return legacy;
-                                                                               
-                if (this.blocksEffective != null) {
+
+                if (this.blocksEffective != null && block != null) {
+                        int id = com.legacybridge.LegacyIdMap.legacyBlockId(block);
+                        boolean contested = com.legacybridge.LegacyIdMap.blockIdConflicted(id);
                         for (Block b : this.blocksEffective) {
-                                if (b != null && block != null && b.legacyId == com.legacybridge.LegacyIdMap.legacyBlockId(block)) {
+
+
+
+
+
+                                if (b != null && b.legacyId == id &&
+                                        (!contested || b == actual || b.handle() == block)) {
                                         return this.efficiencyOnProperMaterialField;
                                 }
                         }
                 }
-                                                                                
-                                                                                 
+
+
                 if (block != null && isCategoryFast(block)) {
                         return this.efficiencyOnProperMaterialField;
                 }
                 return 1.0F;
         }
 
-                                                                      
+
         public float getStrVsBlock(ItemStack stack, Block block) {
-                                                                          
-                                                                           
-                                                                            
+
+
+
                 if(block!=null&&blocksEffective!=null)for(Block effective:blocksEffective)
-                        if(effective!=null&&(effective==block||effective.handle()==block.handle()))return efficiencyOnProperMaterialField;
+                        if(effective!=null&&(effective==block||effective.handle()!=null&&effective.handle()==block.handle()))return efficiencyOnProperMaterialField;
                 return 1f;
         }
 
-                                                                           
-                                                                           
-                                                                              
-                                                                      
-                                                                              
-                                             
+
+
+
+
+
+
         public boolean onBlockDestroyed(ItemStack stack, int x, int y, int z, int side,
                         net.minecraft.core.entity.Mob mob) {
                 stack.damageItem(1, mob);
                 return true;
         }
 
-           
-                                                                               
-                                                                            
-                                                                             
-                                                                              
-                                                           
-           
+
+
+
+
+
+
+
         @Override
         public boolean onBlockDestroyed(net.minecraft.core.item.ItemStack stack,
                         net.minecraft.core.world.World world, net.minecraft.core.entity.Mob mob,
@@ -211,18 +220,18 @@ public class ItemTool extends Item {
                 try {
                         net.minecraft.src.ItemStack view = LegacyCompat.stackOf(stack);
                         boolean r = onBlockDestroyed(view, pos.x(), pos.y(), pos.z(), legacySide(side), mob);
-                                                                        
-                                                                                
-                                                                                
+
+
+
                         LegacyCompat.syncBack(view);
                         return r;
                 } catch (Throwable t) {
-                                                                                  
+
                         return true;
                 }
         }
 
-                                                                                       
+
         private static int legacySide(net.minecraft.core.util.helper.Side side) {
                 if (side == null) return 0;
                 String n = side.name();
@@ -235,8 +244,8 @@ public class ItemTool extends Item {
                 return side.ordinal();
         }
 
-                                                                                
-                                                                            
+
+
         public boolean hitEntity(ItemStack stack, net.minecraft.core.entity.Mob target,
                         net.minecraft.core.entity.Mob attacker) {
                 stack.damageItem(2, attacker);
@@ -248,11 +257,11 @@ public class ItemTool extends Item {
                                        net.minecraft.core.block.Block block) {
                 Block legacy=Block.shimOf(block);
                 if (canHarvestBlock(legacy)) return true;
-                                                                              
-                                                                       
-                                                                          
-                                                                            
-                                                                            
+
+
+
+
+
                 if(legacy!=null&&"ItemSkyrootPickaxe".equals(getClass().getName())
                     &&"BlockIcestone".equals(legacy.getClass().getName())
                     &&com.legacybridge.BridgeRuntime.ownerOfClass("mod_Aether")!=null
@@ -260,7 +269,7 @@ public class ItemTool extends Item {
                 return super.canHarvestBlock(stack, mob, block);
         }
 
-                                             
+
         public boolean canHarvestBlock(Block block) {
                 return false;
         }
@@ -272,12 +281,12 @@ public class ItemTool extends Item {
                 return super.getDamageVsEntity(stack, entity);
         }
 
-                                                                           
+
         public int getDamageVsEntity(net.minecraft.core.entity.Entity entity) {
                 return this.damageVsEntity;
         }
 
-                                                                           
+
         public int getDamageVsEntity(ItemStack stack, net.minecraft.core.entity.Entity entity) {
                 return getDamageVsEntity(entity);
         }

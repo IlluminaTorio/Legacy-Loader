@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-                                                                                                        
+
 @Mixin(value=net.minecraft.src.Block.class,remap=false)
 public abstract class LegacyPamFertilizeMixin {
     @Inject(method="onBonemealUsed",at=@At("HEAD"),cancellable=true,require=1)

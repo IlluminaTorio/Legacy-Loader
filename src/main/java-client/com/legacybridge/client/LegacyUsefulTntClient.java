@@ -4,8 +4,8 @@ import net.minecraft.client.render.renderer.*;
 import net.minecraft.client.render.tessellator.TessellatorGeneral;
 import net.minecraft.client.render.texture.stitcher.TextureRegistry;
 import net.minecraft.core.entity.*;
-                                                                             
-                                                                      
+
+
 public final class LegacyUsefulTntClient {
  private static volatile long renders;
  private static boolean warned;

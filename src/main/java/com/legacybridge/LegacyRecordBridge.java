@@ -5,7 +5,7 @@ import java.nio.file.*;
 import java.util.*;
 import java.util.zip.*;
 import net.minecraft.src.ItemRecord;
-                                                                                                         
+
 public final class LegacyRecordBridge {
     private static final Map<Object,String> soundKeys=new IdentityHashMap<>();
     private LegacyRecordBridge(){}
@@ -38,12 +38,14 @@ public final class LegacyRecordBridge {
             Files.writeString(dir.resolve("sounds.json"),out.append("\n}\n").toString());
         }catch(IOException err){Logger.warn("[records] sound registry error "+err);}
     }
-                                                                          
-                                                                            
-                                                    
+
+
+
     private static byte[] readInstalledTrack(String name)throws IOException{
         if(name==null||name.isBlank()||name.contains("/")||name.contains("\\"))return null;
         Path root=FabricPaths.gameDir().resolve("resources/mod/streaming");Path file=root.resolve(name+".ogg");
+
+        if(!Files.isRegularFile(file)&&name.matches("[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)+"))file=root.resolve(name.replace('.','/')+".ogg");
         if(!Files.isRegularFile(file)||Files.isSymbolicLink(file)||Files.size(file)>64L*1024*1024||Files.size(file)<4)return null;
         byte[] b=Files.readAllBytes(file);return b[0]=='O'&&b[1]=='g'&&b[2]=='g'&&b[3]=='S'?b:null;
     }

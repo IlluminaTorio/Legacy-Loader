@@ -5,9 +5,9 @@ import org.objectweb.asm.tree.*;
 import java.util.HexFormat;
 import java.security.MessageDigest;
 
-                                                                     
-                                                                      
-                                                                    
+
+
+
 public final class LegacyBetterBoatCompat {
     private LegacyBetterBoatCompat(){}
     public static void registerRenderer(Class<?> entity){
@@ -22,8 +22,8 @@ public final class LegacyBetterBoatCompat {
             if(!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b)).equals("6879dbf28c9120e5ecd1441b520319209488dcc2cc57a6f7b975cfdd5811974b"))return b;
             ClassNode n=new ClassNode();r.accept(n,0);int count=0;
             for(MethodNode m:n.methods)if(m.name.equals("a")&&m.desc.equals("(Lsn;I)Z"))for(var ins:m.instructions.toArray())if(ins instanceof MethodInsnNode call&&call.owner.equals("EntityBoatLog")&&call.name.equals("ai")&&call.desc.equals("()V")){
-                                                                                    
-                                                                              
+
+
                 call.owner="net/minecraft/core/entity/Entity";call.name="markHurt";count++;
             }
             if(count!=1)return b;ClassWriter out=new ClassWriter(0);n.accept(out);return out.toByteArray();
@@ -46,7 +46,7 @@ public final class LegacyBetterBoatCompat {
                 m.instructions.insertBefore(i,p);count++;
             }
             if(count!=1)throw new IllegalStateException("constructor count "+count);
-                                                                           
+
             for(MethodNode m:n.methods)if(m.name.equals("<clinit>"))for(AbstractInsnNode i:m.instructions.toArray())if(i instanceof IntInsnNode v&&v.operand==244)v.operand=500;
             ClassWriter w=new ClassWriter(ClassWriter.COMPUTE_MAXS);n.accept(w);
             Logger.info("[BetterBoat] restored original renderer registration and persistent native entity");return w.toByteArray();

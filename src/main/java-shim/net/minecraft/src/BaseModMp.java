@@ -11,7 +11,7 @@ public class BaseModMp extends BaseMod {
 	public void load() {
 	}
 
-	                                       
+
 	public int getId() {
 		return Math.abs(getClass().getName().hashCode()) % 100;
 	}

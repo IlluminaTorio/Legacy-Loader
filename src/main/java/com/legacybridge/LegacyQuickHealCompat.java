@@ -4,8 +4,8 @@ import java.util.HexFormat;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
 
-                                                                                
-                                                                                               
+
+
 final class LegacyQuickHealCompat {
     static boolean skipOnDedicated(LegacyModContainer c){
         if(c==null||!"quickheal".equals(c.id)||net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()!=net.fabricmc.api.EnvType.SERVER)return false;

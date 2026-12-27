@@ -3,10 +3,10 @@ package net.minecraft.src;
 import java.util.ArrayList;
 import java.util.List;
 
-   
-                                                                              
-                                                                              
-   
+
+
+
+
 public class CraftingManager {
         private static final CraftingManager INSTANCE = new CraftingManager();
         public final List<Object> recipes = new ArrayList<Object>();
@@ -40,9 +40,9 @@ public class CraftingManager {
                 addShapelessRecipe(net.minecraft.src.ItemStack.of(result), parts);
         }
 
-                                     
 
-                                                                                   
+
+
         public net.minecraft.src.ItemStack findMatchingRecipe(net.minecraft.src.InventoryCrafting inventory) {
                 if(inventory==null)return null;
                 try {
@@ -52,14 +52,7 @@ public class CraftingManager {
                         for(int i=0;i<items.length;i++){
                                 ItemStack stack=inventory.getStackInSlot(i);
                                 if(stack!=null){
-                                  Object block=null;
-                                  if(stack.itemID>=0&&stack.itemID<256) {
-                                    block=com.legacybridge.LegacyIdMap.blockHandleById(stack.itemID);
-                                    if(block==null)block=com.legacybridge.VanillaBlocks.byLegacyId(stack.itemID);
-                                  }
-                                  if(block instanceof net.minecraft.core.block.Block) {
-                                    items[i]=new net.minecraft.core.item.ItemStack((net.minecraft.core.block.Block<?>)block,stack.stackSize,stack.itemDamage);
-                                  } else items[i]=stack.toCore();
+                                  items[i]=stack.toCore();
                                   if(items[i]==null)return null;
                                 }
                         }
@@ -68,11 +61,15 @@ public class CraftingManager {
                 }catch(ReflectiveOperationException e){throw new IllegalStateException("Legacy crafting grid",e);}
         }
 
-                                                                         
-                                                                           
-                                                       
+
+
+
         public java.util.List<Object> getRecipeList() {
-                return com.legacybridge.BridgeRuntime.buildLegacyRecipeList();
+                var owner=com.legacybridge.BridgeRuntime.owner(null);
+                var view=com.legacybridge.BridgeRuntime.buildLegacyRecipeList();
+                if(owner!=null && owner.future!=null)
+                        return forge.oredict.OreRecipe.liveList(view,owner);
+                return view;
         }
 
 }

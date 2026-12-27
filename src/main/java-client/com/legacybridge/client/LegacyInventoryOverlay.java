@@ -1,8 +1,8 @@
 package com.legacybridge.client;
 
-                                                                         
-                                                                           
-                                                                                   
+
+
+
 public interface LegacyInventoryOverlay {
     void lb$initOverlay(int width,int height,int guiWidth,int guiHeight,boolean armorButtonOutside);
     void lb$renderOverlay(int mouseX,int mouseY,float partial);

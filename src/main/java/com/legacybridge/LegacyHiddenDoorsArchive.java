@@ -7,8 +7,8 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.commons.*;
 import org.objectweb.asm.tree.*;
 
-                                                                          
-                                                                                 
+
+
 final class LegacyHiddenDoorsArchive {
     private static boolean same(ZipFile z,String n,String h)throws Exception{
         var e=z.getEntry(n);
@@ -26,15 +26,15 @@ final class LegacyHiddenDoorsArchive {
     String outputName(String raw){return switch(raw){case "le.class"->"LegacyHiddenDoorBlock.class";case "hu.class"->"LegacyHiddenDoorItem.class";default->raw;};}
     byte[] transform(byte[] raw){
         ClassNode n=new ClassNode();new ClassReader(raw).accept(n,0);
-                                                                             
-                                                                            
+
+
         if(n.name.equals("le")){
             n.superName="net/minecraft/src/BlockDoor";
             for(MethodNode m:n.methods)if(m.name.equals("<init>"))
                 for(AbstractInsnNode i:m.instructions)if(i instanceof MethodInsnNode x&&x.getOpcode()==Opcodes.INVOKESPECIAL&&x.owner.equals("uu")&&x.name.equals("<init>"))
                     x.owner=n.superName;
         }
-                                                                             
+
         if(n.name.equals("mod_door"))for(MethodNode m:n.methods)if(m.name.equals("<init>"))
             for(AbstractInsnNode i:m.instructions)if(i instanceof LdcInsnNode x&&"sanddoor".equals(x.cst)&&i.getPrevious() instanceof FieldInsnNode f&&f.owner.equals("mod_door")&&f.name.equals("stonedoor"))f.name="sanddoor";
         ClassWriter w=new ClassWriter(ClassWriter.COMPUTE_MAXS);

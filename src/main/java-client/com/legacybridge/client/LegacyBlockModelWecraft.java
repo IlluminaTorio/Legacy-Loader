@@ -8,8 +8,8 @@ import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
 import net.minecraft.core.util.helper.Side;
 import org.joml.primitives.AABBd;
-                                                                         
-                                                                            
+
+
 public final class LegacyBlockModelWecraft<T extends BlockLogic> extends BlockModelStandard<T> {
  private final net.minecraft.src.Block source;
  private final boolean belt,head;

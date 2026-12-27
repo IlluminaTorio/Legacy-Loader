@@ -7,8 +7,8 @@ import java.security.MessageDigest;
 import net.minecraft.core.entity.*;
 import net.minecraft.core.world.World;
 import com.mojang.nbt.tags.CompoundTag;
-                                                                             
-                                                                             
+
+
 public final class LegacyEntApiCompat{
  private static final Set<String> HASHES=Set.of(
  "7a98509a4a040c7317be238b8a036bf79f76999cb7e999057f0a720970c1f5ed","9c81995dff8237541525ab6280dd0dfe08a42178ef19f1a80c4c3c7463abc68f",
@@ -28,9 +28,9 @@ public final class LegacyEntApiCompat{
     m.instructions.clear();m.tryCatchBlocks.clear();m.localVariables=null;
     m.instructions.add(new VarInsnNode(Opcodes.ALOAD,0));m.instructions.add(new MethodInsnNode(Opcodes.INVOKESTATIC,"com/legacybridge/LegacyEntApiCompat","targetField",m.desc,false));m.instructions.add(new InsnNode(Opcodes.ARETURN));
    }
-                                                                          
-                                                                            
-                                                                             
+
+
+
    if(c.name.equals("mod_PathingActivated")&&m.name.equals("doMobList"))for(AbstractInsnNode i:m.instructions.toArray())if(i instanceof MethodInsnNode x&&x.owner.equals("net/minecraft/src/ModLoader")&&x.name.equals("getPrivateValue")&&x.desc.equals("(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;")){
     x.owner="com/legacybridge/LegacyEntApiCompat";x.name="legacyEntityNameMap";
    }
@@ -43,9 +43,9 @@ public final class LegacyEntApiCompat{
    if(c.name.equals("mod_PathingActivated"))for(AbstractInsnNode i:m.instructions.toArray())if(i instanceof MethodInsnNode x&&x.getOpcode()==Opcodes.INVOKESTATIC&&x.owner.equals("net/minecraft/core/entity/MobPathfinder")&&x.name.equals("notMoving")&&x.desc.equals("(Lnet/minecraft/core/entity/Mob;F)Z")){
     x.owner="com/legacybridge/LegacyNightmareCompat";x.desc="(Lnet/minecraft/core/entity/Entity;F)Z";
    }
-                                                                           
-                                                                          
-                                                                         
+
+
+
    if(c.name.equals("EntFetcher")&&m.name.equals("tick")&&m.desc.equals("()V")&&c.methods.stream().anyMatch(h->h.name.equals("tick$lbdup0")&&h.desc.equals("()V"))){
     for(AbstractInsnNode i:m.instructions.toArray())if(i instanceof MethodInsnNode x&&x.getOpcode()==Opcodes.INVOKEVIRTUAL&&x.owner.equals("EntFetcher")&&x.name.equals("tick")&&x.desc.equals("()V"))x.name="tick$lbdup0";
    }

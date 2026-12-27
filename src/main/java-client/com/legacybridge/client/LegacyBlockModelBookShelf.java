@@ -7,7 +7,7 @@ import net.minecraft.core.block.BlockLogic;
 import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
 import net.minecraft.core.util.helper.Side;
-                                                                              
+
 public final class LegacyBlockModelBookShelf<T extends BlockLogic> extends BlockModelStandard<T> {
  private final String base;
  private static final String[] FACES={"down","up","north","south","west","east"};

@@ -11,8 +11,8 @@ import net.minecraft.client.render.item.model.ItemModelDispatcher;
 import net.minecraft.core.util.helper.LightIndexHelper;
 import net.minecraft.core.entity.player.Player;
 
-                                                                           
-                                                                          
+
+
 public final class LegacyE22AmmoHud {
  private LegacyE22AmmoHud(){}
  public static volatile int[] lastLayout;
@@ -32,10 +32,10 @@ public final class LegacyE22AmmoHud {
   boolean vertical=GameSettings.VERTICAL_HOT_BAR.value;
   int x=vertical?bx:bx+188,y=vertical?by+188:by;
   if(!vertical&&x+21>width)x=bx-22;
-                                                                  
-                                                                      
-                                                                      
-                                                            
+
+
+
+
   if(vertical&&y+22>height){y=by+165;x=bx+23;if(x+21>width)x=bx-22;}
   lastLayout=new int[]{bx,by,x,y,bar.getTrueXSize(),bar.getTrueYSize(),width,height};
   int oldColor=GLRenderer.getColor();boolean depth=GLRenderer.isStateEnabled(State.DEPTH_TEST),blend=GLRenderer.isStateEnabled(State.BLEND);boolean oldMask=GLRenderer.getDepthMask();

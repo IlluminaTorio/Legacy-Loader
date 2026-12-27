@@ -1,11 +1,11 @@
 package net.minecraft.src;
 
-   
-                                                                                 
-                                                                             
-                                                                            
-                                                                           
-   
+
+
+
+
+
+
 public class SlotFurnace extends Slot {
 	public final net.minecraft.core.entity.player.Player thePlayer;
 	private boolean crafted;
@@ -15,7 +15,7 @@ public class SlotFurnace extends Slot {
 		this.thePlayer = player;
 	}
 
-	                                                               
+
 	public void onCrafting(ItemStack stack) {
 		this.crafted = true;
 	}
@@ -30,12 +30,12 @@ public class SlotFurnace extends Slot {
 
 	@Override
 	public boolean isItemValid(ItemStack stack) {
-		return false;               
+		return false;
 	}
 
 	@Override
 	public ItemStack decrStackSize(int amount) {
-		                                                                       
+
 		ItemStack out = super.decrStackSize(amount);
 		if (out != null) onCrafting(out);
 		return out;

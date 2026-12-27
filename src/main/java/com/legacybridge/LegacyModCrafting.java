@@ -1,8 +1,8 @@
 package com.legacybridge;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.src.ItemStack;
-                                                                            
-                                                                                   
+
+
 public final class LegacyModCrafting {
  private static final java.util.Set<Class<?>> warned=new java.util.HashSet<>();
  private LegacyModCrafting(){}

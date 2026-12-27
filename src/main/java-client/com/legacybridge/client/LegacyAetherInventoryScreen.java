@@ -8,8 +8,8 @@ import net.minecraft.client.gui.container.ScreenInventory;
 import net.minecraft.core.entity.player.Player;
 import net.minecraft.src.GuiScreen;
 
-                                                                              
-                                                                            
+
+
 public final class LegacyAetherInventoryScreen {
     private LegacyAetherInventoryScreen(){}
     private static boolean opening;
@@ -31,14 +31,14 @@ public final class LegacyAetherInventoryScreen {
             if(m.currentScreen instanceof LegacyGuiHost host)host.lb$attachInventoryOverlay((ScreenInventory)screen);
             return m.currentScreen!=null&&m.currentScreen.getClass().getName().equals("com.legacybridge.client.LegacyGuiHost");
         }catch(Throwable failure){
-                                                                              
+
             com.legacybridge.Logger.warn("[PlayerAPI] Original Aether inventory GUI failed: "+failure);
             return false;
         }finally{opening=false;if(owner!=null)BridgeRuntime.popOwner();}
     }
-                                                                                 
-                                                                             
-                                                                                
+
+
+
     public static boolean originalVanillaInventory(Object ignored){
         Minecraft m=Minecraft.getMinecraft();
         return m!=null&&m.currentScreen!=null&&m.currentScreen.getClass()==ScreenInventory.class;

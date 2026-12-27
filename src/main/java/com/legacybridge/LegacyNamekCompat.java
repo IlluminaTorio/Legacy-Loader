@@ -10,9 +10,9 @@ import net.minecraft.core.world.World;
 import net.minecraft.src.*;
 import com.legacybridge.bridge.LegacyEngineBridge;
 
-                                                                          
-                                                                          
-                                                             
+
+
+
 public final class LegacyNamekCompat {
  private static final String SELF="com/legacybridge/LegacyNamekCompat";
  private static final Map<String,String> HASHES=Map.of(
@@ -46,7 +46,7 @@ public final class LegacyNamekCompat {
   if(loader==null)return;
   for(String[] pair:new String[][]{{"TileEntityNamekChest","NamekChest"},{"TileEntityFreezer","Freezer"},{"TileEntityRepair","Repair"}}){
    try{Class<?> te=Class.forName(pair[0],true,loader);BridgeRuntime.pushOwner(owner);try{BridgeRuntime.shimRegisterTileEntity(loader,te,pair[1]);}finally{BridgeRuntime.popOwner();}}
-   catch(ClassNotFoundException absent){                                         }
+   catch(ClassNotFoundException absent){   }
    catch(Throwable e){Logger.warn("[Namek] source tile registration "+pair[0]+": "+e);}
   }
  }

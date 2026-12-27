@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import java.util.List;
 
-                                                                                                               
+
 @Mixin(SpawnerMobs.class)
 public abstract class LegacyNaturalSpawnMixin {
     @Redirect(method = "performSpawning", at = @At(value = "INVOKE",

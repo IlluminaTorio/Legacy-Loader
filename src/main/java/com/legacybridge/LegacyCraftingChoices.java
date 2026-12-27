@@ -6,8 +6,8 @@ import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCrafting;
 import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.player.inventory.container.ContainerCrafting;
 
-                                                                                
-                                                                                
+
+
 public final class LegacyCraftingChoices {
     private LegacyCraftingChoices(){}
     private static final List<RecipeEntryCrafting<?,?>> LEGACY=new ArrayList<>();
@@ -57,7 +57,7 @@ public final class LegacyCraftingChoices {
             for(var e:LEGACY)if(!LegacyLazyMinerCompat.originalRecipe(e)&&matches(e,grid))add(out,e,grid);
         }else for(var e:LEGACY)if(matches(e,grid))add(out,e,grid);
         if(out.isEmpty()){CACHE.put(grid,new Cached(generation,key,List.of()));return List.of();}
-                                                                          
+
         for(var e:registry.getAllCraftingRecipes())if(matches(e,grid))add(out,e,grid);
         List<RecipeEntryCrafting<?,?>> result=out.size()>1?List.copyOf(out):List.of();
         CACHE.put(grid,new Cached(generation,key,result));return result;

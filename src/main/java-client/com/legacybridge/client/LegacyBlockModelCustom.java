@@ -13,24 +13,24 @@ import net.minecraft.src.IBlockAccess;
 import org.jetbrains.annotations.NotNull;
 import org.joml.primitives.AABBd;
 
-   
-                                                                
-                                                                     
-                                                                            
-                                                                     
-                                                                         
-                                                                       
-                                                                            
-                                    
-  
-                                                                         
-                                                                           
-                                                                           
-                                                                        
-                                                                         
-                                                                          
-                                                  
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class LegacyBlockModelCustom<T extends BlockLogic> extends BlockModelStandard<T> {
 
     private final Object shimBlock;
@@ -41,6 +41,9 @@ public class LegacyBlockModelCustom<T extends BlockLogic> extends BlockModelStan
     private boolean warned;
     private static final Object LOCK=new Object();
     private final String rawNamespace;
+    private final String providerPrefix;
+    private final String futureNamespace;
+    private final boolean futureWorldTextureOverride;
     private final boolean originalBetterBlocks;
     private final boolean originalFancyPack;
     private final boolean originalFreeRun;
@@ -50,8 +53,10 @@ public class LegacyBlockModelCustom<T extends BlockLogic> extends BlockModelStan
     private final boolean originalShelf;
     private final boolean originalColoredSand;
     private final boolean originalBuildCraftPipe;
+    private final boolean originalBuildCraftFrame;
     private Method renderInvBlock;
     private boolean invResolved;
+    private Boolean directInventorySupported;
     private final ThreadLocal<net.minecraft.src.RenderBlocks> current=new ThreadLocal<>();
 
     public LegacyBlockModelCustom(Block<T> block, Object shimBlock, Object mod, int modelId) {
@@ -67,13 +72,35 @@ public class LegacyBlockModelCustom<T extends BlockLogic> extends BlockModelStan
         this.originalRedPower=mod!=null&&"mod_RedPowerCore".equals(mod.getClass().getName());
         this.originalShelf=mod!=null&&"mod_Shelf".equals(mod.getClass().getName());
         this.originalColoredSand=mod!=null&&"mod_coloredsand".equals(mod.getClass().getName());
+        this.originalBuildCraftFrame=LegacyBuildCraftEngineArt.exactFrame(shimBlock,mod);
         this.originalBuildCraftPipe=mod!=null&&"mod_BuildCraftCore".equals(mod.getClass().getName())&&shimBlock!=null
                 &&shimBlock.getClass().getName().startsWith("buildcraft.transport.Block")&&shimBlock.getClass().getName().endsWith("Pipe");
-        this.rawNamespace=originalZipline?"zipline":com.legacybridge.LegacyConveyorAutomationCompat.renderer(mod)?"conveyor":originalBuildCraftPipe?"buildcraftcore":originalColoredSand?"coloredsand":originalRedPower?"redpowercore":originalShelf?"shelf":mod!=null&&"mod_MineFactory".equals(mod.getClass().getName())?"minefactory":originalKaevator?block.namespaceId().namespace():originalFreeRun?"freerun":originalFancyPack?"fancypack":originalBetterBlocks?"betterblocks":mod!=null&&mod.getClass().getName().equals("mod_FCBetterThanWolves")?"fcbetterthanwolves":null;
+        var futureOwner=mod==null?null:com.legacybridge.BridgeRuntime.ownerOfClass(mod.getClass().getName());
+        var blockOwner=shimBlock==null?null:com.legacybridge.BridgeRuntime.ownerOfClass(shimBlock.getClass().getName());
+        this.futureNamespace=futureOwner!=null&&futureOwner.future!=null&&futureOwner==blockOwner&&futureOwner.id.equals(block.namespaceId().namespace())?futureOwner.id:null;
+        boolean worldOverride=false;
+        if(futureNamespace!=null)try{worldOverride=shimBlock.getClass().getMethod("getBlockTexture",IBlockAccess.class,int.class,int.class,int.class,int.class).getDeclaringClass()!=net.minecraft.src.Block.class;}catch(ReflectiveOperationException|LinkageError unavailable){}
+        this.futureWorldTextureOverride=worldOverride;
+        this.rawNamespace=mod!=null&&"mod_PortalGun".equals(mod.getClass().getName())&&"portalgun".equals(block.namespaceId().namespace())?"portalgun":originalZipline?"zipline":com.legacybridge.LegacyConveyorAutomationCompat.renderer(mod)?"conveyor":(originalBuildCraftPipe||originalBuildCraftFrame)?"buildcraftcore":originalColoredSand?"coloredsand":originalRedPower?"redpowercore":originalShelf?"shelf":mod!=null&&"mod_MineFactory".equals(mod.getClass().getName())?"minefactory":originalKaevator?block.namespaceId().namespace():originalFreeRun?"freerun":originalFancyPack?"fancypack":originalBetterBlocks?"betterblocks":mod!=null&&mod.getClass().getName().equals("mod_FCBetterThanWolves")?"fcbetterthanwolves":null;
+        var provider="fcbetterthanwolves".equals(rawNamespace)?com.legacybridge.LegacyPrivateBlockAtlas.providerSheet(rawNamespace,shimBlock):null;
+        this.providerPrefix=provider==null?null:provider.prefix();
     }
 
-                                                                              
-                                                                             
+
+
+
+    public static boolean renderNativeTerrainBox(net.minecraft.client.render.tessellator.TessellatorGeneral tess,
+            net.minecraft.core.world.WorldSource source,net.minecraft.client.render.block.model.BlockModelStandard<?> model,
+            org.joml.primitives.AABBdc bounds,net.minecraft.core.world.pos.TilePosc pos){
+        return renderBlocks.renderStandardBlock(tess,source,model,bounds,pos);
+    }
+
+    @Override public boolean shouldItemRender3d(){
+        return com.legacybridge.LegacyShapeRegistry.customModelItem3D(modelId);
+    }
+
+
+
     private Method resolveRenderWorldBlock() {
         if (methodResolved) return renderWorldBlock;
         methodResolved = true;
@@ -113,9 +140,9 @@ public class LegacyBlockModelCustom<T extends BlockLogic> extends BlockModelStan
     private boolean renderLocked(TessellatorGeneral tessellator,WorldSource source,TilePosc pos){
         if(shimBlock.getClass().getName().equals("BC_BlockBanner")) return false;
         IBlockAccess access=source instanceof IBlockAccess a?a:new LegacyBlockAccessView(source);
-                                                                                
-                                                                              
-                                                                
+
+
+
         try {
             if (shimBlock instanceof net.minecraft.src.Block) {
                 ((net.minecraft.src.Block) shimBlock).setBlockBoundsBasedOnState(
@@ -123,7 +150,7 @@ public class LegacyBlockModelCustom<T extends BlockLogic> extends BlockModelStan
             }
         } catch (Throwable ignored) {
         }
-                                                                        
+
         Method m = resolveRenderWorldBlock();
         if (m != null) {
             try {
@@ -133,8 +160,8 @@ public class LegacyBlockModelCustom<T extends BlockLogic> extends BlockModelStan
                 net.minecraft.src.RenderBlocks.terrainPos = pos;
                 net.minecraft.src.RenderBlocks.terrainModel = this;
                 current.set(rb);
-                if(rawNamespace!=null)net.minecraft.src.Tessellator.beginLegacyTerrain(tessellator,this.block.getLightIndex(source,pos)&255,rawNamespace);
-                try {
+                if(rawNamespace!=null)net.minecraft.src.Tessellator.beginLegacyTerrain(tessellator,this.block.getLightIndex(source,pos)&255,rawNamespace,providerPrefix);
+                try (var lighting=rawNamespace==null?null:com.legacybridge.LegacyTerrainLight.begin(access,pos.x(),pos.y(),pos.z())) {
                     Object r = m.invoke(mod, rb, access,
                                     Integer.valueOf(pos.x()), Integer.valueOf(pos.y()), Integer.valueOf(pos.z()),
                                     shimBlock, Integer.valueOf(modelId));
@@ -155,7 +182,15 @@ public class LegacyBlockModelCustom<T extends BlockLogic> extends BlockModelStan
                 }
             }
         }
-                                                              
+
+
+
+        if(futureNamespace!=null && shimBlock instanceof net.minecraft.src.Block b
+                && !b.isOpaqueCube() && !b.renderAsNormalBlock()){
+            var tile=source.getTileEntity(pos);
+            if(tile!=null && LegacyTileEntityRendererAdapter.ownsFutureTile(tile,futureNamespace))return false;
+        }
+
         try {
             if (shimBlock instanceof net.minecraft.src.Block) {
                 net.minecraft.src.Block sb = (net.minecraft.src.Block) shimBlock;
@@ -194,11 +229,27 @@ public class LegacyBlockModelCustom<T extends BlockLogic> extends BlockModelStan
                 }
             }catch(Throwable failure){if(!warned){warned=true;com.legacybridge.Logger.warn("[client] original BuildCraft engine inventory: "+failure);}}
         }
-        if(!(originalBetterBlocks||originalFancyPack||originalFreeRun||originalKaevator||originalRedPower||originalShelf)||resolveInventory()==null){super.renderStandalone(tess,meta,light);return;}
+        if(futureNamespace!=null&&com.legacybridge.LegacyOwnedModelTextures.has(futureNamespace)
+                &&shouldItemRender3d()&&resolveInventory()!=null){
+            try{
+                var mesh=LegacyBuildCraftEngineArt.captureOwned(futureNamespace,()->resolveInventory().invoke(mod,new net.minecraft.src.RenderBlocks(),shimBlock,meta,modelId));
+                if(LegacyBuildCraftEngineArt.draw(tess,mesh,light))return;
+            }catch(Throwable failure){if(!warned){warned=true;com.legacybridge.Logger.warn("[client] original future owner model: "+failure);}}
+        }
+        if(originalBuildCraftFrame&&shimBlock instanceof net.minecraft.src.Block b&&resolveInventory()!=null
+                &&LegacyInventoryFaces.render(tess,light&255,"buildcraftcore",resolveInventory(),mod,b,meta,modelId))return;
+        if(!(originalBetterBlocks||originalFancyPack||originalFreeRun||originalKaevator||originalRedPower||originalShelf)||resolveInventory()==null){
+            if(!originalBuildCraftPipe&&shouldItemRender3d()&&shimBlock instanceof net.minecraft.src.Block sb){
+                if(directInventorySupported==null)directInventorySupported=LegacyInventoryFaces.supports(resolveInventory(),sb);
+                if(directInventorySupported&&LegacyInventoryFaces.render(tess,light&255,
+                        rawNamespace!=null?rawNamespace:block.namespaceId().namespace(),providerPrefix,resolveInventory(),mod,sb,meta,modelId))return;
+            }
+            super.renderStandalone(tess,meta,light);return;
+        }
         synchronized(LOCK){
-                                                                              
-                                                                          
-                                                                            
+
+
+
             net.minecraft.src.Block b=(net.minecraft.src.Block)shimBlock;
             double x0=b.minX,y0=b.minY,z0=b.minZ,x1=b.maxX,y1=b.maxY,z1=b.maxZ;
             boolean emitted=false;
@@ -216,8 +267,22 @@ public class LegacyBlockModelCustom<T extends BlockLogic> extends BlockModelStan
             if(!emitted)super.renderStandalone(tess,meta,light);
         }
     }
+    private static int betaSide(net.minecraft.core.util.helper.Side side){return switch(side){case BOTTOM->0;case TOP->1;case NORTH->2;case SOUTH->3;case WEST->4;case EAST->5;default->1;};}
     @Override public net.minecraft.client.render.texture.stitcher.IconCoordinate getBlockTexture(WorldSource source,TilePosc pos,net.minecraft.core.util.helper.Side side){
-        if((originalColoredSand||originalBuildCraftPipe)&&shimBlock instanceof net.minecraft.src.Block b){
+        if(futureNamespace!=null&&shimBlock instanceof net.minecraft.src.Block b){
+            try{var rb=current.get();int index=rb==null?-1:rb.overrideBlockTexture;
+                if(index<0){int legacySide=betaSide(side);
+
+
+
+                    if(futureWorldTextureOverride){IBlockAccess access=source instanceof IBlockAccess a?a:new LegacyBlockAccessView(source);index=b.getBlockTexture(access,pos.x(),pos.y(),pos.z(),legacySide);}
+                    else index=b.getBlockTextureFromSideAndMetadata(legacySide,source.getBlockData(pos));}
+                var icon=LegacyTextureLookup.find(futureNamespace+":block/legacy_render_tile_"+index);
+                if(icon!=null)return icon;
+            }catch(RuntimeException|LinkageError ignored){}
+        }
+
+        if((originalColoredSand||originalBuildCraftPipe||originalBuildCraftFrame)&&shimBlock instanceof net.minecraft.src.Block b){
             try{var rb=current.get();int index=rb==null?-1:rb.overrideBlockTexture;
                 if(index<0){IBlockAccess access=source instanceof IBlockAccess a?a:new LegacyBlockAccessView(source);index=b.getBlockTexture(access,pos.x(),pos.y(),pos.z(),side.id);}
                 var icon=LegacyTextureLookup.find(rawNamespace+":block/legacy_render_tile_"+index);
@@ -226,10 +291,32 @@ public class LegacyBlockModelCustom<T extends BlockLogic> extends BlockModelStan
         }
         return super.getBlockTexture(source,pos,side);
     }
+
+
+
+
+    @Override public org.joml.primitives.AABBdc getBlockBoundsForItemRender(){
+        if(originalBuildCraftPipe||originalBuildCraftFrame)return new AABBd(.25,0,.25,.75,1,.75);
+        return super.getBlockBoundsForItemRender();
+    }
     @Override public int renderLayer(){if(originalColoredSand&&"BlockStainedGlass".equals(shimBlock.getClass().getName())&&shimBlock instanceof net.minecraft.src.Block b&&b.legacyId!=20)return 1;return super.renderLayer();}
     @Override public net.minecraft.client.render.texture.stitcher.IconCoordinate getBlockTextureFromSideAndMetadata(net.minecraft.core.util.helper.Side side,int meta){
+        if(providerPrefix!=null&&shimBlock instanceof net.minecraft.src.Block b){
+            try{var rb=current.get();int index=rb==null?-1:rb.overrideBlockTexture;
+                if(index<0)index=b.getBlockTextureFromSideAndMetadata(betaSide(side),meta);
+                var icon=LegacyTextureLookup.find(rawNamespace+":block/"+providerPrefix+index);
+                if(icon!=null)return icon;
+            }catch(RuntimeException|LinkageError ignored){}
+        }
+
+        if(futureNamespace!=null&&shimBlock instanceof net.minecraft.src.Block b){
+            try{var rb=current.get();int index=rb==null?-1:rb.overrideBlockTexture;if(index<0)index=b.getBlockTextureFromSideAndMetadata(betaSide(side),meta);
+                var icon=LegacyTextureLookup.find(futureNamespace+":block/legacy_render_tile_"+index);if(icon!=null)return icon;
+            }catch(RuntimeException|LinkageError ignored){}
+        }
+
         var rb=current.get();
-        if(rawNamespace!=null&&(rb!=null||originalBetterBlocks||originalFancyPack||originalFreeRun||originalKaevator||originalShelf||originalColoredSand||"minefactory".equals(rawNamespace)||"conveyor".equals(rawNamespace))&&shimBlock instanceof net.minecraft.src.Block b){
+        if(rawNamespace!=null&&(rb!=null||originalBetterBlocks||originalFancyPack||originalFreeRun||originalKaevator||originalShelf||originalColoredSand||originalBuildCraftPipe||originalBuildCraftFrame||"minefactory".equals(rawNamespace)||"conveyor".equals(rawNamespace))&&shimBlock instanceof net.minecraft.src.Block b){
             int index=rb==null?-1:rb.overrideBlockTexture;
             if(index<0){int legacySide=switch(side){case BOTTOM->0;case TOP->1;case NORTH->2;case SOUTH->3;case WEST->4;case EAST->5;default->1;};
                 index=b.getBlockTextureFromSideAndMetadata(legacySide,meta);}

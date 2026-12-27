@@ -8,7 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
-                                                                       
+
 public final class LegacyMemberAccess {
     private LegacyMemberAccess() {}
 
@@ -37,8 +37,8 @@ public final class LegacyMemberAccess {
         if (layout != null) {
             String mapped = layout.get("#" + index);
             if (mapped == null) throw new NoSuchFieldException(owner.getName() + "#" + index);
-                                                                              
-                                                         
+
+
             return exact(owner, mapped);
         }
         Field[] declared = owner.getDeclaredFields();
@@ -55,7 +55,7 @@ public final class LegacyMemberAccess {
             } catch (NoSuchFieldException ignored) {
                 if (!mapped.equals(name)) {
                     try { return c.getDeclaredField(name); }
-                    catch (NoSuchFieldException missing) {                             }
+                    catch (NoSuchFieldException missing) {   }
                 }
             }
         }
@@ -63,16 +63,16 @@ public final class LegacyMemberAccess {
     }
 
     private static Field exact(Class<?> c, String name) throws NoSuchFieldException {
-                                                                           
-                                                                            
-                                                                              
-                                                                 
+
+
+
+
         if (c == net.minecraft.src.ItemTool.class && name.equals("efficiencyOnProperMaterial"))
             return c.getDeclaredField("efficiencyOnProperMaterialField");
         try {
             return c.getDeclaredField(name);
         } catch (NoSuchFieldException absent) {
-                                                                             
+
             if (name.equals("instance")) return c.getDeclaredField("INSTANCE");
             throw absent;
         }

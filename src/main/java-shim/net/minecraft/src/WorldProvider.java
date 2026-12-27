@@ -1,21 +1,21 @@
 package net.minecraft.src;
 
-   
-                                                                    
-   
+
+
+
 public class WorldProvider {
         public net.minecraft.core.world.World worldObj;
         public WorldChunkManager worldChunkMgr;
         public boolean hasNoSky;
         public float[] colorsSunriseSunset = new float[4];
 
-                                
+
         public boolean isNether;
-                                   
+
         public boolean isHellWorld;
-                                             
+
         public float[] lightBrightnessTable = new float[16];
-                                 
+
         public int worldType;
 
         public WorldProvider() {
@@ -25,7 +25,7 @@ public class WorldProvider {
                 }
         }
 
-                                                     
+
         public static WorldProvider getProviderForDimension(int dimension) {
                 WorldProvider p = new WorldProvider();
                 p.worldType = dimension;
@@ -37,7 +37,7 @@ public class WorldProvider {
                 return p;
         }
 
-                                                                               
+
         public IChunkProvider getChunkProvider() {
                 return worldObj == null ? new ChunkProviderLoadOrGenerate()
                         : com.legacybridge.bridge.LegacyWorldBridge.getChunkProvider(worldObj);

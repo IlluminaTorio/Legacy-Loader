@@ -7,10 +7,10 @@ import net.minecraft.core.entity.player.Player;
 import net.minecraft.core.item.Item;
 import net.minecraft.src.InventoryPlayer;
 
-                                                                              
-                                                                             
-                                                                              
-                                                                                  
+
+
+
+
 public final class LegacyInventoryWatchCompat {
     private static boolean resolved, warned;
     private static Method created, change, selection, drop, armorTotal, armorDefault, armorDamaged;
@@ -40,10 +40,10 @@ public final class LegacyInventoryWatchCompat {
         }
         return change!=null;
     }
-                                                                          
-                                                                            
-                                                                          
-                                                                          
+
+
+
+
     public static void beforeNativeDrop(Player player){
         if(player==null||!enabled()||drop==null)return;
         var inv=com.legacybridge.bridge.LegacyEngineBridge.getInventoryPlayer(player);
@@ -53,11 +53,11 @@ public final class LegacyInventoryWatchCompat {
         catch(ReflectiveOperationException|LinkageError e){Logger.warn("[inventorywatch] real drop callback "+e);}
         finally{inv.syncFromCore();}
     }
-                                                                           
-                                                                          
-                                                                              
-                                                                            
-                                                        
+
+
+
+
+
     public static Float legacyProtection(Player p,net.minecraft.core.util.helper.DamageType type){
         if(p==null||type==null||!LegacyBuiltinArmor.damageType(type)||!enabled()||armorTotal==null)return null;
         InventoryPlayer inv=com.legacybridge.bridge.LegacyEngineBridge.getInventoryPlayer(p);
@@ -83,8 +83,8 @@ public final class LegacyInventoryWatchCompat {
             return Math.max(0,Math.min(.8f,(base+delta)/25f));
         }catch(ReflectiveOperationException|LinkageError bad){if(!warned){warned=true;Logger.warn("[inventorywatch] original armor calculation "+bad);}return null;}
     }
-                                                                        
-                                                                      
+
+
     public static void onNativeArmourDamaged(Player p,int amount){
         if(p==null||amount<=0||!enabled()||armorDamaged==null)return;
         var inv=com.legacybridge.bridge.LegacyEngineBridge.getInventoryPlayer(p);
@@ -113,7 +113,7 @@ public final class LegacyInventoryWatchCompat {
                 if(prev.selected()!=next.selected())selection.invoke(null,inv);
                 if(!Arrays.equals(prev.stacks(),next.stacks()))change.invoke(null,inv);
             }
-                                                                   
+
             inv.syncFromCore();
         } catch(ReflectiveOperationException|LinkageError bad) {
             if(!warned){warned=true;Logger.warn("[inventorywatch] callback failed: "+bad.getCause());}

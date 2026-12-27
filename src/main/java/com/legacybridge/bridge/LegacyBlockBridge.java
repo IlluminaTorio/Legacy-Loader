@@ -8,29 +8,29 @@ import net.minecraft.core.world.pos.TilePosc;
 
 import java.lang.reflect.Field;
 
-   
-                                                                       
-                                                                      
-                                             
-  
-                                                                   
-                                                                         
-                                                                    
-                                                                      
-                                                                          
-                                                                   
-                                                                       
-                                                                     
-                                  
-  
-                  
-                                                                       
-                                                  
-                                                                      
-                             
-                                                                    
-                                                     
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public final class LegacyBlockBridge {
 
     private static Field entitySupplierField;
@@ -38,19 +38,21 @@ public final class LegacyBlockBridge {
     private LegacyBlockBridge() {
     }
 
-       
-                                                                        
-                                                                           
-                          
-       
+
+
+
+
+
     public static TileEntity supplyTileEntity(World world, TilePosc pos, Block<?> block) {
         try {
             if (LegacyContentRegistry.hasLegacyTileFactory(block)) {
-                int meta = world.getBlockData(pos);
+                if(block.getLogic() instanceof com.legacybridge.FutureGameplay.Machine &&
+                   com.legacybridge.FutureGameplay.alreadyPlaced(world,pos))return null;
+                int meta = com.legacybridge.FutureGameplay.placementMeta(world,pos,block);
                 Object te = LegacyContentRegistry.createTileEntity(block, meta);
                 return te instanceof TileEntity ? (TileEntity) te : null;
             }
-                                                         
+
             Object supplier = supplierOf(block);
             if (supplier == null) return null;
             Object te = ((java.util.function.Supplier<?>) supplier).get();

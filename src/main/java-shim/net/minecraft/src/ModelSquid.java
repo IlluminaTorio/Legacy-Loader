@@ -2,7 +2,7 @@ package net.minecraft.src;
 
 import net.minecraft.client.model.ModelPart;
 
-                         
+
 public class ModelSquid extends ModelBase {
         public ModelPart squidBody;
         public ModelPart[] squidTentacles = new ModelPart[8];

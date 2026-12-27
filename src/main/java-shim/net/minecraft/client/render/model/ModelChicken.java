@@ -1,9 +1,9 @@
 package net.minecraft.client.render.model;
 
-   
-                                                     
-                                            
-   
+
+
+
+
 public class ModelChicken extends ModelBase {
 
     public Cube head;

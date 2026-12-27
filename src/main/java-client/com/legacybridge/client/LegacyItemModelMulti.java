@@ -11,28 +11,28 @@ import net.minecraft.core.item.Item;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-   
-                                                             
-  
-                                                                              
-                                                                              
-                                                                                  
-                                                                                 
-                              
-  
-                                                                            
-                                                                             
-                                                                        
-   
-public class LegacyItemModelMulti extends ItemModelStandard {
+
+
+
+
+
+
+
+
+
+
+
+
+
+public class LegacyItemModelMulti extends LegacyFlatItemModel {
 
     private final Map<Integer, IconCoordinate> iconsByMeta;
 
     public LegacyItemModelMulti(Item item, Map<Integer, IconCoordinate> iconsByMeta) {
         super(item);
         this.iconsByMeta = iconsByMeta;
-                                                                           
-                                                                        
+
+
         IconCoordinate base = iconsByMeta.get(Integer.valueOf(0));
         if (base == null && !iconsByMeta.isEmpty()) {
             base = iconsByMeta.values().iterator().next();

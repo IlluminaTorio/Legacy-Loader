@@ -5,15 +5,15 @@ import java.io.InputStream;
 
 import javax.imageio.ImageIO;
 
-   
-                                       
-  
-                                                                          
-                                                                          
-                                 
-   
+
+
+
+
+
+
+
 public class ColorizerGrass {
-                                                                        
+
         public static int getGrassColorDefault() {
                 return 0x7cbd6b;
         }
@@ -49,7 +49,7 @@ public class ColorizerGrass {
                 }
         }
 
-                                                                          
+
         public static int getGrassColor(double temperature, double humidity) {
                 int[] b = buffer();
                 if (b == null) return getGrassColorDefault();
@@ -62,8 +62,8 @@ public class ColorizerGrass {
                 if (y > 255) y = 255;
                 return b[y << 8 | x];
         }
-                                                                               
-                                                                               
+
+
         public static synchronized void setGrassBiomeColorizer(int[] map){
                 if(map!=null&&map.length>=256*256){buffer=map;loadFailed=false;}
         }

@@ -14,7 +14,7 @@ import net.minecraft.core.entity.Mob;
 
 import java.lang.reflect.Method;
 
-                                                                                   
+
 public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.item.IBonemealable {
         @Override public boolean onBonemealUsed(net.minecraft.core.item.ItemStack stack, Player player,
                 World world, TilePosc pos, Side side, double hx, double hy) {
@@ -29,8 +29,9 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
 
         @Override public void onHarvest(World world,Player player,TilePosc pos,int data,TileEntity te){
                 var previous=com.legacybridge.LegacyAetherHarvest.enter(legacyBlock.getClass().getName(),player);
+                var forgeMeta=com.legacybridge.LegacyToolTags.beginHarvest(this.block,data);
                 try{if(!(legacyBlock instanceof net.minecraft.src.Block b)||!com.legacybridge.LegacyHarvestCallbacks.route(b,this.block,world,player,pos,data,()->super.onHarvest(world,player,pos,data,te)))super.onHarvest(world,player,pos,data,te);}
-                finally{com.legacybridge.LegacyAetherHarvest.exit(previous);}
+                finally{com.legacybridge.LegacyAetherHarvest.exit(previous);com.legacybridge.LegacyToolTags.endHarvest(forgeMeta);}
         }
         public final int legacyId;
         public final Object legacyBlock;
@@ -41,15 +42,15 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
                 this.legacyBlock = legacyBlock;
         }
 
-                                                                 
-                                                                   
-                                                                         
-                                                                          
-                                                                             
-                                                                        
-                                                                    
-                                                                       
-                                                                 
+
+
+
+
+
+
+
+
+
         @Override
         public boolean isSolidRender() {
                 if (legacyBlock instanceof net.minecraft.src.Block) {
@@ -61,18 +62,19 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
                 return super.isSolidRender();
         }
 
-                                                                             
-                                                                          
-                                                                        
-                                                                         
+
+
+
+
         @Override
         public boolean renderAsNormalBlockOnCondition(net.minecraft.core.world.WorldSource source, TilePosc pos) {
                 if (legacyBlock instanceof net.minecraft.src.Block) {
                         try {
                                 net.minecraft.src.Block sb = (net.minecraft.src.Block) legacyBlock;
-                                if (com.legacybridge.LegacyShapeRegistry.isNonCubeRender(sb.getClass())) {
-                                        return false;
-                                }
+
+
+
+
                                 return sb.renderAsNormalBlock();
                         } catch (Throwable ignored) {
                         }
@@ -80,10 +82,10 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
                 return super.renderAsNormalBlockOnCondition(source, pos);
         }
 
-                                                                             
-                                                                          
-                                                                            
-                                               
+
+
+
+
         @Override
         public boolean blocksLight() {
                 if (legacyBlock instanceof net.minecraft.src.Block) {
@@ -95,19 +97,19 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
                 return super.blocksLight();
         }
 
-                                                                            
-                                                                             
-                                                                           
-                                                                           
-                                                                        
-                                                                        
-                                         
+
+
+
+
+
+
+
         private boolean lbNoCollision() {
                 if (legacyBlock instanceof net.minecraft.src.Block) {
                         try {
                                 net.minecraft.src.Block sb = (net.minecraft.src.Block) legacyBlock;
                                 return sb.lb$isCrossBlock() || sb.lb$isRailBlock()
-                                                || "torch".equals(sb.lb$shapeTag());
+                                                || "torch".equals(sb.lb$shapeTag()) || com.legacybridge.LegacyShapeRegistry.SIGN.equals(sb.lb$shapeTag());
                         } catch (Throwable ignored) {
                         }
                 }
@@ -128,9 +130,9 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
                 }
                 if (legacyBlock instanceof net.minecraft.src.Block shim && shim.lb$hasCollisionOverride()) {
                         try { net.minecraft.src.Block.lb$appendCollision(shim.lb$originalCollision(world,pos), query, out); return; }
-                        catch (Throwable ignored) {                                                   }
+                        catch (Throwable ignored) {   }
                 }
-                if (lbNoCollision()) return;                                       
+                if (lbNoCollision()) return;
                 super.getCollisionAABBs(world, pos, query, out);
         }
 
@@ -139,9 +141,17 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
                                 && "torch".equals(((net.minecraft.src.Block) legacyBlock).lb$shapeTag());
         }
 
+        private boolean lbSignGeometry() {
+                return legacyBlock instanceof net.minecraft.src.Block shim && com.legacybridge.LegacyShapeRegistry.SIGN.equals(shim.lb$shapeTag());
+        }
+
+        private boolean lbRailGeometry() {
+                return legacyBlock instanceof net.minecraft.src.Block shim && shim.lb$isRailBlock();
+        }
+
         @Override
         public boolean isCubeShaped() {
-                return !lbTorchGeometry() && super.isCubeShaped();
+                return !lbTorchGeometry() && !lbRailGeometry() && !lbSignGeometry() && super.isCubeShaped();
         }
 
         @Override
@@ -150,7 +160,7 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
                         try { return shim.lb$originalCollision(world,pos); }
                         catch (Throwable ignored) {}
                 }
-                return lbTorchGeometry() ? null : super.getCollisionAABB(source, pos);
+                return lbTorchGeometry() || lbRailGeometry() || lbSignGeometry() ? null : super.getCollisionAABB(source, pos);
         }
 
         @Override public net.minecraft.core.util.phys.HitResult collisionRayTrace(net.minecraft.core.world.World world,TilePosc pos, org.joml.Vector3dc start,org.joml.Vector3dc end,boolean useSelectionAABB){
@@ -171,6 +181,7 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
 
         @Override
         public org.joml.primitives.AABBdc getBoundsFromState(net.minecraft.core.world.WorldSource source, TilePosc pos) {
+                if(lbRailGeometry())return ((net.minecraft.src.Block)legacyBlock).getBoundsFromState(source,pos);
                 if(!lbTorchGeometry()&&legacyBlock instanceof net.minecraft.src.Block shim&&!shim.lb$isCrossBlock()&&!shim.lb$isRailBlock()){
                         var box=shim.lb$originalStateBounds(source,pos);if(box!=null)return box;
                 }
@@ -186,9 +197,9 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
                 if (lbTorchGeometry()) return ((net.minecraft.src.Block) legacyBlock).canPlaceAt(world, pos);
                 if (!super.canPlaceAt(world, pos)) return false;
                 if (legacyBlock instanceof net.minecraft.src.Block shim) {
-                                                                               
-                                                                          
-                                                                            
+
+
+
                         try { return shim.canPlaceBlockAt(world, pos.x(), pos.y(), pos.z()); }
                         catch (RuntimeException | LinkageError incompatible) {
                                 com.legacybridge.Logger.warn("[placement] legacy canPlaceBlockAt failed for " + shim.getClass().getName() + ": " + incompatible);
@@ -201,18 +212,18 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
         @Override
         public int getPlacedData(Player player, net.minecraft.core.item.ItemStack stack, World world, TilePosc pos,
                         Side side, double xOff, double yOff) {
-                return lbTorchGeometry() ? ((net.minecraft.src.Block) legacyBlock).getPlacedData(player, stack, world, pos, side, xOff, yOff)
+                return (lbTorchGeometry()||com.legacybridge.NetherCraftCompat.isGlowoodChest(legacyBlock)) ? ((net.minecraft.src.Block) legacyBlock).getPlacedData(player, stack, world, pos, side, xOff, yOff)
                                 : super.getPlacedData(player, stack, world, pos, side, xOff, yOff);
         }
 
         public void onPlacedByWorld(World world, TilePosc pos) {
-                                                                               
-                                                                            
-                                                                        
-                                                                           
-                                                                           
-                                                                        
-                                                                   
+
+
+
+
+
+
+
                 if (legacyBlock instanceof net.minecraft.src.Block) {
                         try {
                                 ((net.minecraft.src.Block) legacyBlock).onPlacedByWorld(world, pos);
@@ -234,13 +245,13 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
         }
 
         public void onPlacedByMob(World world, TilePosc pos, Side side, Mob mob, double xOff, double yOff) {
-                                                                          
-                                                                          
-                                                                        
-                                                                              
-                                                                  
-                                                                               
-                                                                           
+
+
+
+
+
+
+
                 if (legacyBlock instanceof net.minecraft.src.Block) {
                         try {
                                 ((net.minecraft.src.Block) legacyBlock).onPlacedByMob(world, pos, side, mob, xOff, yOff);
@@ -251,21 +262,21 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
                 } else {
                         super.onPlacedByMob(world, pos, side, mob, xOff, yOff);
                 }
-                                                                            
-                                                                          
+
+
                 attachLegacyTileEntity(world, pos);
         }
 
-                                                                                  
+
         public boolean onInteracted(World world, TilePosc pos, Player player, Side side, double hx, double hy) {
                 com.legacybridge.Logger.info("[gui] onInteracted " + legacyBlock.getClass().getName()
                         + " at " + pos + " isRemote=" + world.isClientSide);
-                                                                             
-                                                                           
-                                                                               
-                                                                                
-                                                                               
-                                                                         
+
+
+
+
+
+
                 repairLegacyTileEntity(world, pos);
                 if (legacyBlock instanceof net.minecraft.src.Block) {
                         try {
@@ -279,16 +290,16 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
                 return super.onInteracted(world, pos, player, side, hx, hy);
         }
 
-                                                                      
-                                                                           
-                                                                              
-                                                                              
-                                                                           
-                                                                       
-                                                                               
-                                                                               
-                                                                              
-                                                                     
+
+
+
+
+
+
+
+
+
+
         public void repairLegacyTileEntity(World world, TilePosc pos) {
                 try {
                         if (!(legacyBlock instanceof net.minecraft.src.BlockContainer)) return;
@@ -297,8 +308,8 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
                         java.lang.reflect.Method f = null;
                         try {
                                 f = bc.getClass().getMethod("getBlockEntity", int.class);
-                                                                              
-                                                                                 
+
+
                                 Class<?> d = f.getDeclaringClass();
                                 if (d.getName().startsWith("net.minecraft.")
                                         || d == net.minecraft.src.BlockContainer.class) {
@@ -318,7 +329,7 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
                         if (expected == null || !(expected instanceof TileEntity)) return;
                         Class<?> want = expected.getClass();
                         if (current != null && want.isAssignableFrom(current.getClass())) {
-                                return;                                              
+                                return;
                         }
                         TileEntity te = (TileEntity) expected;
                         try { te.tilePos = new TilePos(pos.x(), pos.y(), pos.z()); } catch (Throwable ignored) {}
@@ -342,8 +353,8 @@ public class BlockLogicLegacy extends BlockLogic implements net.minecraft.core.i
                         if (legacyBlock == null) return;
                         int x = pos.x(), y = pos.y(), z = pos.z();
                         Chunk c = world.getChunk(pos);
-                                                                                
-                                                                            
+
+
                         if (c != null && c.getTileEntity(x, y, z) != null) return;
                         Method m = legacyBlock.getClass().getMethod("getBlockEntity", int.class);
                         Object teObj = m.invoke(legacyBlock, world.getBlockData(pos));

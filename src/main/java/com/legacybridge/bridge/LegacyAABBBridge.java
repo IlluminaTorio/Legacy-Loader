@@ -2,44 +2,44 @@ package com.legacybridge.bridge;
 
 import org.joml.primitives.AABBd;
 
-   
-                                                                             
-  
-                                                                           
-                                                                             
-                                                                           
-                                                                              
-                                                            
-   
+
+
+
+
+
+
+
+
+
 public final class LegacyAABBBridge {
 
     private LegacyAABBBridge() {}
 
-                                                                          
 
-                                             
+
+
     public static AABBd getBoundingBox(double minX, double minY, double minZ,
                     double maxX, double maxY, double maxZ) {
         return new AABBd(minX, minY, minZ, maxX, maxY, maxZ);
     }
 
-                                                     
+
     public static AABBd getBoundingBoxFromPool(double minX, double minY, double minZ,
                     double maxX, double maxY, double maxZ) {
         return new AABBd(minX, minY, minZ, maxX, maxY, maxZ);
     }
 
-                                                                            
-                                                                          
+
+
     public static void clearBoundingBoxes() {
     }
 
     public static void clearBoundingBoxPool() {
     }
 
-                                                                           
 
-                                                  
+
+
     public static AABBd setBounds(AABBd self, double minX, double minY, double minZ,
                     double maxX, double maxY, double maxZ) {
         self.minX = minX; self.minY = minY; self.minZ = minZ;
@@ -47,7 +47,7 @@ public final class LegacyAABBBridge {
         return self;
     }
 
-                                    
+
     public static AABBd addCoord(AABBd self, double x, double y, double z) {
         double minX = self.minX, minY = self.minY, minZ = self.minZ;
         double maxX = self.maxX, maxY = self.maxY, maxZ = self.maxZ;
@@ -57,49 +57,49 @@ public final class LegacyAABBBridge {
         return new AABBd(minX, minY, minZ, maxX, maxY, maxZ);
     }
 
-                                  
+
     public static AABBd expand(AABBd self, double x, double y, double z) {
         return new AABBd(self.minX - x, self.minY - y, self.minZ - z,
                         self.maxX + x, self.maxY + y, self.maxZ + z);
     }
 
-                                    
+
     public static AABBd contract(AABBd self, double x, double y, double z) {
         return new AABBd(self.minX + x, self.minY + y, self.minZ + z,
                         self.maxX - x, self.maxY - y, self.maxZ - z);
     }
 
-                                                                                 
+
     public static AABBd offset(AABBd self, double x, double y, double z) {
         self.minX += x; self.minY += y; self.minZ += z;
         self.maxX += x; self.maxY += y; self.maxZ += z;
         return self;
     }
 
-                                                               
+
     public static AABBd getOffsetBoundingBox(AABBd self, double x, double y, double z) {
         return new AABBd(self.minX + x, self.minY + y, self.minZ + z,
                         self.maxX + x, self.maxY + y, self.maxZ + z);
     }
 
-                             
+
     public static AABBd copy(AABBd self) {
         return new AABBd(self.minX, self.minY, self.minZ, self.maxX, self.maxY, self.maxZ);
     }
 
-                                                                
+
     public static void setBB(AABBd self, AABBd other) {
         if (other == null) return;
         self.minX = other.minX; self.minY = other.minY; self.minZ = other.minZ;
         self.maxX = other.maxX; self.maxY = other.maxY; self.maxZ = other.maxZ;
     }
 
-                                          
+
     public static double getAverageEdgeLength(AABBd self) {
         return (self.maxX - self.minX + self.maxY - self.minY + self.maxZ - self.minZ) / 3.0;
     }
 
-                                        
+
     public static boolean intersectsWith(AABBd self, AABBd other) {
         return other != null
                         && self.minX < other.maxX && self.maxX > other.minX
@@ -107,9 +107,9 @@ public final class LegacyAABBBridge {
                         && self.minZ < other.maxZ && self.maxZ > other.minZ;
     }
 
-                                                                           
 
-                                                                    
+
+
     public static double calculateXOffset(AABBd self, AABBd other, double motion) {
         if (other == null) return motion;
         if (self.maxY > other.minY && self.minY < other.maxY
@@ -125,7 +125,7 @@ public final class LegacyAABBBridge {
         return motion;
     }
 
-                                           
+
     public static double calculateYOffset(AABBd self, AABBd other, double motion) {
         if (other == null) return motion;
         if (self.maxX > other.minX && self.minX < other.maxX
@@ -141,7 +141,7 @@ public final class LegacyAABBBridge {
         return motion;
     }
 
-                                           
+
     public static double calculateZOffset(AABBd self, AABBd other, double motion) {
         if (other == null) return motion;
         if (self.maxX > other.minX && self.minX < other.maxX
@@ -157,9 +157,9 @@ public final class LegacyAABBBridge {
         return motion;
     }
 
-                                                                           
 
-                                     
+
+
     public static boolean isVecInside(AABBd self, net.minecraft.src.Vec3D vec) {
         return vec != null
                         && vec.xCoord >= self.minX && vec.xCoord <= self.maxX
@@ -167,28 +167,28 @@ public final class LegacyAABBBridge {
                         && vec.zCoord >= self.minZ && vec.zCoord <= self.maxZ;
     }
 
-                                   
+
     public static boolean isVecInYZ(AABBd self, net.minecraft.src.Vec3D vec) {
         return vec != null
                         && vec.yCoord >= self.minY && vec.yCoord <= self.maxY
                         && vec.zCoord >= self.minZ && vec.zCoord <= self.maxZ;
     }
 
-                                   
+
     public static boolean isVecInXZ(AABBd self, net.minecraft.src.Vec3D vec) {
         return vec != null
                         && vec.xCoord >= self.minX && vec.xCoord <= self.maxX
                         && vec.zCoord >= self.minZ && vec.zCoord <= self.maxZ;
     }
 
-                                   
+
     public static boolean isVecInXY(AABBd self, net.minecraft.src.Vec3D vec) {
         return vec != null
                         && vec.xCoord >= self.minX && vec.xCoord <= self.maxX
                         && vec.yCoord >= self.minY && vec.yCoord <= self.maxY;
     }
 
-                                                                                  
+
     public static net.minecraft.src.MovingObjectPosition calculateIntercept(AABBd self,
                     net.minecraft.src.Vec3D from, net.minecraft.src.Vec3D to) {
         if (from == null || to == null) return null;
@@ -204,8 +204,8 @@ public final class LegacyAABBBridge {
         else hy = from.yCoord + (to.yCoord - from.yCoord) * tNear;
         if (side == 2) hz = tNear == 0 ? from.zCoord : (t[4] > 0 ? self.maxZ : self.minZ);
         else hz = from.zCoord + (to.zCoord - from.zCoord) * tNear;
-                                                                              
-                                                                    
+
+
         try {
             return new net.minecraft.src.MovingObjectPosition(
                             (int) Math.floor(hx), (int) Math.floor(hy), (int) Math.floor(hz),
@@ -215,13 +215,13 @@ public final class LegacyAABBBridge {
         }
     }
 
-                                                                                      
+
     private static double[] rayBox(AABBd box, double ox, double oy, double oz,
                     double tx, double ty, double tz) {
         double dx = tx - ox, dy = ty - oy, dz = tz - oz;
         double tMin = 0.0, tMax = 1.0;
         int side = -1; double sx = 0, sy = 0, sz = 0;
-                 
+
         if (Math.abs(dx) < 1.0E-7) {
             if (ox < box.minX || ox > box.maxX) return null;
         } else {
@@ -232,7 +232,7 @@ public final class LegacyAABBBridge {
             tMax = Math.min(tMax, tf);
             if (tMin > tMax) return null;
         }
-                 
+
         if (Math.abs(dy) < 1.0E-7) {
             if (oy < box.minY || oy > box.maxY) return null;
         } else {
@@ -243,7 +243,7 @@ public final class LegacyAABBBridge {
             tMax = Math.min(tMax, tf);
             if (tMin > tMax) return null;
         }
-                 
+
         if (Math.abs(dz) < 1.0E-7) {
             if (oz < box.minZ || oz > box.maxZ) return null;
         } else {
@@ -258,7 +258,7 @@ public final class LegacyAABBBridge {
         return new double[]{tMin, side, sx, sy, sz};
     }
 
-                                                                                      
+
     public static AABBd entityBoundingBox(Object entity) {
         try {
             java.lang.reflect.Field f = entity.getClass().getField("bb");

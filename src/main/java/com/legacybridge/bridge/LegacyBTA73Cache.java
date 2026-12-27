@@ -11,7 +11,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.zip.ZipFile;
 
-                                                                                       
+
 final class LegacyBTA73Cache {
     private static final String SCHEMA = "cache73-content-v1";
     final Path original;
@@ -79,7 +79,7 @@ final class LegacyBTA73Cache {
         try {
             Files.write(stamp, result.getBytes(StandardCharsets.US_ASCII));
             replace(staging, jar);
-                                                                                                   
+
             replace(stamp, digestFile);
         } finally {
             Files.deleteIfExists(stamp);

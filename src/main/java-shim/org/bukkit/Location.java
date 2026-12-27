@@ -1,8 +1,8 @@
 package org.bukkit;
 
-   
-                                                            
-   
+
+
+
 public class Location {
     public double x;
     public double y;

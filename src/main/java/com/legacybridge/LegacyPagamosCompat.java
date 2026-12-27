@@ -3,8 +3,8 @@ import java.security.MessageDigest;
 import java.util.HexFormat;
 import org.objectweb.asm.*;
 import org.objectweb.asm.tree.*;
-                                                                           
-                                                                     
+
+
 final class LegacyPagamosCompat {
  static byte[] remapOriginal(byte[] b){try{
   ClassReader r=new ClassReader(b);String n=r.getClassName();if(!n.equals("mod_IceMod")&&!n.equals("BlockPortalIce"))return b;
@@ -14,8 +14,8 @@ final class LegacyPagamosCompat {
   for(MethodNode m:c.methods){
    if(n.equals("mod_IceMod")&&m.name.equals("getCurrentDimension")&&m.desc.equals("()I"))for(AbstractInsnNode i:m.instructions.toArray())if(i.getOpcode()==Opcodes.IRETURN){m.instructions.insertBefore(i,new MethodInsnNode(Opcodes.INVOKESTATIC,"com/legacybridge/LegacyPagamosDimension","logicalDimension","(I)I",false));count++;}
    if(n.equals("BlockPortalIce")&&m.name.equals("a")&&m.desc.equals("(Lfd;IIILsn;)V")){
-                                                                          
-                                                                         
+
+
     m.instructions.clear();m.tryCatchBlocks.clear();if(m.localVariables!=null)m.localVariables.clear();m.instructions.add(new InsnNode(Opcodes.RETURN));count++;
    }
   }

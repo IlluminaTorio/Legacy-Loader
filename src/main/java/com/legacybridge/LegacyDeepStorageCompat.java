@@ -10,8 +10,8 @@ import net.minecraft.core.data.registry.recipe.SearchQuery;
 import net.minecraft.core.data.registry.recipe.entry.RecipeEntryCraftingDynamic;
 import net.minecraft.core.player.inventory.container.ContainerCrafting;
 
-                                                                               
-                                                                                  
+
+
 public final class LegacyDeepStorageCompat {
  private static final String SELF="com/legacybridge/LegacyDeepStorageCompat";
  private static final Map<String,String> EXACT=Map.of(
@@ -87,15 +87,15 @@ public final class LegacyDeepStorageCompat {
  public static void addPieceRecipe(net.minecraft.src.ItemStack out,Object[] original){
   if(original.length!=3||!"#".equals(original[0])||!Character.valueOf('#').equals(original[1]))throw new IllegalArgumentException("Unexpected original chest-piece recipe");
   Object[] adjusted=original.clone();
-                                                                         
-                                                                     
+
+
   adjusted[2]=List.of(original[2],"minecraft:chests");
   BridgeRuntime.shimAddRecipe(LegacyClassLoader.sharedOrNull(),out,adjusted);
  }
  public static int originalAtlasTile(Object owner,int tile){return tile;}
  public static int storageTile(int tier){return 33+(tier&15);}
  public static int pieceTile(int tile){return tile;}
-                                                                                     
+
  public static String storageName(net.minecraft.src.ItemStack stack){
   if(stack==null)return "StorageBlock";
   int m=stack.itemDamage&65535;

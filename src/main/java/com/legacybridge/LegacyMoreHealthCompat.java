@@ -27,7 +27,7 @@ public final class LegacyMoreHealthCompat {
     private static Limits limits(){
         Object mod=originalMod();int start=10,max=20;
         if(mod!=null)try{
-                                                                           
+
             Class<?> api=Class.forName("modoptionsapi.ModOptionsAPI",false,mod.getClass().getClassLoader());
             Object options=api.getMethod("getModOptions",String.class).invoke(null,"More Health");
             var read=options.getClass().getMethod("getSliderValue",String.class);
@@ -122,7 +122,7 @@ public final class LegacyMoreHealthCompat {
             for(var method:node.methods)if(("OnTickInGame".equals(method.name)&&"(Lnet/minecraft/client/Minecraft;)Z".equals(method.desc))
                     ||("Load".equals(method.name)&&"()V".equals(method.desc))){
                 method.instructions.clear();method.tryCatchBlocks.clear();if(method.localVariables!=null)method.localVariables.clear();
-                                                                                                
+
                 if("OnTickInGame".equals(method.name)){method.instructions.add(new org.objectweb.asm.tree.InsnNode(Opcodes.ICONST_1));method.instructions.add(new org.objectweb.asm.tree.InsnNode(Opcodes.IRETURN));}
                 else method.instructions.add(new org.objectweb.asm.tree.InsnNode(Opcodes.RETURN));
             }

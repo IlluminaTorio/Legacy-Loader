@@ -7,9 +7,9 @@ import net.minecraft.client.gui.container.ScreenContainerAbstract;
 import net.minecraft.client.render.renderer.GLRenderer;
 import net.minecraft.src.GuiButton;
 
-                                                                             
-                                                                             
-                                                                          
+
+
+
 public final class LegacyNativeGuiOverlay {
     private LegacyNativeGuiOverlay(){}
     private static Screen pressedScreen;

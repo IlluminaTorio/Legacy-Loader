@@ -8,8 +8,8 @@ import net.minecraft.core.world.WorldSource;
 import net.minecraft.core.world.pos.TilePosc;
 import net.minecraft.core.util.helper.Side;
 import net.minecraft.src.IBlockAccess;
-                                                                         
-                                                                                  
+
+
 public final class LegacyBlockModelArmorStand<T extends BlockLogic> extends BlockModelStandard<T> {
  private final net.minecraft.src.Block sourceBlock;
  public LegacyBlockModelArmorStand(Block<T> block,net.minecraft.src.Block legacy){super(block);sourceBlock=legacy;withCustomItemBounds(.1,0,.1,.9,.1,.9);}

@@ -5,9 +5,9 @@ import org.objectweb.asm.tree.*;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 
-                                                                             
-                                                                             
-                                                                              
+
+
+
 public final class LegacySpongesCompat {
  public static byte[] remapOriginal(byte[] b){
   ClassReader r=new ClassReader(b);String hash=switch(r.getClassName()){

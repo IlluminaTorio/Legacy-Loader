@@ -5,7 +5,7 @@ import net.minecraft.client.gui.container.ScreenInventory;
 import net.minecraft.src.GuiScreen;
 import net.minecraft.core.entity.player.Player;
 import com.legacybridge.*;
-                                                                         
+
 public final class LegacyE22InventoryScreen {
     private static boolean opening;
     private LegacyE22InventoryScreen(){}

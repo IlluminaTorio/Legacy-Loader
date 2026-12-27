@@ -1,7 +1,7 @@
 package com.legacybridge.client;
 import com.legacybridge.*;
 import net.minecraft.client.Minecraft;
-                                                                                      
+
 public final class LegacySdkClient{
  private static boolean animationWarned;
  private static LegacyModContainer lastOwner;
@@ -11,8 +11,8 @@ public final class LegacySdkClient{
  private static byte[] lastFrame;
  private static net.minecraft.client.render.texture.stitcher.IconCoordinate lastIcon;
  private static java.nio.ByteBuffer frameBuffer=java.nio.ByteBuffer.allocateDirect(1024);
-                                                                             
-                                                                         
+
+
  public static float telescopeFov(float nativeFov){
   var mc=Minecraft.getMinecraft();if(mc==null||mc.currentWorld==null||mc.thePlayer==null||mc.currentScreen!=null)return nativeFov;
   var owner=BridgeRuntime.ownerOfClass("mod_SdkUtility");if(owner==null||!owner.active())return nativeFov;
@@ -27,7 +27,7 @@ public final class LegacySdkClient{
  private static int plaqueDraws;
  private static boolean plaqueWarned;
  public static int plaqueDraws(){return plaqueDraws;}
-                                                                               
+
  public static boolean renderPlaque(Object renderer,net.minecraft.core.block.entity.TileEntity tile,net.minecraft.client.render.tessellator.TessellatorGeneral tess,double x,double y,double z,float partial){
   if(renderer==null||tile==null||!renderer.getClass().getName().equals("SdkTileEntityRendererPlaque")||!tile.getClass().getName().equals("SdkTileEntityPlaque"))return false;
   try{
@@ -57,7 +57,7 @@ public final class LegacySdkClient{
    var cls=Class.forName("mod_SdkUtility",false,owner.classLoader);if(lastFx==null||lastOwner!=owner){
     var type=Class.forName("SdkTextureLightometerFX",true,owner.classLoader);lastFx=(net.minecraft.src.TextureFX)type.getConstructor(Minecraft.class).newInstance(mc);lastOwner=owner;}
    var fx=lastFx;
-                                                                     
+
    fx.onTick();
    var item=LegacyContentRegistry.itemOf(cls.getField("itemLightometer").get(null));if(item==null||!item.registered)return;
    var icon=net.minecraft.client.render.texture.stitcher.TextureRegistry.getTexture(item.modId+":item/"+item.slug);
@@ -65,16 +65,9 @@ public final class LegacySdkClient{
    var atlas=icon.parentAtlas;var tex=atlas.layerTextureMap.get("color");if(tex==null||!tex.isGenerated())return;
    var image=atlas.layerImageMap.get("color");if(image==null)return;
    byte[] rgba=fx.imageData;if(rgba==null||rgba.length!=1024)return;
-   int[] argb=new int[icon.width*icon.height];boolean changed=lastIcon!=icon||!java.util.Arrays.equals(lastFrame,rgba);
-   for(int y=0;y<icon.height;y++)for(int x=0;x<icon.width;x++){
-    int q=((y*16/icon.height)*16+x*16/icon.width)*4;
-    argb[y*icon.width+x]=((rgba[q+3]&255)<<24)|((rgba[q]&255)<<16)|((rgba[q+1]&255)<<8)|(rgba[q+2]&255);
-   }
-   if(!changed){
-                                                                    
-    changed=image.getRGB(icon.iconX,icon.iconY)!=argb[0]||image.getRGB(icon.iconX+icon.width/2,icon.iconY+icon.height/2)!=argb[icon.width*(icon.height/2)+icon.width/2];
-   }
-   if(!changed)return;
+   boolean changed=lastIcon!=icon||!java.util.Arrays.equals(lastFrame,rgba);
+   if(!changed&&!LegacyAnimationPixels.stale(image,icon.iconX,icon.iconY,icon.width,icon.height,rgba,false))return;
+   int[] argb=LegacyAnimationPixels.convert(icon.width,icon.height,rgba,false);
    int bytes=argb.length*4;if(frameBuffer.capacity()<bytes)frameBuffer=java.nio.ByteBuffer.allocateDirect(bytes);
    frameBuffer.clear();for(int p:argb){frameBuffer.put((byte)(p>>16));frameBuffer.put((byte)(p>>8));frameBuffer.put((byte)p);frameBuffer.put((byte)(p>>24));}frameBuffer.flip();
    image.setRGB(icon.iconX,icon.iconY,icon.width,icon.height,argb,0,icon.width);

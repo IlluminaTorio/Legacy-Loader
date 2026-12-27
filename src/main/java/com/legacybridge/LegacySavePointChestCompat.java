@@ -14,9 +14,9 @@ import net.minecraft.core.item.ItemStack;
 import net.minecraft.core.player.inventory.container.Container;
 import net.minecraft.core.player.inventory.container.ContainerCompound;
 
-                                                                      
-                                                                                 
-                                                                                  
+
+
+
 public final class LegacySavePointChestCompat {
  private static final String ORIGINAL="c6f81b971596f35944949d401f6ce8d809c47b9f2ff862a978be0bb3fbf5dc9a";
  private static final String OWNER="com/legacybridge/LegacySavePointChestCompat";
@@ -60,7 +60,7 @@ public final class LegacySavePointChestCompat {
   List<Half> halves=new ArrayList<>();halves.add(new Half(pos,new WeakReference<>(center)));
   for(int i=0;i<NEIGHBORS.length;i++){int[] d=NEIGHBORS[i];TilePos other=at(pos,d[0],0,d[1]);if(w.getBlockType(other)!=b)continue;
    if(blocked(w,other))return true;TileEntityChest t=tile(w,other);if(t==null)return false;
-                                                                                           
+
    halves.add(i%2==0?0:halves.size(),new Half(other,new WeakReference<>(t)));
   }
   if(halves.size()>2)return false;
@@ -78,8 +78,8 @@ public final class LegacySavePointChestCompat {
   for(Half h:s.halves){if(!loaded(w,h.pos)||w.getBlockType(h.pos)!=s.block){m.remove(key);return;}
    TileEntityChest t=tile(w,h.pos);if(t==null||t!=h.ref.get()){m.remove(key);return;}tiles.add(t);}
   Container dest=tiles.size()==1?tiles.get(0):new ContainerCompound("Save Point Chest",tiles.toArray(Container[]::new));
-                                                                              
-                                                                               
+
+
   for(ItemStack[] inv:new ItemStack[][]{p.inventory.mainInventory,p.inventory.armorInventory})for(int i=0;i<inv.length;i++){
    ItemStack source=inv[i];if(source==null||source.stackSize<=0)continue;
    for(int j=0;j<dest.getContainerSize()&&source.stackSize>0;j++){ItemStack target=dest.getItem(j);
@@ -99,8 +99,8 @@ public final class LegacySavePointChestCompat {
   if(w==null||w.isClientSide)return;
   TilePos pos=new TilePos(x,y,z);Map<Object,Selection> m=selected.get(w);if(m!=null)m.entrySet().removeIf(e->e.getValue().halves.stream().anyMatch(h->h.pos.equals(pos)));
   TileEntityChest t=tile(w,pos);if(t==null)return;
-                                                                         
-                                                                            
+
+
   for(int i=0;i<t.getContainerSize();i++){ItemStack stack=t.getItem(i);if(stack==null||stack.stackSize<=0)continue;
    w.dropItem(x,y,z,stack.copy());t.setItem(i,null);
   }

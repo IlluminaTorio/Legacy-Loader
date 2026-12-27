@@ -11,12 +11,12 @@ import net.minecraft.core.world.World;
 import net.minecraft.core.world.saveddata.SavedData;
 import net.minecraft.src.MapDataBase;
 
-   
-                                                                            
-                                                                         
-                                                                            
-                                                  
-   
+
+
+
+
+
+
 public final class LegacySavedDataBridge {
     private LegacySavedDataBridge() {}
     private static String ownerKey(Class<?> type){
@@ -56,8 +56,8 @@ public final class LegacySavedDataBridge {
         return world.getUniqueDataId(owner==null?name:key("mod:"+owner.id,"counter:"+name));
     }
 
-                                                                                   
-                                                                                  
+
+
     public static final class Envelope extends SavedData {
         private MapDataBase data;
         private CompoundTag payload;

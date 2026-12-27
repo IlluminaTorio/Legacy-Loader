@@ -11,7 +11,7 @@ import net.minecraft.core.world.pos.TilePosc;
 import org.useless.dragonfly.data.block.BlockModelData;
 import org.useless.dragonfly.models.block.StaticBlockModel;
 
-                                                                                
+
 public final class LegacyBlockModelCurtain<T extends BlockLogic> extends BlockModelGeneric<T> {
     private final String id;
     private final StaticBlockModel[] worldModels=new StaticBlockModel[16];
@@ -34,7 +34,7 @@ public final class LegacyBlockModelCurtain<T extends BlockLogic> extends BlockMo
         return result==null?this.staticModel:result;
     }
     @Override public boolean renderAttached(TessellatorGeneral tess,WorldSource world,TilePosc pos,boolean cullFaces,IconCoordinate override){
-                                                                              
+
         if((world.getBlockData(pos)&15)>=12)return false;
         return super.renderAttached(tess,world,pos,cullFaces,override);
     }

@@ -1,16 +1,21 @@
 package com.legacybridge.mixin;
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.BlockLogicFire;
-import net.minecraft.core.data.tag.Tag;
+import net.minecraft.core.world.World;
+import net.minecraft.core.world.pos.TilePos;
+import net.minecraft.core.world.pos.TilePosc;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
-                                                                             
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+
 @Mixin(value=BlockLogicFire.class,remap=false)
 public abstract class LegacyE22FireMixin {
-    @Redirect(method="updateTick",at=@At(value="INVOKE",target="Lnet/minecraft/core/block/Block;hasTag(Lnet/minecraft/core/data/tag/Tag;)Z"),require=1)
-    private boolean lb$originalInfiniteBurn(Block<?> b,Tag<Block<?>> tag){
-        if(b.hasTag(tag))return true;
-        return com.legacybridge.LegacyE22Compat.active() && net.minecraft.src.BlockFire.infiniteBurnList.contains(com.legacybridge.LegacyIdMap.legacyBlockId(b));
+
+
+    @ModifyVariable(method="updateTick(Lnet/minecraft/core/world/World;Lnet/minecraft/core/world/pos/TilePosc;Ljava/util/Random;Z)V",at=@At("STORE"),index=7,require=1)
+    private boolean lb$originalInfiniteBurn(boolean normal,World world,TilePosc pos){
+        if(normal||!com.legacybridge.LegacyE22Compat.active())return normal;
+        Block<?> support=world.getBlockType(pos.down(new TilePos()));
+        return net.minecraft.src.BlockFire.infiniteBurnList.contains(com.legacybridge.LegacyIdMap.legacyBlockId(support));
     }
 }

@@ -89,25 +89,25 @@ description = "A damp brick waiting to dry."
 # Source: native millenaire
 legacyName = "*"
 matchName = "Amulet of Sköll and Hati"
-description = "An amulet named for the wolves that chase the sun and moon."
+description = "Changes the time between day and night."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Amulet of the Dwarves"
-description = "An amulet that helps with finding underground riches."
+description = "Reveals the abundance of nearby ores."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Amulet of the Raven"
-description = "A mysterious amulet associated with ravens."
+description = "Warns of nearby hostile mobs."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Amulet of Yddrasil"
-description = "An enchanted amulet named for the world tree."
+description = "Shows your height in the world."
 
 [[items]]
 # Source: native millenaire, 423:mod_Millenaire.java:204
@@ -119,7 +119,7 @@ description = "A dark sausage made by Norman villagers."
 # Source: native millenaire
 legacyName = "*"
 matchName = "Brick Mould"
-description = "Shapes wet material into bricks."
+description = "Shapes dirt and sand into wet bricks."
 
 [[items]]
 # Source: native millenaire, 423:mod_Millenaire.java:202
@@ -143,13 +143,13 @@ description = "A little apple grown for pressing into cider."
 # Source: native millenaire
 legacyName = "*"
 matchName = "Complete Indian Scroll"
-description = "A scroll describing the indian."
+description = "A complete guide to Indian villages."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Complete Normandy Scroll"
-description = "A scroll describing the normandy."
+description = "A complete guide to Norman villages."
 
 [[items]]
 # Source: native millenaire
@@ -185,19 +185,19 @@ description = "A decorative statue crafted by Indian villagers."
 # Source: native millenaire
 legacyName = "*"
 matchName = "Indian Buildings"
-description = "A scroll describing the indian buildings."
+description = "A scroll describing Indian buildings."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Indian Objects"
-description = "A scroll describing the indian objects."
+description = "A scroll describing Indian objects."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Indian Villagers"
-description = "A scroll describing the indian villagers."
+description = "A scroll describing Indian villagers."
 
 [[items]]
 # Source: mod_Millenaire Mayan items and English strings.txt
@@ -227,67 +227,67 @@ description = "A spicy curry made with chicken."
 # Source: native millenaire
 legacyName = "*"
 matchName = "Norman Axe"
-description = "Chop down trees with this norman tool."
+description = "Chop some trees with this Norman tool."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Norman Boots"
-description = "A pair of norman boots."
+description = "A pair of strong Norman boots."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Norman Broadsword"
-description = "Slay pesky monsters with this norman tool."
+description = "Slay pesky monsters with this sharp Norman blade."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Norman Buildings"
-description = "A scroll describing the norman buildings."
+description = "A scroll describing Norman buildings."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Norman Chestplate"
-description = "A norman chestplate."
+description = "A strong Norman chestplate."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Norman Helmet"
-description = "A norman helmet."
+description = "A strong Norman helmet."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Norman Hoe"
-description = "Till the soil with this norman tool."
+description = "Till the land with this Norman tool."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Norman Leggings"
-description = "A pair of norman leggings."
+description = "A pair of strong Norman leggings."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Norman Objects"
-description = "A scroll describing the norman objects."
+description = "A scroll describing Norman objects."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Norman Pickaxe"
-description = "Pick at stone with this norman tool."
+description = "Pick some stone with this Norman tool."
 
 [[items]]
 # Source: native millenaire
 legacyName = "*"
 matchName = "Norman Shovel"
-description = "Dig up dirt with this norman tool."
+description = "Dig up the dirt with this Norman tool."
 
 [[items]]
 # Source: native millenaire
@@ -299,7 +299,7 @@ description = "A woven tapestry to decorate your wall."
 # Source: native millenaire
 legacyName = "*"
 matchName = "Norman Villagers"
-description = "A scroll describing the norman villagers."
+description = "A scroll describing Norman villagers."
 
 [[items]]
 # Source: native millenaire

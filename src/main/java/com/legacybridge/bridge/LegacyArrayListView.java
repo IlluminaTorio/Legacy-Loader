@@ -3,10 +3,10 @@ package com.legacybridge.bridge;
 import java.util.*;
 import java.util.function.*;
 
-                                                                       
-                                                                          
-                                                                            
-                                                                              
+
+
+
+
 final class LegacyArrayListView<E> extends ArrayList<E> {
     private final List<E> backing;
     LegacyArrayListView(List<E> backing){this.backing=Objects.requireNonNull(backing);}

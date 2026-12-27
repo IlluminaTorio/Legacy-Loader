@@ -2,9 +2,9 @@ package com.legacybridge.client;
 
 import net.minecraft.client.Minecraft;
 
-                                                                            
-                                                                             
-                                                               
+
+
+
 public final class LegacyMillenaireAmulets {
     private LegacyMillenaireAmulets(){}
     private static int height(){

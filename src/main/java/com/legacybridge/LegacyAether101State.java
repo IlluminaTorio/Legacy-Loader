@@ -7,8 +7,8 @@ import net.minecraft.src.ItemStack;
 import com.legacybridge.bridge.LegacyEngineBridge;
 import java.lang.reflect.*;
 
-                                                                             
-                                                                         
+
+
 public final class LegacyAether101State {
     private LegacyAether101State(){}
     private record Held(ItemStack[] main,ItemStack[] armor){}
@@ -28,9 +28,9 @@ public final class LegacyAether101State {
         heldAfterDeath.put(p,new Held(main,armor));
         Logger.info("[Aether101 KeepItems] captured exact original death arrays for "+p.uuid);
     }
-                                                                          
-                                                                         
-                                                                      
+
+
+
     public static synchronized void afterNativeRespawn(Player previous,Player current){
         if(previous==null||current==null||previous==current||!current.isAlive()||
                 !previous.uuid.equals(current.uuid)||!(current instanceof Access next))return;
@@ -55,7 +55,7 @@ public final class LegacyAether101State {
     public static void attach(Player p, InventoryPlayer inventory) {
         if(!(p instanceof Access a)) throw new IllegalStateException("Aether 1.01 player subclass missing");
         if(inventory.armorInventory.length!=12) throw new IllegalStateException("Original Aether inventory does not expose twelve slots");
-        a.lb$aetherInventory(inventory);                                                        
+        a.lb$aetherInventory(inventory);
         LegacyEngineBridge.registerLegacyInventory(p,inventory);
         inventory.syncFromCore();
     }
@@ -89,10 +89,10 @@ public final class LegacyAether101State {
         }
         inv.syncFromCore();
     }
-                                                                              
-                                                                           
-                                                                           
-                                                                                  
+
+
+
+
     public static void beforeDeath(Player p) {
         if(!(p instanceof Access a)||a.lb$aetherInventory()==null)return;
         InventoryPlayer i=a.lb$aetherInventory();
@@ -100,7 +100,7 @@ public final class LegacyAether101State {
         try {
             Method keep=i.getClass().getDeclaredMethod("dropAllItems");
             keep.invoke(i); rememberOldKeepDeath(p,i); i.syncFromCore(); return;
-        } catch(NoSuchMethodException absent) {                            }
+        } catch(NoSuchMethodException absent) {   }
         catch(ReflectiveOperationException error){throw new IllegalStateException("Original Aether keep-items callback failed",error);}
         for(int n=4;n<i.armorInventory.length;n++) {
             ItemStack stack=i.armorInventory[n]; if(stack==null)continue;
@@ -111,7 +111,7 @@ public final class LegacyAether101State {
     }
     public static void copyDuringRespawn(Player previous, Player current){
         if(previous==current || previous.world!=current.world || !(previous instanceof Access old) || !(current instanceof Access next))return;
-                                                                                     
+
         next.lb$aetherMaxHealth(old.lb$aetherMaxHealth());
     }
     public static float strength(Player p,net.minecraft.core.block.Block<?> nativeBlock,float fallback) {
@@ -125,11 +125,11 @@ public final class LegacyAether101State {
         try{
             InventoryPlayer inv=a.lb$aetherInventory();
             inv.syncFromCore();
-                                                                           
-                                                                         
-                                                                             
-                                                                             
-                                                                        
+
+
+
+
+
             ClassLoader loader=inv.getClass().getClassLoader();
             Class<?> items=Class.forName("AetherItems",false,loader);
             Class<?> accessory=Class.forName("ItemMoreArmor",false,loader);
@@ -154,8 +154,8 @@ public final class LegacyAether101State {
                 int durability=stack.getMaxDamage(),wear=stack.getItemDamage();
                 var profile=LegacyBuiltinArmor.profile(item);
                 var manual=LegacyArmorBridge.patchedStatsFor(LegacyArmorBridge.owningModId(item),item);
-                                                                                
-                                                                            
+
+
                 if(profile!=null&&manual==null&&!"aether".equals(profile.owner())){
                     nativeProtection+=LegacyBuiltinArmor.direct(profile,core,damageType,true);continue;
                 }
@@ -183,7 +183,7 @@ public final class LegacyAether101State {
     public static void clearConsumedKeepItems(InventoryPlayer inventory) {
         for(String name:new String[]{"oldMainInventory","oldArmorInventory"})try{
             Field f=inventory.getClass().getDeclaredField(name);f.setAccessible(true);f.set(null,null);
-        }catch(NoSuchFieldException absent){                   }
+        }catch(NoSuchFieldException absent){ }
         catch(ReflectiveOperationException t){throw new IllegalStateException(t);}
     }
     public static void failUnsafeReplacement(net.minecraft.client.Minecraft game) {

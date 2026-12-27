@@ -1,0 +1,87 @@
+# Original Bacon 1.7.3, source item identities and original edible block.
+[meta]
+id = "bacon"
+
+[[items]]
+legacyName = "raw_bacon_1076"
+description = "Uncooked strips of pork. Better when cooked."
+
+[[items]]
+legacyName = "cooked_bacon_1077"
+description = "Crispy strips of bacon. Smells good!"
+
+[[items]]
+legacyName = "bacon_sandwich_1078"
+description = "A sandwich filled with cooked bacon."
+
+[[items]]
+legacyName = "knife_1079"
+description = "A flint blade for slicing food."
+
+[[items]]
+legacyName = "fried_egg_1080"
+description = "A freshly fried egg."
+
+[[items]]
+legacyName = "bread_piece_1081"
+description = "Half a loaf of bread. Good for sandwiches."
+
+[[items]]
+legacyName = "tree_bucket_1082"
+description = "A wooden bucket for gathering water and milk."
+
+[[items]]
+legacyName = "tree_bucket_milk_1083"
+description = "A wooden bucket of milk. Can be made into cheese."
+
+[[items]]
+legacyName = "cheese_wheel_1084"
+description = "A wheel of cheese. Can be sliced."
+
+[[items]]
+legacyName = "cheese_1085"
+description = "A slice of cheese."
+
+[[items]]
+legacyName = "bacon_e_c_1086"
+description = "A sandwich with bacon, egg and cheese."
+
+[[items]]
+legacyName = "beef_1087"
+description = "Uncooked meat from a cow."
+
+[[items]]
+legacyName = "roastbeef_1088"
+description = "Roasted beef. Delicious!"
+
+[[items]]
+legacyName = "bowl_o_water_1089"
+description = "A bowl of water for making soup."
+
+[[items]]
+legacyName = "tree_bucket_water_1090"
+description = "A wooden bucket full of water."
+
+[[items]]
+legacyName = "beef_soup_1091"
+description = "A bowl of beef soup. Better heated up."
+
+[[items]]
+legacyName = "beef_soup_hot_1092"
+description = "A hot bowl of beef soup."
+
+[[items]]
+legacyName = "steak_1093"
+description = "A raw slice of beef."
+
+[[blocks]]
+legacyName = "bacon_sandwich_block_164"
+description = "A giant bacon sandwich. Take a bite!"
+
+[[items]]
+legacyName = "bacon_sandwich_block_164"
+description = "A giant bacon sandwich. Take a bite!"
+
+[[items]]
+legacyName = "block_164"
+description = "A giant bacon sandwich. Take a bite!"
