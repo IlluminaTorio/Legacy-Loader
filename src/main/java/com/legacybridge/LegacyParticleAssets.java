@@ -30,7 +30,7 @@ public final class LegacyParticleAssets {
         try(var zip=new java.util.zip.ZipFile(archive)){
             for(var e:Collections.list(zip.entries())){
                 String path=e.getName();
-                if(e.isDirectory()||!path.endsWith(".png")||!("/"+path).contains("/particles/")||path.contains("..")||e.getSize()<24||e.getSize()>1048576)continue;
+                if(e.isDirectory()||!path.endsWith(".png")||!(("/"+path).contains("/particles/")||("/"+path).contains("/particle/"))||path.contains("..")||e.getSize()<24||e.getSize()>1048576)continue;
                 try(var in=zip.getInputStream(e)){
                     byte[] header=in.readNBytes(24);if(header.length!=24)continue;
                     var h=java.nio.ByteBuffer.wrap(header);int width=h.getInt(16),height=h.getInt(20);

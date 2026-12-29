@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "terrain-api",
+  "version": "1.4.4-7.2-pre1+legacybridge",
+  "name": "Legacy Loader TerrainAPI facade",
+  "description": "LL-owned historical TerrainAPI registration ABI for native BTA 8.0.1. Not the historical TerrainAPI implementation.",
+  "authors": ["Legacy Loader"],
+  "license": "MIT",
+  "environment": "*",
+  "depends": {"fabricloader": ">=0.14.0", "minecraft": "8.0.1"},
+  "custom": {"legacybridge:terrain-facade": true, "modmenu:api": true}
+}

@@ -6,6 +6,7 @@ import org.objectweb.asm.*;
 import org.objectweb.asm.commons.ClassRemapper;
 import org.objectweb.asm.commons.Remapper;
 import org.objectweb.asm.tree.*;
+import org.objectweb.asm.tree.analysis.*;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -95,6 +96,7 @@ public final class FutureArchiveNormalizer extends Remapper {
                 "desertHills","forestHills","taigaHills","extremeHillsEdge","jungle","jungleHills");
             for(int i=0;i<biomes.size();i++)field(biome,Character.toString('b'+i),"L"+biome+";",biomes.get(i));
             if (generation == Generation.R125) {
+                method("kw","b","()V","ll$R125$b");
                 field("tw","b","F","zLevel");
                 names.put("es",SRC+"FutureLightmap");
                 field("es","b","I","lightmapTexUnit");
@@ -128,6 +130,20 @@ public final class FutureArchiveNormalizer extends Remapper {
                 method("aan","n","()Z","hasTagCompound");
                 method("aan","q","()Ljava/util/List;","getTooltip");
                 method("aan","s","()Lfo;","getRarity");
+                method("aan","r","()Z","hasEffect");
+                method("aan","u","()Z","isItemEnchanted");
+                method("yr","e","(Laan;)Z","hasEffect");
+                method("ajw","i","()Ljava/lang/String;","getStatName");
+                field("ci","f","Lci;","NOT_SAFE");
+                method("xd","A","()Lakp;","ll$futureSaveHandler");
+                field("yw","aU","I","ll$releaseLevel");
+                field("yw","aV","I","ll$releaseTotal");
+                field("yw","aW","F","ll$releaseXp");
+                method("yw","i","(I)V","ll$addReleaseXp");
+                method("yw","j","(I)V","ll$removeReleaseLevels");
+                method("yw","aE","()I","ll$releaseXpCap");
+
+                for(String t:List.of("yw","vq"))method(t,"b","(Ljava/lang/String;)V","ll$futureChat");
                 method("aan","m","()Laaq;","getItemUseAction");
                 method("yr","c","(Laan;)Laaq;","getItemUseAction");
                 method("yr","f","(Laan;)Lfo;","getRarity");
@@ -322,6 +338,12 @@ public final class FutureArchiveNormalizer extends Remapper {
 
                 method("ul","a","(Lxb;)Lul;","loadItemStackFromNBT");
                 method("sz","e","(III)Z","ll$futureCanEdit");
+                field("sz","aX","I","ll$betaXp");
+                field("sz","aY","I","ll$betaLevel");
+                field("sz","aZ","I","ll$betaTotal");
+                method("sz","c","(I)V","ll$addBetaXp");
+                method("sz","as","()I","ll$betaXpCap");
+                for(String t:List.of("sz","qs"))method(t,"b","(Ljava/lang/String;)V","ll$futureChat");
                 names.put("abp",SRC+"FutureFenceGate");
                 method("abp","e","(Lrv;III)Z","canPlaceBlockAt");
                 method("abp","c","(Lrv;III)Lrp;","getCollisionBoundingBoxFromPool");
@@ -427,6 +449,7 @@ public final class FutureArchiveNormalizer extends Remapper {
     private final Symbols symbols;
     private final Map<String,Header> authored = new HashMap<>();
     private Map<String,Header> peers = Map.of();
+    private Set<String> relocated=Set.of();
     private final Set<String> links = new TreeSet<>();
 
 
@@ -435,6 +458,37 @@ public final class FutureArchiveNormalizer extends Remapper {
         private final Generation generation;
         private final Path map;
         private final Map<String,Header> headers = new HashMap<>();
+        private final Set<String> relocated=new TreeSet<>();
+
+
+
+
+        public Set<String> isolateEmbeddedApis(Set<String> external) {
+            Set<String> roots=new TreeSet<>();
+            for(String name:headers.keySet()){
+                int api=name.indexOf("/api/");
+                if(api>0 && external.contains(name+".class"))roots.add(name.substring(0,api+5));
+            }
+            if(roots.isEmpty())return roots;
+            NavigableSet<String> names=new TreeSet<>(headers.keySet());
+            for(Iterator<String> it=roots.iterator();it.hasNext();){
+                String root=it.next(),base=root.substring(0,root.length()-4);
+                boolean implementation=false;
+                for(String name:names.tailSet(base)){
+                    if(!name.startsWith(base))break;
+                    if(!name.startsWith(root) || name.substring(name.lastIndexOf('/')+1).startsWith("mod_")){
+                        implementation=true;break;
+                    }
+                }
+                if(implementation){it.remove();continue;}
+                for(String name:names.tailSet(root)){
+                    if(!name.startsWith(root))break;
+                    relocated.add(name);
+                }
+            }
+            return roots;
+        }
+        public String isolationKey(){return String.join("\n",relocated);}
         public DependencyIndex(Generation generation, Path map) {
             this.generation=generation;
             this.map=map;
@@ -466,11 +520,28 @@ public final class FutureArchiveNormalizer extends Remapper {
         if (unresolved.size() < 32) unresolved.add(message.length()>240?message.substring(0,240):message);
     }
 
+    private String physical(String name) {
+        return relocated.contains(name)?"legacybridge/isolated/"+generation.name()+"/"+name:name;
+    }
+    @Override public Object mapValue(Object value) {
+
+
+        if(!relocated.isEmpty() && value instanceof String s){
+            String name=s.replace('.','/');
+            if(relocated.contains(name)){
+                String mapped=map(name);
+                return s.indexOf('/')>=0?mapped:mapped.replace('/','.');
+            }
+        }
+        return super.mapValue(value);
+    }
     @Override public String map(String name) {
-        if (name == null || authored.containsKey(name)) return name;
+        if(name==null)return null;
+        if(authored.containsKey(name))return physical(name);
         if (peers.containsKey(name)) {
-            links.add(name+".class");
-            return name;
+            String actual=physical(name);
+            links.add(actual+".class");
+            return actual;
         }
 
 
@@ -602,22 +673,30 @@ public final class FutureArchiveNormalizer extends Remapper {
         return rename(owner,new Member("F",name,desc));
     }
 
+    private static boolean publicInstance(ClassNode node,String name,String desc) {
+        return node.methods.stream().anyMatch(m -> m.name.equals(name) && m.desc.equals(desc) && (m.access & (ACC_PUBLIC|ACC_STATIC))==ACC_PUBLIC);
+    }
+
     private static boolean has(ClassNode node,String name,String desc) {
         return node.methods.stream().anyMatch(m -> m.name.equals(name) && m.desc.equals(desc));
     }
+
+
+
     private static void tickBridge(ClassNode node,boolean gui) {
         String target=gui?"OnTickInGUI":"OnTickInGame";
-        String desc="(L"+GAME+";"+(gui?"Lda;":"")+")Z";
-        if (has(node,target,desc)) return;
-        for (MethodNode m:new ArrayList<>(node.methods)) {
-            if (!m.name.equalsIgnoreCase(target) || (m.access & (ACC_STATIC|ACC_PRIVATE))!=0) continue;
-            boolean timed=m.desc.equals("(F"+desc.substring(1));
-            if (!timed && !m.desc.equals(desc)) continue;
-            MethodNode bridge=new MethodNode(ACC_PUBLIC|ACC_SYNTHETIC,target,desc,null,null);
+        String bridgeName=gui?"ll$futureGuiTick":"ll$futureGameTick";
+        String plain="(L"+GAME+";"+(gui?"Lda;":"")+")Z";
+        String timed="(F"+plain.substring(1);
+        if (has(node,bridgeName,timed))return;
+        for (String desc:List.of(timed,plain))for (MethodNode m:new ArrayList<>(node.methods)) {
+            if (!m.name.equalsIgnoreCase(target) || !m.desc.equals(desc) ||
+                (m.access & (ACC_STATIC|ACC_PRIVATE|ACC_ABSTRACT))!=0) continue;
+            MethodNode bridge=new MethodNode(ACC_PUBLIC|ACC_SYNTHETIC,bridgeName,timed,null,null);
             bridge.visitVarInsn(ALOAD,0);
-            if (timed) bridge.visitInsn(FCONST_0);
-            bridge.visitVarInsn(ALOAD,1);
-            if (gui) bridge.visitVarInsn(ALOAD,2);
+            if(desc.equals(timed))bridge.visitVarInsn(FLOAD,1);
+            bridge.visitVarInsn(ALOAD,2);
+            if(gui)bridge.visitVarInsn(ALOAD,3);
             bridge.visitMethodInsn(INVOKEVIRTUAL,node.name,m.name,m.desc,false);
             bridge.visitInsn(IRETURN);
             node.methods.add(bridge);
@@ -834,7 +913,121 @@ public final class FutureArchiveNormalizer extends Remapper {
         }
     }
 
+
+
+    private static void blockTableReads(ClassNode node,boolean release){
+        String block=release?"pb":"lr",desc="[L"+block+";";
+        for(MethodNode m:node.methods){
+            boolean table=false,load=false;
+            for(AbstractInsnNode insn:m.instructions){
+                if(insn instanceof FieldInsnNode f && f.getOpcode()==GETSTATIC &&
+                   f.owner.equals(block) && f.name.equals("m") && f.desc.equals(desc))table=true;
+                if(insn.getOpcode()==AALOAD)load=true;
+            }
+            if(!table || !load)continue;
+            try {
+                var analyzer=new Analyzer<SourceValue>(new SourceInterpreter(ASM9){
+                    @Override public SourceValue copyOperation(AbstractInsnNode insn,SourceValue v){
+                        return switch(insn.getOpcode()){
+                            case ALOAD,ASTORE,DUP -> v;
+                            default -> super.copyOperation(insn,v);
+                        };
+                    }
+                });
+                var frames=analyzer.analyze(node.name,m);
+                var insns=m.instructions.toArray();
+                for(int i=0;i<insns.length;i++){
+                    var frame=frames[i];
+                    if(insns[i].getOpcode()!=AALOAD || frame==null || frame.getStackSize()<2)continue;
+                    var sources=frame.getStack(frame.getStackSize()-2).insns;
+                    if(sources.size()!=1 || !(sources.iterator().next() instanceof FieldInsnNode f) ||
+                       f.getOpcode()!=GETSTATIC || !f.owner.equals(block) || !f.name.equals("m") ||
+                       !f.desc.equals(desc))continue;
+                    m.instructions.insertBefore(insns[i],new IntInsnNode(BIPUSH,release?124:109));
+                    m.instructions.set(insns[i],new MethodInsnNode(INVOKESTATIC,"com/legacybridge/FutureContent",
+                        "blockAt","("+desc+"II)L"+block+";",false));
+                }
+            }catch(AnalyzerException ignored){
+
+            }
+        }
+    }
+
+    private static boolean worldBlockCall(MethodNode m,AbstractInsnNode n,boolean release){
+        if(!(n instanceof MethodInsnNode c))return false;
+        boolean access=c.getOpcode()==INVOKEINTERFACE && c.owner.equals(release?"ali":"adg");
+        if(!access && (c.getOpcode()!=INVOKEVIRTUAL || !c.owner.equals(release?"xd":"rv")))return false;
+        String target,desc="(L"+c.owner+";"+c.desc.substring(1);
+        switch(c.name+c.desc){
+            case "a(III)I" -> {
+                target=access?"futureAccessId":"futureId";
+                m.instructions.insertBefore(n,new IntInsnNode(BIPUSH,release?124:109));
+                desc="(L"+c.owner+";IIII)I";
+            }
+            case "e(III)I" -> target=access?"futureAccessData":"futureData";
+            case "c(IIII)Z","f(IIII)V" -> {
+                if(access)return false;
+                target=c.name.equals("c")?"futureSetData":"futureNotifyData";
+            }
+            case "d(IIII)Z","g(IIII)Z","b(IIIII)Z","d(IIIII)Z" -> {
+                if(access)return false;
+                boolean plain=c.desc.equals("(IIII)Z");
+                if(plain)m.instructions.insertBefore(n,new InsnNode(ICONST_0));
+                boolean notify=c.name.equals(plain?"g":"d");
+                m.instructions.insertBefore(n,new InsnNode(notify?ICONST_1:ICONST_0));
+                m.instructions.insertBefore(n,new IntInsnNode(BIPUSH,release?124:109));
+                target="futurePlace";
+                desc="(L"+c.owner+";IIIIIZI)Z";
+            }
+            default -> {return false;}
+        }
+        m.instructions.set(n,new MethodInsnNode(INVOKESTATIC,"com/legacybridge/bridge/LegacyEngineBridge",target,desc,false));
+        return true;
+    }
+
+
+
+    private static boolean chunkCall(MethodNode m,AbstractInsnNode n,boolean release){
+        String chunk=release?"ack":"vy",tile=release?"kw":"ij";
+        String access="com/legacybridge/FutureChunks";
+        if(n instanceof FieldInsnNode f && f.getOpcode()==GETFIELD && f.owner.equals(chunk)){
+            String target=null;
+            if(f.desc.equals("I") && f.name.equals(release?"g":"l"))target="x";
+            if(f.desc.equals("I") && f.name.equals(release?"h":"m"))target="z";
+            if(f.desc.equals(release?"Lxd;":"Lrv;") && f.name.equals(release?"e":"f"))target="world";
+            if(target==null)return false;
+            m.instructions.set(n,new MethodInsnNode(INVOKESTATIC,access,target,"(L"+chunk+";)"+f.desc,false));
+            return true;
+        }
+        if(!(n instanceof MethodInsnNode c) || c.getOpcode()!=INVOKEVIRTUAL || !c.owner.equals(chunk))return false;
+        String target=switch(c.name+c.desc){
+            case "a(III)I" -> "id";
+            case "c(III)I" -> release?"data":null;
+            case "b(III)I" -> release?null:"data";
+            case "a(IIII)Z","a(IIIII)Z" -> "setBlock";
+            case "b(IIII)Z" -> release?"setData":null;
+            case "b(IIII)V" -> release?null:"setBetaData";
+            case "f(III)V" -> release?"removeTile":null;
+            case "e(III)V" -> release?null:"removeTile";
+            default -> null;
+        };
+        if(c.name.equals(release?"e":"d") && c.desc.equals("(III)L"+tile+";"))target="getTile";
+        if(c.name.equals("a") && c.desc.equals("(IIIL"+tile+";)V"))target="putTile";
+        if(target==null)return false;
+        String desc="(L"+chunk+";"+c.desc.substring(1);
+        if(target.equals("id") || target.equals("setBlock")){
+            boolean read=target.equals("id");
+            if(!read && c.desc.equals("(IIII)Z"))m.instructions.insertBefore(c,new InsnNode(ICONST_0));
+            m.instructions.insertBefore(c,new IntInsnNode(BIPUSH,release?124:109));
+            target=read?"sourceId":"sourceSet";
+            desc="(L"+chunk+";"+(read?"IIII)I":"IIIIII)Z");
+        }
+        m.instructions.set(c,new MethodInsnNode(INVOKESTATIC,access,target,desc,false));
+        return true;
+    }
+
     private byte[] transform(ClassNode node) throws IOException {
+        blockTableReads(node,generation==Generation.R125);
         guardFixedSpawnerTarget(node);
         if(generation==Generation.B181)rewriteStockBlockUseReplacement(node);
         if(generation==Generation.B181){if(exactSneakHeldCallback(node))sneakHeldClasses.add(node.name.replace('/','.'));rewriteExactTypedInteractionOperations(node);}
@@ -842,7 +1035,29 @@ public final class FutureArchiveNormalizer extends Remapper {
         String packs=release?"gi":"er",pack=release?"h":"g";
         String player=release?"yw":"sz",world=release?"xd":"rv";
         String entityItem=release?"fq":"ee",stack=release?"aan":"ul";
+        String tile=release?"kw":"ij",tileTag=release?"ady":"xb";
         for (MethodNode method:node.methods) for (AbstractInsnNode n:method.instructions.toArray()) {
+            if(chunkCall(method,n,release)||worldBlockCall(method,n,release))continue;
+            if(n instanceof MethodInsnNode c && c.getOpcode()==INVOKESTATIC &&
+                (c.owner.equals("ModLoader")||c.owner.equals(SRC+"ModLoader"))){
+                boolean isLoaded=c.name.equals("isModLoaded") && c.desc.equals("(Ljava/lang/String;)Z");
+                if(isLoaded || c.name.equals("getLoadedMods") && c.desc.equals("()Ljava/util/List;")){
+                    method.instructions.insertBefore(n,new LdcInsnNode(generation.sourceVersion));
+                    method.instructions.set(n,new MethodInsnNode(INVOKESTATIC,"com/legacybridge/FutureContent",
+                        isLoaded?"isModLoaded":"loadedMods",isLoaded?"(Ljava/lang/String;Ljava/lang/String;)Z":
+                        "(Ljava/lang/String;)Ljava/util/List;",false));
+                    continue;
+                }
+            }
+
+
+            if(n instanceof MethodInsnNode c && c.getOpcode()==INVOKEVIRTUAL &&
+                (c.name.equals("a")||c.name.equals("b")) && c.desc.equals("(L"+tileTag+";)V")
+                && derives(c.owner,tile)){
+                method.instructions.set(c,new MethodInsnNode(INVOKESTATIC,"com/legacybridge/FutureTileData",
+                    c.name.equals("a")?"read":"write","(L"+tile+";L"+tileTag+";)V",false));
+                continue;
+            }
 
 
 
@@ -892,6 +1107,21 @@ public final class FutureArchiveNormalizer extends Remapper {
                 boolean get=f.getOpcode()==GETFIELD;
                 method.instructions.set(f,new MethodInsnNode(INVOKESTATIC,"com/legacybridge/bridge/LegacyEngineBridge",
                     get?"getEntityItemStack":"setEntityItemStack","(L"+entityItem+";"+(get?")"+f.desc:f.desc+")V"),false));
+                continue;
+            }
+            if(release && n instanceof FieldInsnNode screen && screen.owner.equals(GAME)
+                    && screen.name.equals("s") && screen.desc.equals("Lvp;")
+                    && (screen.getOpcode()==GETFIELD || screen.getOpcode()==PUTFIELD)){
+                boolean read=screen.getOpcode()==GETFIELD;
+                method.instructions.set(screen,new MethodInsnNode(INVOKESTATIC,
+                    read?SRC+"FutureClientAccess":"com/legacybridge/LegacyGuiBridge",
+                    read?"currentScreen":"setCurrentScreen",
+                    "(L"+GAME+";"+(read?")Lvp;":"Lvp;)V"),false));
+                continue;
+            }
+            if(release && n instanceof TypeInsnNode type && type.getOpcode()==INSTANCEOF && type.desc.equals("sr")){
+                method.instructions.set(type,new MethodInsnNode(INVOKESTATIC,SRC+"FutureClientAccess",
+                    "isCreativeInventory","(Ljava/lang/Object;)Z",false));
                 continue;
             }
             if(n instanceof FieldInsnNode f && f.getOpcode()==GETFIELD) {
@@ -980,6 +1210,22 @@ public final class FutureArchiveNormalizer extends Remapper {
             }
             if (n instanceof FieldInsnNode f && f.getOpcode()==PUTFIELD) {
                 Key field=declaration(f.owner,new Member("F",f.name,f.desc));
+
+
+                if(field!=null && field.owner.equals(tile) && symbols.getters.contains(field)){
+                    String setter=switch(f.name){
+                        case "j" -> "setX";
+                        case "k" -> "setY";
+                        case "l" -> "setZ";
+                        case "i" -> "setWorld";
+                        default -> null;
+                    };
+                    if(setter!=null && f.desc.equals(setter.equals("setWorld")?"L"+world+";":"I")){
+                        method.instructions.set(f,new MethodInsnNode(INVOKESTATIC,"com/legacybridge/FutureTileData",
+                            setter,"(L"+tile+";"+f.desc+")V",false));
+                        continue;
+                    }
+                }
                 if (field!=null && symbols.getters.contains(field)) throw new IOException("Cannot write mapped read-only field "+f.owner+"."+f.name);
             }
             if (n instanceof MethodInsnNode c && generation==Generation.R125 && c.owner.equals("adz")
@@ -995,6 +1241,7 @@ public final class FutureArchiveNormalizer extends Remapper {
         if(generation==Generation.B181&&derives(node.name,"vb"))
             mapped.interfaces.add("com/legacybridge/FutureFenceRules$Fence");
         if (derives(node.name,"BaseMod")) {
+            mapped.interfaces.add(SRC+"FutureTickHook");
             tickBridge(mapped,false);
             tickBridge(mapped,true);
         }
@@ -1002,6 +1249,10 @@ public final class FutureArchiveNormalizer extends Remapper {
             mapped.interfaces.add("com/legacybridge/FutureGameplay$Machine");
         if(derives(node.name,release?"pb":"lr") && has(mapped,"getBlockDropped","(Lfd;IIIII)Ljava/util/ArrayList;"))
             mapped.interfaces.add("com/legacybridge/FutureGameplay$CustomDrops");
+        if(derives(node.name,release?"pb":"lr") && publicInstance(mapped,"removeBlockByPlayer","(Lfd;Lgs;III)Z"))
+            mapped.interfaces.add("com/legacybridge/FutureGameplay$PlayerRemoval");
+        if(derives(node.name,release?"yr":"sv") && publicInstance(mapped,"onBlockStartBreak","(Liz;IIILgs;)Z"))
+            mapped.interfaces.add("com/legacybridge/FutureGameplay$BreakTool");
 
         if (derives(node.name,release?"dd":"cf") && has(mapped,"a","(I)Liz;")
                 && !has(mapped,"transferStackInSlot","(Lgs;I)Liz;")) {
@@ -1114,7 +1365,7 @@ public final class FutureArchiveNormalizer extends Remapper {
             throw new IOException("No mod_* with a no-arg constructor extending BaseMod, BaseModMp or forge.NetworkMod");
         String prefix=roots.size()==1?roots.iterator().next():"";
         try (ZipOutputStream out=new ZipOutputStream(Files.newOutputStream(target,StandardOpenOption.CREATE_NEW))) {
-            for (var entry:classes.entrySet()) write(out,entry.getKey()+".class",transform(entry.getValue()));
+            for (var entry:classes.entrySet()) write(out,physical(entry.getKey())+".class",transform(entry.getValue()));
             for (var asset:assets.entrySet()) {
                 String name=asset.getKey();
                 if (!prefix.isEmpty() && name.startsWith(prefix)) name=name.substring(prefix.length());
@@ -1137,6 +1388,7 @@ public final class FutureArchiveNormalizer extends Remapper {
         if (index!=null) {
             if(index.generation!=generation || !index.map.equals(map))throw new IOException("Wrong future dependency index");
             remapper.peers=index.headers;
+            remapper.relocated=index.relocated;
         }
         try { remapper.convert(input,output); }
         catch (RuntimeException e) { throw new IOException("Invalid "+generation.sourceVersion+" archive: "+e,e); }

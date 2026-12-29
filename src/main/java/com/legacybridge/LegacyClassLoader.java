@@ -227,6 +227,17 @@ public class LegacyClassLoader extends URLClassLoader {
         return e == null ? null : e[0];
     }
 
+    private byte[] babricInterfaceBytes(String internalName) {
+        String[] entry=classEntries.get(internalName.replace('/', '.'));
+        if(entry==null)return null;
+        LegacyModContainer owner=owners.get(entry[0]);
+        if(owner==null||!"babric".equals(owner.kind))return null;
+        try(ZipFile zip=LegacyArchiveLayout.open(new File(entry[0]))) {
+            ZipEntry member=zip.getEntry(entry[1]);
+            return member==null?null:LegacyArchiveLayout.readClass(zip,member);
+        }catch(IOException unreadable){return null;}
+    }
+
     @Override
     protected Class<?> findClass(String name) throws ClassNotFoundException {
         String[] entry = classEntries.get(name);
@@ -241,6 +252,9 @@ public class LegacyClassLoader extends URLClassLoader {
                 if (ze == null) throw new ClassNotFoundException(name);
                 byte[] bytes = com.legacybridge.bridge.TrainDedicatedCompat.classBytes(
                         name, LegacyArchiveLayout.readClass(zf, ze));
+                LegacyModContainer sourceOwner=owners.get(entry[0]);
+                if(sourceOwner!=null&&"babric".equals(sourceOwner.kind))
+                    bytes=com.legacybridge.bridge.LegacyBabricEnvironment.strip(name,bytes,this::babricInterfaceBytes);
                 int dot = name.lastIndexOf('.');
                 if (dot > 0) {
                     String pkg = name.substring(0, dot);

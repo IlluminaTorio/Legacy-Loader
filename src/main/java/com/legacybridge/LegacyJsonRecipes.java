@@ -7,6 +7,7 @@ import com.google.gson.JsonParseException;
 import com.legacybridge.bridge.LegacyBTA73Bridge;
 import java.util.Set;
 import net.minecraft.core.item.Item;
+import net.minecraft.core.data.DataLoader;
 import net.minecraft.core.data.registry.recipe.RecipeEntryBase;
 import net.minecraft.core.data.registry.recipe.RecipeRegistry;
 import net.minecraft.core.util.collection.NamespaceID;
@@ -15,6 +16,7 @@ import net.minecraft.core.util.collection.NamespaceID;
 public final class LegacyJsonRecipes {
     private static final ThreadLocal<Scope> CURRENT = new ThreadLocal<Scope>();
     private static final ThreadLocal<String> SKIPPED = new ThreadLocal<String>();
+    private static final ThreadLocal<String> FILE_OWNER = new ThreadLocal<String>();
 
     private static final class Scope {
         final String recipe;
@@ -24,6 +26,21 @@ public final class LegacyJsonRecipes {
     }
 
     private LegacyJsonRecipes() {}
+
+
+
+
+
+    public static void loadLegacyRecipeFile(String path, String owner) {
+        String previous = FILE_OWNER.get();
+        FILE_OWNER.set(owner);
+        try {
+            String json = LegacyBTA73Bridge.readLegacyRecipeResource(owner, path);
+            DataLoader.loadRecipesFromString(json);
+        } finally {
+            if (previous == null) FILE_OWNER.remove(); else FILE_OWNER.set(previous);
+        }
+    }
 
     public static <T> T deserialize(Gson gson, JsonElement recipe, Class<T> target) {
         return deserialize(gson, recipe, target, LegacyBTA73Bridge.active73Namespaces());
@@ -35,7 +52,11 @@ public final class LegacyJsonRecipes {
         if (scope == null) CURRENT.remove(); else CURRENT.set(scope);
         boolean skip = false;
         try {
-            T decoded = gson.fromJson(recipe, target);
+
+
+
+
+            T decoded = gson.fromJson(migrateLegacyRecipeShape(recipe), target);
             if (scope == null || scope.invalidStack == null) return decoded;
 
             skip = true;
@@ -51,6 +72,16 @@ public final class LegacyJsonRecipes {
                 Logger.warn("[bta73] skipped recipe " + scope.recipe + ": unresolved stack " + scope.invalidStack);
             } else SKIPPED.remove();
         }
+    }
+
+    private static JsonElement migrateLegacyRecipeShape(JsonElement source){
+        if(FILE_OWNER.get()==null||source==null||!source.isJsonObject())return source;
+        JsonObject obj=source.getAsJsonObject();
+        if(!obj.has("type")||!"minecraft:smelting/blast".equals(obj.get("type").getAsString())
+                ||!obj.has("input")||obj.has("a")||obj.has("b"))return source;
+        JsonObject copy=obj.deepCopy();
+        copy.add("a",copy.remove("input"));
+        return copy;
     }
 
     public static boolean consumeSkipped(String recipeKey) {
@@ -69,7 +100,7 @@ public final class LegacyJsonRecipes {
         Scope scope = CURRENT.get();
         if (scope == null || source == null || !source.isJsonObject()) return null;
         JsonObject stack = source.getAsJsonObject();
-        if (stack.has("key")) return null;
+        if (stack.has("key")) return healKey(scope, stack);
         JsonElement idValue = stack.get("id");
         if (idValue == null || !idValue.isJsonPrimitive() || !idValue.getAsJsonPrimitive().isString()) return null;
         String id = idValue.getAsString();
@@ -86,6 +117,60 @@ public final class LegacyJsonRecipes {
         return copy;
     }
 
+    private static JsonObject healKey(Scope scope, JsonObject stack) {
+        JsonElement value=stack.get("key");
+        if(value==null||!value.isJsonPrimitive()||!value.getAsJsonPrimitive().isString())return null;
+        String key=value.getAsString();
+        boolean tile=key.startsWith("tile."),item=key.startsWith("item.");
+        if(!tile&&!item)return null;
+        Item exact=keyItem(key,tile);
+        if(exact!=null)return null;
+
+
+        if(FILE_OWNER.get()!=null&&"item.sulphur".equals(key)){
+            Item sulfur=keyItem("item.sulfur",false);
+            if(sulfur!=null&&sulfur.namespaceID!=null&&"minecraft:item/sulfur".equals(sulfur.namespaceID.toString())){
+                JsonObject copy=stack.deepCopy();copy.addProperty("key","item.sulfur");return copy;
+            }
+        }
+        String prefix=(tile?"tile.":"item.")+scope.owner+".";
+        if(!key.startsWith(prefix)){
+            if(FILE_OWNER.get()==null)return null;
+            scope.invalidStack=key;
+            throw new JsonParseException("Missing legacy recipe stack "+key+" in "+scope.recipe);
+        }
+        String oldPath=key.substring(prefix.length());
+        String migrated=prefix+oldPath.replace('_','.');
+        Item physical=oldPath.matches("[a-z0-9_.-]+")&&!migrated.equals(key)?keyItem(migrated,tile):null;
+        if(physical==null||physical.namespaceID==null||!scope.owner.equals(physical.namespaceID.namespace())
+                ||!exactSourcePath(physical,scope.owner,oldPath,tile)){
+            scope.invalidStack=key;
+            throw new JsonParseException("Missing legacy recipe stack "+key+" in "+scope.recipe);
+        }
+        JsonObject copy=stack.deepCopy();copy.addProperty("key",migrated);
+        Logger.info("[bta73] healed recipe "+scope.recipe+": "+key+" -> "+migrated);
+        return copy;
+    }
+
+    private static boolean exactSourcePath(Item physical,String owner,String oldPath,boolean tile){
+        String id=physical.namespaceID.toString();
+        return id.equals(owner+":"+(tile?"block/":"item/")+oldPath)||id.equals(owner+":"+oldPath);
+    }
+
+    private static Item keyItem(String key,boolean tile){
+        if(tile){
+            if(!net.minecraft.core.block.Blocks.keyToIdMap.containsKey(key))return null;
+            int id=net.minecraft.core.block.Blocks.keyToIdMap.getInt(key);
+            var block=net.minecraft.core.block.Blocks.getBlock(id);
+            if(block==null)return null;
+            Item physical=block.asItem();
+            return physical!=null&&physical.id==id&&Item.getItem(id)==physical?physical:null;
+        }
+        if(!Item.nameToIdMap.containsKey(key))return null;
+        int id=Item.nameToIdMap.getInt(key);
+        return id>=0&&id<Item.itemsList.length?Item.itemsList[id]:null;
+    }
+
     private static Scope scopeFor(JsonElement recipe, Set<String> legacyOwners) {
         if (legacyOwners == null || legacyOwners.isEmpty() || recipe == null || !recipe.isJsonObject()) return null;
         JsonElement n = recipe.getAsJsonObject().get("name");
@@ -94,6 +179,9 @@ public final class LegacyJsonRecipes {
         int separator = name.indexOf(':');
         if (separator <= 0 || separator == name.length() - 1) return null;
         String owner = name.substring(0, separator);
+        String fileOwner=FILE_OWNER.get();
+        if(fileOwner!=null&&legacyOwners.contains(fileOwner)&&
+                (owner.equals(fileOwner)||owner.equals("minecraft")))return new Scope(name,fileOwner);
         return legacyOwners.contains(owner) ? new Scope(name, owner) : null;
     }
 

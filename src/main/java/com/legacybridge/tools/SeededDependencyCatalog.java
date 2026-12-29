@@ -23,6 +23,7 @@ public final class SeededDependencyCatalog {
         try(var list=Files.list(mods)){
             for(Path path:list.sorted().toList()){
                 if(!Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS)||!path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".jar"))continue;
+                if(com.legacybridge.bridge.BabricBridge.isAgentDeferredOriginal(path))continue;
                 try(ZipFile jar=new ZipFile(path.toFile())){
                     var entry=jar.getEntry("fabric.mod.json");
                     if(entry==null)continue;

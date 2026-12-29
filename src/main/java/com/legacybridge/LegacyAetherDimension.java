@@ -78,6 +78,7 @@ public final class LegacyAetherDimension {
             Dimension.registerDimension(ID,nativeDim);
             LegacyContentRegistry.putTranslation("dimension.aether.name","Aether");
             dimension=nativeDim;
+            LegacyAetherCloudCompat.registerNetworkIdentity(owner,loader);
             System.out.println("[LegacyBridge] Aether original generator linked to native persistent dimension 3");
         }catch(Throwable failure){throw new IllegalStateException("Aether dimension registration failed",failure);}
     }
@@ -93,6 +94,17 @@ public final class LegacyAetherDimension {
     public static boolean active(){return dimension!=null;}
     public static boolean isAether(Dimension d){return d!=null&&d==dimension;}
     public static boolean isPortal(Block<?> b){return portal!=null&&portal==b;}
+
+    public static boolean touchingPortal(Player p){
+        if(p==null||p.world==null||p.vehicle!=null||p.passenger!=null||p.hasNoPhysics())return false;
+        for(int x=(int)Math.floor(p.bb.minX+1e-5);x<=(int)Math.floor(p.bb.maxX-1e-5);x++)
+        for(int y=(int)Math.floor(p.bb.minY+1e-5);y<=(int)Math.floor(p.bb.maxY-1e-5);y++)
+        for(int z=(int)Math.floor(p.bb.minZ+1e-5);z<=(int)Math.floor(p.bb.maxZ-1e-5);z++){
+            var pos=new TilePos(x,y,z);
+            if(pos.inBounds(p.world)&&p.world.isChunkLoaded(Math.floorDiv(x,16),Math.floorDiv(z,16))&&isPortal(p.world.getBlockType(pos)))return true;
+        }
+        return false;
+    }
     public static Dimension registeredDimension(){return dimension;}
     public static synchronized WorldChunkManager originalBiomes(World world){
         if(!isAether(world.getDimension()))return null;

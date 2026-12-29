@@ -73,7 +73,7 @@ public final class LegacyLazyMinerCompat {
 
 
 
-  if(in.legacyId()==17&&in.metadata()<0)return new RecipeSymbol(List.of(new ItemStack(Blocks.LOG_OAK.asItem(),1,-1),new ItemStack(Blocks.LOG_PINE.asItem(),1,-1),new ItemStack(Blocks.LOG_BIRCH.asItem(),1,-1)));
+  if(in.legacyId()==17&&in.metadata()<0)return LegacyIngredientAlternatives.create(c,List.of(new ItemStack(Blocks.LOG_OAK.asItem(),1,-1),new ItemStack(Blocks.LOG_PINE.asItem(),1,-1),new ItemStack(Blocks.LOG_BIRCH.asItem(),1,-1)));
   return new RecipeSymbol(c,stack(in.legacyId(),1,in.metadata()));
  }
  public static synchronized void flush(){

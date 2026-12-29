@@ -85,6 +85,19 @@ public final class LegacyR125Normalizer {
         try{new LegacyR125Normalizer(map,donor).convert(source,target);}catch(Unsupported e){throw new IOException(e.getMessage(),e);}
     }
 
+    public static void main(String[] args)throws Exception{
+        if(args.length!=4)throw new IllegalArgumentException("Usage: exact-r125-map.tsv input.zip output.zip exact-official-r125-client.jar");
+        Path map=Path.of(args[0]),source=Path.of(args[1]),target=Path.of(args[2]),donor=Path.of(args[3]);
+        try{
+            var converter=new LegacyR125Normalizer(map,donor);
+            converter.convert(source,target);
+            System.out.println("R125_NORMALIZED "+target+" (explicit experimental archive, not general runtime support)");
+        }catch(Unsupported failure){
+            System.err.println("R125_UNSUPPORTED "+failure.getMessage());
+            System.exit(2);
+        }
+    }
+
     private void convert(Path source,Path target)throws IOException{
         if(!Files.isRegularFile(source)||Files.exists(target)||source.toAbsolutePath().normalize().equals(target.toAbsolutePath().normalize()))
             throw new IOException("Read-only input required; output must be a new file");

@@ -50,6 +50,7 @@ public final class LegacyBRHFoodCompat {
         if(!world.isClientSide){player.inventory.insertItem(rem,true);if(rem.stackSize>0)player.dropPlayerItem(rem);}
         return nativeInput;
     }
+    public static boolean hasChickenDrops(){return source!=null;}
 
     public static boolean drops(Mob mob,Random random){
         var active=source;if(active==null||mob==null||mob.getClass()!=MobChicken.class||mob.world.isClientSide)return false;

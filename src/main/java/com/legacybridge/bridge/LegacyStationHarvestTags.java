@@ -13,6 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
@@ -75,7 +76,7 @@ final class LegacyStationHarvestTags {
     private record Definition(String provider,List<?> entries,List<?> remove,boolean replace){}
     private static final class Limit extends IllegalArgumentException{Limit(String message){super(message);}}
     private static final class Session<T>{
-        final Class<T> valueType; final String plural; final int maxTags;
+        final Class<T> valueType; final String plural; final int maxTags; final boolean old;
         final Object registry,registryKey,codec,jsonOps,always;
         final Class<?> idClass,tagClass,keyClass,referenceClass,tagEntryClass;
         final Method of,get,getId,getEntry,tagOf,parse,result,entries,remove,replace,requiredTags,optionalTags,buildGroup;
@@ -86,7 +87,7 @@ final class LegacyStationHarvestTags {
         final Set<String> missing=new HashSet<>();
         long bytes;int totalEntries;
         Session(ClassLoader source,Object registry,String plural,int maxTags,Class<T> valueType)throws ReflectiveOperationException{
-            this.registry=registry;this.plural=plural;this.maxTags=maxTags;this.valueType=valueType;
+            this.registry=registry;this.plural=plural;this.maxTags=maxTags;this.valueType=valueType;old=LegacyStationOldRegistry.verifiedRegistry(source);
             var registryType=Class.forName(API+"registry."+(valueType==Block.class?"BlockRegistry":"ItemRegistry"),true,source);
             idClass=Class.forName(API+"util.Identifier",false,source);
             tagClass=Class.forName(API+"tag.TagKey",false,source);
@@ -94,7 +95,7 @@ final class LegacyStationHarvestTags {
             referenceClass=Class.forName(API+"registry.RegistryEntry$Reference",false,source);
             if(registryType.getClassLoader()!=source||idClass.getClassLoader()!=source||tagClass.getClassLoader()!=source
                     ||registry!=registryType.getField("INSTANCE").get(null))throw new IllegalArgumentException("Source block tag registry ownership mismatch");
-            registryKey=registryType.getField("KEY").get(null);
+            registryKey=old?registryType.getMethod("getKey").invoke(registry):registryType.getField("KEY").get(null);
             of=idClass.getMethod("of",String.class);get=registryType.getMethod("get",idClass);
             getId=registryType.getMethod("getId",Object.class);getEntry=registryType.getMethod("getEntry",Object.class);
             tagOf=tagClass.getMethod("of",keyClass,idClass);
@@ -105,18 +106,18 @@ final class LegacyStationHarvestTags {
             tagEntryClass=Class.forName(API+"tag.TagEntry",false,source);
             Class<?> group=Class.forName(API+"tag.TagGroupLoader",false,source);
             Class<?> trackedEntry=Class.forName(API+"tag.TagGroupLoader$TrackedEntry",false,source);
-            Class<?> conditions=Class.forName(API+"tag.TagConditions",true,source);
             if(tagFile.getClassLoader()!=source||group.getClassLoader()!=source||tagEntryClass.getClassLoader()!=source)throw new IllegalArgumentException("Foreign Station tag codec");
-            codec=tagFile.getMethod("createCodec",codecType,Iterable.class).invoke(null,
+            codec=old?tagFile.getField("CODEC").get(null):tagFile.getMethod("createCodec",codecType,Iterable.class).invoke(null,
                     registryType.getMethod("getTagConditionCodec").invoke(registry),registryType.getMethod("getTagConditionTypes").invoke(registry));
             jsonOps=Class.forName("com.mojang.serialization.JsonOps",true,source).getField("INSTANCE").get(null);
-            always=conditions.getField("ALWAYS").get(null);
+
+            always=old?(Predicate<Object>)ignored->true:Class.forName(API+"tag.TagConditions",true,source).getField("ALWAYS").get(null);
             parse=codecType.getMethod("parse",opsType,Object.class);result=resultType.getMethod("result");
-            entries=tagFile.getMethod("entries");remove=tagFile.getMethod("remove");replace=tagFile.getMethod("replace");
+            entries=tagFile.getMethod("entries");remove=old?null:tagFile.getMethod("remove");replace=tagFile.getMethod("replace");
             requiredTags=tagEntryClass.getMethod("forEachRequiredTagId",Consumer.class);
             optionalTags=tagEntryClass.getMethod("forEachOptionalTagId",Consumer.class);
-            trackedConstructor=trackedEntry.getConstructor(tagEntryClass,boolean.class,String.class);
-            groupConstructor=group.getConstructor(Function.class,String.class,codecType);
+            trackedConstructor=old?trackedEntry.getConstructor(tagEntryClass,String.class):trackedEntry.getConstructor(tagEntryClass,boolean.class,String.class);
+            groupConstructor=old?group.getConstructor(Function.class,String.class):group.getConstructor(Function.class,String.class,codecType);
             buildGroup=group.getMethod("buildGroup",Map.class);
             ArrayList<LegacyBabricFabricContainer> found=new ArrayList<>();
             for(var mod:LegacyModManager.loaded())if(mod.active()&&"babric".equals(mod.kind)&&mod.classLoader==source){
@@ -196,10 +197,10 @@ final class LegacyStationHarvestTags {
                         bytes+=size;if(bytes>(4L<<20))throw new Limit("Source tag total byte bound");
                         byte[] data;try(var in=Files.newInputStream(file.get())){data=in.readNBytes(65537);}
                         if(data.length!=size||data.length>65536)throw new IOException("Changed/oversized source tag "+id);
-                        JsonElement json=JsonParser.parseString(new String(data,StandardCharsets.UTF_8));validate(json,id);
+                        JsonElement json=JsonParser.parseString(new String(data,StandardCharsets.UTF_8));validate(json,id);if(old)validateOld(json,id);
                         Object decoded=parse.invoke(codec,jsonOps,json);var answer=(Optional<?>)result.invoke(decoded);
                         if(answer.isEmpty())throw new IllegalArgumentException("Original Station TagFile codec rejected "+id+": "+decoded);
-                        Object actual=answer.get();List<?> add=(List<?>)entries.invoke(actual),subtract=(List<?>)remove.invoke(actual);
+                        Object actual=answer.get();List<?> add=(List<?>)entries.invoke(actual),subtract=old?List.of():(List<?>)remove.invoke(actual);
                         if(add.size()+subtract.size()>MAX_ENTRIES)throw new IllegalArgumentException("Too many source tag entries");
                         totalEntries+=add.size()+subtract.size();if(totalEntries>MAX_TOTAL_ENTRIES)throw new Limit("Source tag total entry bound");
                         definition=new Definition(provider.legacyContainer().id,add,subtract,Boolean.TRUE.equals(replace.invoke(actual)));
@@ -236,25 +237,32 @@ final class LegacyStationHarvestTags {
                 if(dependency==null||dependency.getClass()!=idClass)throw new IllegalArgumentException("Foreign original nested tag identifier");
                 gather(valid(dependency.toString()),stack);
             }
-            list.add(trackedConstructor.newInstance(entry,removal,provider));
+            list.add(old?trackedConstructor.newInstance(entry,provider):trackedConstructor.newInstance(entry,removal,provider));
         }
         void resolve()throws ReflectiveOperationException{
             if(tracked.isEmpty())return;
             Function<Object,Optional<T>> find=key->{try{return Optional.ofNullable(exact(key));}catch(ReflectiveOperationException failure){throw new IllegalStateException(failure);}};
-            Object loader=groupConstructor.newInstance(find,"tags/"+plural,codec);
+            Object loader=old?groupConstructor.newInstance(find,"tags/"+plural):groupConstructor.newInstance(find,"tags/"+plural,codec);
             Map<?,?> group=(Map<?,?>)buildGroup.invoke(loader,tracked);
             for(var e:group.entrySet()){
-                if(e.getKey()==null||e.getKey().getClass()!=idClass||!(e.getValue() instanceof Map<?,?> values)||values.size()>MAX_ENTRIES)throw new IllegalArgumentException("Invalid/oversized resolved original tag");
+                if(e.getKey()==null||e.getKey().getClass()!=idClass)throw new IllegalArgumentException("Invalid resolved original tag identifier");
                 Map<T,Predicate<?>> members=new LinkedHashMap<>();
-                for(var v:values.entrySet()){
-                    if(!valueType.isInstance(v.getKey())||!(v.getValue() instanceof Predicate<?> predicate))throw new IllegalArgumentException("Invalid original tag member");
-                    members.put(valueType.cast(v.getKey()),predicate);
+                if(old){
+                    if(!(e.getValue() instanceof Collection<?> values)||values.size()>MAX_ENTRIES)throw new IllegalArgumentException("Invalid/oversized old original tag");
+                    for(Object v:values){if(!valueType.isInstance(v))throw new IllegalArgumentException("Invalid old original tag member");members.put(valueType.cast(v),(Predicate<?>)always);}
+                }else{
+                    if(!(e.getValue() instanceof Map<?,?> values)||values.size()>MAX_ENTRIES)throw new IllegalArgumentException("Invalid/oversized resolved original tag");
+                    for(var v:values.entrySet()){
+                        if(!valueType.isInstance(v.getKey())||!(v.getValue() instanceof Predicate<?> predicate))throw new IllegalArgumentException("Invalid original tag member");
+                        members.put(valueType.cast(v.getKey()),predicate);
+                    }
                 }
                 resolved.put(valid(e.getKey().toString()),members);
             }
             for(Object requested:tracked.keySet())if(!group.containsKey(requested))Logger.warn("[stationapi] Original source tag unresolved: "+requested);
         }
         void bind()throws ReflectiveOperationException{
+            if(old){bindOld();return;}
             var field=referenceClass.getDeclaredField("tags");field.setAccessible(true);
             Map<Object,Map<Object,Predicate<?>>> merged=new IdentityHashMap<>();
             for(Object value:(Iterable<?>)registry){
@@ -271,6 +279,24 @@ final class LegacyStationHarvestTags {
                 Map<Object,Predicate<?>> members=new LinkedHashMap<>();
                 for(var v:e.getValue().entrySet())members.put(getEntry.invoke(registry,v.getKey()),v.getValue());
                 merged.put(key,members);
+            }
+            registry.getClass().getMethod("populateTags",Map.class).invoke(registry,merged);
+        }
+        void bindOld()throws ReflectiveOperationException{
+            var field=referenceClass.getDeclaredField("tags");field.setAccessible(true);
+            Map<Object,List<Object>> merged=new IdentityHashMap<>();
+            for(Object value:(Iterable<?>)registry){
+                Object ref=getEntry.invoke(registry,value);
+                if(!referenceClass.isInstance(ref))throw new IllegalStateException("Original old source registry reference unavailable");
+                Object membership=field.get(ref);if(!(membership instanceof Set<?> tags))throw new IllegalStateException("Unexpected old source tag membership");
+                for(Object tag:tags){if(tag.getClass()!=tagClass)throw new IllegalStateException("Foreign old source tag");merged.computeIfAbsent(tag,ignored->new ArrayList<>()).add(ref);}
+            }
+            for(var e:resolved.entrySet()){
+                Object key=tagOf.invoke(null,registryKey,of.invoke(null,e.getKey()));List<Object> values=new ArrayList<>();
+                for(T value:e.getValue().keySet()){
+                    Object ref=getEntry.invoke(registry,value);if(!referenceClass.isInstance(ref))throw new IllegalStateException("Original old source tag member lost registry identity");values.add(ref);
+                }
+                merged.put(key,List.copyOf(values));
             }
             registry.getClass().getMethod("populateTags",Map.class).invoke(registry,merged);
         }
@@ -303,6 +329,10 @@ final class LegacyStationHarvestTags {
         if(id==null||id.length()>192||!id.matches("[a-z0-9_.-]+:[a-z0-9_./-]+"))throw new IllegalArgumentException("Invalid source block tag identifier");
         for(String part:id.substring(id.indexOf(':')+1).split("/",-1))if(part.isEmpty()||part.equals(".")||part.equals(".."))throw new IllegalArgumentException("Invalid source block tag path");
         return id;
+    }
+    private static void validateOld(JsonElement json,String id){
+        var root=json.getAsJsonObject();if(!Set.of("values","replace").containsAll(root.keySet()))throw new IllegalArgumentException("Unsupported alpha.1.1 source tag shape "+id);
+        for(JsonElement entry:root.getAsJsonArray("values"))if(entry.isJsonObject()&&!Set.of("id","required").containsAll(entry.getAsJsonObject().keySet()))throw new IllegalArgumentException("Unsupported alpha.1.1 source tag entry");
     }
     private static void validate(JsonElement json,String id){
         if(!json.isJsonObject())throw new IllegalArgumentException("Invalid source tag "+id);var root=json.getAsJsonObject();

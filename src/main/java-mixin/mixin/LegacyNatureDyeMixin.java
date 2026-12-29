@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ItemDye.class)
 public abstract class LegacyNatureDyeMixin{
  @Inject(method="onUseOnBlock",at=@At("HEAD"),cancellable=true,require=1)
- private void lb$sourceBoneMeal(ItemStack stack,World w,Player p,TilePosc pos,Side side,double x,double y,CallbackInfoReturnable<Boolean> ci){if(com.legacybridge.LegacyXieCompat.fertilize(stack,w,p,pos)){ci.setReturnValue(true);return;}if(com.legacybridge.LegacyNatureOverhaul.boneMeal(w,pos,p,stack))ci.setReturnValue(true);}
+ private void lb$sourceBoneMeal(ItemStack stack,World w,Player p,TilePosc pos,Side side,double x,double y,CallbackInfoReturnable<Boolean> ci){if(com.legacybridge.LegacyStationFertilizer.apply(stack,w,p,pos,side)){ci.setReturnValue(true);return;}if(com.legacybridge.LegacyXieCompat.fertilize(stack,w,p,pos)){ci.setReturnValue(true);return;}if(com.legacybridge.LegacyNatureOverhaul.boneMeal(w,pos,p,stack))ci.setReturnValue(true);}
 }

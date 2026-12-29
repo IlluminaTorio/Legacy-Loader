@@ -30,7 +30,10 @@ import java.util.List;
 
 
 @Mixin(Chunk.class)
-public class ChunkMixin {
+public class ChunkMixin implements com.legacybridge.bridge.LegacyBnbStructures.ChunkStage {
+        @Unique private volatile int ll$bnbStage;
+        @Override public int ll$bnbStage(){return ll$bnbStage;}
+        @Override public void ll$bnbStage(int value){ll$bnbStage=value;}
 
 
 
@@ -98,4 +101,8 @@ public class ChunkMixin {
                         this.legacybridge$unloadingTiles = false;
                 }
         }
+    @Inject(method="setBlockIdData(Lnet/minecraft/core/world/pos/ChunkTilePosc;IIZ)Z",at=@At("RETURN"),require=1)
+    private void lb$stationWidePhysical(net.minecraft.core.world.pos.ChunkTilePosc pos,int id,int data,boolean raw,org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir){
+        if(Boolean.TRUE.equals(cir.getReturnValue()))com.legacybridge.bridge.LegacyWideStationState.physicalChanged((Chunk)(Object)this,pos,((Chunk)(Object)this).getBlockId(pos));
+    }
 }

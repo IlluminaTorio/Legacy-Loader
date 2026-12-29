@@ -1,0 +1,673 @@
+{
+  "format": 1,
+  "enabled": false,
+  "rules": [
+    {
+      "id": "babric-bc-stone-gear-native-cobble",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/33",
+      "output": {
+        "item": "buildcraft:item/stone_gear",
+        "meta": 0
+      },
+      "wildcard": {
+        "item": "minecraft:block/cobble_stone",
+        "meta": -1
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/cobble_basalt",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_gloomstone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_granite",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_limestone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_netherrack",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_permafrost",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "babric-bc-stirling-engine-native-cobble",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/32",
+      "output": {
+        "item": "buildcraft:block/stirling_engine",
+        "meta": 0
+      },
+      "wildcard": {
+        "item": "minecraft:block/cobble_stone",
+        "meta": -1
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/cobble_basalt",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_gloomstone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_granite",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_limestone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_netherrack",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_permafrost",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "babric-bc-stone-pipe-native-smooth-stone",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/28",
+      "output": {
+        "item": "buildcraft:block/stone_item_pipe",
+        "meta": 0
+      },
+      "wildcard": {
+        "item": "minecraft:block/stone",
+        "meta": -1
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/basalt",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/gloomstone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/granite",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/limestone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/netherrack",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/permafrost",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "babric-bc-wooden-pipe-native-painted-planks",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/2d",
+      "output": {
+        "item": "buildcraft:block/wooden_item_pipe",
+        "meta": 0
+      },
+      "wildcard": {
+        "item": "minecraft:block/planks_oak",
+        "meta": -1
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 1
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 2
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 3
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 4
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 5
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 6
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 7
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 8
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 9
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 10
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 11
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 12
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 13
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 14
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 15
+        }
+      ]
+    },
+    {
+      "id": "babric-bc-redstone-engine-native-painted-planks",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/30",
+      "output": {
+        "item": "buildcraft:block/redstone_engine",
+        "meta": 0
+      },
+      "wildcard": {
+        "item": "minecraft:block/planks_oak",
+        "meta": -1
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 1
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 2
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 3
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 4
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 5
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 6
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 7
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 8
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 9
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 10
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 11
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 12
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 13
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 14
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 15
+        }
+      ]
+    },
+    {
+      "id": "babric-bc-builder-native-chests",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/5",
+      "output": {
+        "item": "buildcraft:block/builder",
+        "meta": 0
+      },
+      "wildcard": {
+        "item": "minecraft:block/chest_legacy",
+        "meta": -1
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/chest_planks_oak",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 16
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 32
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 48
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 64
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 80
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 96
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 112
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 128
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 144
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 160
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 176
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 192
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 208
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 224
+        }
+      ]
+    },
+    {
+      "id": "babric-bc-builder-native-chests-last",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/5",
+      "output": {
+        "item": "buildcraft:block/builder",
+        "meta": 0
+      },
+      "wildcard": {
+        "item": "minecraft:block/chest_legacy",
+        "meta": -1
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 240
+        }
+      ]
+    },
+    {
+      "id": "babric-bc-chute-native-chests",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/6",
+      "output": {
+        "item": "buildcraft:block/chute",
+        "meta": 0
+      },
+      "wildcard": {
+        "item": "minecraft:block/chest_legacy",
+        "meta": -1
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/chest_planks_oak",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 16
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 32
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 48
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 64
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 80
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 96
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 112
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 128
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 144
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 160
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 176
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 192
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 208
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 224
+        }
+      ]
+    },
+    {
+      "id": "babric-bc-chute-native-chests-last",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/6",
+      "output": {
+        "item": "buildcraft:block/chute",
+        "meta": 0
+      },
+      "wildcard": {
+        "item": "minecraft:block/chest_legacy",
+        "meta": -1
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 240
+        }
+      ]
+    },
+    {
+      "id": "babric-bc-filler-native-chests",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/a",
+      "output": {
+        "item": "buildcraft:block/filler",
+        "meta": 0
+      },
+      "wildcard": {
+        "item": "minecraft:block/chest_legacy",
+        "meta": -1
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/chest_planks_oak",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 16
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 32
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 48
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 64
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 80
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 96
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 112
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 128
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 144
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 160
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 176
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 192
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 208
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 224
+        }
+      ]
+    },
+    {
+      "id": "babric-bc-filler-native-chests-last",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/a",
+      "output": {
+        "item": "buildcraft:block/filler",
+        "meta": 0
+      },
+      "wildcard": {
+        "item": "minecraft:block/chest_legacy",
+        "meta": -1
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 240
+        }
+      ]
+    },
+    {
+      "id": "babric-bc-golden_chute-native-chests",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/c",
+      "output": {
+        "item": "buildcraft:block/golden_chute",
+        "meta": 0
+      },
+      "wildcard": {
+        "item": "minecraft:block/chest_legacy",
+        "meta": -1
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/chest_planks_oak",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 16
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 32
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 48
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 64
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 80
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 96
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 112
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 128
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 144
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 160
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 176
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 192
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 208
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 224
+        }
+      ]
+    },
+    {
+      "id": "babric-bc-golden_chute-native-chests-last",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/c",
+      "output": {
+        "item": "buildcraft:block/golden_chute",
+        "meta": 0
+      },
+      "wildcard": {
+        "item": "minecraft:block/chest_legacy",
+        "meta": -1
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 240
+        }
+      ]
+    }
+  ]
+}

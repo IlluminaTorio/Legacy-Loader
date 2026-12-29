@@ -8,7 +8,7 @@ import turniplabs.halplibe.helper.ItemBuilder;
 public final class LegacyEarlyBuilderApi {
     private LegacyEarlyBuilderApi(){}
     private static final Map<ItemBuilder,String> pending=new WeakHashMap<>();
-    private record Sprite(Item item,String icon){}
+    private record Sprite(Item item,String icon,boolean explicit){}
     private static final Map<Integer,Sprite> sprites=new HashMap<>();
     public static synchronized ItemBuilder setIcon(ItemBuilder builder,String icon){
         Objects.requireNonNull(builder);if(icon!=null&&(!icon.matches("[A-Za-z0-9_-]+:[A-Za-z0-9_./-]+")||icon.contains("..")))throw new IllegalArgumentException("Unsupported historical item sprite: "+icon);
@@ -19,7 +19,13 @@ public final class LegacyEarlyBuilderApi {
     }
     public static synchronized Item build(ItemBuilder builder,Item item){
         Item result=builder.build(item);String icon=pending.get(builder);
-        if(icon!=null&&result!=null&&Item.getItem(result.id)==result)sprites.put(result.id,new Sprite(result,icon));
+        if(result!=null&&result.namespaceID!=null&&Item.getItem(result.id)==result){
+            boolean explicit=icon!=null;
+            if(!explicit){String ns=result.namespaceID.namespace(),name=result.namespaceID.value();if(name.startsWith("item/"))name=name.substring(5);
+                if(!"minecraft".equals(ns)&&name.matches("[a-zA-Z0-9_./-]+")&&!name.contains("..")&&LegacyEarlyBuilderApi.class.getClassLoader().getResource("assets/"+ns+"/textures/item/"+name+".png")!=null)icon=ns+":item/"+name;
+            }
+            if(icon!=null)sprites.put(result.id,new Sprite(result,icon,explicit));
+        }
         return result;
     }
 
@@ -37,5 +43,6 @@ public final class LegacyEarlyBuilderApi {
         block.getBoundsFromState(world,new net.minecraft.core.world.pos.TilePos(x,y,z));
     }
     public static synchronized String sprite(Item item){Sprite s=sprites.get(item.id);return s!=null&&s.item==item?s.icon:null;}
+    public static synchronized boolean explicitSprite(Item item){Sprite s=sprites.get(item.id);return s!=null&&s.item==item&&s.explicit;}
     public static synchronized boolean hasSprites(){return !sprites.isEmpty();}
 }

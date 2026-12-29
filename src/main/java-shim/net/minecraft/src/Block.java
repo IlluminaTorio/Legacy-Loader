@@ -37,6 +37,8 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
 
         public static boolean disableValidation=false;
         public boolean lb$stationAutoItemDisabled;
+        public Block disableAutoItemRegistration() { return com.legacybridge.bridge.LegacyStationContent.disableAutoItemRegistration(this); }
+        public boolean isAutoItemRegistrationDisabled() { return com.legacybridge.bridge.LegacyStationContent.isAutoItemRegistrationDisabled(this); }
         public transient Object lb$stationState;
 
 
@@ -394,6 +396,8 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 if(nativeId<0||nativeId>=net.minecraft.core.item.Item.itemsList.length||net.minecraft.core.item.Item.itemsList[nativeId]==null)return null;
                 net.minecraft.core.item.Item nativeItem=nativeBlock.asItem();
                 if(nativeItem==null)return null;
+                var annotated=com.legacybridge.bridge.LegacyStationAnnotatedBlockItems.token(nativeItem);
+                if(annotated!=null&&annotated.ll$stationFactoryBlock()==this)return annotated;
                 if(nativeItem instanceof Item old && !old.vanillaStatic && old.toCore()==nativeItem)return old;
                 if(nativeItemToken==null || nativeItemToken.nativeBlockToken()!=nativeItem) {
                         int highest=net.minecraft.core.item.Item.highestItemId;
@@ -626,9 +630,12 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 if(armorStandOpen!=null)return armorStandOpen;
                 var shelfOpen=com.legacybridge.LegacyShelfCompat.openServer(this,world,pos,player);
                 if(shelfOpen!=null)return shelfOpen;
+                if(net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()==net.fabricmc.api.EnvType.SERVER&&com.legacybridge.LegacyBetaGuiServer.openWheel(player,world.getTileEntity(pos)))return true;
                 var previous=com.legacybridge.bridge.LegacyEngineBridge.beginHeldInteraction(player);
+                boolean dedicated=net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()==net.fabricmc.api.EnvType.SERVER;
+                Object guiContext=dedicated?com.legacybridge.LegacyBetaGuiServer.begin(player,world.getTileEntity(pos)):null;
                 try{return blockActivated(world,pos.x(),pos.y(),pos.z(),player,side.id,hx,hy);}
-                finally{com.legacybridge.bridge.LegacyEngineBridge.endHeldInteraction(previous);}
+                finally{if(dedicated)com.legacybridge.LegacyBetaGuiServer.end(guiContext);com.legacybridge.bridge.LegacyEngineBridge.endHeldInteraction(previous);}
         }
 
         @Override
@@ -671,6 +678,9 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         @Override
         public void onEntityCollision(World world, TilePosc pos, Entity entity) {
                 if(com.legacybridge.LegacyNamekDimension.isPortal(handle()))return;
+                int nfcPortal=com.legacybridge.bridge.LegacyStationContent.authoredNfcPortalKind(this);
+                if(nfcPortal==1)return;
+                if(nfcPortal==2){if(entity.vehicle==null&&entity.passenger==null)entity.handlePortal(net.minecraft.core.block.Blocks.PORTAL_NETHER.id(),net.minecraft.core.util.helper.DyeColor.PURPLE);return;}
                 onEntityCollidedWithBlock(world, pos.x(), pos.y(), pos.z(), entity);
         }
 
@@ -793,6 +803,10 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
 
 
 
+
+
+        private net.minecraft.core.block.Block<?> nativeFacade;
+        public net.minecraft.core.block.Block<?> lb$nativeFacade(){return nativeFacade;}
         private static final java.util.Map<net.minecraft.core.block.Block, Block> SHIM_CACHE =
                 new java.util.concurrent.ConcurrentHashMap<net.minecraft.core.block.Block, Block>();
 
@@ -846,7 +860,8 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                         SHIM_CACHE.put(handle, blocksList[lid]);
                         return blocksList[lid];
                 }
-                s = new Block(-1, null, true);
+                s = new Block(-1, Material.lb$nativeMaterial(handle.getMaterial()), true);
+                s.nativeFacade=handle;
                 SHIM_CACHE.put(handle, s);
                 return s;
         }
@@ -1354,7 +1369,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
 
 
                 String tag = lb$shapeTag();
-                if (RAIL_SHAPE.equals(tag) || CROSS_SHAPE.equals(tag) || TORCH_SHAPE.equals(tag)) {
+                if (RAIL_SHAPE.equals(tag) || CROSS_SHAPE.equals(tag) || TORCH_SHAPE.equals(tag) || PORTAL_SHAPE.equals(tag)) {
                         return false;
                 }
 
@@ -1411,6 +1426,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
 
 
         public boolean lb$isCrossBlock() {
+                if(getClass().getName().equals("net.newfrontiercraft.nfc.block.SporeAshBlock")&&com.legacybridge.bridge.LegacyStationContent.authoredNfcSolidHalf(this)||getClass().getName().equals("net.newfrontiercraft.nfc.block.CocoaBeanBlock")&&com.legacybridge.bridge.LegacyStationContent.authoredNfcCocoaBounds(this)||getClass().getName().equals("net.newfrontiercraft.nfc.block.BerryBushBlock")&&com.legacybridge.bridge.LegacyStationContent.authoredNfcBerryBush(this))return false;
                 if (CROSS_SHAPE.equals(lb$shapeTag())) return true;
                 if (this.blockMaterial == Material.plants) return true;
                 try {
@@ -1431,6 +1447,8 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
 
 
         public String lb$shapeTag() {
+                if(com.legacybridge.bridge.LegacyStationContent.authoredNfcPortalKind(this)!=0)return PORTAL_SHAPE;
+                if(getClass().getName().equals("net.newfrontiercraft.nfc.block.SporeAshBlock")&&com.legacybridge.bridge.LegacyStationContent.authoredNfcSolidHalf(this)||getClass().getName().equals("net.newfrontiercraft.nfc.block.CocoaBeanBlock")&&com.legacybridge.bridge.LegacyStationContent.authoredNfcCocoaBounds(this)||getClass().getName().equals("net.newfrontiercraft.nfc.block.BerryBushBlock")&&com.legacybridge.bridge.LegacyStationContent.authoredNfcBerryBush(this))return null;
                 try {
                         int rt = getRenderType();
                         if (rt == 1) return CROSS_SHAPE;
@@ -1835,13 +1853,23 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                         java.lang.reflect.Field solidF = null;
                         boolean[] solid = null;
                         try { solidF = blocks.getField("solid"); solid = (boolean[]) solidF.get(null); } catch (Throwable ignored) {}
-                        int made = 0;
+                        int made = 0, incomplete = 0;
                         for (int id = 1; id < arr.length && id < blocksList.length; id++) {
                                 Object btaBlock = arr[id];
                                 if (btaBlock == null || blocksList[id] != null) continue;
-                                Block dummy = new Block(id, null, true);
+                                if(!(btaBlock instanceof net.minecraft.core.block.Block<?> nativeBlock))continue;
+
+
+                                if(nativeBlock.getLogic()==null){incomplete++;continue;}
+                                Block dummy;
+                                try {
+                                        dummy = new Block(id, Material.lb$nativeMaterial(nativeBlock.getMaterial()), true);
+                                } catch (RuntimeException | LinkageError incompatible) {
+                                        incomplete++;continue;
+                                }
+                                dummy.nativeFacade=nativeBlock;
                                 blocksList[id] = dummy;
-                                if (solid != null) BTA_OPAQUE.put(Integer.valueOf(id), Boolean.valueOf(solid[id]));
+                                if (solid != null && id<solid.length) BTA_OPAQUE.put(Integer.valueOf(id), Boolean.valueOf(solid[id]));
                                 made++;
                         }
 
@@ -1857,7 +1885,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                                                 ? b.isSolidRender() : legacy.isOpaqueCube();
                                 }catch(RuntimeException|LinkageError incompatible){opaqueCubeLookup[i]=false;}
                         }
-                        com.legacybridge.Logger.info("[content] BTA-native blocks populated into blocksList: " + made);
+                        com.legacybridge.Logger.info("[content] BTA-native blocks populated into blocksList: " + made + ", skipped incomplete: " + incomplete);
                 } catch (Throwable t) {
                         com.legacybridge.Logger.warn("[content] populateBtaBlocks failed: " + t);
                 }
@@ -1902,8 +1930,17 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         }
 
         @Override
+        public boolean canPlaceOnSide(World world, TilePosc pos, Side side) {
+                if (!super.canPlaceOnSide(world,pos,side)) return false;
+                if (!com.legacybridge.bridge.LegacyStationContent.namedBlock(this)) return true;
+                return canPlaceBlockOnSide(world,pos.x(),pos.y(),pos.z(),side.id);
+        }
+
+        @Override
         public int getPlacedData(Player player, ItemStack stack, World world, TilePosc pos,
                         Side side, double xOff, double yOff) {
+                Integer annotated=com.legacybridge.bridge.LegacyStationAnnotatedBlockItems.placedMeta(this,stack);
+                if(annotated!=null&&annotated>=0&&annotated<=15)return com.legacybridge.bridge.LegacyStationPlacementCompat.nativePlacedData(this,player,stack,world,pos,side,xOff,yOff,annotated);
                 if(com.legacybridge.NetherCraftCompat.isGlowoodChest(this)&&player!=null){
                         return com.legacybridge.NetherCraftCompat.chestFacing(player.yRot);
                 }
@@ -1912,7 +1949,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                         return net.minecraft.core.block.Blocks.TORCH_COAL
                                         .getPlacedData(player, stack, world, pos, side, xOff, yOff);
                 }
-                return super.getPlacedData(player, stack, world, pos, side, xOff, yOff);
+                return com.legacybridge.bridge.LegacyStationPlacementCompat.nativePlacedData(this,player,stack,world,pos,side,xOff,yOff,super.getPlacedData(player, stack, world, pos, side, xOff, yOff));
         }
 
         public boolean renderAsNormalBlock() {
@@ -2088,6 +2125,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
         }
 
         @Override public void onHarvest(World world,net.minecraft.core.entity.player.Player player,TilePosc pos,int data,TileEntity te){
+                if(com.legacybridge.bridge.LegacyStationHarvest.route(this,world,player,pos,data))return;
                 if(java.util.Set.of("E22_BlockTopiary","E22_BlockBranch").contains(getClass().getName())){
                     try{getClass().getMethod("dropBlockAsItemWithChance",World.class,Player.class,int.class,int.class,int.class,int.class,float.class).invoke(this,world,player,pos.x(),pos.y(),pos.z(),data,1f);return;}
                     catch(ReflectiveOperationException|LinkageError failure){com.legacybridge.Logger.warn("[E22] original topiary harvest "+failure);return;}
@@ -2615,7 +2653,7 @@ public class Block extends BlockLogic implements net.minecraft.core.item.IBoneme
                 return drops;
         }
         public boolean removeBlockByPlayer(World world,Player player,int x,int y,int z) {
-                return world.setBlockWithNotify(x,y,z,0);
+                return world.setBlockTypeNotify(new TilePos(x,y,z),net.minecraft.core.block.Blocks.AIR);
         }
         public void dropBlockAsItem(World world,int x,int y,int z,int meta,int fortune) {
                 dropBlockAsItemWithChance(world,x,y,z,meta,1F,fortune);

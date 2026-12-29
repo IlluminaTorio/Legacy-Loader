@@ -90,6 +90,8 @@ public final class LegacyStationRecipes {
     public static ItemStack getResultFor(ItemStack input) {return FurnaceRecipes.smelting().getSmeltingResult(input);}
 
     public static synchronized void dispatch() {
+        LegacyStationAfterContent.dispatch();
+        LegacyStationPacketRegistry.dispatch();
         var shared=LegacyClassLoader.sharedOrNull();
         if(shared==null||FabricLoader.getInstance().getModContainer("station-recipes-v0").isEmpty()||!ATTEMPTED.add(shared))return;
         ClassLoader previous=Thread.currentThread().getContextClassLoader();Thread.currentThread().setContextClassLoader(shared);
@@ -118,6 +120,12 @@ public final class LegacyStationRecipes {
                 data.register(phase);
             }
             LegacyRecipeBridge.flush();
+            LegacyNfcStorageProgression.commit();
+            LegacyNfcRecipeProgression.commit();
+            LegacyNfcMapWoodProgression.commit();
+            LegacyNfcIronSmelting.commit();
+            LegacyNfcFoodProgression.commit();
+            LegacyNfcOreProgression.commit();
         } catch(Throwable failure){Logger.error("[stationapi] Recipe lifecycle unavailable",cause(failure));}
         finally { LegacyStationRecipeTags.end();Thread.currentThread().setContextClassLoader(previous);com.legacybridge.LegacyModManager.refreshRuntimeReport(); }
     }

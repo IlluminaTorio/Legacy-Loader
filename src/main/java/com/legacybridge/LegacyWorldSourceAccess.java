@@ -12,10 +12,12 @@ public class LegacyWorldSourceAccess implements IBlockAccess, com.legacybridge.b
         @Override public double getTemperature(int x,int z){return source.getBlockTemperature(x,z);}
         @Override public double getHumidity(int x,int z){return source.getBlockHumidity(x,z);}
     };}
+    public WorldSource nativeSource(){return source;}
     public net.minecraft.core.block.entity.TileEntity buildCraftTile(int x,int y,int z){return source.getTileEntity(new TilePos(x,y,z));}
     public net.minecraft.core.block.Block<?> buildCraftBlock(int x,int y,int z){return source.getBlockType(new TilePos(x,y,z));}
     public float getBrightness(int x,int y,int z,int minimum){return source.getBrightness(new TilePos(x,y,z),minimum);}
     public int getBlockId(int x,int y,int z){var p=new TilePos(x,y,z);var b=source.getBlockType(p); int family=LegacyVanillaVariants.worldFamily(source,p,b);return family>0?family:LegacyIdMap.legacyBlockId(b);}
+    public int rawBlockData(int x,int y,int z){return source.getBlockData(new TilePos(x,y,z));}
     public int getBlockMetadata(int x,int y,int z){var p=new TilePos(x,y,z);return LegacyVanillaVariants.worldMetadata(source,p);}
     public TileEntity getBlockTileEntity(int x,int y,int z){var t=source.getTileEntity(new TilePos(x,y,z));return t instanceof TileEntity te?te:null;}
     public Material getBlockMaterial(int x,int y,int z){

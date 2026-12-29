@@ -9,6 +9,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class LegacyStationBlockItemsMixin {
     @Inject(method="init()V",at=@At("TAIL"),require=1)
     private static void lb$stationBlockItemCompletion(CallbackInfo ci){
+        com.legacybridge.bridge.LegacyNyaFluidPairs.completeNative();
+        com.legacybridge.bridge.LegacyNyaFluidVisuals.prepare();
         com.legacybridge.bridge.LegacyStationContent.completeNativeStates();
         com.legacybridge.bridge.LegacyStationBlockItems.complete();
     }

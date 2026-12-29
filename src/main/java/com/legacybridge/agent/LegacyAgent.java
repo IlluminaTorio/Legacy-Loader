@@ -69,6 +69,14 @@ public class LegacyAgent implements Opcodes {
     private static final String WORLDGEN = "com/legacybridge/LegacyWorldGen";
 
     public static void premain(String args, Instrumentation inst) {
+        if ("babric-drop-in".equals(args)) {
+            BabricDropInAgent.install(inst);
+            return;
+        }
+        if ("babric-drop-in-auto".equals(args)) {
+            BabricDropInAgent.installAutomatic(inst);
+            return;
+        }
         try {
             loadSpec();
         } catch (Throwable t) {

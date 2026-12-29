@@ -29,8 +29,13 @@ public final class LegacyCraftingChoices {
         }
         return hash;
     }
+    public static synchronized void invalidateIngredientCache(){generation++;CACHE.clear();CHOSEN.clear();}
     public static synchronized void register(RecipeEntryCrafting<?,?> e){
         if(!LEGACY.contains(e)){LEGACY.add(e);generation++;CACHE.clear();}
+    }
+    public static synchronized void unregister(RecipeEntryCrafting<?,?> entry){
+        if(entry==null)return;
+        if(LEGACY.removeIf(actual->actual==entry))invalidateIngredientCache();
     }
     public static synchronized boolean isLegacy(Object entry){for(var e:LEGACY)if(e==entry)return true;return false;}
     private static boolean matches(RecipeEntryCrafting<?,?> e,ContainerCrafting g){

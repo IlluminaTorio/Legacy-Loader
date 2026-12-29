@@ -1,6 +1,10 @@
 package com.legacybridge;
 
+import com.legacybridge.bridge.LegacyEngineBridge;
+import net.minecraft.core.block.Blocks;
 import net.minecraft.core.block.entity.TileEntity;
+import net.minecraft.core.entity.player.Player;
+import net.minecraft.src.BlockLogicLegacy;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.pos.ChunkTilePos;
 import net.minecraft.core.world.pos.TilePos;
@@ -16,6 +20,8 @@ public final class FutureGameplay {
     private FutureGameplay(){}
     public interface Machine {}
     public interface CustomDrops {}
+    public interface BreakTool {boolean onBlockStartBreak(ItemStack stack,int x,int y,int z,Player player);}
+    public interface PlayerRemoval {boolean removeBlockByPlayer(World world,Player player,int x,int y,int z);}
     private static final ThreadLocal<Placement> PLACEMENT = new ThreadLocal<>();
     private static final class Placement {
         final World world;
@@ -26,6 +32,44 @@ public final class FutureGameplay {
         Placement(World world,TilePos pos,net.minecraft.core.block.Block<?> block,int meta) {
             this.world=world;this.pos=pos;this.block=block;this.meta=meta;
         }
+    }
+
+    public static boolean handledBreak(World world,Player player,TilePosc pos) {
+        if(player==null||world==null||player.world!=world||pos==null)return false;
+        var held=player.getCurrentEquippedItem();
+        if(held==null||!((Object)held.getItem() instanceof BreakTool tool)||LegacyEngineBridge.spIsRemote(world))return false;
+        var owner=BridgeRuntime.ownerOfClass(tool.getClass().getName());
+        if(owner==null||owner.future==null||!owner.active())return false;
+        var view=LegacyCompat.stackOf(held);
+        if(view==null)return false;
+        var before=world.getBlockType(pos);
+        BridgeRuntime.pushOwner(owner);
+        try {
+            boolean handled=tool.onBlockStartBreak(view,pos.x(),pos.y(),pos.z(),player);
+            if(player.getCurrentEquippedItem()==held){
+                LegacyCompat.syncBack(view);
+                if(held.stackSize<=0)player.destroyCurrentEquippedItem();
+            }
+            return handled||world.getBlockType(pos)!=before;
+        }catch(RuntimeException|LinkageError failure){
+            Logger.warn("[future] onBlockStartBreak "+tool.getClass().getName()+" "+failure);
+            return true;
+        }finally{BridgeRuntime.popOwner();}
+    }
+
+    public static boolean remove(World world,TilePosc pos,net.minecraft.core.block.Block<?> replacement,Player player) {
+        if(replacement!=Blocks.AIR||player==null||player.world!=world||LegacyEngineBridge.spIsRemote(world))return world.setBlockTypeNotify(pos,replacement);
+        var block=world.getBlockType(pos);
+        Object logic=block.getLogic();
+        if(logic instanceof BlockLogicLegacy wrapped)logic=wrapped.legacyBlock;
+        if(!(logic instanceof PlayerRemoval))logic=LegacyContentRegistry.shimOf(block);
+        if(!(logic instanceof PlayerRemoval removal))return world.setBlockTypeNotify(pos,replacement);
+        var owner=BridgeRuntime.ownerOfClass(logic.getClass().getName());
+        if(owner==null||owner.future==null||!owner.active())return false;
+        BridgeRuntime.pushOwner(owner);
+        try{return removal.removeBlockByPlayer(world,player,pos.x(),pos.y(),pos.z());}
+        catch(RuntimeException|LinkageError failure){Logger.warn("[future] removeBlockByPlayer "+logic.getClass().getName()+" "+failure);return false;}
+        finally{BridgeRuntime.popOwner();}
     }
 
 

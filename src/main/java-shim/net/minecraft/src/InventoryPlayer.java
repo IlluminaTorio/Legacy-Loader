@@ -136,10 +136,12 @@ public class InventoryPlayer implements IInventory {
         }
 
         public ItemStack getCarried() {
+                if(player!=null&&player.containerMenu instanceof com.legacybridge.LegacyBetaMenu m&&core()!=null)return player.world.isClientSide?ItemStack.of(core().getHeldItemStack()):m.cursor;
                 return carried;
         }
 
         public void setCarried(ItemStack stack) {
+                if(player!=null&&player.containerMenu instanceof com.legacybridge.LegacyBetaMenu m&&core()!=null){if(player.world.isClientSide)core().setHeldItemStack(stack==null?null:stack.toCore());else m.cursor=stack;return;}
                 this.carried = stack;
         }
 
@@ -433,7 +435,7 @@ public class InventoryPlayer implements IInventory {
 
 
         public void setItemStack(net.minecraft.src.ItemStack stack) {
-                this.carried = stack;
+                setCarried(stack);
         }
 
 
@@ -450,7 +452,7 @@ public class InventoryPlayer implements IInventory {
 
 
         public net.minecraft.src.ItemStack getItemStack() {
-                return this.carried;
+                return getCarried();
         }
 
 

@@ -29,6 +29,7 @@ public final class BabricBridge {
         public String displayName;
         public String environment = "*";
         public boolean inbox;
+        private boolean deferredRoot;
         public boolean intermediary;
         public File distribution;
         public String nestedPath;
@@ -108,13 +109,18 @@ public final class BabricBridge {
                         String ln = f.getName().toLowerCase(Locale.ROOT);
                         if (!ln.endsWith(".jar") && !ln.endsWith(".zip")) continue;
                         if (ln.contains("legacybridge")) continue;
-                        BabricMod m = inspect(f, inbox);
-                        if (m != null) out.add(m);
+                        boolean deferred = !inbox && agentDeferred(f);
+                        BabricMod m = inspect(f, inbox || deferred);
+                        if (m != null) {m.deferredRoot=deferred;out.add(m);}
+                        else if(deferred) throw new DropInFailure("Deferred original Babric archive failed source inspection: "+f.getName(),null);
                     }
                 }
+            } catch (DropInFailure failure) {
+                throw failure;
             } catch (Throwable t) {
                 Logger.warn("[babric] scan failed: " + t);
             }
+            dedupeDeferred(out);
             detected = out;
             if (!out.isEmpty()) {
                 StringBuilder sb = new StringBuilder("[babric] claimed babric b1.7.3 mods:");
@@ -122,6 +128,69 @@ public final class BabricBridge {
                 Logger.info(sb.toString());
             }
             return out;
+        }
+    }
+
+    private static final class DropInFailure extends IllegalStateException {
+        DropInFailure(String message,Throwable cause){super(message,cause);}
+    }
+
+    private static Class<?> agentClass() throws Exception {
+        try {
+            return Class.forName("com.legacybridge.agent.BabricDropInAgent",false,ClassLoader.getSystemClassLoader());
+        } catch(ClassNotFoundException ignored) {return null;}
+    }
+
+    private static boolean sameAgent(Class<?> agent)throws Exception {
+        var source=agent.getProtectionDomain().getCodeSource();
+        var own=BabricBridge.class.getProtectionDomain().getCodeSource();
+        return source!=null&&own!=null&&java.nio.file.Files.isSameFile(java.nio.file.Paths.get(source.getLocation().toURI()),java.nio.file.Paths.get(own.getLocation().toURI()));
+    }
+
+    public static void verifyAgentReceipts() {
+        try {
+            Class<?> agent=agentClass();
+            if(agent==null||!Boolean.TRUE.equals(agent.getMethod("validateDeferred",java.nio.file.Path.class).invoke(null,FabricPaths.gameDir().resolve("mods"))))return;
+            if(!sameAgent(agent))throw new DropInFailure("Active Babric drop-in agent must be the same installed LL JAR",null);
+            if(!net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("minecraft").map(m->"8.0.1".equals(m.getMetadata().getVersion().getFriendlyString())).orElse(false))
+                throw new DropInFailure("Active Babric drop-in agent requires actual native Fabric Minecraft 8.0.1",null);
+            detect();
+        } catch(DropInFailure failure){throw failure;}
+        catch(Exception|LinkageError failure){
+            Throwable actual=failure instanceof java.lang.reflect.InvocationTargetException x&&x.getCause()!=null?x.getCause():failure;
+            throw new DropInFailure("Babric drop-in receipt verification failed: "+actual,actual);
+        }
+    }
+
+    public static boolean isAgentDeferredOriginal(java.nio.file.Path source) {return source!=null&&agentDeferred(source.toFile());}
+
+    private static boolean agentDeferred(File file) {
+        try {
+            Class<?> agent=agentClass();
+            if(agent==null||!sameAgent(agent))return false;
+            return Boolean.TRUE.equals(agent.getMethod("claimedOriginal",java.nio.file.Path.class).invoke(null,file.toPath()));
+        } catch(Exception|LinkageError failure) {
+            Throwable actual=failure instanceof java.lang.reflect.InvocationTargetException x&&x.getCause()!=null?x.getCause():failure;
+            throw new DropInFailure("Babric drop-in receipt rejected for "+file.getName()+": "+actual,actual);
+        }
+    }
+
+    private static void dedupeDeferred(List<BabricMod> source) {
+        Map<String,List<BabricMod>> groups=new LinkedHashMap<>();
+        for(BabricMod mod:source)if(mod.inbox)groups.computeIfAbsent(mod.id,k->new ArrayList<>()).add(mod);
+        for(var group:groups.values()){
+            if(group.size()<2||group.stream().noneMatch(m->m.deferredRoot))continue;
+            BabricMod first=group.get(0);
+            for(int i=1;i<group.size();i++){
+                BabricMod next=group.get(i);
+                try {
+                    var a=first.jar.toPath();var b=next.jar.toPath();
+                    if(!Files.isRegularFile(a,java.nio.file.LinkOption.NOFOLLOW_LINKS)||!Files.isRegularFile(b,java.nio.file.LinkOption.NOFOLLOW_LINKS)||Files.size(a)>256L*1024*1024||Files.size(b)>256L*1024*1024||Files.mismatch(a,b)!=-1)
+                        throw new DropInFailure("Conflicting Babric mod ID "+first.id+": "+a+" and "+b+"; keep exactly one original distribution before launch",null);
+                    Logger.warn("[babric] Identical duplicate Babric original "+next.jar+" omitted; using "+first.jar+" once");
+                } catch(java.io.IOException failure){throw new DropInFailure("Cannot verify duplicate Babric original "+first.id,failure);}
+            }
+            for(int i=1;i<group.size();i++)source.remove(group.get(i));
         }
     }
 

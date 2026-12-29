@@ -140,7 +140,8 @@ public final class FutureLegacyNormalization {
         String mapHash=hash(map),donorHash=atlas?donorSha(g):"none";
         if(!mapHash.equals(mapSha(g)))throw new IOException("Pinned source mapping mismatch");
         if(batch!=null && !inputHash.equals(batch.hashes.get(input))) throw new IOException("Source changed after dependency scan");
-        String namespace=batch==null?"single":hashText(String.join("\n",batch.hashes.values()));
+        String namespace=batch==null?"single":hashText(String.join("\n",batch.hashes.values())+
+            "\nisolated\n"+batch.index.isolationKey());
         String key=hashText("LL-future-normalization-v4\n"+namespace+"\n"+g.sourceVersion+"\nclient\n"+inputHash+"\n"+mapHash+"\n"+donorHash+"\n"+hash(runtimeJar));
         Path dir=confinedDirectory(game,game.resolve("config/legacybridge/cache/future").resolve(g.sourceVersion).resolve(key),true);
         Path target=dir.resolve("normalized.zip"),manifest=dir.resolve("sha256.txt");

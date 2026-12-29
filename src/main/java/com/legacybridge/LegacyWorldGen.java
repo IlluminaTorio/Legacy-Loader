@@ -104,7 +104,9 @@ public final class LegacyWorldGen {
 
     private static void decorate(Object chunk, boolean nether) {
 
-        if (BridgeRuntime.REGISTERED_MODS.isEmpty() || DECOR_DEPTH.get().intValue() > 0) return;
+        if (DECOR_DEPTH.get().intValue() > 0) return;
+        var fml=cpw.mods.fml.common.FMLCommonHandler.instance();
+        if (BridgeRuntime.REGISTERED_MODS.isEmpty() && !fml.hasWorldGenerators()) return;
         try {
             Object world = worldOf(chunk);
             if (world == null) return;
@@ -133,7 +135,8 @@ public final class LegacyWorldGen {
 
             boolean prevFinding = setFindingSpawnPoint(world, true);
             try {
-                cpw.mods.fml.common.FMLCommonHandler.instance().generateWorld(rand,(int)cx,(int)cz,world);
+                fml.generateWorld(rand,(int)cx,(int)cz,world,
+                        chunk instanceof net.minecraft.core.world.chunk.Chunk c ? c : null);
                 for (Object mod : BridgeRuntime.REGISTERED_MODS) {
                     if (mod == null) continue;
                     try {

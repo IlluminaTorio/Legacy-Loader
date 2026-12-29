@@ -89,10 +89,8 @@ public class LegacyModManager {
         LegacyRemapCache cache = remapper.available() && !babricInboxPresent
                 ? LegacyRemapCache.open(candidates) : null;
         java.util.List<File> cached = cache == null ? null : cache.read();
-        if (cached == null) {
-            for (LegacyModScanner.ScanResult r : candidates) {
-                remapper.preScanHierarchy(r.jar, r.classRoot == null ? "" : r.classRoot);
-            }
+        for (LegacyModScanner.ScanResult r : candidates) {
+            remapper.preScanHierarchy(r.jar, r.classRoot == null ? "" : r.classRoot);
         }
 
 
@@ -137,7 +135,7 @@ public class LegacyModManager {
 
 
 
-                File input=bm.rawLibrary?bm.jar:LegacyBabricIntermediary.normalize(bm.jar,FabricPaths.gameDir().resolve("config/legacybridge/cache/babric-intermediary").toFile(),intermediaryHierarchy);
+                File input=bm.rawLibrary?bm.jar:LegacyBabricIntermediary.normalize(bm.jar,FabricPaths.gameDir().resolve("config/legacybridge/cache/babric-intermediary").toFile(),intermediaryHierarchy,net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()==net.fabricmc.api.EnvType.CLIENT);
                 if(!bm.rawLibrary) remapper.preScanHierarchy(input, "");
                 babricInputs.put(bm,input);
             } catch(Throwable t) { bm.fail("remap",String.valueOf(t)); Logger.error("Failed to normalize Babric mod "+bm.jar.getName(),t); }
@@ -432,6 +430,8 @@ public class LegacyModManager {
             try{LegacyNamekDimension.register();}catch(Throwable t){Logger.error("Namek dimensions registration failed",t);}
             try{LegacyMangoTwilightDimension.register();}catch(Throwable t){Logger.error("Twilight dimension registration failed",t);}
             try{LegacyMoonDimension.register();}catch(Throwable t){Logger.error("Moon dimension registration failed",t);}
+            try{com.legacybridge.bridge.LegacyNfcCheeseland.register();}catch(Throwable t){Logger.error("NFC Cheeseland dimension registration failed",t);}
+            try{com.legacybridge.bridge.LegacyNfcCraving.register();}catch(Throwable t){Logger.error("NFC craving progression registration failed",t);}
             try{LegacyLabyrinthDimension.register();}catch(Throwable t){Logger.error("Labyrinth dimension registration failed",t);}
         } finally {
             writeReport(gameDir.resolve("config/legacybridge/load-report.json"));

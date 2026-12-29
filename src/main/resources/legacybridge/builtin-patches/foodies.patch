@@ -1,0 +1,372 @@
+[meta]
+id = "foodies"
+
+[[items]]
+legacyName = "*"
+matchName = "Salt"
+description = "A pinch of fine salt."
+
+[[items]]
+legacyName = "*"
+matchName = "Carrot"
+description = "A fresh carrot, straight from the farm."
+
+[[items]]
+legacyName = "*"
+matchName = "Potato"
+description = "A humble potato. Bake it for a warm meal."
+
+[[items]]
+legacyName = "*"
+matchName = "Baked Potato"
+description = "A potato baked until tender."
+
+[[items]]
+legacyName = "*"
+matchName = "Onion"
+description = "A pungent bulb for savory dishes."
+
+[[items]]
+legacyName = "*"
+matchName = "Tomato"
+description = "A ripe, juicy tomato."
+
+[[items]]
+legacyName = "*"
+matchName = "Tomato Seeds"
+description = "Plant them to grow tomato crops."
+
+[[items]]
+legacyName = "*"
+matchName = "Cabbage"
+description = "A fresh head of cabbage."
+
+[[items]]
+legacyName = "*"
+matchName = "Cabbage Seeds"
+description = "Plant them to grow cabbage crops."
+
+[[items]]
+legacyName = "*"
+matchName = "Mystery Seeds"
+description = "What will grow out of these? Plant them to find out."
+
+[[items]]
+legacyName = "*"
+matchName = "Hellish Chili"
+description = "A fiery pepper from the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Hellish Chili Seeds"
+description = "Plant in gravel with lava nearby to grow hellish chili."
+
+[[items]]
+legacyName = "*"
+matchName = "Raw Beef"
+description = "A cut of uncooked beef."
+
+[[items]]
+legacyName = "*"
+matchName = "Steak"
+description = "A juicy, cooked cut of beef."
+
+[[items]]
+legacyName = "*"
+matchName = "Honey Glazed Beef"
+description = "Cooked beef coated in sweet honey glaze."
+
+[[items]]
+legacyName = "*"
+matchName = "Raw Whole Chicken"
+description = "A whole, uncooked chicken."
+
+[[items]]
+legacyName = "*"
+matchName = "Cooked Whole Chicken"
+description = "A whole chicken cooked to a golden finish."
+
+[[items]]
+legacyName = "*"
+matchName = "Honey Glazed Whole Chicken"
+description = "A whole cooked chicken with a sweet honey glaze."
+
+[[items]]
+legacyName = "*"
+matchName = "Raw Chicken Drumstick"
+description = "An uncooked chicken drumstick."
+
+[[items]]
+legacyName = "*"
+matchName = "Cooked Chicken Drumstick"
+description = "A delicious cooked chicken drumstick."
+
+[[items]]
+legacyName = "*"
+matchName = "Honey Glazed Drumstick"
+description = "A cooked drumstick with a sweet honey glaze."
+
+[[items]]
+legacyName = "*"
+matchName = "Raw Mutton"
+description = "A cut of uncooked mutton."
+
+[[items]]
+legacyName = "*"
+matchName = "Cooked Mutton"
+description = "A cooked cut of mutton."
+
+[[items]]
+legacyName = "*"
+matchName = "Honey Glazed Mutton"
+description = "Cooked mutton coated in honey glaze."
+
+[[items]]
+legacyName = "*"
+matchName = "Raw Calamari"
+description = "Uncooked squid meat."
+
+[[items]]
+legacyName = "*"
+matchName = "Crispy Fried Calamari"
+description = "Squid fried until delightfully crispy."
+
+[[items]]
+legacyName = "*"
+matchName = "Honey Glazed Calamari"
+description = "Calamari coated in a sweet honey glaze."
+
+[[items]]
+legacyName = "*"
+matchName = "Soft Boiled Egg"
+description = "A cooked egg with a soft center."
+
+[[items]]
+legacyName = "*"
+matchName = "Honey Glazed Ham"
+description = "Ham coated in a sweet honey glaze."
+
+[[items]]
+legacyName = "*"
+matchName = "Honey Glazed Fish"
+description = "Fish coated in a sweet honey glaze."
+
+[[items]]
+legacyName = "*"
+matchName = "Omelet"
+description = "A simple dish of cooked eggs."
+
+[[items]]
+legacyName = "*"
+matchName = "Fish and Chips"
+description = "Fried fish served with potatoes."
+
+[[items]]
+legacyName = "*"
+matchName = "Cheese"
+description = "A tasty dairy product."
+
+[[items]]
+legacyName = "*"
+matchName = "Stuffed Cabbage"
+description = "A hearty filling wrapped in cabbage."
+
+[[items]]
+legacyName = "*"
+matchName = "Pepper Poppers"
+description = "A tasty dish of stuffed peppers."
+
+[[items]]
+legacyName = "*"
+matchName = "Bruschetta"
+description = "A savory slice of bread with toppings."
+
+[[items]]
+legacyName = "*"
+matchName = "Carrot Stew"
+description = "A comforting bowl of carrot stew."
+
+[[items]]
+legacyName = "*"
+matchName = "Tomato Soup"
+description = "A warm bowl of tomato soup."
+
+[[items]]
+legacyName = "*"
+matchName = "Meat Stew"
+description = "A hearty bowl of meat stew."
+
+[[items]]
+legacyName = "*"
+matchName = "Fish Soup"
+description = "A warm bowl of fish soup."
+
+[[items]]
+legacyName = "*"
+matchName = "Onion Soup"
+description = "A warm bowl of onion soup."
+
+[[items]]
+legacyName = "*"
+matchName = "Pico de gallo"
+description = "A fresh salsa made from chopped vegetables."
+
+[[items]]
+legacyName = "*"
+matchName = "Shakshouka"
+description = "A tasty dish of eggs in vegetable sauce."
+
+[[items]]
+legacyName = "*"
+matchName = "Sandwich"
+description = "A filling tucked between slices of bread."
+
+[[items]]
+legacyName = "*"
+matchName = "Glass Bottle"
+description = "A container for refreshing juices."
+
+[[items]]
+legacyName = "*"
+matchName = "Cactus Juice"
+description = "A refreshing drink collected from a cactus."
+
+[[items]]
+legacyName = "*"
+matchName = "Apple Juice"
+description = "A refreshing drink made from apples."
+
+[[items]]
+legacyName = "*"
+matchName = "Tomato Juice"
+description = "A refreshing drink made from tomatoes."
+
+[[items]]
+legacyName = "*"
+matchName = "Carrot Pie"
+description = "A baked pie with a carrot filling."
+
+[[items]]
+legacyName = "*"
+matchName = "Apple Pie"
+description = "A baked pie with an apple filling."
+
+[[items]]
+legacyName = "*"
+matchName = "Honey"
+description = "Sweet nectar collected from a full beehive."
+
+[[items]]
+legacyName = "*"
+matchName = "Glass Jar"
+description = "An empty jar for catching bees."
+
+[[items]]
+legacyName = "*"
+matchName = "Jar full of Bees"
+description = "Bees ready to populate a crafted beehive."
+
+[[items]]
+legacyName = "*"
+matchName = "Honeyed Apple"
+description = "An apple coated with sweet honey."
+
+[[items]]
+legacyName = "*"
+matchName = "Honey Cookie"
+description = "A sweet cookie made with honey."
+
+[[items]]
+legacyName = "*"
+matchName = "Honey Candy"
+description = "A little sweet treat made with honey."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Salt Ore"
+description = "A decorative vein of salt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Salt Block"
+description = "A decorative block of compacted salt."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Carrot Crops"
+description = "Carrots growing in cultivated soil."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Wild Carrots"
+description = "Wild carrot plants. Harvest them or collect the plants using shears."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Potato Crops"
+description = "Potatoes growing in cultivated soil."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Wild Potatoes"
+description = "Wild potato plants. Harvest them or collect the plants using shears."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Onion Crops"
+description = "Onions growing in cultivated soil."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Wild Onions"
+description = "Wild onion plants. Harvest them or collect the plants using shears."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Tomato Crops"
+description = "Right-click to pick the ripe tomatoes without breaking the plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Wild Tomatoes"
+description = "Wild tomato plants. Harvest them or collect the plants using shears."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Cabbage Crops"
+description = "Cabbage growing in cultivated soil."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Wild Cabbage"
+description = "Wild cabbage plants. Harvest them or collect the plants using shears."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Hellish Chili Crops"
+description = "A fiery crop grown on gravel near lava. Harvest ripe fruits without breaking the plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Cooking Station"
+description = "A decorative kitchen workstation."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Wooden Beehive"
+description = "A home for bees. Nearby flowers help them produce honey faster."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Oak Log Bee Nest"
+description = "A wild bee nest found on oak trees. Collect it with an axe."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Birch Log Bee Nest"
+description = "A wild bee nest found on birch trees. Collect it with an axe."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Honeycomb Block"
+description = "A decorative block with a honeycomb pattern."

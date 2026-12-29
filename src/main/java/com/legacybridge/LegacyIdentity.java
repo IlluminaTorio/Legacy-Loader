@@ -112,6 +112,7 @@ public final class LegacyIdentity {
             Field nsField = findField(Item.class, "namespaceID");
             if (nsField == null) throw new NoSuchFieldException("Item.namespaceID");
             putObject(item, nsField, newId);
+            LegacyNumericalSync.rename(true,oldId,newId,item.id);
             return true;
         } catch (Throwable t) {
             Logger.warn("[identity] item rename failed for " + namespace + ":" + slug + " (" + t + ")");
@@ -145,6 +146,7 @@ public final class LegacyIdentity {
             Blocks.keyToIdMap.put("tile." + namespace + "." + slug, block.id());
 
             putObject(block, nsField, newId);
+            LegacyNumericalSync.rename(false,oldId,newId,block.id());
             return true;
         } catch (Throwable t) {
             Logger.warn("[identity] block rename failed for " + namespace + ":" + slug + " (" + t + ")");

@@ -316,6 +316,10 @@ public final class BridgeRuntime {
                         .getMethod("resolve");
                 for (Object e : all) {
                     try {
+                        if(e instanceof FutureCustomRecipe custom){
+                            if(custom.enabled())out.add(custom.original());
+                            continue;
+                        }
                         Object outBta = getOutput.invoke(e);
                         net.minecraft.src.ItemStack outShim = outBta == null ? null
                                 : com.legacybridge.LegacyCompat.stackOf((net.minecraft.core.item.ItemStack) outBta);

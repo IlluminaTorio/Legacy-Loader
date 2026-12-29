@@ -21,6 +21,29 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Entity.class)
 public class EntityMixin implements com.legacybridge.LegacyEntityState {
+    @Inject(method="baseTick()V",at=@At("HEAD"),require=1)
+    private void lb$stationSourceEffectTick(CallbackInfo ci){com.legacybridge.bridge.LegacyStationEffects.tick((Entity)(Object)this);}
+    @Inject(method="saveWithoutId(Lcom/mojang/nbt/tags/CompoundTag;)V",at=@At("HEAD"),require=1)
+    private void lb$stationSourceEffectWrite(com.mojang.nbt.tags.CompoundTag tag,CallbackInfo ci){com.legacybridge.bridge.LegacyStationEffects.write((Entity)(Object)this,tag);}
+    @Inject(method="load(Lcom/mojang/nbt/tags/CompoundTag;)V",at=@At("HEAD"),require=1)
+    private void lb$stationSourceEffectRead(com.mojang.nbt.tags.CompoundTag tag,CallbackInfo ci){com.legacybridge.bridge.LegacyStationEffects.read((Entity)(Object)this,tag);}
+
+
+    @Inject(method="setPassenger",at=@At("HEAD"),require=1)
+    private void lb$clearMountedInput(Entity next,CallbackInfo ci){
+        Entity carrier=(Entity)(Object)this;
+        Entity prior=carrier.getPassenger();
+        if(prior!=next&&com.legacybridge.LegacyMountedInput.supported(carrier)){
+            com.legacybridge.LegacyMountedInput.clear(prior);
+            com.legacybridge.LegacyMountedInput.clear(next);
+        }
+    }
+    @Inject(method="ejectRider",at=@At("HEAD"),require=1)
+    private void lb$ejectMountedInput(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Entity> cir){
+        Entity carrier=(Entity)(Object)this;
+        if(com.legacybridge.LegacyMountedInput.supported(carrier))
+            com.legacybridge.LegacyMountedInput.clear(carrier.getPassenger());
+    }
     @Unique private net.minecraft.src.DataWatcher lb$watcher;
     @org.spongepowered.asm.mixin.Shadow protected boolean fireImmune;
 

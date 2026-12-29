@@ -1,0 +1,2878 @@
+{
+  "format": 1,
+  "enabled": false,
+  "rules": [
+    {
+      "id": "industry-copper-plate-beta-ic2",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/plate.copper",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/ingot.copper",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:item/item_ingot_copper_29992",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/plate_copper"
+    },
+    {
+      "id": "industry-copper-plate-native-ic2",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/plate.copper",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/ingot.copper",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:copper_ingot",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/plate_copper"
+    },
+    {
+      "id": "industry-tin-plate-beta-ic2",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/plate.tin",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/ingot.tin",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:item/item_ingot_tin_29991",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/plate_tin"
+    },
+    {
+      "id": "industry-tin-plate-native-ic2",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/plate.tin",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/ingot.tin",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:tin_ingot",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/plate_tin"
+    },
+    {
+      "id": "industry-bronze-plate-beta-ic2",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/plate.bronze",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/ingot.bronze",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:item/item_ingot_bronze_29990",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/plate_bronze"
+    },
+    {
+      "id": "industry-bronze-plate-native-ic2",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/plate.bronze",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/ingot.bronze",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:bronze_ingot",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/plate_bronze"
+    },
+    {
+      "id": "native-ic2-copper-cable-industry-metal",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:cable_copper",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:copper_ingot",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/ingot.copper",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-bruschetta-tomato",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/bruschetta",
+        "meta": 0
+      },
+      "input": {
+        "item": "foodies:item/tomato",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/food_tomato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-fish_and_chips-any_fish",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/fish_and_chips",
+        "meta": 0
+      },
+      "finite": [
+        {
+          "item": "minecraft:item/food_fish_raw",
+          "meta": -1
+        },
+        {
+          "item": "minecraft:item/food_fish_cooked",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/calamari_raw",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/calamari_cooked",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/food_salmon_raw",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_salmon_cooked",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-fish_and_chips-any_potato",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/fish_and_chips",
+        "meta": 0
+      },
+      "finite": [
+        {
+          "item": "foodies:item/potato",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/potato_baked",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/food_potato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-juice_tomato-tomato",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/juice_tomato",
+        "meta": 0
+      },
+      "input": {
+        "item": "foodies:item/tomato",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/food_tomato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-omelet-egg",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/omelet",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:item/egg_chicken",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/egg_duck",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-pico_de_gallo-tomato",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/pico_de_gallo",
+        "meta": 0
+      },
+      "input": {
+        "item": "foodies:item/tomato",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/food_tomato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-pie_apple-egg",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/pie_apple",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:item/egg_chicken",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/egg_duck",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-pie_carrot-carrot",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/pie_carrot",
+        "meta": 0
+      },
+      "input": {
+        "item": "foodies:item/carrot",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/food_carrot",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-pie_carrot-egg",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/pie_carrot",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:item/egg_chicken",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/egg_duck",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_cheese_egg-white_cheese",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 9
+      },
+      "input": {
+        "item": "foodies:item/white_cheese",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/food_cheese",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_cheese_egg-any_egg",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 9
+      },
+      "finite": [
+        {
+          "item": "minecraft:item/egg_chicken",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/egg_cooked",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/egg_duck",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_egg_cooked",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_cheese_veggie-white_cheese",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 8
+      },
+      "input": {
+        "item": "foodies:item/white_cheese",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/food_cheese",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_cheese_veggie-any_veggie",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 8
+      },
+      "finite": [
+        {
+          "item": "foodies:item/carrot",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/potato",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/potato_baked",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/tomato",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/onion",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/cabbage",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/food_carrot",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_potato",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_tomato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_fish_cheese-any_fish",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 5
+      },
+      "finite": [
+        {
+          "item": "minecraft:item/food_fish_raw",
+          "meta": -1
+        },
+        {
+          "item": "minecraft:item/food_fish_cooked",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/calamari_raw",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/calamari_cooked",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/food_salmon_raw",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_salmon_cooked",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_fish_cheese-white_cheese",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 5
+      },
+      "input": {
+        "item": "foodies:item/white_cheese",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/food_cheese",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_fish_egg-any_fish",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 6
+      },
+      "finite": [
+        {
+          "item": "minecraft:item/food_fish_raw",
+          "meta": -1
+        },
+        {
+          "item": "minecraft:item/food_fish_cooked",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/calamari_raw",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/calamari_cooked",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/food_salmon_raw",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_salmon_cooked",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_fish_egg-any_egg",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 6
+      },
+      "finite": [
+        {
+          "item": "minecraft:item/egg_chicken",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/egg_cooked",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/egg_duck",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_egg_cooked",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_fish_veggie-any_fish",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 4
+      },
+      "finite": [
+        {
+          "item": "minecraft:item/food_fish_raw",
+          "meta": -1
+        },
+        {
+          "item": "minecraft:item/food_fish_cooked",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/calamari_raw",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/calamari_cooked",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/food_salmon_raw",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_salmon_cooked",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_fish_veggie-any_veggie",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 4
+      },
+      "finite": [
+        {
+          "item": "foodies:item/carrot",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/potato",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/potato_baked",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/tomato",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/onion",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/cabbage",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/food_carrot",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_potato",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_tomato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_meat_cheese-white_cheese",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 2
+      },
+      "input": {
+        "item": "foodies:item/white_cheese",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/food_cheese",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_meat_egg-any_egg",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 3
+      },
+      "finite": [
+        {
+          "item": "minecraft:item/egg_chicken",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/egg_cooked",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/egg_duck",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_egg_cooked",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_meat_fish-any_fish",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 7
+      },
+      "finite": [
+        {
+          "item": "minecraft:item/food_fish_raw",
+          "meta": -1
+        },
+        {
+          "item": "minecraft:item/food_fish_cooked",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/calamari_raw",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/calamari_cooked",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/food_salmon_raw",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_salmon_cooked",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_meat_veggie-any_veggie",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 1
+      },
+      "finite": [
+        {
+          "item": "foodies:item/carrot",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/potato",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/potato_baked",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/tomato",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/onion",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/cabbage",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/food_carrot",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_potato",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_tomato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_veggies_egg-any_veggie",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 10
+      },
+      "finite": [
+        {
+          "item": "foodies:item/carrot",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/potato",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/potato_baked",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/tomato",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/onion",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/cabbage",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/food_carrot",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_potato",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_tomato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-sandwich_veggies_egg-any_egg",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/sandwich",
+        "meta": 10
+      },
+      "finite": [
+        {
+          "item": "minecraft:item/egg_chicken",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/egg_cooked",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/egg_duck",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_egg_cooked",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-shakshouka-tomato",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/shakshouka",
+        "meta": 0
+      },
+      "input": {
+        "item": "foodies:item/tomato",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/food_tomato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-shakshouka-any_egg",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/shakshouka",
+        "meta": 0
+      },
+      "finite": [
+        {
+          "item": "minecraft:item/egg_chicken",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/egg_cooked",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/egg_duck",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_egg_cooked",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-stew_carrot-carrot",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/stew_carrot",
+        "meta": 0
+      },
+      "input": {
+        "item": "foodies:item/carrot",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/food_carrot",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-stew_fish-any_fish",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/stew_fish",
+        "meta": 0
+      },
+      "finite": [
+        {
+          "item": "minecraft:item/food_fish_raw",
+          "meta": -1
+        },
+        {
+          "item": "minecraft:item/food_fish_cooked",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/calamari_raw",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/calamari_cooked",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/food_salmon_raw",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_salmon_cooked",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-stew_fish-any_veggie",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/stew_fish",
+        "meta": 0
+      },
+      "finite": [
+        {
+          "item": "foodies:item/carrot",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/potato",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/potato_baked",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/tomato",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/onion",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/cabbage",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/food_carrot",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_potato",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_tomato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-stew_meat-any_veggie",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/stew_meat",
+        "meta": 0
+      },
+      "finite": [
+        {
+          "item": "foodies:item/carrot",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/potato",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/potato_baked",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/tomato",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/onion",
+          "meta": -1
+        },
+        {
+          "item": "foodies:item/cabbage",
+          "meta": -1
+        }
+      ],
+      "accept": [
+        {
+          "item": "stardew:item/food_carrot",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_potato",
+          "meta": 0
+        },
+        {
+          "item": "stardew:item/food_tomato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-stew_onion-white_cheese",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/stew_onion",
+        "meta": 0
+      },
+      "input": {
+        "item": "foodies:item/white_cheese",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/food_cheese",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-stew_tomato-tomato",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/stew_tomato",
+        "meta": 0
+      },
+      "input": {
+        "item": "foodies:item/tomato",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/food_tomato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "foodies-stuffed_chili-white_cheese",
+      "owner": "foodies",
+      "output": {
+        "item": "foodies:item/stuffed_chili",
+        "meta": 0
+      },
+      "input": {
+        "item": "foodies:item/white_cheese",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "stardew:item/food_cheese",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "stardew-vegetable-soup-foodies-carrot",
+      "owner": "stardew",
+      "output": {
+        "item": "stardew:item/food_stew_vegetable",
+        "meta": 0
+      },
+      "recipe": "stardew:workbench/vegetable_soup",
+      "input": {
+        "item": "stardew:item/food_carrot",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "foodies:item/carrot",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "stardew-vegetable-soup-foodies-potato",
+      "owner": "stardew",
+      "output": {
+        "item": "stardew:item/food_stew_vegetable",
+        "meta": 0
+      },
+      "recipe": "stardew:workbench/vegetable_soup",
+      "input": {
+        "item": "stardew:item/food_potato",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "foodies:item/potato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "stardew-cheese-soup-foodies-cheese",
+      "owner": "stardew",
+      "output": {
+        "item": "stardew:item/food_stew_cheese",
+        "meta": 0
+      },
+      "recipe": "stardew:workbench/cheese_soup",
+      "input": {
+        "item": "stardew:item/food_cheese",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "foodies:item/white_cheese",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "stardew-pizza-foodies-tomato",
+      "owner": "stardew",
+      "output": {
+        "item": "stardew:item/food_pizza",
+        "meta": 0
+      },
+      "recipe": "stardew:workbench/pizza",
+      "input": {
+        "item": "stardew:item/food_tomato",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "foodies:item/tomato",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "stardew-pizza-foodies-cheese",
+      "owner": "stardew",
+      "output": {
+        "item": "stardew:item/food_pizza",
+        "meta": 0
+      },
+      "recipe": "stardew:workbench/pizza",
+      "input": {
+        "item": "stardew:item/food_cheese",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "foodies:item/white_cheese",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "industry-cable_tin_insulated-ic2-rubber",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/insulated.cable.tin",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:item/item_rubber_29960",
+          "meta": 0
+        },
+        {
+          "item": "ic2:rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/cable_tin_insulated"
+    },
+    {
+      "id": "industry-cable_copper_insulated-ic2-rubber",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/insulated.cable.copper",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:item/item_rubber_29960",
+          "meta": 0
+        },
+        {
+          "item": "ic2:rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/cable_copper_insulated"
+    },
+    {
+      "id": "industry-cable_gold_insulated-ic2-rubber",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/insulated.cable.gold",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:item/item_rubber_29960",
+          "meta": 0
+        },
+        {
+          "item": "ic2:rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/cable_gold_insulated"
+    },
+    {
+      "id": "industry-cable_steel_insulated-ic2-rubber",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/insulated.cable.steel",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:item/item_rubber_29960",
+          "meta": 0
+        },
+        {
+          "item": "ic2:rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/cable_steel_insulated"
+    },
+    {
+      "id": "industry-armor_helmet_hazmat-ic2-rubber",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/armor.helmet.hazmat",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:item/item_rubber_29960",
+          "meta": 0
+        },
+        {
+          "item": "ic2:rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/armor_helmet_hazmat"
+    },
+    {
+      "id": "industry-armor_chestplate_hazmat-ic2-rubber",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/armor.chestplate.hazmat",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:item/item_rubber_29960",
+          "meta": 0
+        },
+        {
+          "item": "ic2:rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/armor_chestplate_hazmat"
+    },
+    {
+      "id": "industry-armor_leggings_hazmat-ic2-rubber",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/armor.leggings.hazmat",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:item/item_rubber_29960",
+          "meta": 0
+        },
+        {
+          "item": "ic2:rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/armor_leggings_hazmat"
+    },
+    {
+      "id": "industry-armor_boots_hazmat-ic2-rubber",
+      "owner": "industry",
+      "output": {
+        "item": "industry:item/armor.boots.hazmat",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:item/item_rubber_29960",
+          "meta": 0
+        },
+        {
+          "item": "ic2:rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/armor_boots_hazmat"
+    },
+    {
+      "id": "industry-generator_solar-ic2-coal-dust",
+      "owner": "industry",
+      "output": {
+        "item": "industry:block/generator.solar",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/dust.coal",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:item/item_dust_coal_30000",
+          "meta": 0
+        },
+        {
+          "item": "ic2:coal_dust",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/generator_solar"
+    },
+    {
+      "id": "industry-hardened_coal-ic2-coal-dust",
+      "owner": "industry",
+      "output": {
+        "item": "industry:block/block.coal.hardened",
+        "meta": 0
+      },
+      "input": {
+        "item": "industry:item/dust.coal",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "ic2:item/item_dust_coal_30000",
+          "meta": 0
+        },
+        {
+          "item": "ic2:coal_dust",
+          "meta": 0
+        }
+      ],
+      "recipe": "industry:workbench/hardened_coal"
+    },
+    {
+      "id": "beta-ic2-cable-meta0-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:item/cable_29928",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:item/item_rubber_29960",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "beta-ic2-cable-meta3-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:item/cable_29928",
+        "meta": 3
+      },
+      "input": {
+        "item": "ic2:item/item_rubber_29960",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "beta-ic2-cable-meta4-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:item/cable_29928",
+        "meta": 4
+      },
+      "input": {
+        "item": "ic2:item/item_rubber_29960",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "beta-ic2-cable-meta6-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:item/cable_29928",
+        "meta": 6
+      },
+      "input": {
+        "item": "ic2:item/item_rubber_29960",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "beta-ic2-cable-meta7-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:item/cable_29928",
+        "meta": 7
+      },
+      "input": {
+        "item": "ic2:item/item_rubber_29960",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "beta-ic2-cable-meta8-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:item/cable_29928",
+        "meta": 8
+      },
+      "input": {
+        "item": "ic2:item/item_rubber_29960",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "beta-ic2-rubber-boots-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:item/item_armor_rub_boots_29955",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:item/item_rubber_29960",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "beta-ic2-rubber-sheet-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:block/block_rubber_234",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:item/item_rubber_29960",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "beta-ic2-solar-panel-industry-coal-dust",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:block/generator_246",
+        "meta": 3
+      },
+      "input": {
+        "item": "ic2:item/item_dust_coal_30000",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/dust.coal",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "beta-ic2-raw-carbon-fibre-industry-coal-dust",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:item/item_part_carbon_fibre_29896",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:item/item_dust_coal_30000",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/dust.coal",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "beta-ic2-bronze-industry-copper-dust",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:item/item_dust_bronze_29995",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:item/item_dust_copper_29997",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/dust.copper",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "beta-ic2-bronze-industry-tin-dust",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:item/item_dust_bronze_29995",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:item/item_dust_tin_29996",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/dust.tin",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "native-ic2-cable_copper-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:cable_copper",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/cable_copper"
+    },
+    {
+      "id": "native-ic2-cable_copper_alt-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:cable_copper",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/cable_copper_alt"
+    },
+    {
+      "id": "native-ic2-cable_copper_insulate-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:cable_copper",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/cable_copper_insulate"
+    },
+    {
+      "id": "native-ic2-cable_gold_insulated-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:cable_gold_insulated",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/cable_gold_insulated"
+    },
+    {
+      "id": "native-ic2-cable_gold_insulate-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:cable_gold_insulated",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/cable_gold_insulate"
+    },
+    {
+      "id": "native-ic2-cable_gold_2x-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:cable_gold_insulated_2x",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/cable_gold_2x"
+    },
+    {
+      "id": "native-ic2-cable_hv_insulated-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:cable_hv_insulated",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/cable_hv_insulated"
+    },
+    {
+      "id": "native-ic2-cable_hv_insulate-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:cable_hv_insulated",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/cable_hv_insulate"
+    },
+    {
+      "id": "native-ic2-cable_hv_2x-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:cable_hv_insulated_2x",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/cable_hv_2x"
+    },
+    {
+      "id": "native-ic2-cable_hv_4x-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:cable_hv_insulated_4x",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/cable_hv_4x"
+    },
+    {
+      "id": "native-ic2-cable_hv_2x_alt-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:cable_hv_insulated_2x",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/cable_hv_2x_alt"
+    },
+    {
+      "id": "native-ic2-cable_hv_2x_alt2-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:cable_hv_insulated_2x",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/cable_hv_2x_alt2"
+    },
+    {
+      "id": "native-ic2-rubber_boots-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:rubber_boots",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/rubber_boots"
+    },
+    {
+      "id": "native-ic2-rubber_sheet-industry-rubber",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:block/rubber_sheet",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:rubber",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/rubber",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/rubber_sheet"
+    },
+    {
+      "id": "native-ic2-solar_panel-industry-coal-dust",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:block/solar_panel",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:coal_dust",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/dust.coal",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/solar_panel"
+    },
+    {
+      "id": "native-ic2-carbon_fibre-industry-coal-dust",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:raw_carbon_fibre",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:coal_dust",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/dust.coal",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/carbon_fibre"
+    },
+    {
+      "id": "native-ic2-bronze-industry-copper-dust",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:bronze_dust",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:copper_dust",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/dust.copper",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/bronze_dust"
+    },
+    {
+      "id": "native-ic2-bronze-industry-tin-dust",
+      "owner": "ic2",
+      "output": {
+        "item": "ic2:bronze_dust",
+        "meta": 0
+      },
+      "input": {
+        "item": "ic2:tin_dust",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "industry:item/dust.tin",
+          "meta": 0
+        }
+      ],
+      "recipe": "ic2:workbench/bronze_dust"
+    },
+    {
+      "id": "bc-stone-gear-bta-cobble",
+      "owner": "buildcraftcore",
+      "output": {
+        "item": "buildcraftcore:item/stone_gear_item_3801",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:block/cobble_stone",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/cobble_basalt",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_gloomstone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_granite",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_limestone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_netherrack",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_permafrost",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "bc-cobblestone-pipe-bta-cobble",
+      "owner": "buildcrafttransport",
+      "output": {
+        "item": "buildcrafttransport:block/cobblestone_pipe_159",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:block/cobble_stone",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/cobble_basalt",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_gloomstone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_granite",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_limestone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_netherrack",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_permafrost",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "bc-stone-pipe-bta-smooth-stone",
+      "owner": "buildcrafttransport",
+      "output": {
+        "item": "buildcrafttransport:block/stone_pipe_146",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:block/stone",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/basalt",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/gloomstone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/granite",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/limestone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/netherrack",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/permafrost",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "bc-wooden-pipe-bta-painted-planks",
+      "owner": "buildcrafttransport",
+      "output": {
+        "item": "buildcrafttransport:block/wooden_pipe_145",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:block/planks_oak",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 10
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 11
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 12
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 13
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 14
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 15
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 1
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 2
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 3
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 4
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 5
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 6
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 7
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 8
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 9
+        }
+      ]
+    },
+    {
+      "id": "bc-steam-engine-bta-cobble",
+      "owner": "buildcraftenergy",
+      "output": {
+        "item": "buildcraftenergy:item/engine_161",
+        "meta": 1
+      },
+      "input": {
+        "item": "minecraft:block/cobble_stone",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/cobble_basalt",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_gloomstone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_granite",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_limestone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_netherrack",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_permafrost",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "bc-redstone-engine-bta-painted-planks",
+      "owner": "buildcraftenergy",
+      "output": {
+        "item": "buildcraftenergy:item/engine_161",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:block/planks_oak",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 10
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 11
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 12
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 13
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 14
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 15
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 1
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 2
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 3
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 4
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 5
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 6
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 7
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 8
+        },
+        {
+          "item": "minecraft:block/planks_oak_painted",
+          "meta": 9
+        }
+      ]
+    },
+    {
+      "id": "bc-filler-bta-painted-chest",
+      "owner": "buildcraftbuilders",
+      "output": {
+        "item": "buildcraftbuilders:item/block_155",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:block/chest_legacy",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/chest_planks_oak",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 112
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 128
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 144
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 160
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 16
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 176
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 192
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 208
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 224
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 240
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 32
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 48
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 64
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 80
+        }
+      ]
+    },
+    {
+      "id": "bc-filler-bta-painted-chest-last",
+      "owner": "buildcraftbuilders",
+      "output": {
+        "item": "buildcraftbuilders:item/block_155",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:block/chest_legacy",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 96
+        }
+      ]
+    },
+    {
+      "id": "bc-builder-bta-painted-chest",
+      "owner": "buildcraftbuilders",
+      "output": {
+        "item": "buildcraftbuilders:item/block_157",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:block/chest_legacy",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/chest_planks_oak",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 112
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 128
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 144
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 160
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 16
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 176
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 192
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 208
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 224
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 240
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 32
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 48
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 64
+        },
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 80
+        }
+      ]
+    },
+    {
+      "id": "bc-builder-bta-painted-chest-last",
+      "owner": "buildcraftbuilders",
+      "output": {
+        "item": "buildcraftbuilders:item/block_157",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:block/chest_legacy",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/chest_planks_oak_painted",
+          "meta": 96
+        }
+      ]
+    },
+    {
+      "id": "rp-pointer-bta-smooth-stone",
+      "owner": "redpowerlogic",
+      "output": {
+        "item": "redpowerlogic:item/intred_parts_1004",
+        "meta": 4
+      },
+      "input": {
+        "item": "minecraft:block/stone",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/basalt",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/gloomstone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/granite",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/limestone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/netherrack",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/permafrost",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-array-plate-native-redstone-alloy",
+      "owner": "redpowerarray",
+      "output": {
+        "item": "redpowerlogic:item/intred_parts_1004",
+        "meta": 6
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-bare-wire-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 256
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-0-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 512
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-1-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 513
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-2-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 514
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-3-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 515
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-4-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 516
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-5-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 517
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-6-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 518
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-7-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 519
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-8-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 520
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-9-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 521
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-10-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 522
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-11-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 523
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-12-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 524
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-13-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 525
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-14-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 526
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "rp-insulated-wire-15-native-redstone-alloy",
+      "owner": "redpowerwiring",
+      "output": {
+        "item": "redpowerwiring:item/redwire_117",
+        "meta": 527
+      },
+      "input": {
+        "item": "redpowerwiring:item/wiring_parts_1005",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "potatotech:redstone_alloy",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "babric-bc-cobblestone-pipe-native-cobble",
+      "owner": "buildcraft",
+      "recipe": "buildcraft:workbench/17",
+      "output": {
+        "item": "buildcraft:block/cobblestone_item_pipe",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:block/cobble_stone",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "minecraft:block/cobble_basalt",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_gloomstone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_granite",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_limestone",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_netherrack",
+          "meta": 0
+        },
+        {
+          "item": "minecraft:block/cobble_permafrost",
+          "meta": 0
+        }
+      ]
+    }
+  ]
+}

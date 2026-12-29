@@ -19,7 +19,7 @@ final class LegacyEarlySound {
         ClassNode cn=new ClassNode();new ClassReader(raw).accept(cn,0);boolean changed=false;
         for(var m:cn.methods)for(var i:m.instructions.toArray()){
             if(i instanceof LdcInsnNode l&&l.cst instanceof String key&&events.containsKey(key)){l.cst=id+":"+key.substring(id.length()+1);changed=true;}
-            if(i instanceof MethodInsnNode c&&c.getOpcode()==Opcodes.INVOKESTATIC&&c.owner.equals("turniplabs/halplibe/helper/SoundHelper")&&c.name.equals("addSound")&&c.desc.equals("(Ljava/lang/String;Ljava/lang/String;)V")){
+            if(i instanceof MethodInsnNode c&&c.getOpcode()==Opcodes.INVOKESTATIC&&(c.owner.equals("turniplabs/halplibe/helper/SoundHelper")||c.owner.equals("turniplabs/halplibe/helper/SoundHelper$Client"))&&c.name.equals("addSound")&&c.desc.equals("(Ljava/lang/String;Ljava/lang/String;)V")){
                 c.owner="com/legacybridge/client/LegacyEarlySoundApi";changed=true;
             }
         }

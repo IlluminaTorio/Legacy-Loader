@@ -1,5 +1,6 @@
 package com.legacybridge.mixin;
 
+import com.legacybridge.LegacyTestDriver;
 import com.legacybridge.LegacyTicker;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -39,6 +40,11 @@ public abstract class MinecraftServerMixin {
         @Inject(method = "initWorld", at = @At("HEAD"), require = 1)
         private void lb$earlyBlastAlloy(CallbackInfo ci) {
                 com.legacybridge.LegacyIC2BlastAlloyCompat.flush();
+
+
+
+
+                com.legacybridge.bridge.LegacyBTA73Bridge.dispatchTerrainFacade();
         }
         @Shadow public abstract void initiateShutdown();
         @Shadow public String argWorld;
@@ -97,6 +103,11 @@ public abstract class MinecraftServerMixin {
                 }
         }
 
+        @Inject(method="startServer()Z",at=@At(value="INVOKE",target="Lnet/minecraft/server/MinecraftServer;initWorld(Lnet/minecraft/core/world/save/ISaveFormat;Ljava/lang/String;J)V",shift=At.Shift.BEFORE),require=1)
+        private void lb$stationAfterNativeContentBeforeWorld(CallbackInfoReturnable<Boolean> ci){
+            com.legacybridge.bridge.LegacyStationAfterContent.dispatch();
+        }
+
         @Inject(method = "startServer()Z", at = @At("RETURN"), require = 1)
         private void lb$afterGameStart(CallbackInfoReturnable<Boolean> ci) {
                 if (!Boolean.TRUE.equals(ci.getReturnValue())) return;
@@ -112,6 +123,8 @@ public abstract class MinecraftServerMixin {
                         com.legacybridge.bridge.LegacyStationRecipes.dispatch();
                         com.legacybridge.bridge.LegacyBTA73Bridge.runDeferredRecipes();
                         com.legacybridge.bridge.LegacyBTA73Bridge.dispatchAfterGameStart();
+                        com.legacybridge.LegacyRecipeBridge.flush();
+                        com.legacybridge.LegacyRecipeIngredientPatches.refresh();
                 } catch (Throwable t) {
                         com.legacybridge.Logger.warn("[bta73] afterGameStart dispatch failed: " + t);
                 }
@@ -119,8 +132,11 @@ public abstract class MinecraftServerMixin {
 
         @Inject(method = "doTick()V", at = @At("TAIL"))
         private void lb$serverTick(CallbackInfo ci) {
+                LegacyTestDriver.onServerTick(this);
                 try {
                         LegacyTicker.onServerTick();
+                        com.legacybridge.LegacyAetherServerTravel.tick((net.minecraft.server.MinecraftServer)(Object)this);
+                        com.legacybridge.bridge.LegacyNfcPortalServer.tick((net.minecraft.server.MinecraftServer)(Object)this);
                 } catch (Throwable t) {
                         com.legacybridge.Logger.warn("[Tick] dispatch failed: " + t);
                 }

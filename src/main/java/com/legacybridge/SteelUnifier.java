@@ -90,6 +90,7 @@ public final class SteelUnifier {
                     for(var q:oldBlocks.values())if(q.legacyId==i.getBlockID()&&pending!=null&&pending.modId.equals(q.modId)){pb=q;break;}
                 }
                 String owner=pending!=null?pending.modId:pb!=null?pb.modId:item.namespaceID.namespace();
+                if(com.legacybridge.bridge.LegacyNfcMaterialCompat.preserveSteel(pending,pb))continue;
                 int legacyId=pending!=null?pending.legacyId:pb!=null?pb.legacyId:-1;
                 boolean subtype=item.getHasSubtypes()||block;
                 int limit=subtype?16:1;

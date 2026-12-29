@@ -140,6 +140,10 @@ public class LegacyRegistryBridge {
 
 
     public void addRecipe(LegacyModContainer owner, Object output, Object[] params) {
+        addRecipe(owner, output, params, true);
+    }
+
+    public void addRecipe(LegacyModContainer owner, Object output, Object[] params, boolean allowMirror) {
         if (owner != null && owner.future != null) {
             var prepared = LegacyRecipeBridge.prepareFutureRecipe(owner, "shaped", output, params);
             if (prepared == null) return;
@@ -150,7 +154,7 @@ public class LegacyRegistryBridge {
         recipes.add(modId + ": " + desc);
         BridgeRuntime.REGISTRY_LOG.add(new String[]{owner == null ? "?" : owner.id, "recipe-legacy", desc});
         Logger.info("AddRecipe[" + modId + "] " + desc);
-        if (owner != null && owner.future != null) LegacyRecipeBridge.enqueueFutureCraft(owner, "shaped", output, params);
+        if (owner != null && owner.future != null) LegacyRecipeBridge.enqueueFutureCraft(owner, "shaped", output, params, allowMirror);
         else LegacyRecipeBridge.addShaped(modId, output, params);
     }
 
@@ -278,6 +282,7 @@ public class LegacyRegistryBridge {
             dispatcher.getMethod("addMapping", Class.class, nsidClass)
                     .invoke(null, tileClass, nsid);
             Logger.info("[TE] dispatcher map: " + tileClass.getName() + " -> legacybridge:" + path);
+            FutureTileData.register(ownerModId,id,tileClass);
 
             try {
                 Class<?> legacy = Class.forName(

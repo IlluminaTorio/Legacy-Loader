@@ -56,6 +56,18 @@ public class Cube extends ModelPart {
     }
 
 
+
+    public void addBoxEarly(float x,float y,float z,int w,int h,int d){addBoxEarly(x,y,z,w,h,d,0,false);}
+    public void addBoxEarly(float x,float y,float z,int w,int h,int d,float extra){addBoxEarly(x,y,z,w,h,d,extra,false);}
+    public void addBoxEarly(float x,float y,float z,int w,int h,int d,float extra,boolean flipBottomUV){
+        quads.clear();super.addBox(x,y,z,w,h,d,extra);
+        if(flipBottomUV){var bottom=quads.get(3);var v=bottom.vertexPositions.clone();
+            for(int i=0;i<4;i++)bottom.vertexPositions[i]=v[3-i].setTexturePosition(v[i].texturePositionX,v[i].texturePositionY);
+            bottom.invertNormal=true;
+        }
+    }
+
+
     public void translateTo(float scale) {
         postRender(scale);
     }

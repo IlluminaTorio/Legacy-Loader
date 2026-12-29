@@ -31,5 +31,5 @@ public final class LegacyObsidianToolsCompat {
   }}
  public static boolean redundantAlias(LegacyContentRegistry.PendingItem item){if(item==null||!owner(item.modId))return false;for(int k=0;k<IDS.length;k++){Pair p=pair(item.modId,k);if(p!=null&&p.old==item)return true;}return false;}
  public static ItemStack output(String mod,ItemStack stack){if(stack==null)return null;Pair p=pair(mod,stack.getItem());if(p==null||p.canonical.btaItem==stack.getItem())return stack;return new ItemStack((Item)p.canonical.btaItem,stack.stackSize,stack.getMetadata());}
- public static RecipeSymbol ingredient(String mod,ItemStack stack){if(stack==null)return null;Pair p=pair(mod,stack.getItem());if(p==null)return null;return new RecipeSymbol(List.of(new ItemStack((Item)p.canonical.btaItem,1,stack.getMetadata()),new ItemStack((Item)p.old.btaItem,1,stack.getMetadata())));}
+ public static RecipeSymbol ingredient(String mod,char key,ItemStack stack){if(stack==null)return null;Pair p=pair(mod,stack.getItem());if(p==null)return null;return LegacyIngredientAlternatives.create(key,List.of(new ItemStack((Item)p.canonical.btaItem,1,stack.getMetadata()),new ItemStack((Item)p.old.btaItem,1,stack.getMetadata())));}
 }

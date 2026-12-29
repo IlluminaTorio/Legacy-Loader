@@ -31,11 +31,18 @@ public final class LegacyAetherPortalHeightCompat {
 
     public static int searchTop(World w,int x,int z) {
         final int topY=top(w),lowY=bottom(w);
-        if(w==null||!LegacyAetherDimension.active()||!(w.getChunkProvider() instanceof net.minecraft.core.world.chunk.provider.ChunkProviderThreaded))return topY;
+        if(w==null||!LegacyAetherDimension.active())return topY;
+        var provider=w.getChunkProvider();
+        boolean threaded=provider instanceof net.minecraft.core.world.chunk.provider.ChunkProviderThreaded;
+        boolean dedicated=provider.getClass().getName().equals("net.minecraft.server.world.chunk.provider.ChunkProviderServer");
+        if(!threaded&&!dedicated)return topY;
         var p=new net.minecraft.core.world.pos.TilePos(x,lowY,z);
         if(!p.inBounds(w))return lowY-1;
+
+
+        if(dedicated&&!provider.chunkExists(new net.minecraft.core.world.pos.ChunkPos(Math.floorDiv(x,16),Math.floorDiv(z,16))))return lowY-1;
         var c=w.getChunk(p);
-        if(!w.isChunkLoaded(Math.floorDiv(x,16),Math.floorDiv(z,16))) {
+        if(threaded&&!w.isChunkLoaded(Math.floorDiv(x,16),Math.floorDiv(z,16))) {
             if(!com.legacybridge.bridge.LegacyFarChunkAccess.restoreExisting(w,p))return lowY-1;
             c=w.getChunk(p);
         }

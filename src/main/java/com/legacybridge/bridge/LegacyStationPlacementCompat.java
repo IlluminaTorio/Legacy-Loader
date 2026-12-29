@@ -84,5 +84,30 @@ public final class LegacyStationPlacementCompat {
   var stock=LegacyStationNativeStates.nativeOf(block);if(stock!=null)return stock.getLogic().canPlaceOnSide(world,new TilePos(x,y,z),Side.fromId(side));
   return block.canPlaceBlockOnSide(world,x,y,z,side);
  }
+ public static int nativePlacedData(Block block,net.minecraft.core.entity.player.Player player,net.minecraft.core.item.ItemStack stack,World world,net.minecraft.core.world.pos.TilePosc pos,Side side,double xOff,double yOff,int fallback){
+  if(!LegacyStationContent.namedBlock(block)||player==null||stack==null||side==null||fallback<0||fallback>15||LegacyStationState.propertyless(block)||LegacyStationState.wideBlock(block))return fallback;
+  try{
+   ClassLoader loader=block.getClass().getClassLoader();Class<?> ct;
+   try{ct=Class.forName(CTX.replace('/','.'),false,loader);}catch(ClassNotFoundException oldSource){return fallback;}
+
+
+   if(java.util.Arrays.stream(ct.getDeclaredMethods()).noneMatch(m->m.getName().equals("lb$placementOffset")&&m.isSynthetic()))return fallback;
+   java.lang.reflect.Method method;
+   try{method=block.getClass().getMethod("getPlacementState",ct);}catch(NoSuchMethodException absent){return fallback;}
+   var constructor=ct.getConstructor(net.minecraft.core.entity.player.Player.class,net.minecraft.src.ItemStack.class,net.minecraft.src.MovingObjectPosition.class);
+   var clicked=new TilePos(pos).add(side.direction().opposite());
+   var original=com.legacybridge.LegacyCompat.stackOf(stack);
+   var state=constructor.newInstance(player,original,new net.minecraft.src.MovingObjectPosition(clicked.x(),clicked.y(),clicked.z(),side.id,new net.minecraft.src.Vec3D(pos.x(),pos.y(),pos.z())));
+   var target=(net.minecraft.core.world.chunk.ChunkPosition)ct.getMethod("getBlockPos").invoke(state);
+   if(target.x!=pos.x()||target.y!=pos.y()||target.z!=pos.z()){
+    state=constructor.newInstance(player,original,new net.minecraft.src.MovingObjectPosition(pos.x(),pos.y(),pos.z(),side.id,new net.minecraft.src.Vec3D(pos.x(),pos.y(),pos.z())));
+    target=(net.minecraft.core.world.chunk.ChunkPosition)ct.getMethod("getBlockPos").invoke(state);
+    if(target.x!=pos.x()||target.y!=pos.y()||target.z!=pos.z())return fallback;
+   }
+   Object chosen=method.invoke(block,state);
+   return chosen==null?fallback:LegacyStationState.dataForState(block,chosen,fallback);
+  }catch(InvocationTargetException error){Throwable e=error.getCause();if(e instanceof RuntimeException r)throw r;if(e instanceof Error fatal)throw fatal;throw new IllegalStateException("Original native placement callback failed",e);}
+  catch(ReflectiveOperationException error){throw new IllegalStateException("Original native placement context unavailable",error);}
+ }
  private LegacyStationPlacementCompat(){}
 }

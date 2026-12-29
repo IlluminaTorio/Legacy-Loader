@@ -14,6 +14,19 @@ public final class LegacyForgeHud {
     private static final ThreadLocal<Minecraft> CURRENT=new ThreadLocal<>();
     private LegacyForgeHud(){}
     public static boolean drawing(){return CURRENT.get()!=null;}
+    public static void futureFrame(Minecraft game,boolean start){
+        var previous=CURRENT.get();
+        int[] mark=com.legacybridge.gl.LegacyGL11.markDepth();
+        GLRenderer.pushFrame();
+        try{
+            CURRENT.set(game);
+            FutureClientTicks.frame(game,start,game.timer.partialTicks);
+        }finally{
+            if(previous==null)CURRENT.remove();else CURRENT.set(previous);
+            try{com.legacybridge.gl.LegacyGL11.restoreDepth(mark);}
+            finally{GLRenderer.popFrame();}
+        }
+    }
     public static void render(Minecraft m,float partial,boolean flag,int mouseX,int mouseY,boolean pre){
         if(!forge.MinecraftForge.hasHudHandlers()||m.thePlayer==null)return;
         GuiIngame gui=com.legacybridge.bridge.MinecraftFieldBridge.ingameGUI(m);

@@ -22,6 +22,8 @@ public abstract class IC2MachineItemMixin {
     private void legacybridge$placeOriginalIC2Machine(ItemStack stack,World world,Player player,
                                                     TilePosc pos,Side side,double hx,double hy,
                                                     CallbackInfoReturnable<Boolean> result) {
+        Boolean nfc=com.legacybridge.bridge.LegacyNfcPlacementCompat.place((ItemBlock<?>)(Object)this,stack,world,player,pos,side,hx,hy);
+        if(nfc!=null){result.setReturnValue(nfc);return;}
         if (stack == null || stack.getMetadata() < 0) return;
         Block<?> placed = ((ItemBlock<?>)(Object)this).getBlock();
         net.minecraft.src.ItemBlock item = LegacyContentRegistry.originalBlockItem(placed);

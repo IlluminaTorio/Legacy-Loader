@@ -58,7 +58,7 @@ public final class LegacyBetterBlocksCompat {
             if(!p.registered||!mod.equals(p.modId)||p.legacyId!=17||!p.shimBlock.getClass().getName().equals("BetterBlockLog")||!(p.btaBlock instanceof Block<?> b)||b.asItem()!=original.getItem())continue;
             Block<?> nativeLog=switch(original.getMetadata()){case 0->Blocks.LOG_OAK;case 1->Blocks.LOG_PINE;case 2->Blocks.LOG_BIRCH;default->null;};
             if(nativeLog==null)return null;
-            return new RecipeSymbol(List.of(original.copy(),new ItemStack(nativeLog.asItem(),1,-1)));
+            return LegacyIngredientAlternatives.create(key,List.of(original.copy(),new ItemStack(nativeLog.asItem(),1,-1)));
         }
         return null;
     }

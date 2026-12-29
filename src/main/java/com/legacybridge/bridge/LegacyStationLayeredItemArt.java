@@ -53,6 +53,17 @@ public final class LegacyStationLayeredItemArt {
         ctx.attempts++;ctx.absent.add(original);
         ClassLoader previous=Thread.currentThread().getContextClassLoader();Thread.currentThread().setContextClassLoader(loader);
         try{
+            var authored=LegacyStationAuthoredItemArt.authored(namespace,path,loader,true);
+            if(authored!=null){
+                Object colors=colorTable(loader,ctx);
+                if(colors!=null){
+                    var getColor=colors.getClass().getMethod("getColor",net.minecraft.src.ItemStack.class,int.class);
+                    var stack=new net.minecraft.src.ItemStack(original,1,0);int[] tint=new int[authored.layers().size()];
+                    for(int i=0;i<tint.length;i++)tint[i]=((Number)getColor.invoke(colors,stack,i)).intValue();
+                    var result=LegacyStationAuthoredItemArt.compose(authored,loader,tint);
+                    if(result!=null){ctx.art.put(original,result);ctx.absent.remove(original);LegacyStationAuthoredItemArt.remember(original,loader);Logger.info("[stationapi] Original authored "+(authored.runtime()?"runtime":"static")+" generated item "+namespace+":"+path+" layers="+authored.layers());return result;}
+                }
+            }
             Class<?> id=type(loader,API+"util.Identifier");
             Object identifier=id.getMethod("of",String.class).invoke(null,namespace+":"+path);
             Class<?> eventType=type(loader,CLIENT+"event.render.model.PreLoadUnbakedModelEvent");
@@ -94,7 +105,7 @@ public final class LegacyStationLayeredItemArt {
             }
             if(result!=null){ctx.art.put(original,result);ctx.absent.remove(original);Logger.info("[stationapi] original generated item-layer projection: "+namespace+":"+path);}
             return result;
-        }catch(ReflectiveOperationException|RuntimeException|LinkageError failure){
+        }catch(ReflectiveOperationException|java.io.IOException|RuntimeException|LinkageError failure){
             if(ctx.attempts<=3)Logger.warn("[stationapi] original item layer projection unsupported: "+namespace+":"+path+" "+failure);
             return null;
         }finally{Thread.currentThread().setContextClassLoader(previous);}

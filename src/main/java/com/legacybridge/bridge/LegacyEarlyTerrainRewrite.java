@@ -6,7 +6,14 @@ final class LegacyEarlyTerrainRewrite implements Opcodes {
     static byte[] rewrite(byte[] raw){
         ClassNode cn=new ClassNode();new ClassReader(raw).accept(cn,0);boolean changed=false;
         for(var m:cn.methods){
-            if(FEATURE.equals(cn.superName)&&m.name.equals("generate")&&m.desc.equals("(Lnet/minecraft/core/world/World;Ljava/util/Random;III)Z")){m.name="place";changed=true;}
+            if((FEATURE.equals(cn.superName)||"net/minecraft/core/world/generate/feature/tree/WorldFeatureTree".equals(cn.superName))&&m.name.equals("generate")&&m.desc.equals("(Lnet/minecraft/core/world/World;Ljava/util/Random;III)Z")){m.name="place";changed=true;}
+
+
+
+
+            if(!cn.name.startsWith("useless/terrainapi/"))for(var i:m.instructions)if(i instanceof MethodInsnNode c&&c.owner.equals(FEATURE)&&c.name.equals("generate")&&c.desc.equals("(Lnet/minecraft/core/world/World;Ljava/util/Random;III)Z")){
+                c.setOpcode(INVOKESTATIC);c.owner=API;c.name="place";c.desc="(L"+INT+";"+c.desc.substring(1);c.itf=false;changed=true;
+            }
             int sites=0;
             for(var i:m.instructions)if(i instanceof MethodInsnNode c&&c.owner.equals("useless/terrainapi/generation/overworld/OverworldRandomFeatures")&&c.name.equals("addFeature")&&c.desc.equals("(L"+FEATURE+";IFI[Lnet/minecraft/core/world/biome/Biome;)V"))sites++;
             if(sites>0){

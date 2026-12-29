@@ -44,6 +44,10 @@ public class TileEntity extends net.minecraft.core.block.entity.TileEntity {
 
 
 
+
+        public void ll$R125$b() {}
+
+
         public void onInventoryChanged() {
                 setChanged();
         }
@@ -57,7 +61,7 @@ public class TileEntity extends net.minecraft.core.block.entity.TileEntity {
 
 
         public static TileEntity createAndLoadEntity(com.mojang.nbt.tags.CompoundTag compoundTag) {
-                return null;
+                return com.legacybridge.FutureTileData.create(compoundTag);
         }
 
 

@@ -54,6 +54,33 @@ public class GuiContainer extends GuiScreen {
 
 
 
+
+        private java.util.Map<Integer,ItemStack> lb$dragPreview(Container c) {
+                var result=new java.util.LinkedHashMap<Integer,ItemStack>();
+                if(lb$dragButton<0||c==null||c!=lb$dragContainer)return result;
+                var view=c.containerPlayerView();
+                if(view==null||view.getCarried()!=lb$dragStack)return result;
+                var valid=new java.util.LinkedHashSet<Integer>();
+                for(int i:lb$dragSlots)if(c.lb$canDistribute(i,lb$dragStack))valid.add(i);
+                if(valid.isEmpty())return result;
+                int remain=lb$dragStack.stackSize;
+                int per=lb$dragButton==1?1:remain/valid.size();
+                for(int i:valid){
+                        var slot=c.getSlot(i);var old=slot.getStack();int n=old==null?0:old.stackSize;
+                        int cap=Math.min(lb$dragStack.getMaxStackSize(),slot.getSlotStackLimit());
+                        int amount=Math.min(Math.min(per,remain),Math.max(0,cap-n));
+                        if(amount<=0)continue;
+                        var shown=(old==null?lb$dragStack:old).copy();shown.stackSize=n+amount;
+                        result.put(i,shown);remain-=amount;
+                }
+                var cursor=lb$dragStack.copy();cursor.stackSize=remain;
+                result.put(-1,remain==0?null:cursor);
+                return result;
+        }
+
+
+
+
           public int a;
           public int i;
           public Object j;
@@ -133,6 +160,7 @@ public class GuiContainer extends GuiScreen {
 
 
                 Container cont = container();
+                var dragPreview=lb$dragPreview(cont);
                 if (cont != null) {
                         Slot hoveredSlot = null;
                         for (int s = 0; s < cont.slots.size(); s++) {
@@ -143,7 +171,7 @@ public class GuiContainer extends GuiScreen {
                                                 && mouseY >= sy - 1 && mouseY < sy + 17) {
                                         hoveredSlot = slot;
                                 }
-                                ItemStack stack = slot.getStack();
+                                ItemStack stack = dragPreview.getOrDefault(s,slot.getStack());
                                 if (stack == null) continue;
                                 net.minecraft.core.item.ItemStack core = stack.toCore();
                                 if (core != null) {
@@ -192,7 +220,7 @@ public class GuiContainer extends GuiScreen {
                                 view = p == null ? null : net.minecraft.src.InventoryPlayer.viewOf(p);
                         }
                         if (view != null) {
-                                ItemStack carried = view.getCarried();
+                                ItemStack carried = dragPreview.containsKey(-1)?dragPreview.get(-1):view.getCarried();
                                 if (carried != null) {
                                         net.minecraft.core.item.ItemStack core = carried.toCore();
                                         if (core != null) {
@@ -240,13 +268,14 @@ public class GuiContainer extends GuiScreen {
                         Slot slot = c.slots.get(i);
                         if (hit(slot, sx, sy)) {
                                 boolean shift = com.legacybridge.LegacyClientHooks.isShiftDown();
+                                if(com.legacybridge.client.LegacyBetaGuiClient.click(c,i,button,shift))return;
                                 if(!lb$startDrag(c,i,x,y,button,shift))c.slotClick(i, button, shift, p);
                                 return;
                         }
                 }
                 if(sx>=0&&sx<xSize&&sy>=0&&sy<ySize)return;
 
-                if(button==0||button==1)c.slotClick(-999,button,false,p);
+                if(button==0||button==1){if(!com.legacybridge.client.LegacyBetaGuiClient.click(c,-999,button,false))c.slotClick(-999,button,false,p);}
         }
 
         @Override
@@ -276,6 +305,7 @@ public class GuiContainer extends GuiScreen {
                 lb$resetDrag();
                 Container c = container();
                 if (c == null) return;
+                if(com.legacybridge.client.LegacyBetaGuiClient.close(c))return;
                 var view=c.containerPlayerView();
                 var player=view!=null&&view.player!=null?view.player:com.legacybridge.LegacyClientHooks.currentPlayer();
                 if(player==null)return;

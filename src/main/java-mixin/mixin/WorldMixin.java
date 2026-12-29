@@ -19,6 +19,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(World.class)
 public class WorldMixin implements com.legacybridge.LegacyWorldBiomeState {
+        @Unique private net.minecraft.src.ISaveHandler ll$sourceStorage;
+        @Unique public net.minecraft.src.ISaveHandler ll$futureSaveHandler(){
+                if(ll$sourceStorage==null)ll$sourceStorage=new com.legacybridge.FutureSaveHandler((World)(Object)this);
+                return ll$sourceStorage;
+        }
         @Unique private net.minecraft.src.WorldChunkManager lb$originalBiomeManager;
         @Override public net.minecraft.src.WorldChunkManager lb$originalBiomeManager() {
                 return lb$originalBiomeManager;
@@ -115,6 +120,12 @@ public class WorldMixin implements com.legacybridge.LegacyWorldBiomeState {
         public boolean isBlockGettingPowered(int x, int y, int z) {
 
                 return ((World)(Object)this).hasDirectSignal(new net.minecraft.core.world.pos.TilePos(x,y,z));
+        }
+
+        @Unique
+        public boolean isBlockIndirectlyGettingPowered(int x, int y, int z) {
+
+                return ((World)(Object)this).hasNeighborSignal(new net.minecraft.core.world.pos.TilePos(x,y,z));
         }
 
         @Unique

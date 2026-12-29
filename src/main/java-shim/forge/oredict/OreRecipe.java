@@ -5,12 +5,12 @@ import net.minecraft.src.*;
 import java.util.*;
 
 public abstract class OreRecipe implements IRecipe {
-    private record Pending(LegacyModContainer owner,OreRecipe recipe) {}
+    private record Pending(LegacyModContainer owner,IRecipe recipe) {}
     private static final List<Pending> pending=new ArrayList<>();
     protected final ItemStack output;
     private final boolean shaped;
     private final Object[] recipe;
-    private boolean mirrored=true;
+    protected boolean mirrored=true;
 
     protected OreRecipe(boolean shaped,ItemStack output,Object... args) {
         this.shaped=shaped;
@@ -25,33 +25,89 @@ public abstract class OreRecipe implements IRecipe {
     }
 
 
-    public static List<Object> liveList(List<Object> list,LegacyModContainer owner) {
+
+    public static List<Object> liveList(List<Object> previous,LegacyModContainer owner) {
+        var list=new ArrayList<>(previous);
+        if(owner!=null)synchronized(pending){
+            for(var p:pending)if(p.owner==owner)list.add(p.recipe);
+        }
         return new AbstractList<>(){
             public Object get(int index){return list.get(index);}
             public int size(){return list.size();}
             public Object set(int index,Object object){Object old=list.set(index,object);removePending(old);queue(object);return old;}
-            public Object remove(int index){Object old=list.remove(index);removePending(old);return old;}
-            public void add(int index,Object object){list.add(index,object);queue(object);}
-            private void removePending(Object o){pending.removeIf(p->p.owner==owner && p.recipe==o);}
-            private void queue(Object o){if(o instanceof OreRecipe r)pending.add(new Pending(owner,r));}
+            public Object remove(int index){Object old=list.remove(index);removePending(old);modCount++;return old;}
+            public void add(int index,Object object){list.add(index,object);queue(object);modCount++;}
+            private LegacyModContainer current(){return owner==null?BridgeRuntime.owner(null):owner;}
+            private void removePending(Object o){
+                if(!(o instanceof IRecipe))return;
+                var mod=current();
+                synchronized(pending){
+                    for(var it=pending.iterator();it.hasNext();){
+                        var p=it.next();
+                        if(p.owner==mod && p.recipe==o){it.remove();break;}
+                    }
+                }
+            }
+            private void queue(Object o){
+                if(!(o instanceof IRecipe recipe))return;
+                var mod=current();
+                if(mod!=null && mod.future!=null)synchronized(pending){pending.add(new Pending(mod,recipe));}
+            }
         };
     }
+
     public static void flush() {
-        List<Pending> snapshot=List.copyOf(pending);
-        pending.clear();
+        List<Pending> snapshot;
+        synchronized(pending){
+            if(pending.isEmpty())return;
+            snapshot=List.copyOf(pending);
+            pending.clear();
+        }
         for(var p:snapshot){
             if(!p.owner.active())continue;
             BridgeRuntime.pushOwner(p.owner);
             try {
-                Object[] resolved=p.recipe.resolve();
-                if(p.recipe.shaped)ModLoader.addRecipe(p.recipe.output,resolved);
-                else ModLoader.addShapelessRecipe(p.recipe.output,resolved);
+                var r=p.recipe;
+                if(r.getClass()==ShapedOreRecipe.class || r.getClass()==ShapelessOreRecipe.class){
+                    var ore=(OreRecipe)r;
+                    Object[] resolved=ore.resolve();
+                    if(ore.shaped)BridgeRuntime.registry().addRecipe(p.owner,ore.output,resolved,ore.mirrored);
+                    else BridgeRuntime.registry().addShapelessRecipe(p.owner,ore.output,resolved);
+                }else if(r.getClass()==ShapedRecipes.class){
+                    publishShaped(p.owner,(ShapedRecipes)r);
+                }else if(r.getClass()==ShapelessRecipes.class){
+                    var items=(List<?>)ModLoader.getPrivateValue(ShapelessRecipes.class,r,"recipeItems");
+                    BridgeRuntime.registry().addShapelessRecipe(p.owner,r.getRecipeOutput(),items.toArray());
+                }else LegacyRecipeBridge.enqueueFutureCustom(p.owner,r);
             } catch(RuntimeException|LinkageError failure){
                 p.owner.status="partial";
-                p.owner.skipped.put("ore recipe "+p.owner.skipped.size(),failure.toString());
-                Logger.warn("[forge] "+p.owner.id+" skipped ore recipe: "+failure);
+                p.owner.skipped.put("source recipe "+p.owner.skipped.size(),failure.toString());
+                Logger.warn("[forge] "+p.owner.id+" skipped recipe: "+failure);
             } finally {BridgeRuntime.popOwner();}
         }
+    }
+
+    private static void publishShaped(LegacyModContainer owner,ShapedRecipes r){
+
+        int w=(Integer)ModLoader.getPrivateValue(ShapedRecipes.class,r,"recipeWidth");
+        int h=(Integer)ModLoader.getPrivateValue(ShapedRecipes.class,r,"recipeHeight");
+        var items=(ItemStack[])ModLoader.getPrivateValue(ShapedRecipes.class,r,"recipeItems");
+        if(w<1 || h<1 || w>3 || h>3 || items.length!=w*h)
+            throw new IllegalArgumentException("Invalid ShapedRecipes grid");
+        String[] rows=new String[h];
+        var args=new ArrayList<Object>();
+        args.add(rows);
+        for(int y=0;y<h;y++){
+            var row=new StringBuilder();
+            for(int x=0;x<w;x++){
+                int i=x+y*w;
+                char key=(char)('a'+i);
+                if(items[i]==null)row.append(' ');
+                else {row.append(key);args.add(key);args.add(items[i]);}
+            }
+            rows[y]=row.toString();
+        }
+        BridgeRuntime.registry().addRecipe(owner,r.getRecipeOutput(),args.toArray());
     }
     private Object[] resolve() {
         Object[] out=recipe.clone();
@@ -81,15 +137,8 @@ public abstract class OreRecipe implements IRecipe {
         Object[] data;
         try{data=resolve();}catch(IllegalArgumentException unknown){return false;}
         if(!shaped){
-            List<Object> left=new ArrayList<>(Arrays.asList(data));
-            for(int i=0;i<grid.getSizeInventory();i++){
-                ItemStack stack=grid.getStackInSlot(i);if(stack==null)continue;
-                int index=0;
-                while(index<left.size()&&!accepts(left.get(index),stack))index++;
-                if(index==left.size())return false;
-                left.remove(index);
-            }
-            return left.isEmpty();
+            return LegacyShapelessMatcher.matches(Arrays.asList(data), grid.getSizeInventory(),
+                    grid::getStackInSlot, OreRecipe::accepts);
         }
         List<String> rows=new ArrayList<>();int at=0;
         if(data.length>0 && data[0] instanceof String[] a){rows.addAll(Arrays.asList(a));at++;}

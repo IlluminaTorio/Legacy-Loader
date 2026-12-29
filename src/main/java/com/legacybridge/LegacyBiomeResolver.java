@@ -125,6 +125,20 @@ public final class LegacyBiomeResolver {
         {"nether", "hell"},
     };
 
+
+
+
+    public static BiomeGenBase betaFamilyFor(Object btaBiome) {
+        if(btaBiome==null)return null;
+        String key=registryKeyOf(btaBiome).toLowerCase(java.util.Locale.ROOT);
+        for(String[] family:BIOME_FAMILY)if(key.contains(family[0]))try{
+            var field=BiomeGenBase.class.getField(family[1]);BiomeGenBase value=(BiomeGenBase)field.get(null);if(value!=null)return value;
+        }catch(ReflectiveOperationException ignored){}
+        BiomeGenBase value=SHIM_CACHE.get(btaBiome);
+        for(BiomeGenBase stock:new BiomeGenBase[]{BiomeGenBase.rainforest,BiomeGenBase.swampland,BiomeGenBase.seasonalForest,BiomeGenBase.forest,BiomeGenBase.savanna,BiomeGenBase.shrubland,BiomeGenBase.taiga,BiomeGenBase.desert,BiomeGenBase.plains,BiomeGenBase.tundra,BiomeGenBase.hell})if(stock!=null&&stock==value)return stock;
+        return null;
+    }
+
     private static BiomeGenBase shimFor(Object btaBiome, String preferredName) {
         if (btaBiome == null) return null;
         BiomeGenBase cached = SHIM_CACHE.get(btaBiome);

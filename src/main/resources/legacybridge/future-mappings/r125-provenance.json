@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "classes": 659,
+    "readonly_getters": 42,
+    "fields": 2390,
+    "static_redirects": 17,
+    "methods": 1848,
+    "virtual_overrides": 1836,
+    "constructors": 644,
+    "api": 55
+  },
+  "calamus_commit": "5927044ea7871e2eb8532b04654433b6520c6ea5",
+  "calamus_r125_sha256": "a893e244d5911030a9dd3461a643b4b2dcb67bd9a5e06d2e063c91010f7d7eb4",
+  "calamus_b173_sha256": "063746ff78486cf6be156b53a9a12d540ed6331c77ec2f1161f0808fb2301bb7",
+  "r125_donor_sha256": "c1c3740a912ef523a8bd46605ab5708643498330140cba175c7ce6f177e468e1",
+  "b173_donor_sha256": "af1fa04b8006d3ef78c7e24f8de4aa56f439a74d7f314827529062d5bab6db4c",
+  "ModLoader_r125_sha256": "219370a86a15bfef8ff91f51fdd151e99391b771759183b19f72197452a28b79",
+  "ll648_sha256": "b9e0e6d85344eba3bf6f497957b8816b2902d28ec9fcc11cbc9398fd53245f2e",
+  "map_sha256": "a917872c11a843f13fa577644e932bc61c53ed346fb283db056e3a9def0654b0"
+}

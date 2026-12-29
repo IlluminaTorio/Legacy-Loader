@@ -341,8 +341,14 @@ public interface LegacyRemapper {
                 boolean exactRetroConsole=net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()==net.fabricmc.api.EnvType.SERVER
                         &&com.legacybridge.bridge.LegacyRetroConsoleTransform.verified(sourceDistribution);
                 boolean stationRecipeCalls=!stationListeners.isEmpty()||com.legacybridge.bridge.BabricBridge.isBabric(sourceDistribution);
+                boolean exactFoodiesLoot=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==594173L&&"7ced09626d41c50af79fc46f552d2962d5da77a66b0b184aa98ddb934ca3a330".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()));
                 boolean exactOldStation=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==34199301L&&"1f4ae19a037a0d004768d2c718fc589d0d118ef5c7f09549246f4448dcd2a5de".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()));
                 boolean exactMostlyModern=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==21891L&&"0865ddf55b44bf5c70bde5b75d71c32ad82ea093f788d546cfaf441276712841".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()))&&com.legacybridge.bridge.LegacyMostlyModernRecipesCompat.verifiedDependencies();
+                boolean exactBabricInventoryBc=stationRecipeCalls&&com.legacybridge.bridge.LegacyStationNativeInventory.verifiedBuildcraft(sourceDistribution);
+                boolean exactBabricInventoryNya=stationRecipeCalls&&com.legacybridge.bridge.LegacyStationNativeInventory.verifiedNya(sourceDistribution);
+                boolean exactNfc=stationRecipeCalls&&com.legacybridge.bridge.LegacyNfcMaterialCompat.verified(sourceDistribution);
+                boolean exactBnb=stationRecipeCalls&&com.legacybridge.bridge.LegacyBnbTerrain.verified(sourceDistribution);
+                boolean exactTropicSifting=stationRecipeCalls&&sourceDistribution!=null&&((sourceDistribution.length()==22978815L&&"a402d02cab1e2d68f6bd5ecad9a7f67be47a8e5a504576f0865f1625fbd6cb26".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath())))||(sourceDistribution.length()==504621L&&"8b2747b1d02cd8ba45b6438db476de71d995e6ae21027e3e08b28118bf9f9d7b".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()))));
                 boolean exactStationPlacement=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==32652740L&&"2f398b25df588026bc9a53d3fcca7e55a449e5aeda670023f3ccd6acab2a1978".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()));
                 boolean exactRetroFurnace=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==57080L&&"0bc2a610e7ad995f36bad88cf0d98f292b128d7f55dfd3972a08c55d87306704".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()))&&com.legacybridge.bridge.LegacyRetroFurnaceCompat.verifiedStationPresent();
                 boolean exactRetroTemplates=exactStationPlacement&&com.legacybridge.bridge.LegacyRetroFurnaceCompat.verifiedRetroPresent();
@@ -351,6 +357,12 @@ public interface LegacyRemapper {
                 boolean exactReleaseLoot=verifiedFuture&&LegacyIC2ReleaseLoot.verified(sourceDistribution);
                 boolean exactTrapcraft=jar.length()==16598L&&"83f2c3f04a4194d40ccdee72862e9b7e37db874426616083afec2bbdbe447d86".equals(LegacyArchiveCache.fingerprint(jar.toPath()));
                 boolean exactPaxels=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==30702L&&"6e950869c16b06052edcae3595acd1766e2a31adffcf3b50c13c8665abb46098".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()));
+                boolean oldStationTools=stationRecipeCalls&&(exactOldStation||com.legacybridge.bridge.LegacyStationOldToolTransform.verifiedDistributionPresent());
+                boolean modernStationTools=stationRecipeCalls&&(exactStationPlacement||com.legacybridge.bridge.LegacyStationToolTransform.verifiedDistributionPresent());
+
+
+                boolean exactStationAchievementPage=exactStationPlacement&&jar.getName().equals("station-achievements-v0-2.0.0-alpha.6.5-1.0.0.jar");
+                boolean exactNyaFluid=modernStationTools&&sourceDistribution!=null&&sourceDistribution.length()==726760L&&"a8611898ca907824f9ccc7c8f6703dfb5642311a614fac2480d8b97eb108f0e2".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()));
                 boolean exactBhCreative=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==100319L&&"b98173892b37f235b5a7db0ece1cd43508b42757fdb259bbddad7a03ca04dab0".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()));
                 boolean exactPortableSource=stationRecipeCalls&&sourceDistribution!=null&&sourceDistribution.length()==59485L&&"58e276941b7cb3ce198f9663d96fc6539757c86f48e6d7266d5ad14dee98092c".equals(LegacyArchiveCache.fingerprint(sourceDistribution.toPath()));
                 boolean btw264 = jar.length() == 303960L
@@ -396,6 +408,7 @@ public interface LegacyRemapper {
                     zos.putNextEntry(translated);
                     if (name.endsWith(".class")) {
                         byte[] data = LegacyExternalPatches.classBytes(jar,zf,e);
+                        if(!stationRecipeCalls) data=com.legacybridge.bridge.LegacyScopedPresentationTransform.transform(data,net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()==net.fabricmc.api.EnvType.CLIENT);
                         boolean exactGrill=e22&&LegacyE22GrillCompat.matches(data);
                         boolean exactSmeltingPack=e22&&LegacyE22SmeltingPackCompat.matches(data);
                         boolean exactMining=exactIC2ArmorCharge&&LegacyIC2MiningCompat.matches(data);
@@ -446,6 +459,7 @@ public interface LegacyRemapper {
                             boolean exactMaidInventory=exactLittleMaid&&LegacyLittleMaidCompat.matchesInventory(data);
                             boolean exactMaidAvatar=exactLittleMaid&&LegacyLittleMaidCompat.matchesAvatar(data);
                             boolean exactStickyGravel=exactTrapcraft&&LegacyTrapcraftCompat.matches(data);
+                            if(modernStationTools)data=com.legacybridge.bridge.LegacyStationBlockTypeIdentity.transform(data);
                             byte[] mapped=tools.bind(remapClass(data,btw264,exactOAReplicator,exactMillenaireFurnace));
                             if(verifiedFuture){mapped=FutureInventoryTiles.remap(mapped);mapped=FutureOpenAL.remap(mapped);mapped=FutureForgeAbi.remap(mapped);mapped=FutureLegacyMenus.remap(mapped);}
                             if(exactForestryBatch)mapped=LegacyForestryBatchCompat.remapMapped(mapped);
@@ -459,15 +473,57 @@ public interface LegacyRemapper {
                             mapped=LegacyStackBlockDiscrimination.transform(mapped);
                             if(exactRetroConsole)mapped=com.legacybridge.bridge.LegacyRetroConsoleTransform.transform(mapped);
                             mapped=com.legacybridge.bridge.LegacyStationLookup.transform(mapped,stationListeners);
-                            if(exactOldStation)mapped=com.legacybridge.bridge.LegacyStationOldFields.transform(mapped);
+                            if(exactOldStation){mapped=com.legacybridge.bridge.LegacyStationOldFields.transform(mapped);mapped=com.legacybridge.bridge.LegacyStationOldBlockItemsTransform.transform(mapped);}
                             if(exactMostlyModern)mapped=com.legacybridge.bridge.LegacyMostlyModernRecipesCompat.transform(mapped);
                             mapped=com.legacybridge.bridge.LegacyStationContentTransform.transform(mapped);
-                            if(exactPaxels)mapped=com.legacybridge.bridge.LegacyPaxelsCompat.transform(mapped);
-                            if(exactBhCreative)mapped=com.legacybridge.bridge.LegacyBhCreativeLogger.transform(mapped);
+
+
+                            if(exactPaxels&&!modernStationTools)mapped=com.legacybridge.bridge.LegacyPaxelsCompat.transform(mapped);
+                            if(exactNyaFluid)mapped=com.legacybridge.bridge.LegacyNyaFluidLifecycleTransform.transform(mapped);
+                            if(oldStationTools){mapped=com.legacybridge.bridge.LegacyStationOldToolTransform.transform(mapped);mapped=com.legacybridge.bridge.LegacyStationOldToolFactoryTransform.transform(mapped,exactOldStation);}
+                            if(modernStationTools){mapped=com.legacybridge.bridge.LegacyStationBlockTypeIdentity.heightAbi(mapped);mapped=com.legacybridge.bridge.LegacyStationToolTransform.transform(mapped,exactStationPlacement);mapped=com.legacybridge.bridge.LegacyStationBiomeFeatureTransform.transform(mapped);mapped=com.legacybridge.bridge.LegacyStationEffectTransform.transform(mapped);mapped=com.legacybridge.bridge.LegacyStationEntityTransform.transform(mapped);}
+                            if(exactStationPlacement)mapped=com.legacybridge.bridge.LegacyStationAchievementStatsTransform.transform(mapped);
+                            if(modernStationTools)mapped=com.legacybridge.bridge.LegacyStationBiomeSpawnTransform.transform(mapped);
+                            if(exactStationAchievementPage)mapped=com.legacybridge.bridge.LegacyStationAchievementPageTransform.transform(mapped);
+                            if(exactStationPlacement&&jar.getName().equals("station-networking-v0-2.0.0-alpha.6.5-1.0.0.jar"))mapped=com.legacybridge.bridge.LegacyStationNetworkInitTransform.transform(mapped);
+                            if(exactBabricInventoryNya&&jar.getName().equals("nyalib-multipart-0.22.0-1.0.0.jar"))mapped=com.legacybridge.bridge.LegacyNyaPacketDeclarationTransform.transform(mapped);
+                            if(exactBabricInventoryNya&&jar.getName().equals("nyalib-item-0.22.0-1.0.0.jar"))mapped=com.legacybridge.bridge.LegacyNyaManagedInventoryTransform.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcMaterialCompat.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcPlacementCompat.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcWallState.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcCreativeParticle.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcOreHostCompat.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcTreeHeightCompat.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcKilnStockTokenTransform.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcEmptyMap.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcDimensionPredicate.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcCheeselandTransform.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcPortalTransform.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcBarrelTransform.transform(mapped);
+                            if(exactBnb){mapped=com.legacybridge.bridge.LegacyBnbTerrain.transform(mapped);mapped=com.legacybridge.bridge.LegacyBnbConstructionArt.transform(mapped);mapped=com.legacybridge.bridge.LegacyBnbRendererAbi.transform(mapped);mapped=com.legacybridge.bridge.LegacyBnbSpinningWheel.transform(mapped);}
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcCravingTransform.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcStorageProgression.transform(mapped);
+                            if(exactNfc)mapped=com.legacybridge.bridge.LegacyNfcRecipeProgression.transform(mapped);
+                            if(exactTropicSifting)mapped=com.legacybridge.bridge.LegacyStationSifterCompat.transform(mapped);
+                            if(stationRecipeCalls||exactBhCreative)mapped=com.legacybridge.bridge.LegacyBabricCallerLogger.transform(mapped);
+                            if(stationRecipeCalls)mapped=com.legacybridge.bridge.LegacyStationOldBlockItemMap.transform(mapped);
+                            if(exactStationPlacement)mapped=com.legacybridge.bridge.LegacyStationRegistrationAbi.transform(mapped);
                             if(stationRecipeCalls)mapped=com.legacybridge.bridge.LegacyStationStateTransform.transform(mapped);
-                            if(exactStationPlacement)mapped=com.legacybridge.bridge.LegacyStationPlacementCompat.transform(mapped);
+                            if(stationRecipeCalls)mapped=com.legacybridge.bridge.LegacyNyaRedstone.transform(mapped);
+                            if(stationRecipeCalls)mapped=com.legacybridge.bridge.LegacyStationBiomeRules.transform(mapped);
+                            if(exactBnb)mapped=com.legacybridge.bridge.LegacyStationBiomeRules.bnbTransform(mapped);
+                            if(exactFoodiesLoot)mapped=com.legacybridge.bridge.LegacyFoodiesLootTransform.transform(mapped);
+                            if(exactStationPlacement){mapped=com.legacybridge.bridge.LegacyStationPlacementCompat.transform(mapped);mapped=com.legacybridge.bridge.LegacyStationTemplateProperties.transform(mapped);mapped=com.legacybridge.bridge.LegacyStationCakeTemplateTransform.transform(mapped);}
+                            if(exactStationPlacement)mapped=com.legacybridge.bridge.LegacyStationGrassTransform.transform(mapped);
+                            if(exactStationPlacement)mapped=com.legacybridge.bridge.LegacyStationChestTransform.transform(mapped);
+                            if(exactStationPlacement)mapped=com.legacybridge.bridge.LegacyStationItemNbtTransform.transform(mapped);
                             if(exactRetroTemplates||exactRetroFurnace)mapped=com.legacybridge.bridge.LegacyRetroFurnaceCompat.transform(mapped,exactRetroTemplates,exactRetroFurnace);
+                            if(exactStationPlacement||exactNfc)mapped=com.legacybridge.bridge.LegacyStationFuelCompat.transform(mapped,exactStationPlacement&&!exactRetroTemplates,exactNfc);
                             if(stationRecipeCalls)mapped=com.legacybridge.bridge.LegacyStationRecipeRemap.transform(mapped);
+                            if(stationRecipeCalls)mapped=com.legacybridge.bridge.LegacyStationPositionTransform.transform(mapped,exactStationPlacement,modernStationTools);
+                            if(exactBabricInventoryBc||exactBabricInventoryNya)mapped=com.legacybridge.bridge.LegacyStationNativeInventory.transform(mapped,exactBabricInventoryBc,exactBabricInventoryNya);
+                            if(exactBabricInventoryBc)mapped=com.legacybridge.bridge.LegacyStationElapsedTimeTransform.transform(mapped,sourceDistribution);
+                            if(exactBabricInventoryBc){mapped=com.legacybridge.bridge.LegacyStationRefineryTransform.transform(mapped);mapped=com.legacybridge.bridge.LegacyStationPipeTransform.transform(mapped);mapped=com.legacybridge.bridge.LegacyStationBuildcraftItemMatchTransform.transform(mapped);}
                             if(exactPortableSource)mapped=com.legacybridge.bridge.LegacySourcePortableCrafting.transform(mapped);
                             if(exactTeleporter)mapped=LegacyIC2TeleporterCompat.remapMapped(mapped);
                             if(exactLuminator)mapped=LegacyIC2LuminatorCompat.remapMapped(mapped);
@@ -652,6 +708,7 @@ public interface LegacyRemapper {
                         byte[] original=LegacyExternalPatches.classBytes(jar,zf,e);
                         ClassReader r = new ClassReader(playerModel?LegacyPlayerModelArchive.transform(original):plants?LegacyPlantsArchive.transform(original):noBiomes?LegacyNoBiomesArchive.transform(original):namekSky?LegacyNamekSkyArchive.transform(original):hiddenDoors!=null?hiddenDoors.transform(original):arrows==null?original:arrows.transform(original));
                         jarClasses.add(r.getClassName());
+                        if(r.getSuperName()!=null&&mappings.classes.containsKey(r.getSuperName())&&!r.getClassName().startsWith("net/minecraft/src/"))LegacyShapeRegistry.noteSuper(r.getClassName(),r.getSuperName());
                         List<String> parents = new ArrayList<String>(2);
                         if (r.getSuperName() != null) parents.add(r.getSuperName());
 
@@ -852,6 +909,11 @@ public interface LegacyRemapper {
         }
 
         private byte[] remapClass(byte[] bytes, boolean btw264, boolean exactOAReplicator, boolean exactMillenaire) {
+            bytes=LegacyAetherWhirlyServerCompat.remapOriginal(bytes);
+            bytes=LegacyAetherRemoteVoidCompat.remapOriginal(bytes);
+            bytes=LegacyAetherCloudCompat.remapOriginal(bytes);
+            bytes=LegacyAetherAchievementCompat.remapOriginal(bytes);
+            bytes=LegacyMountedInputRemap.remapOriginal(bytes);
 
 
 
@@ -920,7 +982,8 @@ public interface LegacyRemapper {
             bytes = LegacyIC2PhysicalToolTarget.remapOriginal(bytes);
             bytes = LegacyBuildCraftPhysicalTarget.remapOriginal(bytes);
             bytes = LegacyBuildCraftOilTarget.remapOriginal(bytes);
-            bytes = LegacyBuildCraftMiningTarget.remapOriginal(bytes);
+            byte[] rawQuarryTile=bytes;
+            bytes = LegacyBuildCraftTileSync.remapOriginal(rawQuarryTile,LegacyBuildCraftMiningTarget.remapOriginal(bytes));
             bytes = LegacyBuildCraftFillerMaterial.remapOriginal(bytes);
             bytes = LegacyBuildCraftBuilderMaterial.remapOriginal(bytes);
             bytes = LegacyBuildCraftDiamondFilter.remapOriginal(bytes);
@@ -1052,7 +1115,7 @@ public interface LegacyRemapper {
             bytes = com.legacybridge.bridge.LegacyIC2ShockCompat.remapOriginal(bytes);
             bytes = com.legacybridge.bridge.LegacyMoreOresCompat.remapOriginal(bytes);
             bytes = LegacyMoreHealthCompat.remapOriginal(bytes);
-            bytes = LegacyRedPowerCompat.remapOriginal(bytes);
+            bytes = LegacyRedPowerSettingsRemap.remapOriginal(bytes, LegacyRedPowerCompat.remapOriginal(bytes));
             bytes = LegacyEquivalentExchangeCompat.remapOriginal(bytes);
             bytes = restoreDirectFlowerAllocations(bytes);
             boolean mangoBlorp=LegacyMangoCompat.blorpSource(bytes);

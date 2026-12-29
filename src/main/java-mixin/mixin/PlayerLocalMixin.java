@@ -29,4 +29,14 @@ public class PlayerLocalMixin {
             Logger.warn("[blockrender] chat intercept failed: " + t);
         }
     }
+    @Inject(method="addStat",at=@At("HEAD"),cancellable=true)
+    private void lb$legacyAetherAchievement(net.minecraft.core.achievement.stat.Stat stat,int amount,CallbackInfo ci){
+        var player=(PlayerLocal)(Object)this;
+        var mc=net.minecraft.client.Minecraft.getMinecraft();
+        if(amount<=0||mc==null||!mc.isMultiplayerWorld()||!com.legacybridge.LegacyAetherAchievementCompat.isOriginal(stat))return;
+        var achievement=(net.minecraft.core.achievement.Achievement)stat;
+        if(mc.statsCounter.isUnlocked(achievement)){ci.cancel();return;}
+        if(achievement.parent==null||mc.statsCounter.isUnlocked(achievement.parent))
+            com.legacybridge.BridgeRuntime.shimPlaySoundFX("aether.sound.other.achievement.achievementGen",1f,1f);
+    }
 }

@@ -49,6 +49,12 @@ public final class LegacyPlayerBases {
         synchronized(registered){types.addAll(registered);}
         for(Class<?> c:types){
             if(!a.legacy$attemptedBases().add(c))continue;
+
+
+
+            if(c.getName().equals("PlayerBaseAether")&&com.legacybridge.bridge.LegacyEngineBridge.spIsRemote(p.world)){
+                Logger.info("[aether] remote accessory inventory requires server synchronization; retaining native inventory");continue;
+            }
             LegacyModContainer container=BridgeRuntime.ownerOfClass(c.getName());
             if(container!=null)BridgeRuntime.pushOwner(container);
             try{

@@ -51,7 +51,9 @@ public final class FutureLegacyInbox {
         List<Path> inputs;
         try(var stream=Files.list(inbox)){inputs=stream.filter(FutureLegacyInbox::archive).sorted().toList();}
         FutureLegacyNormalization.Batch batch=null;
-        if(inputs.size()>1){
+
+
+        if(inputs.size()>1 || !inputs.isEmpty() && !staged.isEmpty()){
             batch=new FutureLegacyNormalization.Batch(game,g,maps);
             var valid=new ArrayList<Path>();
             for(Path input:inputs)try{
@@ -59,6 +61,12 @@ public final class FutureLegacyInbox {
                 valid.add(input);
             }catch(Exception|LinkageError failure){reject(failures,input,g.sourceVersion,failure.toString());}
             inputs=valid;
+            if(!staged.isEmpty()){
+                Set<String> external=new HashSet<>();
+                for(var earlier:staged)external.addAll(earlier.future.classes());
+                var isolated=batch.index.isolateEmbeddedApis(external);
+                for(String root:isolated)Logger.info("[future/api] isolated "+g.sourceVersion+" embedded "+root);
+            }
         }
         for(Path input:inputs)try{
             var result=FutureLegacyNormalization.prepare(game,g,input,maps,game.resolve("future-donors"),runtime,true,batch);

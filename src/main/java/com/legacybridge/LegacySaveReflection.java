@@ -14,7 +14,7 @@ public final class LegacySaveReflection {
     public static Object get(Field field,Object receiver)throws IllegalAccessException{
         if(field!=null&&field.getDeclaringClass().getName().equals("net.minecraft.src.SaveHandler")&&
            (field.getName().equals("saveDirectory")||field.getName().equals("b"))&&field.getType()==File.class&&
-           receiver instanceof net.minecraft.core.world.save.LevelStorage storage){
+           receiver instanceof net.minecraft.core.world.save.LevelStorageBase storage){
             return net.minecraft.src.MillenaireBlocks.saveDirectory(storage);
         }
         return field.get(receiver);
@@ -32,7 +32,7 @@ public final class LegacySaveReflection {
             AbstractInsnNode next=i.getNext();while(next!=null&&next.getOpcode()<0)next=next.getNext();
             if(!(prev instanceof MethodInsnNode getter)||getter.getOpcode()!=Opcodes.INVOKESTATIC||!getter.owner.equals("com/legacybridge/bridge/LegacyWorldBridge")||!getter.name.equals("getLevelStorage")||!getter.desc.equals("(Lnet/minecraft/core/world/World;)Lnet/minecraft/core/world/save/LevelStorage;"))continue;
             if(!(next instanceof MethodInsnNode call)||call.getOpcode()!=Opcodes.INVOKEVIRTUAL||!call.owner.equals(cast.desc)||!call.name.equals("getSaveDirectory")||!call.desc.equals("()Ljava/io/File;"))continue;
-            cast.desc="net/minecraft/core/world/save/LevelStorage";
+            cast.desc="net/minecraft/core/world/save/LevelStorageBase";
             m.instructions.set(call,new MethodInsnNode(Opcodes.INVOKESTATIC,"net/minecraft/src/MillenaireBlocks","saveDirectory","(Lnet/minecraft/core/world/save/LevelStorage;)Ljava/io/File;",false));count++;directoryQuery=true;
           }
 
@@ -42,7 +42,10 @@ public final class LegacySaveReflection {
             if(!(i instanceof TypeInsnNode test)||test.getOpcode()!=Opcodes.INSTANCEOF||!test.desc.equals("net/minecraft/src/SaveHandler"))continue;
             AbstractInsnNode prev=i.getPrevious();while(prev!=null&&prev.getOpcode()<0)prev=prev.getPrevious();
             if(prev instanceof MethodInsnNode getter&&getter.getOpcode()==Opcodes.INVOKESTATIC&&getter.owner.equals("com/legacybridge/bridge/LegacyWorldBridge")&&getter.name.equals("getLevelStorage")&&getter.desc.equals("(Lnet/minecraft/core/world/World;)Lnet/minecraft/core/world/save/LevelStorage;")){
-                test.desc="net/minecraft/core/world/save/LevelStorage";count++;
+
+
+
+                test.desc="net/minecraft/core/world/save/LevelStorageBase";count++;
             }
           }
         }

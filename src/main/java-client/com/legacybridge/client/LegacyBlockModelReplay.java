@@ -22,6 +22,7 @@ public final class LegacyBlockModelReplay {
 
     public static void installed(Object dispatcher, Object block, Object model) {
         if (dispatcher instanceof BlockModelDispatcher && block instanceof Block && model instanceof BlockModel) {
+            if (model instanceof LegacyLeafQuality73 leafModel) leafModel.legacybridge$enableLeafQuality();
             remember(dispatcher, block, model);
         }
     }

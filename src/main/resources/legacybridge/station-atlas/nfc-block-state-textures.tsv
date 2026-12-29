@@ -1,0 +1,6 @@
+nfc	heat_coil	heat=0	machines/heat_pipe_0	machines/heat_pipe_0	machines/heat_pipe_0	machines/heat_pipe_0	machines/heat_pipe_0	machines/heat_pipe_0
+nfc	heat_coil	heat=1	machines/heat_pipe_1	machines/heat_pipe_1	machines/heat_pipe_1	machines/heat_pipe_1	machines/heat_pipe_1	machines/heat_pipe_1
+nfc	heat_coil	heat=2	machines/heat_pipe_2	machines/heat_pipe_2	machines/heat_pipe_2	machines/heat_pipe_2	machines/heat_pipe_2	machines/heat_pipe_2
+nfc	heat_coil	heat=3	machines/heat_pipe_3	machines/heat_pipe_3	machines/heat_pipe_3	machines/heat_pipe_3	machines/heat_pipe_3	machines/heat_pipe_3
+nfc	heat_coil	heat=4	machines/heat_pipe_4	machines/heat_pipe_4	machines/heat_pipe_4	machines/heat_pipe_4	machines/heat_pipe_4	machines/heat_pipe_4
+nfc	heat_coil	heat=5	machines/heat_pipe_5	machines/heat_pipe_5	machines/heat_pipe_5	machines/heat_pipe_5	machines/heat_pipe_5	machines/heat_pipe_5

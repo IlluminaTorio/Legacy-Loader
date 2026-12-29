@@ -68,6 +68,9 @@ public class PlayerMixin implements com.legacybridge.LegacySkillsState.Access, c
             return com.legacybridge.FuturePlayerActions.capture((Player)(Object)this,entity);
         }
         @Unique private net.minecraft.src.FoodStats ll$sourceFoodStats;
+        @Unique public void ll$futureChat(String key){
+                if(key!=null)((Player)(Object)this).sendTranslatedChatMessage(key);
+        }
         @Unique public net.minecraft.src.FoodStats ll$futureFoodStats(){
             if(ll$sourceFoodStats==null)ll$sourceFoodStats=new net.minecraft.src.FoodStats((Player)(Object)this);
             return ll$sourceFoodStats;

@@ -475,9 +475,14 @@ public class LegacyConfigManager {
         try{
             EntryDef custom=descriptionEntry(patchFor(modId,null),kind,slug,className,displayName,meta,false);
             EntryDef defaults=descriptionEntry(builtinPatch(modId),kind,slug,className,displayName,meta,true);
+            if(defaults==null&&!java.util.Objects.equals(displayName,sourceDisplay))
+                defaults=descriptionEntry(builtinPatch(modId),kind,slug,className,sourceDisplay,meta,true);
+            if(custom==null&&!java.util.Objects.equals(displayName,sourceDisplay))
+                custom=descriptionEntry(patchFor(modId,null),kind,slug,className,sourceDisplay,meta,false);
             EntryDef external=LegacyExternalPatches.descriptionFor(modId,kind,slug,className,displayName,meta,sourceDisplay);
             String desc=custom!=null&&custom.description!=null&&!custom.description.isBlank()?custom.description:
                 external!=null&&external.description!=null?external.description:defaults==null?"":defaults.description;
+            if(custom==null&&external==null&&defaults!=null)desc=com.legacybridge.bridge.LegacyClassicBuildCraftText.templateDescription(modId,className,meta,desc);
             StringBuilder sb=new StringBuilder(desc==null?"":desc);
             java.util.List<String> tips=custom!=null&&!custom.tooltips.isEmpty()?custom.tooltips:
                 external!=null&&!external.tooltips.isEmpty()?external.tooltips:defaults==null?java.util.List.of():defaults.tooltips;

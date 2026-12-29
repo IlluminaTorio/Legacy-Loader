@@ -34,7 +34,7 @@ import java.util.zip.*;
 public final class LegacyBabricIntermediary {
     private static final String ROOT="/assets/legacybridge/mappings/";
     private static final String TABLE_SHA="c309a83eb95f05114167b7346ab65fde4cd787fd018949251eb78ec98f26d011";
-    private static final String VERSION="babric-intermediary-client-v5-translation-accessor";
+    private static final String VERSION="babric-intermediary-v6-source-packet-types";
     private static final String MINECRAFT="net/minecraft/client/Minecraft";
     private static final String TRACKER="net/minecraft/class_488";
     private static final String TRACKER_BRIDGE="com/legacybridge/bridge/LegacyStationServerTracker";
@@ -42,6 +42,11 @@ public final class LegacyBabricIntermediary {
     private static final String CONVERTIBLE_BRIDGE="net/minecraft/src/StationItemConvertible";
     private static final String TRANSLATION_ACCESSOR="net/minecraft/src/StationTranslationAccessor";
     private static final String HASH="net/minecraft/class_80";
+
+
+
+    private static final String SOURCE_PLAYER_SERVER="net/minecraft/class_69",SOURCE_HANDLER_SERVER="net/minecraft/class_11",SOURCE_HANDLER="net/minecraft/class_240",SOURCE_PACKET="net/minecraft/class_169";
+    private static final String NATIVE_PLAYER_SERVER="net/minecraft/server/entity/player/PlayerServer",NATIVE_HANDLER_SERVER="net/minecraft/server/net/handler/PacketHandlerServer",NATIVE_HANDLER="net/minecraft/core/net/handler/PacketHandler";
     private static final String APPLET="net/minecraft/client/MinecraftApplet";
     private static final Pattern NUMERIC_CLASS=Pattern.compile("net/minecraft/(?:class_[0-9]+|client/Minecraft(?:Applet)?\\$class_[0-9]+)(?:\\$[^/]+)*");
     private static final Pattern NUMERIC_MEMBER=Pattern.compile("(?:method|field)_[0-9]+");
@@ -138,6 +143,10 @@ public final class LegacyBabricIntermediary {
     }
 
     public static File normalize(File original,File cacheDir,SharedHierarchy shared)throws IOException{
+        return normalize(original,cacheDir,shared,false);
+    }
+
+    public static File normalize(File original,File cacheDir,SharedHierarchy shared,boolean localizeClientPresentation)throws IOException{
         Path source=original.toPath();
         ensureSource(source);
         Mappings m=mappings();
@@ -149,7 +158,7 @@ public final class LegacyBabricIntermediary {
 
 
         Path root=directoryTree(cacheDir.toPath(),false);
-        Path base=root.resolve(shared==null?VERSION:VERSION+"-shared");
+        Path base=root.resolve((shared==null?VERSION:VERSION+"-shared")+(localizeClientPresentation?"-scoped-presentation-v2":""));
         Path location=base.resolve(sourceHash+"-"+m.identity+(shared==null?"":"-"+shared.identity));
         directoryTree(location,false);
         Path output=location.resolve(basename);
@@ -158,7 +167,7 @@ public final class LegacyBabricIntermediary {
         if(Files.isSymbolicLink(output)||Files.isSymbolicLink(digestFile))throw new IOException("Unsafe intermediary cache link");
         try(ZipFile zip=new ZipFile(original)){
             Archive a=scan(zip,m);
-            Normalized normalized=normalize(a,m,shared==null?Map.of():shared.frozen);
+            Normalized normalized=normalize(a,m,shared==null?Map.of():shared.frozen,localizeClientPresentation);
             if(!normalized.recognized)return original;
             directoryTree(location,true);
             if(Files.isSymbolicLink(output)||Files.isSymbolicLink(digestFile))throw new IOException("Unsafe intermediary cache link");
@@ -354,16 +363,19 @@ public final class LegacyBabricIntermediary {
         }
     }
 
-    private static Normalized normalize(Archive a,Mappings m,Map<String,Local> shared)throws IOException{
+    private static Normalized normalize(Archive a,Mappings m,Map<String,Local> shared,boolean localizeClientPresentation)throws IOException{
         Session remap=new Session(m,a.locals,shared);
         remap.translationAccessors=translationAccessors(a);
         Map<String,byte[]> replaced=new HashMap<>();
+        boolean presentationChanged=false;
         for(ZipEntry e:a.entries){
             byte[] bytes=a.classes.get(e.getName());if(bytes==null)continue;
-            byte[] result=transform(bytes,remap);
+            byte[] before=LegacyScopedPresentationTransform.transform(bytes,localizeClientPresentation);
+            if(before!=bytes)presentationChanged=true;
+            byte[] result=transform(before,remap);
             if(result!=bytes)replaced.put(e.getName(),result);
         }
-        return new Normalized(Map.copyOf(replaced),replaced.size(),remap.unresolved.size(),remap.recognized);
+        return new Normalized(Map.copyOf(replaced),replaced.size(),remap.unresolved.size(),remap.recognized||presentationChanged);
     }
 
     private static AnnotationNode annotation(List<AnnotationNode> visible,List<AnnotationNode> invisible,String desc){
@@ -487,6 +499,11 @@ public final class LegacyBabricIntermediary {
 
 
             if(TRACKER.equals(name)){recognized=true;changed=true;return TRACKER_BRIDGE;}
+
+
+
+            String nativeType=switch(name){case SOURCE_PLAYER_SERVER->NATIVE_PLAYER_SERVER;case SOURCE_HANDLER_SERVER->NATIVE_HANDLER_SERVER;case SOURCE_HANDLER->NATIVE_HANDLER;default->null;};
+            if(nativeType!=null){recognized=true;changed=true;return nativeType;}
             String value=m.classes.get(name);
             if(value==null||value.equals(name))return name;
             if(NUMERIC_CLASS.matcher(name).matches())recognized=true;
@@ -523,6 +540,22 @@ public final class LegacyBabricIntermediary {
             }
             return value;
         }
+        private static String sourcePacketMember(Member key){
+            if(key.method&&SOURCE_PACKET.equals(key.owner)){
+                if(key.name.equals("method_798")&&key.desc.equals("()I"))return "getEstimatedSize";
+                if(key.name.equals("method_806")&&key.desc.equals("(Ljava/io/DataInputStream;)V"))return "read";
+                if(key.name.equals("method_807")&&key.desc.equals("(Ljava/io/DataOutputStream;)V"))return "write";
+                if(key.name.equals("method_808")&&key.desc.equals("(Lnet/minecraft/class_240;)V"))return "handlePacket";
+                if(key.name.equals("method_802")&&key.desc.equals("(Ljava/io/DataInputStream;I)Ljava/lang/String;"))return "readStringUTF16BE";
+                if(key.name.equals("method_804")&&key.desc.equals("(Ljava/lang/String;Ljava/io/DataOutputStream;)V"))return "writeStringUTF16BE";
+            }
+            if(!key.method&&SOURCE_PLAYER_SERVER.equals(key.owner)&&key.name.equals("field_255")&&key.desc.equals("Lnet/minecraft/class_11;"))return "playerNetServerHandler";
+            if(key.method&&SOURCE_HANDLER_SERVER.equals(key.owner)){
+                if(key.name.equals("method_835")&&key.desc.equals("(Lnet/minecraft/class_169;)V"))return "sendPacket";
+                if(key.name.equals("getPlayer")&&key.desc.equals("()Lnet/minecraft/class_69;"))return "legacybridge$getStationPlayer";
+            }
+            return null;
+        }
         private String find(Member key,Set<String> seen,int depth){
             if(depth>128||!seen.add(key.owner))return null;
             Local own=local.get(key.owner);
@@ -534,6 +567,8 @@ public final class LegacyBabricIntermediary {
             if(declaration!=null&&(!key.method||(declaration&(Opcodes.ACC_PRIVATE|Opcodes.ACC_STATIC))!=0))
                 return key.name;
             if(own==null){
+                String nativeMember=sourcePacketMember(key);
+                if(nativeMember!=null)return nativeMember;
                 String direct=m.members.get(key);
                 if(direct!=null)return direct;
             }

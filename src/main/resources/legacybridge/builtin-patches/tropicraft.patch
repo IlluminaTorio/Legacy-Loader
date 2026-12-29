@@ -1,0 +1,462 @@
+[meta]
+id = "tropicraft"
+
+[[blocks]]
+legacyName = "*"
+matchName = "Bamboo Shoot"
+description = "A growing stalk of bamboo, one of the essentials of tropical living."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Bamboo Bundle"
+description = "Bamboo stalks bundled together for building."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Bamboo Planks"
+description = "Boards made from bundled bamboo."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Bamboo Stairs"
+description = "Steps made from bamboo planks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Bamboo Slab"
+description = "A half-height plank block made from bamboo."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Bamboo Fence"
+description = "A lightweight fence made from bamboo."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Bamboo Fence Gate"
+description = "A bamboo gate for your tropical fence."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Bamboo Chest"
+description = "A bamboo chest for keeping your belongings."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Tiki Torch"
+description = "An island-style torch for lighting up the night."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Palm Wood"
+description = "Wood from the trunk of a palm tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Palm Sapling"
+description = "A young palm, ready to grow into a tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Palm Leaves"
+description = "Tropical leaves from a palm tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Palm Planks"
+description = "Boards hewn from palm wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Palm Stairs"
+description = "Steps made from palm planks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Palm Slab"
+description = "A half-height plank block made from palm wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Palm Fence"
+description = "A fence made from palm wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Palm Fence Gate"
+description = "A wooden gate made from palm planks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Coconut"
+description = "A coconut from a tropical palm."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Thatch Bundle"
+description = "Dried plant material bound into a bundle."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Thatch Block"
+description = "A full block of dried thatching material."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Thatch Stairs"
+description = "Steps covered in dried thatch."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Thatch Slab"
+description = "A half-height block of thatch."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Thatch Roof"
+description = "A thatched roof for an island shelter."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Thatch Fence"
+description = "A rustic fence made from thatch."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Thatch Fence Gate"
+description = "A rustic thatch gate."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chunk o' Head"
+description = "A chunky stone head for island-themed decoration."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chunk o' Slab"
+description = "A slab matching the carved island head."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chunk o' Stairs"
+description = "Steps matching the carved island head."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Commelina Diffusa"
+description = "A delicate tropical flowering plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Crocosmia"
+description = "A tropical ornamental flower."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Orchid"
+description = "An elegant orchid from the tropics."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Canna"
+description = "A large-leaved flowering plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Anemone"
+description = "A delicate anemone for tropical decoration."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Orange Anthurium"
+description = "An anthurium with an orange inflorescence."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Red Anthurium"
+description = "An anthurium with a red inflorescence."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Magic Mushroom"
+description = "An unusual mushroom with a mysterious name."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pathos"
+description = "A lush tropical foliage plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Acai Vine"
+description = "A tropical climbing plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Croton"
+description = "A tropical plant with ornamental foliage."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Dracaena"
+description = "A tropical dracaena for a touch of green."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Fern"
+description = "A fern with a spread of green fronds."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Foliage"
+description = "Lush leaves for decorating tropical surroundings."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Bromeliad"
+description = "A decorative bromeliad from the tropics."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Iris"
+description = "An iris for a colorful garden."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pineapple"
+description = "A tropical pineapple plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Sifter"
+description = "Sifts sand for small finds."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Purified Sand"
+description = "Sand cleaned through the sifter."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Block of Frog"
+description = "A frog-themed decorative block."
+
+[[items]]
+legacyName = "*"
+matchName = "Pina Colada"
+description = "A tropical drink for an island getaway."
+
+[[items]]
+legacyName = "*"
+matchName = "Bamboo Shoot"
+description = "A cut bamboo stalk, useful as a building material."
+
+[[items]]
+legacyName = "*"
+matchName = "Bamboo Stick"
+description = "A narrow stick made from bamboo."
+
+[[items]]
+legacyName = "*"
+matchName = "Color Cloner"
+description = "A tool for copying colors."
+
+[[items]]
+legacyName = "*"
+matchName = "Black Beach Chair"
+description = "A black beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Red Beach Chair"
+description = "A red beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Green Beach Chair"
+description = "A green beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Brown Beach Chair"
+description = "A brown beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Blue Beach Chair"
+description = "A blue beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Purple Beach Chair"
+description = "A purple beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Cyan Beach Chair"
+description = "A cyan beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Light Gray Beach Chair"
+description = "A light gray beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Gray Beach Chair"
+description = "A gray beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Pink Beach Chair"
+description = "A pink beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Lime Beach Chair"
+description = "A lime beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Yellow Beach Chair"
+description = "A yellow beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Light Blue Beach Chair"
+description = "A light blue beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Magenta Beach Chair"
+description = "A magenta beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Orange Beach Chair"
+description = "A orange beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "White Beach Chair"
+description = "A white beach chair. Take a seat by the sea."
+
+[[items]]
+legacyName = "*"
+matchName = "Random Beach Chair"
+description = "A beach chair of a surprise color."
+
+[[items]]
+legacyName = "*"
+matchName = "Coconut Chunk"
+description = "A piece of coconut flesh."
+
+[[items]]
+legacyName = "*"
+matchName = "Pineapple Cubes"
+description = "Juicy cubes of pineapple."
+
+[[items]]
+legacyName = "*"
+matchName = "Frog Leg"
+description = "An uncooked frog leg."
+
+[[items]]
+legacyName = "*"
+matchName = "Cooked Frog Leg"
+description = "A cooked frog leg, ready to eat."
+
+[[items]]
+legacyName = "*"
+matchName = "Poisonous Frog Skin"
+description = "Skin from a poisonous frog. Handle with care."
+
+[[items]]
+legacyName = "*"
+matchName = "Scale"
+description = "A tough scale for crafting scale armor."
+
+[[items]]
+legacyName = "*"
+matchName = "Scale Helmet"
+description = "A helmet crafted from overlapping scales."
+
+[[items]]
+legacyName = "*"
+matchName = "Scale Chestplate"
+description = "A chestplate made from overlapping scales."
+
+[[items]]
+legacyName = "*"
+matchName = "Scale Leggings"
+description = "Leggings made from overlapping scales."
+
+[[items]]
+legacyName = "*"
+matchName = "Scale Boots"
+description = "Boots crafted from overlapping scales."
+
+[[items]]
+legacyName = "*"
+matchName = "Eastern Isles"
+description = "A Tropicraft record titled \"Eastern Isles\"."
+
+[[items]]
+legacyName = "*"
+matchName = "Buried Treasure"
+description = "A Tropicraft record titled \"Buried Treasure\"."
+
+[[items]]
+legacyName = "*"
+matchName = "Low Tide"
+description = "A Tropicraft record titled \"Low Tide\"."
+
+[[items]]
+legacyName = "*"
+matchName = "Summering"
+description = "A Tropicraft record titled \"Summering\"."
+
+[[items]]
+legacyName = "*"
+matchName = "The Tribe"
+description = "A Tropicraft record titled \"The Tribe\"."
+
+[[items]]
+legacyName = "*"
+matchName = "Trade Winds"
+description = "A Tropicraft record titled \"Trade Winds\"."
+
+[[items]]
+legacyName = "*"
+matchName = "Frox Shell"
+description = "A shell known as a Frox shell."
+
+[[items]]
+legacyName = "*"
+matchName = "Pab Shell"
+description = "A shell known as a Pab shell."
+
+[[items]]
+legacyName = "*"
+matchName = "Rube Shell"
+description = "A shell known as a Rube shell."
+
+[[items]]
+legacyName = "*"
+matchName = "Solonox Shell"
+description = "A shell known as a Solonox shell."
+
+[[items]]
+legacyName = "*"
+matchName = "Starfish Shell"
+description = "A star-shaped shell from the shore."
+
+[[items]]
+legacyName = "*"
+matchName = "White Pearl"
+description = "A lustrous white pearl."
+
+[[items]]
+legacyName = "*"
+matchName = "Black Pearl"
+description = "A lustrous black pearl."

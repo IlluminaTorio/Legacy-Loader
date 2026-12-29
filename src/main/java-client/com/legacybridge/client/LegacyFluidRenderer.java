@@ -69,22 +69,23 @@ public final class LegacyFluidRenderer {
             double[][] uv={{0,0},{0,1},{1,1},{1,0}};
             if(!Double.isNaN(a)){double c=Math.cos(a),s=Math.sin(a),radius=oil?.25:.35;
                 double[][] q={{-1,-1},{-1,1},{1,1},{1,-1}};for(int i=0;i<4;i++){uv[i][0]=.5+radius*(q[i][0]*c-q[i][1]*s);uv[i][1]=.5+radius*(q[i][0]*s+q[i][1]*c);}}
-            double[][] pt={{x,y+h[0],z},{x,y+h[1],z+1},{x+1,y+h[2],z+1},{x+1,y+h[3],z}};
+            double[][] pt={{x,y+h[0]-.001,z},{x,y+h[1]-.001,z+1},{x+1,y+h[2]-.001,z+1},{x+1,y+h[3]-.001,z}};
             for(int i=0;i<4;i++)v(t,tex,pt[i][0],pt[i][1],pt[i][2],uv[i][0],uv[i][1]);rendered=true;
         }
         if(face(w,b,x,y-1,z,Side.BOTTOM)){
             color(t,b,w,new TilePos(x,y-1,z),.5f,rgb);t.setNormal(0,-1,0);
-            v(t,still,x,y,z,0,0);v(t,still,x+1,y,z,1,0);v(t,still,x+1,y,z+1,1,1);v(t,still,x,y,z+1,0,1);rendered=true;
+            v(t,still,x,y+.001,z,0,0);v(t,still,x+1,y+.001,z,1,0);v(t,still,x+1,y+.001,z+1,1,1);v(t,still,x,y+.001,z+1,0,1);rendered=true;
         }
         int[][] coords={{0,0,1,0,0,3,0,-1},{1,1,0,1,2,1,0,1},{0,1,0,0,1,0,-1,0},{1,0,1,1,3,2,1,0}};
         Side[] sides={Side.NORTH,Side.SOUTH,Side.WEST,Side.EAST};
         for(int i=0;i<4;i++){
             int[] d=coords[i];if(!face(w,b,x+d[6],y,z+d[7],sides[i]))continue;
             color(t,b,w,new TilePos(x+d[6],y,z+d[7]),i<2?.8f:.6f,rgb);t.setNormal(d[6],0,d[7]);
-            v(t,flow,x+d[0],y+h[d[4]],z+d[1],0,(1-h[d[4]])*flowScale);
-            v(t,flow,x+d[2],y+h[d[5]],z+d[3],flowScale,(1-h[d[5]])*flowScale);
-            v(t,flow,x+d[2],y,z+d[3],flowScale,flowScale);
-            v(t,flow,x+d[0],y,z+d[1],0,flowScale);rendered=true;
+            double dx=-d[6]*.001,dz=-d[7]*.001;
+            v(t,flow,x+d[0]+dx,y+h[d[4]]-.001,z+d[1]+dz,0,(1-h[d[4]])*flowScale);
+            v(t,flow,x+d[2]+dx,y+h[d[5]]-.001,z+d[3]+dz,flowScale,(1-h[d[5]])*flowScale);
+            v(t,flow,x+d[2]+dx,y+.001,z+d[3]+dz,flowScale,flowScale);
+            v(t,flow,x+d[0]+dx,y+.001,z+d[1]+dz,0,flowScale);rendered=true;
         }
         return rendered;
     }

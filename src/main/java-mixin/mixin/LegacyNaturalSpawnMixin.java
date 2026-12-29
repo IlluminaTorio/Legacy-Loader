@@ -48,7 +48,7 @@ public abstract class LegacyNaturalSpawnMixin {
         if(moon!=null)return moon;
         List<SpawnListEntry> pagamos=com.legacybridge.LegacyPagamosDimension.spawnList(world,category);
         if(pagamos!=null)return pagamos;
-        return LegacySpawnOverlay.spawnList(biome, category, biome.getSpawnableList(category));
+        return com.legacybridge.bridge.LegacyStationBiomeFeatures.spawnList(world,biome,category,LegacySpawnOverlay.spawnList(biome, category, biome.getSpawnableList(category)));
     }
 
     @Redirect(method = "performSpawning", at = @At(value = "INVOKE",

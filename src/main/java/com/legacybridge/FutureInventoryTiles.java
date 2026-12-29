@@ -28,7 +28,8 @@ public final class FutureInventoryTiles {
         if(access==null)return null;
         return adapt(com.legacybridge.bridge.LegacyNativeTileAccess.getNativeViaAccess(access,x,y,z));
     }
-    private static TileEntity adapt(net.minecraft.core.block.entity.TileEntity tile){
+    static boolean isNativeView(TileEntity tile){return tile instanceof NativeInventory;}
+    static TileEntity adapt(net.minecraft.core.block.entity.TileEntity tile){
         if(tile instanceof TileEntity legacy)return legacy;
         if(tile instanceof Container inventory)return new NativeInventory(tile,inventory);
         return null;

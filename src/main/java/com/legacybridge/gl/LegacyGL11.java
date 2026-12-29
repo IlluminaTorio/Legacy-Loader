@@ -1044,6 +1044,7 @@ public final class LegacyGL11 {
         public static void glEnd() {
                 drawing = false;
                 if (verts.isEmpty()) return;
+                if(drawModePrim==GL_QUAD_STRIP&&verts.size()<4){verts.clear();vflags.clear();return;}
                 if (activeEntityTess != null && compilingList == 0) ENTITY_BATCH_TOTAL++;
 
 
@@ -1137,6 +1138,7 @@ public final class LegacyGL11 {
                 DrawMode mode;
                 switch (drawModePrim) {
                         case GL_TRIANGLES: mode = DrawMode.TRIANGLES; break;
+                        case GL_QUAD_STRIP:
                         case GL_TRIANGLE_STRIP: mode = DrawMode.TRIANGLE_STRIP; break;
                         case GL_TRIANGLE_FAN: mode = DrawMode.TRIANGLE_FAN; break;
                         case GL_LINES: mode = DrawMode.LINES; break;
@@ -1145,6 +1147,9 @@ public final class LegacyGL11 {
                         case GL_POINTS: mode = DrawMode.POINTS; break;
                         default: mode = DrawMode.QUADS; break;
                 }
+
+
+                int vertexLimit=drawModePrim==GL_QUAD_STRIP?verts.size()&~1:verts.size();
                 boolean restoreLight=false,oldLight=true;
                 try {
                         GLRenderer.pushFrame();
@@ -1356,7 +1361,7 @@ public final class LegacyGL11 {
                                         gen.setLightmapCoord1i(lb & 0xFF);
                                 } catch (Throwable ignored) {
                                 }
-                                for (int i = 0; i < verts.size(); i++) {
+                                for (int i = 0; i < vertexLimit; i++) {
                                         float[] v = verts.get(i);
                                         int[] f = vflags.get(i);
                                         gen.setColor1i(f[2]);
@@ -1421,7 +1426,7 @@ public final class LegacyGL11 {
                                 GLRenderer.setLightmapCoord1i(li & 0xFF);
                         } catch (Throwable ignored) {
                         }
-                        for (int i = 0; i < verts.size(); i++) {
+                        for (int i = 0; i < vertexLimit; i++) {
                                 float[] v = verts.get(i);
                                 int[] f = vflags.get(i);
                                 t.setColor1i(f[2]);

@@ -13,7 +13,16 @@ import net.fabricmc.api.ModInitializer;
 public class LegacyBridge
 implements ModInitializer {
     public static final String MOD_ID = "legacybridge";
-    public static final String VERSION = "alpha-0.0.1-build717";
+
+    public static final String VERSION = declaredVersion();
+    private static String declaredVersion() {
+        try {
+            return net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer(MOD_ID)
+                    .map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("unknown");
+        } catch (RuntimeException | LinkageError unavailable) {
+            return "unknown";
+        }
+    }
     private static LegacyBridge instance;
     private final LegacyModManager modManager = new LegacyModManager();
 
@@ -26,7 +35,9 @@ implements ModInitializer {
     }
 
     public void onInitialize() {
+        com.legacybridge.bridge.BabricBridge.verifyAgentReceipts();
         instance = this;
+        LegacyDedicatedClientStubMixins.apply();
         LegacyMenuPreferences.initialize();
         Logger.info("LegacyBridge " + VERSION + " initializing...");
         corepatchProbe();

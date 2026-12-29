@@ -1,0 +1,95 @@
+[
+  {
+    "slug": "buildcraft",
+    "ids": [
+      "buildcraftcore",
+      "buildcrafttransport",
+      "buildcraftfactory",
+      "buildcraftenergy",
+      "buildcraftbuilders"
+    ],
+    "project_id": "6X5wjPTJ",
+    "title": "BuildCraft",
+    "project_url": "https://modrinth.com/mod/buildcraft",
+    "icon_url": "https://cdn.modrinth.com/data/6X5wjPTJ/72fddb1fc69ea22b0eaf33015707793490e6506d.png",
+    "source_sha256": "c153c8e673b5849fa0119d9c9ae68a12af01a524c239f1d79cc22d015b0c551f",
+    "source_size": [
+      128,
+      128
+    ],
+    "license": {
+      "id": "LicenseRef-Depends-on-version",
+      "name": "",
+      "url": null
+    },
+    "beta": false,
+    "bundled_png_sha256": "c20b3b5d642f10b472c0a26e38264f50940b58ee292edeccaf4e2a223515367c"
+  },
+  {
+    "slug": "industrial-craft",
+    "ids": [
+      "ic2"
+    ],
+    "project_id": "wTncj5gs",
+    "title": "Industrial Craft",
+    "project_url": "https://modrinth.com/mod/industrial-craft",
+    "icon_url": "https://cdn.modrinth.com/data/wTncj5gs/ecfb557f52a57d47df0e48398690bcb758f15ded.png",
+    "source_sha256": "c88547cc937c02aa323374eb1b498cfd2db017c1d0ec55b22049466527291341",
+    "source_size": [
+      135,
+      135
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": null
+    },
+    "beta": false,
+    "bundled_png_sha256": "b92423c67eca3a6c565bda06e37b7187ff70502aa19200663ce555365c590e81"
+  },
+  {
+    "slug": "aether",
+    "ids": [
+      "trivia",
+      "aether"
+    ],
+    "project_id": "YhmgMVyu",
+    "title": "The Aether",
+    "project_url": "https://modrinth.com/mod/aether",
+    "icon_url": "https://cdn.modrinth.com/data/YhmgMVyu/f76fada67156fdeab0974f5f791f936be524d5d3_96.webp",
+    "source_sha256": "a29440e4ba8fe88b3693bdd6d8c8eb54704668319980070fa0cebcc9d7dfb2cc",
+    "source_size": [
+      96,
+      96
+    ],
+    "license": {
+      "id": "LicenseRef-Custom",
+      "name": "",
+      "url": "https://github.com/The-Aether-Team/The-Aether#scroll-license-information"
+    },
+    "beta": true,
+    "bundled_png_sha256": "8dcec9d7938e7ea201550e5a0f318db095d9c79ee21f29f2d7061ce5d7ef2096"
+  },
+  {
+    "slug": "forestry",
+    "ids": [
+      "forestry"
+    ],
+    "project_id": "MHni9gjy",
+    "title": "Forestry",
+    "project_url": "https://modrinth.com/mod/forestry",
+    "icon_url": "https://cdn.modrinth.com/data/MHni9gjy/icon.webp",
+    "source_sha256": "5a7a007d820aa3f5d82f8169f386a7209b7287a05167745cedfa4d34ed66e536",
+    "source_size": [
+      128,
+      128
+    ],
+    "license": {
+      "id": "LGPL-3.0-only",
+      "name": "GNU Lesser General Public License v3.0 only",
+      "url": null
+    },
+    "beta": false,
+    "bundled_png_sha256": "ebe615eb44e9e81a57269fc74e5dd47daa7a04eb6b4c6aba3f9402030f9598c4"
+  }
+]

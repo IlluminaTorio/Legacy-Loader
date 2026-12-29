@@ -46,9 +46,19 @@ public class Material extends net.minecraft.core.block.material.Material {
 
 
         public Material(MapColor color) {
-                super(null);
+                super(MapColor.nativeColor(color));
                 this.coreWrapped = null;
         }
+
+
+        public Material setIsGroundCover(){replaceable();return this;}
+        public boolean getIsGroundCover(){return coreWrapped==null?isReplaceable():coreWrapped.isReplaceable();}
+
+
+        protected Material setNoPushMobility(){destroyOnPush();return this;}
+        protected Material setImmovableMobility(){notPushable();return this;}
+        public int getMaterialMobility(){return coreWrapped==null?getPushReaction():coreWrapped.getPushReaction();}
+
 
         public Material() {
                 super(null);
@@ -78,6 +88,7 @@ public class Material extends net.minecraft.core.block.material.Material {
         public static final Material glass = wrap(Materials.GLASS);
         public static final Material redstoneLight = wrap(Materials.STONE);
         public static final Material tnt = wrap(Materials.EXPLOSIVE);
+        public static final Material coral = new Material(MapColor.foliageColor).setNoPushMobility();
         public static final Material snow = wrap(Materials.SNOW);
         public static final Material ice = wrap(Materials.ICE);
         public static final Material snowLayer = wrap(Materials.TOP_SNOW);
@@ -99,10 +110,11 @@ public class Material extends net.minecraft.core.block.material.Material {
 
         public static final Material grassMaterial = grass;
 
-
+        private boolean isOpaque;
         public boolean getIsTranslucent() {
-                return false;
+                return !isOpaque&&getIsSolid();
         }
+        public Material setIsTranslucent(){isOpaque=true;return this;}
 
 
 

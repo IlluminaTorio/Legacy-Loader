@@ -12,6 +12,8 @@ import net.minecraft.core.util.collection.NamespaceID;
 public class StatBasic extends net.minecraft.core.achievement.stat.StatBasic {
     private static final Set<StatBasic> PENDING = new LinkedHashSet<>();
     private boolean registered;
+    private final int ll$stationRequestedRawId;
+    public final int ll$stationRequestedRawId(){return ll$stationRequestedRawId;}
     private static NamespaceID id(int legacyId, String name) {
         String key = (name == null ? "stat" : name.toLowerCase(Locale.ROOT))
             .replaceAll("[^a-z0-9_]+", "_");
@@ -19,9 +21,11 @@ public class StatBasic extends net.minecraft.core.achievement.stat.StatBasic {
     }
     public StatBasic(int legacyId, String name) {
         super(id(legacyId, name), name);
+        this.ll$stationRequestedRawId=legacyId;
     }
     public StatBasic(int legacyId, String name, StatValueFormatter formatter) {
         super(id(legacyId, name), name, formatter);
+        this.ll$stationRequestedRawId=legacyId;
     }
     @Override public Stat registerStat() {
         synchronized (PENDING) {
@@ -41,6 +45,17 @@ public class StatBasic extends net.minecraft.core.achievement.stat.StatBasic {
                     }
                 }
             }
+        }
+    }
+
+
+    public final void ll$stationRegisterNativeStat(){
+        synchronized(PENDING){
+            var actual=net.minecraft.core.achievement.stat.StatList.getStat(statId);
+            if(actual!=null&&actual!=this)throw new IllegalStateException("Conflicting native Station stat identity "+statId);
+            if(actual==null)registerNative();
+            if(net.minecraft.core.achievement.stat.StatList.getStat(statId)!=this)throw new IllegalStateException("Native Station stat identity not retained "+statId);
+            registered=true;PENDING.remove(this);
         }
     }
     private void registerNative() {

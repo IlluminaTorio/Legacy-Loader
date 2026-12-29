@@ -16,7 +16,7 @@ public abstract class LegacyEarlySwimInputMixin {
     private void lb$before(Player p,CallbackInfo ci){lb$wasForward=moveForward>=.8F;if(lb$tap>0)lb$tap--;}
     @Inject(method="tick",at=@At("TAIL"))
     private void lb$after(Player p,CallbackInfo ci){
-        if(!LegacyEarlySwim.active()||!(p instanceof LegacyEarlySwimState state)||p.isSneaking()||!p.isUnderLiquid(Materials.WATER))return;
+        if(!LegacyEarlySwim.active()||!com.legacybridge.client.LegacyEarlySwimClient.canPredict(p)||!(p instanceof LegacyEarlySwimState state)||p.isSneaking()||!p.isUnderLiquid(Materials.WATER))return;
         if(GameSettings.KEY_SPRINT.isPressed()&&moveForward>.0F)state.setSwimming(true);
         if(!lb$wasForward&&moveForward>=.8F){
             if(lb$tap>0)state.setSwimming(true);lb$tap=7;

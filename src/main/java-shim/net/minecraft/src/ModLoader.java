@@ -272,6 +272,10 @@ public final class ModLoader {
     }
 
     public static void SetInGameHook(BaseMod mod, boolean enable, boolean useClock) {
+        if (mod instanceof FutureTickHook hook) {
+            com.legacybridge.client.FutureClientTicks.register(hook,false,enable,useClock);
+            return;
+        }
         BridgeRuntime.shimSetInGameHook(mod, enable, useClock);
     }
 
@@ -506,6 +510,10 @@ public final class ModLoader {
 
 
     public static void SetInGUIHook(BaseMod mod, boolean enable, boolean clock) {
+        if (mod instanceof FutureTickHook hook) {
+            com.legacybridge.client.FutureClientTicks.register(hook,true,enable,clock);
+            return;
+        }
         BridgeRuntime.shimSetHook(ModLoader.class.getClassLoader(), mod, enable, false);
     }
 

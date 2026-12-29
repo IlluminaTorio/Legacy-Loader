@@ -77,6 +77,7 @@ public final class LegacyStationLanguage {
                 String val=props.getProperty(raw);if(raw.length()>256||val.length()>4096)continue;
                 String[] parts=raw.split("\\.",-1);for(int i=0;i<parts.length;i++)if(parts[i].equals("@"))parts[i]=namespace;
                 String key=String.join(".",parts);table.setProperty(key,val);
+                if("en_US".equalsIgnoreCase(lang))LegacyContentRegistry.rememberStationSourceName(namespace,key,val);
                 if(++n>=remaining)break;
             }
             return n;

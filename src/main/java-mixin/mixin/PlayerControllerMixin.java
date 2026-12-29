@@ -28,6 +28,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(PlayerController.class)
 public class PlayerControllerMixin {
+        @org.spongepowered.asm.mixin.Shadow @org.spongepowered.asm.mixin.Final protected Minecraft mc;
+
+        @Inject(method="destroyBlock",at=@At(value="INVOKE",target="Lnet/minecraft/client/player/controller/PlayerController;setMineBlock(Lnet/minecraft/core/world/pos/TilePosc;)V"),cancellable=true,require=1)
+        private void ll$futureBreakTool(TilePosc pos,Side side,org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir){
+            if(com.legacybridge.FutureGameplay.handledBreak(mc.currentWorld,mc.thePlayer,pos))cir.setReturnValue(false);
+        }
+
+        @org.spongepowered.asm.mixin.injection.Redirect(method="destroyBlock",at=@At(value="INVOKE",target="Lnet/minecraft/core/world/World;setBlockTypeNotify(Lnet/minecraft/core/world/pos/TilePosc;Lnet/minecraft/core/block/Block;)Z"),require=1)
+        private boolean ll$futureRemoval(World world,TilePosc pos,net.minecraft.core.block.Block<?> replacement){
+            return com.legacybridge.FutureGameplay.remove(world,pos,replacement,mc.thePlayer);
+        }
+
         @Inject(method="useItemStackOnNothing",at=@At("RETURN"),cancellable=true,require=1)
         private void ll$futureUseAccepted(Player player,World world,net.minecraft.core.item.ItemStack stack,
            org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir){

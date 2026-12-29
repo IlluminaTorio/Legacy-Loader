@@ -100,6 +100,18 @@ public final class LegacyOreHostCompat {
             if(!p.registered||resolved.containsKey(p.shimBlock)||!(p.shimBlock instanceof net.minecraft.src.Block shim)
                     ||!(p.btaBlock instanceof Block<?> nativeBlock))continue;
             String key=p.modId+":"+p.slug;
+            if(p.stationNamed){
+                var authored=com.legacybridge.bridge.LegacyStationContent.authoredNfcHostSprite(shim);
+                if(authored!=null&&!variants.containsKey(key)){
+                byte[] originalMask=new byte[32];int bg=0;boolean opaque=true;
+                for(int i=0;i<256;i++){int x=i%16,y=i/16,a=authored.getRGB(x,y);if((a>>>24)!=255){opaque=false;break;}if(a==betaStone.getRGB(x,y))bg++;else originalMask[i/8]|=(byte)(1<<(7-i%8));}
+                if(!opaque||bg<190||bg>244)continue;
+                resolved.put(shim,true);resolved.put(nativeBlock,true);discovered.put(shim,true);discovered.put(nativeBlock,true);genericCount++;
+                if(art){var faces=new BufferedImage[16][];for(int meta=1;meta<hosts.length;meta++){BufferedImage face=composite(authored,hosts[meta],originalMask);faces[meta]=new BufferedImage[6];Arrays.fill(faces[meta],face);}variants.put(key,faces);}
+                Logger.info("[ore hosts] Original NFC single-state ore "+key+" preserved foreground; host pixels="+bg);
+                continue;
+                }
+            }
             if(variants.containsKey(key)||sides.containsKey(key))continue;
             var sprite=original.get(key);byte[] mask=discoverMask(p,sprite,betaStone);
             if(mask==null||!simpleOre(shim)||!singleKindBlockItem(p))continue;

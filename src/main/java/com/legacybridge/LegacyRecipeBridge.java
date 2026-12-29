@@ -65,9 +65,11 @@ public final class LegacyRecipeBridge {
         final Object output;
         final Object[] inputs;
         final LegacyModContainer futureOwner;
+        final boolean allowMirror;
         int attempts;
         long nextTry;
-        QueuedRecipe(String kind, String modId, Object output, Object[] inputs, LegacyModContainer futureOwner) {
+        QueuedRecipe(String kind, String modId, Object output, Object[] inputs, LegacyModContainer futureOwner, boolean allowMirror) {
+            this.allowMirror = allowMirror;
             this.kind = kind;
             this.modId = modId;
             this.output = output;
@@ -86,15 +88,21 @@ public final class LegacyRecipeBridge {
 
     private static void enqueue(String kind, String modId, Object output, Object[] inputs, LegacyModContainer futureOwner) {
         synchronized (queue) {
-            queue.add(new QueuedRecipe(kind, modId, output, inputs, futureOwner));
+            queue.add(new QueuedRecipe(kind, modId, output, inputs, futureOwner, true));
         }
     }
 
 
     static void enqueueFutureCraft(LegacyModContainer owner, String kind, Object output, Object[] inputs) {
+        enqueueFutureCraft(owner, kind, output, inputs, true);
+    }
+
+    static void enqueueFutureCraft(LegacyModContainer owner, String kind, Object output, Object[] inputs, boolean allowMirror) {
         if (owner == null || owner.future == null || !("shaped".equals(kind) || "shapeless".equals(kind)))
             throw new IllegalArgumentException("Unproven future crafting provenance");
-        enqueue(kind, owner.id, output, inputs, owner);
+        synchronized (queue) {
+            queue.add(new QueuedRecipe(kind, owner.id, output, inputs, owner, allowMirror));
+        }
     }
 
 
@@ -142,6 +150,21 @@ public final class LegacyRecipeBridge {
         }
     }
 
+    public static void enqueueFutureCustom(LegacyModContainer owner,net.minecraft.src.IRecipe source) {
+        if(owner==null || owner.future==null || source==null)throw new IllegalArgumentException("Unproven custom recipe");
+        enqueue("custom",owner.id,source,null,owner);
+    }
+
+    static ItemStack futureResult(LegacyModContainer owner,net.minecraft.src.ItemStack output) {
+        Object token=futureToken(owner,output,false,0);
+        if(FutureSpawnerRules.missingRecipeTarget(token)!=null)throw new IllegalArgumentException("unavailable spawner");
+        try {
+            return requiredStack(owner.id,token,"output",owner);
+        } catch(PendingIngredient missing) {
+            throw new IllegalArgumentException(missing.getMessage());
+        }
+    }
+
     static void addFutureSmelting(LegacyModContainer owner,int input,int damage,Object output) {
         try {
             Object frozen=futureToken(owner,output,false,0);
@@ -154,7 +177,7 @@ public final class LegacyRecipeBridge {
         }
     }
 
-    private static void omitFutureRecipe(LegacyModContainer owner, String kind, String message) {
+    static void omitFutureRecipe(LegacyModContainer owner, String kind, String message) {
         String reason = String.valueOf(message).replace('\r',' ').replace('\n',' ');
         if (reason.length() > 256) reason = reason.substring(0,256);
         String prefix = "future-recipe:" + kind + ":";
@@ -178,7 +201,9 @@ public final class LegacyRecipeBridge {
             Object exact = copy.originalNamedBlock();
             if (exact == null) exact = copy.originalRecipeItem();
             if (exact == null) {
+                var tag = copy.getTagCompound();
                 copy = FutureContent.numeric(owner,copy.itemID,copy.stackSize,copy.itemDamage);
+                if(tag!=null)copy.setTagCompound(tag);
                 exact = futureNamedIdentity(copy);
             }
             if (exact == null) throw new IllegalArgumentException("unresolved numeric ItemStack");
@@ -231,6 +256,7 @@ public final class LegacyRecipeBridge {
         LegacyDeepStorageCompat.flush();
         LegacyBetterBlocksCompat.applyPendingStackLimits();
         LegacyXieCompat.applyStacking();
+        forge.oredict.OreRecipe.flush();
         List<QueuedRecipe> batch = new ArrayList<QueuedRecipe>();
         final long now;
         synchronized (queue) {
@@ -248,13 +274,20 @@ public final class LegacyRecipeBridge {
         int ok = 0;
         for (QueuedRecipe r : batch) {
             try {
+                if ("custom".equals(r.kind)) {
+                    if (r.futureOwner.active()) {
+                        var entry=new FutureCustomRecipe(r.futureOwner,(net.minecraft.src.IRecipe)r.output);
+                        if(entry.enabled() && register("WORKBENCH",r.modId,entry))ok++;
+                    }
+                    continue;
+                }
                 if(r.futureOwner!=null){
                     String missing=FutureSpawnerRules.missingRecipeTarget(r.output);
                     if(missing==null)missing=FutureSpawnerRules.missingRecipeTarget(r.inputs);
                     if(missing!=null){omitFutureRecipe(r.futureOwner,r.kind,"unavailable source spawner target "+missing);continue;}
                 }
                 boolean registered;
-                if ("shaped".equals(r.kind)) registered = convertShaped(r.modId, r.output, r.inputs, r.futureOwner);
+                if ("shaped".equals(r.kind)) registered = convertShaped(r.modId, r.output, r.inputs, r.futureOwner, r.allowMirror);
                 else if ("shapeless".equals(r.kind)) registered = convertShapeless(r.modId, r.output, r.inputs, r.futureOwner);
                 else if (r.futureOwner!=null) registered = convertFutureSmelting(r);
                 else registered = convertSmelting(r.modId, r.output, r.inputs);
@@ -318,7 +351,7 @@ public final class LegacyRecipeBridge {
         return true;
     }
 
-    private static boolean convertShaped(String modId, Object output, Object[] params, LegacyModContainer futureOwner) throws Exception {
+    private static boolean convertShaped(String modId, Object output, Object[] params, LegacyModContainer futureOwner, boolean allowMirror) throws Exception {
         if (classesBroken) return false;
         List<String> shape = new ArrayList<String>();
         Map<Character, Object> ingredients = new LinkedHashMap<Character, Object>();
@@ -395,7 +428,7 @@ public final class LegacyRecipeBridge {
             if(!prior.toString().equals(outStack.toString()))Logger.info("[recipe] original duplicate shaped input kept first: "+prior+" instead of "+outStack);
             return true;
         }
-        boolean mirror=!LegacyMachineCraftCompat.exactPadRecipe(modId,output,width,height);
+        boolean mirror=allowMirror && !LegacyMachineCraftCompat.exactPadRecipe(modId,output,width,height);
         if("something".equals(modId)&&output instanceof net.minecraft.src.ItemStack legacy&&(legacy.itemID==3012||legacy.itemID==3013)){
             for(var c:LegacyModManager.loaded())if(c.id.equals(modId)&&c.jar!=null&&"d5ec9f35bfe35a3dfaff2c83fe3b9d3d9a9f82f4640420461eb77fb172dadf7f".equals(LegacyArchiveCache.fingerprint(c.jar.toPath())))mirror=false;
         }
@@ -458,6 +491,8 @@ public final class LegacyRecipeBridge {
             return true;
         }
         Object entry = new net.minecraft.core.data.registry.recipe.entry.RecipeEntryCraftingShapeless(symbols, outStack);
+        if (futureOwner != null && entry instanceof LegacyShapelessMatcher.SourceEntry source)
+            source.legacybridge$enableSourceMatching();
         boolean ok = register("WORKBENCH", modId, entry);
         if (ok) {
             if(eeInput!=null)eeFirstConcreteShapeless.put(eeInput,outStack.copy());
@@ -744,6 +779,8 @@ public final class LegacyRecipeBridge {
         Method registerM = group.getClass().getMethod("register", String.class,
                 Class.forName("net.minecraft.core.data.registry.recipe.RecipeEntryBase"));
         registerM.invoke(group, key, entry);
+        if(entry instanceof net.minecraft.core.data.registry.recipe.RecipeEntryBase<?,?,?> recipe)
+            LegacyRecipeIngredientPatches.sourceRecipeRegistered(key,recipe);
         if(entry instanceof net.minecraft.core.data.registry.recipe.entry.RecipeEntryCrafting<?,?> craft){
             LegacyCraftingChoices.register(craft);
             if("ee".equals(owner))LegacyEquivalentExchangeCompat.registerRecipe(craft);
@@ -828,7 +865,18 @@ public final class LegacyRecipeBridge {
         if (!(converted instanceof ItemStack) || ((ItemStack) converted).getItem() == null)
             throw new PendingIngredient(role + " " + describe(input));
         if (((ItemStack) converted).stackSize <= 0) throw new IllegalArgumentException("Nonpositive " + role + " count");
-        return (ItemStack) converted;
+        ItemStack result=(ItemStack)converted;
+        if(futureOwner!=null && "output".equals(role) && input instanceof net.minecraft.src.ItemStack source){
+            var tag=source.getTagCompound();
+            if(tag!=null){
+
+                var data=tag.clone();
+                if(result.getData()!=null) data.getValue().putAll(result.getData().clone().getValue());
+                if((Object)result instanceof FutureStackTags.Access access)access.ll$attachSourceTag(data);
+                else result.setData(data);
+            }
+        }
+        return result;
     }
 
     private static RecipeSymbol ingredient(String mod, char key, Object input, int depth) throws PendingIngredient {
@@ -863,7 +911,7 @@ public final class LegacyRecipeBridge {
                 for (ItemStack choice : nested.resolve()) alternatives.add(choice.copy());
                 if (alternatives.size() > 256) throw new IllegalArgumentException("Too many alternatives for '" + key + "'");
             }
-            return new RecipeSymbol(alternatives);
+            return LegacyIngredientAlternatives.create(key,alternatives);
         }
 
 
@@ -886,7 +934,7 @@ public final class LegacyRecipeBridge {
                 var block=LegacyVanillaVariants.itemTarget(stockFamily,i);
                 if(block!=null && block.asItem()!=null) alternatives.add(new ItemStack(block,1,0));
             }
-            if(alternatives.size()==variants)return new RecipeSymbol(alternatives);
+            if(alternatives.size()==variants)return LegacyIngredientAlternatives.create(key,alternatives);
         }
         if (meta == -1 || meta == 32767) stack.setMetadata(-1);
         if(LegacyCeilingStairsCompat.recipeWildcard(mod,input,stack))stack.setMetadata(-1);
@@ -894,7 +942,7 @@ public final class LegacyRecipeBridge {
         if(LegacyChainCompat.recipeWildcard(mod,input,stack))stack.setMetadata(-1);
         if(LegacyLightPillarsCompat.recipeWildcard(mod,input,stack))stack.setMetadata(-1);
         if(LegacySuperSlopesCompat.recipeWildcard(mod,input,stack))stack.setMetadata(-1);
-        RecipeSymbol oldIngot=LegacyObsidianToolsCompat.ingredient(mod,stack);
+        RecipeSymbol oldIngot=LegacyObsidianToolsCompat.ingredient(mod,key,stack);
         if(oldIngot!=null)return oldIngot;
         RecipeSymbol stockLog=LegacyBetterBlocksCompat.logIngredient(mod,key,stack);
         return stockLog!=null?stockLog:new RecipeSymbol(key, stack);

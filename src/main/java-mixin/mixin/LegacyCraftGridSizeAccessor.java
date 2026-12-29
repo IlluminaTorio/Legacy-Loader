@@ -5,6 +5,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 
 @Mixin(value=ContainerCrafting.class,remap=false)
-public interface LegacyCraftGridSizeAccessor {
+public interface LegacyCraftGridSizeAccessor extends com.legacybridge.FutureCustomRecipe.GridSize {
     @Accessor("xSize") int legacybridge$gridWidth();
 }

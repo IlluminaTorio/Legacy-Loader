@@ -90,6 +90,21 @@ public final class LegacyContentRegistryBridge {
         }
 
 
+
+        public static synchronized String verifyNumericalHook(boolean item,net.minecraft.core.util.collection.NamespaceID nsid,int preferred){
+                String owner=ownerId();if(owner==null||nsid==null||!"legacybridge".equals(nsid.namespace()))return null;
+                String prefix=(item?"item/hook/":"block/hook/")+owner+"/", value=nsid.value();if(!value.startsWith(prefix))return null;
+                String tail=value.substring(prefix.length());String[] fields=tail.split("/",-1);
+                if(fields.length!=(item?2:1))return null;
+                try{
+                        int legacy=Integer.parseInt(fields[0]);
+                        if(item&&Integer.parseInt(fields[1])!=preferred)return null;
+                        Integer slot=(item?ITEM_SLOTS:BLOCK_IDS).get(key(owner,legacy));
+                        return slot!=null&&slot==preferred?owner:null;
+                }catch(NumberFormatException e){return null;}
+        }
+
+
         public static synchronized int allocBlockId(int legacyId) {
                 String owner = ownerId();
                 String k = key(owner, legacyId);
@@ -123,6 +138,7 @@ public final class LegacyContentRegistryBridge {
 
 
 
+                                if(pending instanceof net.minecraft.src.Block fluidShim){BlockLogic fluid=LegacyNyaFluidPairs.logicFor(block,fluidShim);if(fluid!=null)return fluid;}
                                 if(pending instanceof net.minecraft.src.Block shim&&shim.lb$isRailBlock())
                                         return new net.minecraft.src.LegacyRailLogic(block,shim);
                                 return pending;

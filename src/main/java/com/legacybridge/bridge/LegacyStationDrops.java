@@ -52,7 +52,7 @@ public final class LegacyStationDrops {
         if(found.hooks==null){if(found.failure!=null)log(block,found.failure);return null;}
         try {
             Hooks hooks=found.hooks;
-            Object state=LegacyStationState.stateForData(block,meta);
+            Object state=LegacyStationHarvest.activeState(block,world,x,y,z);if(state==null)state=LegacyStationState.stateAt(block,world,new TilePos(x,y,z),meta);
             int legacyMeta=LegacyStationState.legacyData(block.handle(),meta);
             if(improper&&Boolean.TRUE.equals(hooks.requiresTool.invoke(state)))return true;
             ClassLoader source=block.getClass().getClassLoader();

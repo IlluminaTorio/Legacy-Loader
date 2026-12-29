@@ -73,4 +73,95 @@ public final class EarlyDependencyBootstrap {
         Files.createDirectories(dir);
         if (!dir.toRealPath().equals(dir.toAbsolutePath().normalize())) throw new IOException("Refusing linked directory: "+dir);
     }
+    private static Map<String,Object> scan(Path game) throws IOException {
+        Path mods=game.resolve("mods");
+        if (!Files.isDirectory(mods) || Files.isSymbolicLink(mods)) throw new IOException("Invalid mods directory");
+        Set<String> seen=new HashSet<>(), duplicates=new HashSet<>();
+        TreeMap<String,Object> wanted=new TreeMap<>();
+        boolean hasLL=false;
+        try (var files=Files.list(mods)) {
+            for (Path jar : files.sorted().toList()) {
+                if (!Files.isRegularFile(jar,LinkOption.NOFOLLOW_LINKS) || !jar.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".jar")) continue;
+                try (ZipFile zip=new ZipFile(jar.toFile())) {
+                    var entry=zip.getEntry("fabric.mod.json");
+                    if (entry==null) continue;
+                    if (entry.getSize()<0 || entry.getSize()>LIMIT) throw new IOException("Oversized metadata");
+                    Map<String,Object> meta;
+                    try (InputStream in=zip.getInputStream(entry)) {
+                        byte[] bytes=in.readNBytes(LIMIT+1);
+                        if(bytes.length>LIMIT) throw new IOException("Oversized metadata");
+                        meta=parse(bytes);
+                    }
+                    if (!(meta.get("id") instanceof String id)||!ID.matcher(id).matches()) continue;
+                    if (!seen.add(id)) duplicates.add(id);
+                    if ("legacybridge".equals(id)) { hasLL=true; continue; }
+                    if (Set.of("minecraft","fabricloader","java","halplibe","stationapi").contains(id)) continue;
+                    if (oldPin(meta)) wanted.put(id,RULE);
+                } catch (IOException|RuntimeException ex) {
+                    throw new IOException("Could not inspect "+jar.getFileName()+": "+ex.getMessage(),ex);
+                }
+            }
+        }
+        for (String duplicate:duplicates) wanted.remove(duplicate);
+        if(!hasLL || duplicates.contains("legacybridge")) wanted.clear();
+        return wanted;
+    }
+
+    public static void prepare(Path game) throws IOException {
+        game=game.toAbsolutePath().normalize();
+        if (!game.toRealPath().equals(game)) throw new IOException("Linked game directory");
+        Map<String,Object> want=scan(game);
+        Path config=game.resolve("config"), internal=config.resolve("legacybridge");
+        directory(config); directory(internal);
+        Path file=config.resolve("fabric_loader_dependencies.json");
+        Path managed=internal.resolve("early-dependency-managed.json");
+        byte[] before=read(file), oldState=read(managed);
+        Map<String,Object> root=before==null ? new LinkedHashMap<>() : parse(before);
+        if(before==null){root.put("version",1);root.put("overrides",new LinkedHashMap<String,Object>());}
+        if(!(root.get("version") instanceof Number n)||n.doubleValue()!=1.0) throw new IOException("Unsupported Fabric override version");
+        Map<String,Object> overrides=RepairRin.map(root.get("overrides"),"overrides");
+        Map<String,Object> previous=oldState==null ? Map.of() : parse(oldState);
+        Map<String,Object> nextState=new TreeMap<>();
+        boolean changed=false;
+        for(var e:previous.entrySet()){
+            String id=e.getKey();
+            if(!RULE.equals(e.getValue()) || !RULE.equals(overrides.get(id))) continue;
+            if(want.containsKey(id)) nextState.put(id,RULE);
+            else { overrides.remove(id); changed=true; }
+        }
+        for(String id:want.keySet()){
+            if(!overrides.containsKey(id)){overrides.put(id,RULE);nextState.put(id,RULE);changed=true;}
+            else if(!nextState.containsKey(id)) System.out.println("[LL preflight] Preserving user override for "+id);
+        }
+        if(changed){
+            byte[] after=encode(root);
+            if(before!=null) {
+                Path backup=internal.resolve("early-dependency-backup.json");
+                byte[] backupBefore=read(backup);
+                write(backup,backupBefore,before);
+            }
+            Map<String,Object> journal=new TreeMap<>();
+            for(var e:previous.entrySet()) if(RULE.equals(e.getValue()))journal.put(e.getKey(),RULE);
+            journal.putAll(nextState);
+            byte[] pending=encode(journal);
+            write(managed,oldState,pending);
+            write(file,before,after);
+            write(managed,pending,encode(nextState));
+        } else if(oldState!=null && !Arrays.equals(oldState,encode(nextState))) {
+            write(managed,oldState,encode(nextState));
+        }
+        System.out.println("[LL preflight] Active old BTA dependency candidates: "+want.keySet()+"; managed: "+nextState.keySet());
+    }
+    public static void main(String[] args) {
+        try {
+            if(args.length==3 && args[0].equals("--install-prism")){
+                PrismEarlyInstall.waitAndConfigure(Path.of(args[1]),Long.parseLong(args[2]));
+            }else{
+                if(args.length!=1) throw new IOException("Expected game directory");
+                prepare(Path.of(args[0]));
+            }
+        } catch (Exception|LinkageError failure) {
+            System.err.println("[LL preflight] No automatic compatibility change: "+failure);
+        }
+    }
 }

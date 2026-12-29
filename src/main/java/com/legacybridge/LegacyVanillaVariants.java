@@ -80,7 +80,12 @@ public final class LegacyVanillaVariants {
         return (id==6||id==17||id==18)&&meta>=0&&meta<=2?target(id,meta):null;
     }
     public static int worldMetadata(WorldSource source,TilePos p){
+        return worldMetadata(source,p,false);
+    }
+    public static int worldMetadata(WorldSource source,TilePos p,boolean later){
         Block<?> b=source.getBlockType(p);int data=source.getBlockData(p);
+        if(later && b==Blocks.BRICK_STONE_POLISHED_MOSSY)return 1;
+        if(later && b==Blocks.BRICK_STONE_POLISHED)return 0;
         Integer removed=LegacyRemovalMetadata.read(source,p,b,data);if(removed!=null)return removed;
         if(oldMalformedUpper(source,p,b,data))return (data&7)|8;
         return worldMetadata(b,data);
@@ -125,7 +130,16 @@ public final class LegacyVanillaVariants {
         };
     }
     public static boolean setMetadata(World w, TilePos p, int beta, boolean notify) {
+        return setMetadata(w,p,beta,notify,false);
+    }
+    public static boolean setMetadata(World w, TilePos p, int beta, boolean notify,boolean later) {
         Block<?> old = w.getBlockType(p);
+        if(later && (old==Blocks.BRICK_STONE_POLISHED||old==Blocks.BRICK_STONE_POLISHED_MOSSY)){
+            if(beta<0 || beta>1)return false;
+            Block<?> variant=FutureContent.nativeBlock(98,beta);
+            if(variant==old)return false;
+            return notify?w.setBlockTypeDataNotify(p,variant,0):w.setBlockTypeData(p,variant,0);
+        }
         int oldData=w.getBlockData(p);
         if(beta==0&&LegacyOreHostCompat.marked(old,oldData)){
             if(notify){w.setBlockDataNotify(p,oldData);return true;}

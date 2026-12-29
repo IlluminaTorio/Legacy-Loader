@@ -9,7 +9,7 @@ import java.util.List;
 
 public class CraftingManager {
         private static final CraftingManager INSTANCE = new CraftingManager();
-        public final List<Object> recipes = new ArrayList<Object>();
+        public final List<Object> recipes = forge.oredict.OreRecipe.liveList(new ArrayList<Object>(),null);
 
         public static CraftingManager getInstance() {
                 return INSTANCE;

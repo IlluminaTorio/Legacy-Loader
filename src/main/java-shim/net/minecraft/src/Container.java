@@ -11,6 +11,8 @@ import java.util.List;
 public class Container {
         public void onCraftMatrixChanged(IInventory inventory) { updateCraftingResults(); }
         public List<Slot> slots = new ArrayList<Slot>();
+        public List<ICrafting> crafters = new ArrayList<ICrafting>();
+        public void updateProgressBar(int id,int value) {}
         public List<ItemStack> inventoryItemStacks=new ArrayList<ItemStack>();
         public int windowId;
 

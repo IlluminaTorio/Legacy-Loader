@@ -13,6 +13,7 @@ public abstract class FutureItemTranslatedNameMixin {
     @Inject(method="getTranslatedName(Lnet/minecraft/core/item/ItemStack;)Ljava/lang/String;",at=@At("HEAD"),cancellable=true,require=1)
     private void lb$futureName(ItemStack stack,CallbackInfoReturnable<String> ci){
         String name=FutureItemPresentation.displayName(stack);
+        if(name==null)name=com.legacybridge.bridge.LegacyClassicBuildCraftText.templateName(stack);
         if(name!=null)ci.setReturnValue(name);
     }
 }

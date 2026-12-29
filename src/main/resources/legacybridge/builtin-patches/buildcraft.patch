@@ -1,0 +1,713 @@
+# Exact BuildCraft StationAPI 1.8.0 registry identities and source behavior.
+[meta]
+id = "buildcraft"
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.ArchitectTableBlock"
+matchSlug = "architect_table"
+description = "Records the blocks in a marked area onto a blueprint or template."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.AssemblyTableBlock"
+matchSlug = "assembly_table"
+description = "Uses energy from lasers to make chipsets, gates, wires and pipe attachments."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.AutocraftingTableBlock"
+matchSlug = "autocrafting_table"
+description = "Automatically crafts a chosen recipe when its ingredients are supplied."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.BlueprintLibraryBlock"
+matchSlug = "blueprint_library"
+description = "Stores and retrieves named building plans."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.BuilderBlock"
+matchSlug = "builder"
+description = "Rebuilds a recorded structure from a blueprint or template using supplied materials."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.ChuteBlock"
+matchSlug = "chute"
+description = "Moves items into an inventory below. Can collect items and extract from above when enabled."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "clay_item_pipe"
+description = "Avoids full or non-insertable inventories and bounces items back if insertion fails."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "cobblestone_energy_pipe"
+description = "A small power conduit rated for 8 units. Does not connect to stone pipes."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "cobblestone_fluid_pipe"
+description = "A basic fluid conduit rated at 10 mB per tick. Does not connect to stone pipes."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "cobblestone_item_pipe"
+description = "A basic item conduit that does not connect to stone pipes."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "cobblestone_structure_pipe"
+description = "A framework for pipe wires, gates and attachments. Does not transport items, fluids or energy."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.CombustionEngineBlock"
+matchSlug = "combustion_engine"
+description = "Generates power from liquid fuel. Needs cooling to prevent overheating."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.CreativeEngineBlock"
+matchSlug = "creative_engine"
+description = "A creative-mode engine that supplies power without consuming fuel."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "diamond_energy_pipe"
+description = "The highest-capacity power pipe, rated for 1024 units of power."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.DiamondPipeBlock"
+matchSlug = "diamond_fluid_pipe"
+description = "Sorts fluids by type through configured outlets. Transfers at 80 mB per tick."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.DiamondPipeBlock"
+matchSlug = "diamond_item_pipe"
+description = "Sorts items by configuring filters for the colored outlets."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.FillerBlock"
+matchSlug = "filler"
+description = "Uses supplied blocks to fill or shape a marked area according to a selected pattern."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.FloodGateBlock"
+matchSlug = "flood_gate"
+description = "Places supplied liquids into the world to fill open spaces."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.FrameBlock"
+matchSlug = "frame"
+description = "Part of the temporary frame assembled around a working quarry."
+
+[[blocks]]
+legacyName = "net.danygames2014.nyalib.block.FlowingFluidBlock"
+matchSlug = "fuel_flowing"
+description = "Refined fuel flowing through the world. Collect source blocks for use in engines."
+
+[[blocks]]
+legacyName = "net.danygames2014.nyalib.block.StillFluidBlock"
+matchSlug = "fuel_still"
+description = "A source of refined liquid fuel for combustion engines."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.GoldenChuteBlock"
+matchSlug = "golden_chute"
+description = "A faster chute with its own item pickup and extraction settings."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "golden_energy_pipe"
+description = "A high-capacity power conduit rated for 256 units of power."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "golden_fluid_pipe"
+description = "A fast fluid conduit with a transfer rate of 80 mB per tick."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "golden_item_pipe"
+description = "Accelerates items travelling through it."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.IntegrationTableBlock"
+matchSlug = "integration_table"
+description = "Uses laser energy to install special expansions in gates."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "iron_energy_pipe"
+description = "A robust power conduit rated for 128 units of power."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "iron_fluid_pipe"
+description = "Directs liquid through a selected outlet, adjustable with a wrench. Transfers at 40 mB per tick."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "iron_item_pipe"
+description = "Directs items towards a selected outlet. Change direction with a wrench."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.LandMarkerBlock"
+matchSlug = "land_marker"
+description = "Links with other land markers to define the working bounds of an area machine."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.LaserBlock"
+matchSlug = "laser"
+description = "Supplies focused energy to nearby assembly and integration tables."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.MiningPipeBlock"
+matchSlug = "mining_pipe"
+description = "Forms the shaft left by the mining well as it drills down."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.MiningWellBlock"
+matchSlug = "mining_well"
+description = "Drills a vertical shaft, breaking blocks below with engine power."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "obsidian_item_pipe"
+description = "Picks up dropped items. Connecting an engine increases its reach."
+
+[[blocks]]
+legacyName = "net.danygames2014.nyalib.block.FlowingFluidBlock"
+matchSlug = "oil_flowing"
+description = "Flowing crude oil. Its thick liquid slows swimming considerably."
+
+[[blocks]]
+legacyName = "net.danygames2014.nyalib.block.StillFluidBlock"
+matchSlug = "oil_still"
+description = "A dark crude oil source. Refine it into fuel or use it in a suitable engine."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PathMarkerBlock"
+matchSlug = "path_marker"
+description = "Connects to nearby path markers to define a route through the world."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PumpBlock"
+matchSlug = "pump"
+description = "Extracts liquid source blocks and sends the collected fluid into connected pipes."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.QuarryBlock"
+matchSlug = "quarry"
+description = "Excavates a rectangular area, collecting mined blocks with an engine-powered mining arm."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.RedstoneEngineBlock"
+matchSlug = "redstone_engine"
+description = "A low-power engine driven by a redstone signal. Useful for powering extraction pipes."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.RefineryBlock"
+matchSlug = "refinery"
+description = "Processes crude oil into fuel using engine power."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.RenderBlock"
+matchSlug = "render_block"
+description = "An internal rendering block used by BuildCraft. Not a functional machine or pipe."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "sandstone_energy_pipe"
+description = "Carries up to 16 units of power between pipes, without connecting directly to machines."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "sandstone_fluid_pipe"
+description = "Carries 20 mB per tick between pipes, without connecting directly to tanks."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "sandstone_item_pipe"
+description = "Connects to pipes but not directly to inventories or machines."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.StirlingEngineBlock"
+matchSlug = "stirling_engine"
+description = "Burns solid fuel to produce mechanical power for machines and pipes."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "stone_energy_pipe"
+description = "Carries up to 16 units of power, without connecting to cobblestone pipes."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "stone_fluid_pipe"
+description = "Carries up to 20 mB per tick and stays separate from cobblestone pipes."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "stone_item_pipe"
+description = "Carries items and connects to compatible pipes, but not cobblestone pipes."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.TankBlock"
+matchSlug = "tank"
+description = "Stores liquids. Stack tanks vertically to increase their combined storage."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "void_fluid_pipe"
+description = "Drains and destroys any liquid that enters this pipe."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "void_item_pipe"
+description = "Destroys items sent into it rather than storing or delivering them."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "wooden_energy_pipe"
+description = "Connects an engine to a power network. Rated for 32 units of power."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "wooden_fluid_pipe"
+description = "Extracts liquid from a connected tank or machine using engine power. Moves up to 10 mB per tick."
+
+[[blocks]]
+legacyName = "net.danygames2014.buildcraft.block.PipeBlock"
+matchSlug = "wooden_item_pipe"
+description = "Draws items from a connected inventory when supplied with engine power."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "black_filter"
+description = "Fits an item pipe, selecting routes for items marked black by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "black_lens"
+description = "Fits an item pipe and marks passing items black, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "black_paintbrush"
+description = "Paints compatible blocks and pipes black. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "blue_filter"
+description = "Fits an item pipe, selecting routes for items marked blue by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "blue_lens"
+description = "Fits an item pipe and marks passing items blue, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "blue_paintbrush"
+description = "Paints compatible blocks and pipes blue. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PipeWireItem"
+matchSlug = "blue_pipe_wire"
+description = "Carries blue gate signals along a pipe network. Other wire colors remain independent."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.BuilderBlueprintItem"
+matchSlug = "blueprint"
+description = "Stores the recorded layout of a structure so a builder can recreate it with supplied blocks."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "brown_filter"
+description = "Fits an item pipe, selecting routes for items marked brown by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "brown_lens"
+description = "Fits an item pipe and marks passing items brown, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "brown_paintbrush"
+description = "Paints compatible blocks and pipes brown. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "clean_paintbrush"
+description = "Removes paint from compatible colored blocks and pipes. Can be dyed for painting."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "cyan_filter"
+description = "Fits an item pipe, selecting routes for items marked cyan by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "cyan_lens"
+description = "Fits an item pipe and marks passing items cyan, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "cyan_paintbrush"
+description = "Paints compatible blocks and pipes cyan. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.GateItem"
+matchSlug = "diamond_and_gate"
+description = "Pipe gate with 8 condition slots. Supports 1 trigger parameter per slot. Activates an action when all of its conditions are met."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "diamond_gear"
+description = "A precision gear for BuildCraft machinery at the highest gear tier."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.GateItem"
+matchSlug = "diamond_or_gate"
+description = "Pipe gate with 8 condition slots. Supports 1 trigger parameter per slot. Activates an action when any of its conditions is met."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.GateItem"
+matchSlug = "emerald_and_gate"
+description = "Pipe gate with 4 condition slots. Supports 3 trigger parameters and 3 action parameters per slot. Activates an action when all of its conditions are met."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.GateItem"
+matchSlug = "emerald_or_gate"
+description = "Pipe gate with 4 condition slots. Supports 3 trigger parameters and 3 action parameters per slot. Activates an action when any of its conditions is met."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.FacadeItem"
+matchSlug = "facade"
+description = "Covers a pipe face with the appearance of a stored block. Can be solid or hollow."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateBucketItem"
+matchSlug = "fuel_bucket"
+description = "Carries a bucket of refined fuel for combustion engines."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.GateCopierItem"
+matchSlug = "gate_copier"
+description = "Copies a gate on use. Sneak while using it on a compatible gate to paste the settings."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.GateItem"
+matchSlug = "glowstone_and_gate"
+description = "Pipe gate with 2 condition slots. Supports 1 trigger parameter and 1 action parameter per slot. Activates an action when all of its conditions are met."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.GateItem"
+matchSlug = "glowstone_or_gate"
+description = "Pipe gate with 2 condition slots. Supports 1 trigger parameter and 1 action parameter per slot. Activates an action when any of its conditions is met."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.GateItem"
+matchSlug = "gold_and_gate"
+description = "Pipe gate with 4 condition slots. Supports 1 trigger parameter per slot. Activates an action when all of its conditions are met."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.GateItem"
+matchSlug = "gold_or_gate"
+description = "Pipe gate with 4 condition slots. Supports 1 trigger parameter per slot. Activates an action when any of its conditions is met."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "golden_gear"
+description = "A gold gear used in higher-tier machinery and the manufacture of diamond gears."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "gray_filter"
+description = "Fits an item pipe, selecting routes for items marked gray by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "gray_lens"
+description = "Fits an item pipe and marks passing items gray, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "gray_paintbrush"
+description = "Paints compatible blocks and pipes gray. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "green_filter"
+description = "Fits an item pipe, selecting routes for items marked green by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "green_lens"
+description = "Fits an item pipe and marks passing items green, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "green_paintbrush"
+description = "Paints compatible blocks and pipes green. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PipeWireItem"
+matchSlug = "green_pipe_wire"
+description = "Carries green gate signals along a pipe network. Other wire colors remain independent."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.GateItem"
+matchSlug = "iron_and_gate"
+description = "Pipe gate with 2 condition slots. Activates an action when all of its conditions are met."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "iron_gear"
+description = "An iron gear for more advanced machinery and gear upgrades."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.GateItem"
+matchSlug = "iron_or_gate"
+description = "Pipe gate with 2 condition slots. Activates an action when any of its conditions is met."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "light_blue_filter"
+description = "Fits an item pipe, selecting routes for items marked light blue by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "light_blue_lens"
+description = "Fits an item pipe and marks passing items light blue, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "light_blue_paintbrush"
+description = "Paints compatible blocks and pipes light blue. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "light_gray_filter"
+description = "Fits an item pipe, selecting routes for items marked light gray by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "light_gray_lens"
+description = "Fits an item pipe and marks passing items light gray, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "light_gray_paintbrush"
+description = "Paints compatible blocks and pipes light gray. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "lime_filter"
+description = "Fits an item pipe, selecting routes for items marked lime by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "lime_lens"
+description = "Fits an item pipe and marks passing items lime, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "lime_paintbrush"
+description = "Paints compatible blocks and pipes lime. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "magenta_filter"
+description = "Fits an item pipe, selecting routes for items marked magenta by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "magenta_lens"
+description = "Fits an item pipe and marks passing items magenta, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "magenta_paintbrush"
+description = "Paints compatible blocks and pipes magenta. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateBucketItem"
+matchSlug = "oil_bucket"
+description = "Carries a bucket of crude oil. Pour it into suitable machines or refine the oil into fuel."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "orange_filter"
+description = "Fits an item pipe, selecting routes for items marked orange by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "orange_lens"
+description = "Fits an item pipe and marks passing items orange, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "orange_paintbrush"
+description = "Paints compatible blocks and pipes orange. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "pink_filter"
+description = "Fits an item pipe, selecting routes for items marked pink by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "pink_lens"
+description = "Fits an item pipe and marks passing items pink, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "pink_paintbrush"
+description = "Paints compatible blocks and pipes pink. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "pipe_sealant"
+description = "Seals item pipes, allowing them to be crafted into fluid pipes."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PlugItem"
+matchSlug = "plug"
+description = "Blocks a selected pipe connection, preventing transport through that side."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "pulsating_chipset"
+description = "Used at the integration table to install an autarchic pulsar in a gate."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "purple_filter"
+description = "Fits an item pipe, selecting routes for items marked purple by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "purple_lens"
+description = "Fits an item pipe and marks passing items purple, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "purple_paintbrush"
+description = "Paints compatible blocks and pipes purple. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "red_filter"
+description = "Fits an item pipe, selecting routes for items marked red by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "red_lens"
+description = "Fits an item pipe and marks passing items red, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "red_paintbrush"
+description = "Paints compatible blocks and pipes red. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PipeWireItem"
+matchSlug = "red_pipe_wire"
+description = "Carries red gate signals along a pipe network. Other wire colors remain independent."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.GateItem"
+matchSlug = "redstone_and_gate"
+description = "Pipe gate with 1 condition slot. Activates an action when all of its conditions are met."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "redstone_chipset"
+description = "Assembled from redstone. Used to craft basic gates at the assembly table."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "redstone_comp_chipset"
+description = "Used at the integration table to install the redstone fader expansion."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "redstone_diamond_chipset"
+description = "A diamond chipset used to assemble eight-slot gates."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "redstone_emerald_chipset"
+description = "An advanced chipset for emerald gates with additional trigger and action parameters."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "redstone_glowstone_chipset"
+description = "Used to assemble glowstone gates or install the clock timer expansion."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "redstone_golden_chipset"
+description = "A gold chipset used to assemble four-slot gates with trigger parameters."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "redstone_iron_chipset"
+description = "An iron-reinforced chipset used to assemble two-slot gates."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.GateItem"
+matchSlug = "redstone_or_gate"
+description = "Pipe gate with 1 condition slot. Activates an action when any of its conditions is met."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "stone_gear"
+description = "A stone gear made from a wooden gear. Used in further gear and machine crafting."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.BuilderTemplateItem"
+matchSlug = "template"
+description = "Records a construction plan at the architect table for use in a builder."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "white_filter"
+description = "Fits an item pipe, selecting routes for items marked white by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "white_lens"
+description = "Fits an item pipe and marks passing items white, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "white_paintbrush"
+description = "Paints compatible blocks and pipes white. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.modificationstation.stationapi.api.template.item.TemplateItem"
+matchSlug = "wooden_gear"
+description = "The simplest gear, used as the foundation for stone gears and machine parts."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.BuildcraftWrenchItem"
+matchSlug = "wrench"
+description = "Adjusts compatible machines, pipe connections and their facing without breaking them."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "yellow_filter"
+description = "Fits an item pipe, selecting routes for items marked yellow by a lens."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.LensItem"
+matchSlug = "yellow_lens"
+description = "Fits an item pipe and marks passing items yellow, allowing them to be routed by matching filters."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PaintBrushItem"
+matchSlug = "yellow_paintbrush"
+description = "Paints compatible blocks and pipes yellow. Returns to a clean brush after the paint runs out."
+
+[[items]]
+legacyName = "net.danygames2014.buildcraft.item.PipeWireItem"
+matchSlug = "yellow_pipe_wire"
+description = "Carries yellow gate signals along a pipe network. Other wire colors remain independent."

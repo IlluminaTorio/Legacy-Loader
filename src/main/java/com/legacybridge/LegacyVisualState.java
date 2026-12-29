@@ -23,6 +23,12 @@ public final class LegacyVisualState {
     private static final String HORSE_SHA="6776d8cca639f89ef9c2bcb3d12fa301870f4a62b4263ca05843cb2daa049ee8";
     private static final String NETHER_SHA="b3096478e1596bb8c8e2088a6ffefca9a772cd1fd195a98349d7ceb940c322f8";
     private static final String SPIDER_SHA="67a626b28e73657ae0e5021f9d03f9269edab7c5a0d3661d4dc43276ef846c99";
+    private static final String WHIRLY_SHA="1cc066971c9fb5c9c18f62809974f47c65418fb1d826aaa5a27823af832374c5";
+    private static final String CLOUD_SHA="a027cec94a9b932ea2e5900595e8d3f202619adc66ede87330718b2694c8eab5";
+    private static final String COW_SHA="8910d6e4f53a1eaaabc075a993c6558b263ed033fedefaf406f3961e43028ece";
+    private static final String MOA_SHA="8694a09dde78aedaeaee1ff0339fce21028dc5d13ffa373f565c7cae422e40e9";
+    private static final String PHYG_SHA="d4eb3811a7d02b34d59cbd00ab08ff33fcb72c9a8019089493115169d5055328";
+    private static final String AETHER_SHA="ce61528130eda2482d65ee0a6c50e810688563d2dc51acefd8076b0d2498d2b9";
     private static final String BED_SHA="5481e13510527c00f5e26122858227cfc0889a0709b7a7276ba18a5bb6c6755f";
     private LegacyVisualState(){}
 
@@ -71,6 +77,13 @@ public final class LegacyVisualState {
         @Override byte[] pack(){return new byte[]{1,3,variant};}
     }
     private static final Snapshot SPIDER_NORMAL=new SpiderSnapshot(0),SPIDER_DIRT=new SpiderSnapshot(1);
+    private static final class WhirlySnapshot extends Snapshot {
+        final boolean smoke;
+        WhirlySnapshot(boolean smoke){this.smoke=smoke;}
+        @Override public boolean same(Snapshot other){return other instanceof WhirlySnapshot w&&smoke==w.smoke;}
+        @Override byte[] pack(){return new byte[]{1,4,(byte)(smoke?1:0)};}
+    }
+    private static final Snapshot WHIRLY_EXPLODE=new WhirlySnapshot(false),WHIRLY_SMOKE=new WhirlySnapshot(true);
 
 
     private static final class SnapshotSlot {
@@ -85,12 +98,12 @@ public final class LegacyVisualState {
     private static final ClassValue<Schema> SCHEMAS=new ClassValue<>() {
         @Override protected Schema computeValue(Class<?> c) {
             if (!(c.getClassLoader() instanceof LegacyClassLoader)) return null;
-            String hash=switch(c.getName()){case "EntityHorse"->HORSE_SHA;case "EntityKittyBed"->BED_SHA;case "EntityNetherSpider"->SPIDER_SHA;default->null;};
+            String hash=switch(c.getName()){case "EntityHorse"->HORSE_SHA;case "EntityKittyBed"->BED_SHA;case "EntityNetherSpider"->SPIDER_SHA;case "Whirly"->WHIRLY_SHA;case "EntityCloudParachute"->CLOUD_SHA;case "EntityFlyingCow"->COW_SHA;case "EntityPhyg"->PHYG_SHA;case "EntityMoa"->MOA_SHA;default->null;};
             if(hash==null)return null;
             try {
                 var owner=BridgeRuntime.ownerOfClass(c.getName());
-                boolean spider=c.getName().equals("EntityNetherSpider");
-                if(owner==null||!(spider?"nether":"mocreatures").equals(owner.id)||!(spider?NETHER_SHA:MO_SHA).equals(LegacyArchiveCache.fingerprint(owner.jar.toPath())))return null;
+                boolean spider=c.getName().equals("EntityNetherSpider"),whirly=c.getName().equals("Whirly"),cloud=c.getName().equals("EntityCloudParachute"),saddle=c.getName().equals("EntityFlyingCow")||c.getName().equals("EntityPhyg"),moa=c.getName().equals("EntityMoa");
+                if(owner==null||!((whirly||cloud||saddle||moa)?AETHER_SHA:spider?NETHER_SHA:MO_SHA).equals(LegacyArchiveCache.fingerprint(owner.jar.toPath()))||(!whirly&&!cloud&&!saddle&&!moa&&!(spider?"nether":"mocreatures").equals(owner.id)))return null;
                 try(var z=LegacyArchiveLayout.open(owner.jar)){
                     var entry=z.getEntry(owner.classRoot+c.getName()+".class");
                     if(entry==null)return null;
@@ -98,7 +111,7 @@ public final class LegacyVisualState {
                         if(!hash.equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(in.readAllBytes()))))return null;
                     }
                 }
-                return spider?new Spider():c.getName().equals("EntityHorse")?new Horse(c):new Bed(c);
+                return moa?new Moa(c):saddle?new Saddle(c):cloud?new Cloud(c):whirly?new Whirly():spider?new Spider():c.getName().equals("EntityHorse")?new Horse(c):new Bed(c);
             }catch(ReflectiveOperationException|IOException|java.security.NoSuchAlgorithmException|RuntimeException|LinkageError bad){return null;}
         }
     };
@@ -234,4 +247,93 @@ public final class LegacyVisualState {
             NetherCraftRemap.setVisualCap(mob,cap);com.legacybridge.bridge.LegacyEntityBridge.setMoveSpeed(mob,variant==0?.8f:.7f);
         }
     }
+
+    private static final class Whirly implements Schema {
+        public byte id(){return 4;}
+        public Snapshot capture(Entity e,boolean initialize,Snapshot prior){return com.legacybridge.bridge.LegacyEntityBridge.legacyTarget((Mob)e)==null?WHIRLY_EXPLODE:WHIRLY_SMOKE;}
+        public void apply(Entity e,DataInputStream in,boolean spawn)throws IOException{
+            int mode=in.readUnsignedByte();end(in);if(mode>1)throw new IOException("invalid Whirly particle mode");
+            LegacyAetherWhirlyRemoteVisuals.mode(e,mode==1);
+        }
+    }
+
+    private static final class SaddleSnapshot extends Snapshot {
+        final boolean saddled;
+        SaddleSnapshot(boolean saddled){this.saddled=saddled;}
+        public boolean same(Snapshot other){return other instanceof SaddleSnapshot s&&saddled==s.saddled;}
+        byte[] pack(){return new byte[]{1,6,(byte)(saddled?1:0)};}
+    }
+    private static final Snapshot UNSADDLED=new SaddleSnapshot(false),SADDLED=new SaddleSnapshot(true);
+    private static final class Saddle implements Schema {
+        final Field saddle;final String textureBase;
+        Saddle(Class<?> type)throws ReflectiveOperationException{saddle=field(type,"getSaddled",boolean.class);textureBase=type.getName().equals("EntityFlyingCow")?"/aether/mobs/Mob_FlyingCow":"/aether/mobs/Mob_FlyingPig";}
+        public byte id(){return 6;}
+        public Snapshot capture(Entity e,boolean initialize,Snapshot prior)throws ReflectiveOperationException{return saddle.getBoolean(e)?SADDLED:UNSADDLED;}
+        public void apply(Entity e,DataInputStream in,boolean spawn)throws ReflectiveOperationException,IOException{
+            int v=in.readUnsignedByte();end(in);if(v>1)throw new IOException("invalid source saddle");saddle.setBoolean(e,v==1);
+
+            com.legacybridge.bridge.LegacyEntityBridge.legacyMobTexture((Mob)e,textureBase+(v==1?"Saddle.png":"Base.png"));
+        }
+    }
+
+
+
+    private static final class MoaSnapshot extends Snapshot {
+        final int colour,flags,jumps;
+        MoaSnapshot(int colour,int flags,int jumps){this.colour=colour;this.flags=flags;this.jumps=jumps;}
+        public boolean same(Snapshot other){return other instanceof MoaSnapshot m&&m.colour==colour&&m.flags==flags&&m.jumps==jumps;}
+        byte[] pack(){return new byte[]{1,7,(byte)colour,(byte)flags,(byte)jumps};}
+    }
+    private static final class Moa implements Schema {
+        final Field colour,id,baby,grown,saddle,remaining,maxJumps;
+        final Method lookup,originalTexture;
+        Moa(Class<?> type)throws ReflectiveOperationException{
+            Class<?> sourceColour=Class.forName("MoaColour",false,type.getClassLoader());
+            colour=field(type,"colour",sourceColour);id=field(sourceColour,"ID",int.class);
+            baby=field(type,"baby",boolean.class);grown=field(type,"grown",boolean.class);saddle=field(type,"saddled",boolean.class);remaining=field(type,"jrem",int.class);maxJumps=field(sourceColour,"jumps",int.class);
+            lookup=sourceColour.getMethod("getColour",int.class);originalTexture=sourceColour.getMethod("getTexture",boolean.class);
+        }
+        public byte id(){return 7;}
+        public Snapshot capture(Entity e,boolean initialize,Snapshot prior)throws ReflectiveOperationException{
+            Object variant=colour.get(e);if(variant==null)return null;int c=id.getInt(variant);if(c<0||c>2)return null;
+            int flags=(baby.getBoolean(e)?1:0)|(grown.getBoolean(e)?2:0)|(saddle.getBoolean(e)?4:0);
+            int maximum=maxJumps.getInt(variant);if(maximum<0||maximum>8)return null;
+            int jumps=Math.max(0,Math.min(maximum,remaining.getInt(e)));
+            if(prior instanceof MoaSnapshot m&&m.colour==c&&m.flags==flags&&m.jumps==jumps)return prior;
+            return new MoaSnapshot(c,flags,jumps);
+        }
+        public void apply(Entity e,DataInputStream in,boolean spawn)throws ReflectiveOperationException,IOException{
+            int c=in.readUnsignedByte(),flags=in.readUnsignedByte();int jumps=in.available()==0?-1:in.readUnsignedByte();end(in);if(c>2||flags>7)throw new IOException("invalid original Moa state");
+            Object variant=lookup.invoke(null,c);if(variant==null||id.getInt(variant)!=c)throw new IOException("absent original Moa colour");
+            if(jumps>maxJumps.getInt(variant)||jumps>8)throw new IOException("invalid source jump budget");
+            boolean saddled=(flags&4)!=0;
+            String texture=(String)originalTexture.invoke(variant,saddled);
+            String expected="/aether/mobs/"+(c==0?"Blue":c==1?"Black":"White")+(saddled?"MoaSaddle.png":"Moa.png");
+            if(!expected.equals(texture))throw new IOException("unverified source Moa texture");
+            colour.set(e,variant);baby.setBoolean(e,(flags&1)!=0);grown.setBoolean(e,(flags&2)!=0);saddle.setBoolean(e,saddled);if(jumps>=0)remaining.setInt(e,jumps);
+            com.legacybridge.bridge.LegacyEntityBridge.legacyMobTexture((Mob)e,texture);
+        }
+    }
+
+    private static final class CloudSnapshot extends Snapshot {
+        final int owner;final boolean gold;
+        CloudSnapshot(int owner,boolean gold){this.owner=owner;this.gold=gold;}
+        @Override public boolean same(Snapshot other){return other instanceof CloudSnapshot s&&owner==s.owner&&gold==s.gold;}
+        @Override byte[] pack(){return new byte[]{1,5,(byte)(owner>>>24),(byte)(owner>>>16),(byte)(owner>>>8),(byte)owner,(byte)(gold?1:0)};}
+    }
+    private static final class Cloud implements Schema {
+        final Field owner,gold;
+        Cloud(Class<?> c)throws ReflectiveOperationException{owner=c.getDeclaredField("entityUsing");owner.setAccessible(true);gold=field(c,"gold",boolean.class);}
+        public byte id(){return 5;}
+        public Snapshot capture(Entity e,boolean initialize,Snapshot prior)throws ReflectiveOperationException{
+            Object a=owner.get(e);if(!(a instanceof Entity target)||target.world!=e.world||target.isRemoved()||target.id<0)return null;
+            boolean g=gold.getBoolean(e);if(prior instanceof CloudSnapshot s&&s.owner==target.id&&s.gold==g)return prior;
+            return new CloudSnapshot(target.id,g);
+        }
+        public void apply(Entity e,DataInputStream in,boolean spawn)throws IOException{
+            int id=in.readInt(),gold=in.readUnsignedByte();end(in);if(id<0||gold>1)throw new IOException("invalid cloud owner");
+            LegacyAetherCloudRemoteVisuals.state(e,id,gold==1);
+        }
+    }
+
 }

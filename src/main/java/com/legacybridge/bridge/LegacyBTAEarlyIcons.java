@@ -32,11 +32,12 @@ final class LegacyBTAEarlyIcons {
         }return texture&&index;
     }
     static String relocateAsset(String owner,String path){
+        if(path.startsWith("armor/")&&path.endsWith(".png")&&!path.contains("..")&&path.matches("[A-Za-z0-9_./-]+"))return "assets/"+owner+"/textures/"+path;
         if(!path.startsWith("assets/")||!path.endsWith(".png"))return null;
         int slash=path.indexOf('/',7);if(slash<0)return null;String source=path.substring(7,slash);
         if(!source.equalsIgnoreCase(owner))return null;String leaf=path.substring(slash+1);
         if(leaf.isBlank()||leaf.contains("..")||!leaf.matches("[A-Za-z0-9_./-]+"))return null;
-        if(leaf.startsWith("item/"))leaf="textures/"+leaf;
+        if(leaf.startsWith("item/")||leaf.startsWith("block/"))leaf="textures/"+leaf;
         String target="assets/"+owner+"/"+leaf;return target.equals(path)?null:target;
     }
 

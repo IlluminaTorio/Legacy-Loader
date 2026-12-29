@@ -1,6 +1,7 @@
 package com.legacybridge.client;
 
 import com.legacybridge.Logger;
+import com.legacybridge.bridge.LegacyStationBuildcraftAssembly;
 import com.legacybridge.LegacyContentRegistry;
 import com.legacybridge.LegacyCreativeVisibility;
 import com.legacybridge.LegacyIC2BlastAlloyCompat;
@@ -38,6 +39,11 @@ public final class LegacyEmiAdapter implements LanguageAdapter {
         LegacyMachineRecipes.markReady();
         categoryTranslation("forestry","carpenter","Carpenter (Bronze Assembly)");
         categoryTranslation("forestry","assembly_kit","Assembly Kit (Right-click)");
+        categoryTranslation("buildcraft","station_assembly_table","BuildCraft Assembly Table (Laser)");
+        categoryTranslation("buildcraft","station_engine_fuel","BuildCraft Engine Fuel");
+        categoryTranslation("buildcraft","station_engine_coolant","BuildCraft Engine Coolant");
+        categoryTranslation("buildcraft","station_refinery","BuildCraft Refinery (Fluids)");
+        categoryTranslation("buildcraft","station_integration_table","BuildCraft Integration Table (Gate Examples)");
         categoryTranslation("train","distillation","Distillation tower");
         categoryTranslation("ic2","iron_furnace","Iron Furnace");
         categoryTranslation("ic2","electric_furnace","Electric Furnace");
@@ -76,6 +82,11 @@ public final class LegacyEmiAdapter implements LanguageAdapter {
         categoryTranslation("trivia","incubator","Moa Incubator");
         categoryTranslation("aether","enchanter","Enchanter");
         categoryTranslation("aether","freezer","Freezer");
+        for(String kind:List.of("macerator","compressor","extractor","wiremill","cannery","furnace","blasting")){
+            String title=kind.equals("blasting")?"Furnace (Blasting)":Character.toUpperCase(kind.charAt(0))+kind.substring(1);
+            categoryTranslation("industry",kind,"Industry "+title);
+            if(!kind.equals("cannery"))categoryTranslation("industry","advanced_"+kind,"Industry Advanced "+title);
+        }
         categoryTranslation("deep","freezer","DEEP Freezer");
         categoryTranslation("deep","brick_oven","Brick Oven");
         categoryTranslation("beer","aging_barrel","Aging Barrel");
@@ -198,6 +209,14 @@ public final class LegacyEmiAdapter implements LanguageAdapter {
             BurningFurnace nether=LegacyMachineRecipes.netherFurnace(),pack=LegacyMachineRecipes.smeltingPack();
             try{registerForestryAssembly(registry,r,recipeType,categoryType,ingredientType);}
             catch(Exception|LinkageError ex){Logger.warn("[machine-emi] Forestry Assembly unavailable: "+ex);}
+            try{registerStationBuildcraftAssembly(registry,r,recipeType,categoryType,ingredientType);}
+            catch(Exception|LinkageError ex){Logger.warn("[machine-emi] Station BuildCraft Assembly unavailable: "+ex);}
+            try{registerStationBuildcraftRefinery(registry,r,recipeType,categoryType,ingredientType);}
+            catch(Exception|LinkageError ex){Logger.warn("[machine-emi] Station BuildCraft Refinery unavailable: "+ex);}
+            try{registerStationBuildcraftIntegration(registry,r,recipeType,categoryType,ingredientType);}
+            catch(Exception|LinkageError ex){Logger.warn("[machine-emi] Station BuildCraft Integration unavailable: "+ex);}
+            try{registerStationBuildcraftEngineFluids(registry,r,recipeType,categoryType,ingredientType);}
+            catch(Exception|LinkageError ex){Logger.warn("[machine-emi] Station BuildCraft engine fluid information unavailable: "+ex);}
             try{registerBeePresser(registry,r,recipeType,categoryType,ingredientType);}
             catch(Exception|LinkageError ex){Logger.warn("[machine-emi] Bee Comb Presser unavailable: "+ex);}
             try{registerFossilRandom(registry,r,recipeType,categoryType,ingredientType);}
@@ -382,6 +401,149 @@ public final class LegacyEmiAdapter implements LanguageAdapter {
                 }catch(Exception|LinkageError ex){Logger.warn("[machine-emi] Recycler deferred source unavailable: "+ex);}
             };
             call(registryType,registry,"addDeferredRecipes",new Class<?>[]{Consumer.class},late);
+        }
+
+        private void registerStationBuildcraftAssembly(Object registry,Class<?> rt,Class<?> recipeType,Class<?> categoryType,Class<?> ingredientType)throws ReflectiveOperationException{
+            var data=LegacyStationBuildcraftAssembly.snapshot(new ArrayList<>(MenuInventoryCreative.creativeContents));
+            if(data==null)return;
+            for(String rejected:data.rejected())Logger.warn("[machine-emi] Station BuildCraft Assembly omitted "+rejected);
+            if(data.rows().isEmpty())return;
+            String categoryPath="machine/buildcraft/station_assembly_table";
+            Object station=stack(data.workstation()),laser=stack(data.laser());
+            Object category=categoryType.getConstructor(idType(),cls("render.EmiRenderable"))
+                    .newInstance(identifier(categoryPath),station);
+            List<Object> rows=new ArrayList<>();
+            for(var row:data.rows()){
+                List<Object> inputs=new ArrayList<>();
+                for(var group:row.inputs()){
+                    int count=group.get(0).stackSize;
+                    if(group.size()==1){inputs.add(stack(group.get(0)));continue;}
+
+
+
+                    List<Object> alternatives=new ArrayList<>();
+                    for(ItemStack item:group){ItemStack unit=item.copy();unit.stackSize=1;alternatives.add(stack(unit));}
+                    inputs.add(cls("stack.ListEmiIngredient").getConstructor(List.class,long.class)
+                            .newInstance(List.copyOf(alternatives),(long)count));
+                }
+                Object output=stack(row.output());
+                Class<?> comparison=cls("stack.Comparison");
+
+
+                call(cls("stack.EmiStack"),output,"comparison",new Class<?>[]{comparison},
+                        call(comparison,null,"compareNbt",new Class<?>[0]));
+                Object recipe=Proxy.newProxyInstance(loader,new Class<?>[]{recipeType},new StationBuildcraftAssemblyDisplay(loader,
+                        category,identifier(categoryPath+"/"+row.path()),List.copyOf(inputs),output,laser,row.laserEnergy()));
+                rows.add(recipe);
+            }
+            call(rt,registry,"addCategory",new Class<?>[]{categoryType},category);
+            call(rt,registry,"addWorkstation",new Class<?>[]{categoryType,ingredientType},category,station);
+            for(Object recipe:rows)call(rt,registry,"addRecipe",new Class<?>[]{recipeType},recipe);
+            Logger.info("[machine-emi] registered "+rows.size()+"/"+data.sourceRows()+" original Station BuildCraft Assembly Table recipes");
+        }
+
+        private void registerStationBuildcraftIntegration(Object registry,Class<?> rt,Class<?> recipeType,Class<?> categoryType,Class<?> ingredientType)throws ReflectiveOperationException{
+            var data=com.legacybridge.bridge.LegacyStationBuildcraftIntegration.snapshot(new ArrayList<>(MenuInventoryCreative.creativeContents));
+            if(data==null)return;
+            for(String rejected:data.rejected())Logger.warn("[machine-emi] Station BuildCraft Integration omitted "+rejected);
+            if(data.rows().isEmpty()||!data.rejected().isEmpty()||data.rows().size()!=(long)data.sourceRows()*data.sourceRows()*data.gateVariants())return;
+            String path="machine/buildcraft/station_integration_table";
+            Object station=stack(data.workstation()),laser=stack(data.laser());
+            Object category=categoryType.getConstructor(idType(),cls("render.EmiRenderable")).newInstance(identifier(path),station);
+            Class<?> stackType=cls("stack.EmiStack"),comparison=cls("stack.Comparison");Object exact=call(comparison,null,"compareNbt",new Class<?>[0]);
+            List<Object> rows=new ArrayList<>();
+            for(var row:data.rows()){
+                Object gate=stack(row.gate()),out=stack(row.output());
+                call(stackType,gate,"comparison",new Class<?>[]{comparison},exact);call(stackType,out,"comparison",new Class<?>[]{comparison},exact);
+                List<Object> chips=new ArrayList<>();for(ItemStack item:row.chips()){var unit=item.copy();unit.stackSize=1;chips.add(stack(unit));}
+                Object chip=chips.size()==1?chips.get(0):cls("stack.ListEmiIngredient").getConstructor(List.class,long.class).newInstance(List.copyOf(chips),1L);
+                rows.add(Proxy.newProxyInstance(loader,new Class<?>[]{recipeType},new StationBuildcraftIntegrationDisplay(loader,category,identifier(path+"/"+row.path()),gate,chip,out,laser,row.laserEnergy(),row.expansion(),row.priorExpansion(),row.gate(),row.output())));
+            }
+            call(rt,registry,"addCategory",new Class<?>[]{categoryType},category);call(rt,registry,"addWorkstation",new Class<?>[]{categoryType,ingredientType},category,station);
+            for(Object recipe:rows)call(rt,registry,"addRecipe",new Class<?>[]{recipeType},recipe);
+            Logger.info("[machine-emi] registered "+rows.size()+" exact representative Integration examples across "+data.sourceRows()+" original source recipes / "+data.gateVariants()+" gate variants");
+        }
+
+        private void registerStationBuildcraftRefinery(Object registry,Class<?> rt,Class<?> recipeType,Class<?> categoryType,Class<?> ingredientType)throws ReflectiveOperationException{
+            var data=com.legacybridge.bridge.LegacyStationBuildcraftRefinery.snapshot();if(data==null)return;
+            for(String rejected:data.rejected())Logger.warn("[machine-emi] Station BuildCraft Refinery omitted "+rejected);if(data.rows().isEmpty())return;
+            String path="machine/buildcraft/station_refinery";Object station=stack(data.workstation()),category=categoryType.getConstructor(idType(),cls("render.EmiRenderable")).newInstance(identifier(path),station);
+            Class<?> fluidType=Class.forName("net.minecraft.fluid.Fluid",false,loader),stackType=cls("stack.EmiStack"),fluidStack=cls("stack.FluidEmiStack");
+            int bucket=Class.forName("dev.emi.emi.config.FluidUnit",false,loader).getField("BUCKET").getInt(null);if(bucket<=0)throw new IllegalStateException("Invalid bEMI fluid unit");
+            Set<String> indexed=new HashSet<>();List<Object> rows=new ArrayList<>();
+            for(var row:data.rows()){
+                List<Object> inputs=new ArrayList<>();for(var input:row.inputs())inputs.add(refineryFluid(registry,rt,fluidType,stackType,fluidStack,bucket,indexed,input));
+                Object output=refineryFluid(registry,rt,fluidType,stackType,fluidStack,bucket,indexed,row.output());
+                rows.add(Proxy.newProxyInstance(loader,new Class<?>[]{recipeType},new StationBuildcraftRefineryDisplay(loader,category,identifier(path+"/"+row.path()),List.copyOf(inputs),output,row)));
+            }
+            call(rt,registry,"addCategory",new Class<?>[]{categoryType},category);call(rt,registry,"addWorkstation",new Class<?>[]{categoryType,ingredientType},category,station);for(Object row:rows)call(rt,registry,"addRecipe",new Class<?>[]{recipeType},row);
+            Logger.info("[machine-emi] registered "+rows.size()+"/"+data.sourceRows()+" genuine source Refinery fluid recipes");
+        }
+        private Object refineryFluid(Object registry,Class<?> rt,Class<?> fluidType,Class<?> stackType,Class<?> fluidStack,int bucket,Set<String> indexed,com.legacybridge.bridge.LegacyStationBuildcraftRefinery.Fluid source)throws ReflectiveOperationException{
+
+
+            Object fluid=call(fluidType,null,"of",new Class<?>[]{net.minecraft.core.block.Block.class},source.still());
+            if(call(fluidType,fluid,"getBlock",new Class<?>[0])!=source.still())throw new IllegalStateException("bEMI substituted original source fluid identity");
+            long scaled=Math.multiplyExact((long)source.milliBuckets(),(long)bucket);
+            if(scaled%1000L!=0)throw new IllegalStateException("Original mB amount not exactly representable in bEMI units");
+            Object result=call(stackType,null,"of",new Class<?>[]{fluidType,long.class},fluid,scaled/1000L);
+            if(!fluidStack.isInstance(result)||call(stackType,result,"getKey",new Class<?>[0])!=fluid)throw new IllegalStateException("No genuine bEMI fluid stack");
+            if(indexed.add(source.sourceId()))call(rt,registry,"addEmiStack",new Class<?>[]{stackType},call(stackType,null,"of",new Class<?>[]{fluidType},fluid));
+            return result;
+        }
+
+        private void registerStationBuildcraftEngineFluids(Object registry,Class<?> rt,Class<?> recipeType,Class<?> categoryType,Class<?> ingredientType)throws ReflectiveOperationException{
+            var data=com.legacybridge.bridge.LegacyStationBuildcraftEngineFluids.snapshot();if(data==null)return;
+            for(String rejected:data.rejected())Logger.warn("[machine-emi] Station BuildCraft combustion engine fluid omitted "+rejected);
+            if(data.fuels().size()!=2||data.coolants().size()!=1||data.sourceFuelCount()!=data.fuels().size()||data.sourceCoolantCount()!=data.coolants().size()||!data.rejected().isEmpty())return;
+            String fuelPath="machine/buildcraft/station_engine_fuel",coolantPath="machine/buildcraft/station_engine_coolant";
+            Object station=stack(data.workstation()),fuelCategory=categoryType.getConstructor(idType(),cls("render.EmiRenderable")).newInstance(identifier(fuelPath),station),
+              coolantCategory=categoryType.getConstructor(idType(),cls("render.EmiRenderable")).newInstance(identifier(coolantPath),station);
+            Class<?> fluidType=Class.forName("net.minecraft.fluid.Fluid",false,loader),stackType=cls("stack.EmiStack"),fluidStack=cls("stack.FluidEmiStack");
+            int bucket=Class.forName("dev.emi.emi.config.FluidUnit",false,loader).getField("BUCKET").getInt(null);if(bucket<=0||bucket%1000!=0)throw new IllegalStateException("Actual source mB cannot be exactly represented in bEMI");
+            List<Object> rows=new ArrayList<>();
+            for(var fuel:data.fuels()){
+                Object in=engineInfoFluid(registry,rt,fluidType,stackType,fluidStack,bucket,fuel.fluid());
+                String id=fuelPath+"/"+fuel.fluid().sourceId().replace(':','/');
+                var lines=List.of("Fuel: "+fuel.fluid().sourceId(),"Power per cycle: "+fuel.powerPerCycle()+" MJ",
+                  "Registered burn time: "+fuel.registeredBurnTime()+" ticks","Per 1 mB: "+fuel.ticksPerMb()+" ticks",
+                  "Burn time uses the source config.","Fluid info, not item crafting.");
+                rows.add(Proxy.newProxyInstance(loader,new Class<?>[]{recipeType},new StationBuildcraftEngineFluidDisplay(loader,fuelCategory,identifier(id),in,lines,
+                  "Source uses burnTime / 1000 (integer ticks) per mB while powered. Registered burn time is the original nominal per-1000 mB value. Actual operation depends on engine heat and power state.")));
+            }
+            for(var coolant:data.coolants()){
+                Object in=engineInfoFluid(registry,rt,fluidType,stackType,fluidStack,bucket,coolant.fluid());
+                String id=coolantPath+"/"+coolant.fluid().sourceId().replace(':','/');
+                var lines=List.of("Coolant: "+coolant.fluid().sourceId(),"Cooling per mB: "+coolant.degreesPerMbAtZeroHeat()+" degrees",
+                  "Source coefficient at zero heat.","Biome modifies actual cooling.","Fluid info, not item crafting.");
+                rows.add(Proxy.newProxyInstance(loader,new Class<?>[]{recipeType},new StationBuildcraftEngineFluidDisplay(loader,coolantCategory,identifier(id),in,lines,
+                  "Original AMI evaluates getDegreesCooledPerMb(0). The engine applies actual heat and biome conditions; no fixed total temperature reduction is promised.")));
+            }
+            for(Object c:List.of(fuelCategory,coolantCategory)){
+                call(rt,registry,"addCategory",new Class<?>[]{categoryType},c);call(rt,registry,"addWorkstation",new Class<?>[]{categoryType,ingredientType},c,station);
+            }
+            for(Object r:rows)call(rt,registry,"addRecipe",new Class<?>[]{recipeType},r);
+            Logger.info("[machine-emi] registered "+data.fuels().size()+" authentic source engine fuels and "+data.coolants().size()+" coolant information rows");
+        }
+        private Object engineInfoFluid(Object registry,Class<?> rt,Class<?> fluidType,Class<?> stackType,Class<?> fluidStack,int bucket,com.legacybridge.bridge.LegacyStationBuildcraftEngineFluids.Fluid source)throws ReflectiveOperationException{
+            Object fluid=call(fluidType,null,"of",new Class<?>[]{net.minecraft.core.block.Block.class},source.still());
+            if(call(fluidType,fluid,"getBlock",new Class<?>[0])!=source.still())throw new IllegalStateException("bEMI substituted original source fuel/coolant fluid");
+            if("minecraft:water".equals(source.sourceId())&&fluid!=Class.forName("net.minecraft.fluid.Fluids",false,loader).getField("WATER").get(null))throw new IllegalStateException("Stock water is not the canonical bEMI identity");
+            Object result=call(stackType,null,"of",new Class<?>[]{fluidType,long.class},fluid,(long)bucket/1000L);
+            if(!fluidStack.isInstance(result)||call(stackType,result,"getKey",new Class<?>[0])!=fluid)throw new IllegalStateException("No genuine bEMI fluid input");
+
+
+
+
+            Object raw=Class.forName("dev.emi.emi.registry.EmiStackList",false,loader).getField("stacks").get(null);
+            if(!(raw instanceof List<?> entries))throw new IllegalStateException("Actual bEMI index unavailable");
+            boolean found=false;
+            for(Object e:entries)if(fluidStack.isInstance(e)){
+                Object key=call(stackType,e,"getKey",new Class<?>[0]);
+                if(fluidType.isInstance(key)&&call(fluidType,key,"getBlock",new Class<?>[0])==source.still()){found=true;break;}
+            }
+            if(!found)call(rt,registry,"addEmiStack",new Class<?>[]{stackType},call(stackType,null,"of",new Class<?>[]{fluidType},fluid));
+            return result;
         }
 
         private void registerForestryAssembly(Object registry,Class<?> rt,Class<?> recipeType,Class<?> categoryType,Class<?> ingredientType)throws Exception{
@@ -1530,6 +1692,147 @@ public final class LegacyEmiAdapter implements LanguageAdapter {
         }
     }
 
+
+
+
+
+
+    public static List<?> filterStationIntegrationGateIndex(Object stack,List<?> original,boolean input){
+        if(stack==null||original==null||original.isEmpty())return null;
+        try{
+            var owner=com.legacybridge.BridgeRuntime.ownerOfClass("net.danygames2014.buildcraft.item.GateItem");
+            if(owner==null||!owner.active()||!"buildcraft".equals(owner.id)||!"babric".equals(owner.kind)||owner.classLoader!=com.legacybridge.LegacyClassLoader.sharedOrNull())return null;
+            Class<?> type=Class.forName("dev.emi.emi.api.stack.EmiStack",false,stack.getClass().getClassLoader());
+            if(!type.isInstance(stack)||!(type.getMethod("getItemStack").invoke(stack) instanceof ItemStack query)||query.getItem()==null||!query.getItem().getClass().getName().equals("net.danygames2014.buildcraft.item.GateItem")||query.getItem().getClass().getClassLoader()!=owner.classLoader)return null;
+            List<Object> filtered=null;
+            for(int i=0;i<original.size();i++){
+                Object entry=original.get(i);boolean accept=true;
+                if(entry!=null&&Proxy.isProxyClass(entry.getClass())&&Proxy.getInvocationHandler(entry) instanceof StationBuildcraftIntegrationDisplay row){
+                    ItemStack expected=input?row.gatePhysical:row.outputPhysical;
+                    accept=query.getItem()==expected.getItem()&&query.getMetadata()==expected.getMetadata()&&Objects.equals(query.getData(),expected.getData());
+                }
+                if(!accept&&filtered==null)filtered=new ArrayList<>(original.subList(0,i));
+                if(accept&&filtered!=null)filtered.add(entry);
+            }
+            return filtered==null?null:List.copyOf(filtered);
+        }catch(ReflectiveOperationException|RuntimeException|LinkageError failure){return null;}
+    }
+
+    private static final class StationBuildcraftIntegrationDisplay extends Api implements InvocationHandler {
+        final Object category,id,gate,chip,output,laser;final int energy;final String expansion,prior;final ItemStack gatePhysical,outputPhysical;
+        StationBuildcraftIntegrationDisplay(ClassLoader loader,Object category,Object id,Object gate,Object chip,Object output,Object laser,int energy,String expansion,String prior,ItemStack gatePhysical,ItemStack outputPhysical){super(loader);this.category=category;this.id=id;this.gate=gate;this.chip=chip;this.output=output;this.laser=laser;this.energy=energy;this.expansion=expansion;this.prior=prior;this.gatePhysical=gatePhysical.copy();this.outputPhysical=outputPhysical.copy();}
+        public Object invoke(Object proxy,Method method,Object[] args)throws Throwable{return switch(method.getName()){
+            case "getCategory"->category;case "getId"->id;case "getInputs"->List.of(gate,chip);case "getOutputs"->List.of(output);case "getCatalysts"->List.of(laser);
+            case "getDisplayWidth"->180;case "getDisplayHeight"->76;case "supportsRecipeTree"->false;case "hideCraftable"->true;
+            case "addWidgets"->{widgets(proxy,args[0]);yield null;}default->fallback(proxy,method,args);};}
+        private void widgets(Object proxy,Object holder)throws ReflectiveOperationException{
+            Class<?> h=cls("widget.WidgetHolder"),ing=cls("stack.EmiIngredient"),slot=cls("widget.SlotWidget"),texture=cls("render.EmiTexture");Class<?> text=Class.forName("net.minecraft.text.Text",false,loader);Method literal=text.getMethod("literal",String.class);
+            Class<?>[] pos={ing,int.class,int.class};
+            Object explanation=literal.invoke(null,"Exact representative gate NBT only. Actual table accepts any gate without this expansion and preserves existing expansions and other data.");
+            Object threshold=literal.invoke(null,"Laser energy: "+energy);Object added=literal.invoke(null,"Adds: "+expansion);Object previous=literal.invoke(null,prior==null?"Example: blank gate":"Example: already has "+prior.substring(prior.indexOf(':')+1));
+            Object a=call(h,holder,"addSlot",pos,gate,3,13),b=call(h,holder,"addSlot",pos,chip,25,13);
+            call(slot,a,"appendTooltip",new Class<?>[]{text},explanation);call(slot,b,"appendTooltip",new Class<?>[]{text},literal.invoke(null,"One chip is consumed."));
+            call(h,holder,"addTexture",new Class<?>[]{texture,int.class,int.class},texture.getField("EMPTY_ARROW").get(null),57,14);
+            call(h,holder,"addTooltipText",new Class<?>[]{List.class,int.class,int.class,int.class,int.class},List.of(threshold,explanation),57,14,24,17);
+            Object out=call(h,holder,"addSlot",pos,output,109,8);call(slot,out,"large",new Class<?>[]{boolean.class},true);call(slot,out,"recipeContext",new Class<?>[]{cls("recipe.EmiRecipe")},proxy);call(slot,out,"appendTooltip",new Class<?>[]{text},added);call(slot,out,"appendTooltip",new Class<?>[]{text},explanation);
+            Object power=call(h,holder,"addSlot",pos,laser,157,13);call(slot,power,"catalyst",new Class<?>[]{boolean.class},true);call(slot,power,"appendTooltip",new Class<?>[]{text},literal.invoke(null,"Laser is not consumed. Duration depends on supplied energy."));
+            for(Object[] line:new Object[][]{{previous,0},{added,37},{threshold,49},{literal.invoke(null,"Existing data preserved"),61}})call(h,holder,"addText",new Class<?>[]{text,int.class,int.class,int.class,boolean.class},line[0],3,(Integer)line[1],0x404040,false);
+        }
+    }
+
+    private static final class StationBuildcraftRefineryDisplay extends Api implements InvocationHandler {
+        final Object category,id,output;final List<Object> inputs;final com.legacybridge.bridge.LegacyStationBuildcraftRefinery.Row source;
+        StationBuildcraftRefineryDisplay(ClassLoader loader,Object category,Object id,List<Object> inputs,Object output,com.legacybridge.bridge.LegacyStationBuildcraftRefinery.Row source){super(loader);this.category=category;this.id=id;this.inputs=inputs;this.output=output;this.source=source;}
+        public Object invoke(Object proxy,Method method,Object[] args)throws Throwable{return switch(method.getName()){
+            case "getCategory"->category;case "getId"->id;case "getInputs"->inputs;case "getOutputs"->List.of(output);case "getCatalysts"->List.of();
+            case "getDisplayWidth"->180;case "getDisplayHeight"->76+10*Math.max(0,source.inputs().size()-1);case "supportsRecipeTree"->false;case "hideCraftable"->true;
+            case "addWidgets"->{widgets(proxy,args[0]);yield null;}default->fallback(proxy,method,args);};}
+        private void widgets(Object proxy,Object holder)throws ReflectiveOperationException{
+            Class<?> h=cls("widget.WidgetHolder"),ingredient=cls("stack.EmiIngredient"),slot=cls("widget.SlotWidget"),texture=cls("render.EmiTexture");Class<?> text=Class.forName("net.minecraft.text.Text",false,loader);Method literal=text.getMethod("literal",String.class);
+            Class<?>[] pos={ingredient,int.class,int.class};
+            for(int i=0;i<inputs.size();i++){
+                var src=source.inputs().get(i);Object cell=call(h,holder,"addSlot",pos,inputs.get(i),3+i*21,12);call(slot,cell,"appendTooltip",new Class<?>[]{text},literal.invoke(null,src.sourceId()+" : "+src.milliBuckets()+" mB consumed from tank"));
+            }
+            call(h,holder,"addTexture",new Class<?>[]{texture,int.class,int.class},texture.getField("EMPTY_ARROW").get(null),57,13);
+            Object out=call(h,holder,"addSlot",pos,output,110,7);call(slot,out,"large",new Class<?>[]{boolean.class},true);call(slot,out,"recipeContext",new Class<?>[]{cls("recipe.EmiRecipe")},proxy);
+            call(slot,out,"appendTooltip",new Class<?>[]{text},literal.invoke(null,source.output().sourceId()+" : "+source.output().milliBuckets()+" mB into output tank"));
+            Object timing=literal.invoke(null,"Cycle cadence: "+source.cadenceTicks()+" tick(s)");Object power=literal.invoke(null,"Energy: "+source.energyPerCycle()+" MJ / cycle");
+            call(h,holder,"addTooltipText",new Class<?>[]{List.class,int.class,int.class,int.class,int.class},List.of(timing,power,literal.invoke(null,"Needs sufficient fluid, energy and output capacity. Buckets are not consumed.")),57,13,24,17);
+            int y=34;for(var src:source.inputs()){call(h,holder,"addText",new Class<?>[]{text,int.class,int.class,int.class,boolean.class},literal.invoke(null,"Input: "+src.sourceId()+" "+src.milliBuckets()+" mB"),3,y,0x404040,false);y+=10;}
+            call(h,holder,"addText",new Class<?>[]{text,int.class,int.class,int.class,boolean.class},literal.invoke(null,"Output: "+source.output().sourceId()+" "+source.output().milliBuckets()+" mB"),3,y,0x404040,false);y+=10;
+            call(h,holder,"addText",new Class<?>[]{text,int.class,int.class,int.class,boolean.class},power,3,y,0x404040,false);y+=10;call(h,holder,"addText",new Class<?>[]{text,int.class,int.class,int.class,boolean.class},timing,3,y,0x404040,false);
+        }
+    }
+
+    private static final class StationBuildcraftEngineFluidDisplay extends Api implements InvocationHandler {
+        final Object category,id,fluid;final List<String> lines;final String notes;
+        StationBuildcraftEngineFluidDisplay(ClassLoader loader,Object category,Object id,Object fluid,List<String> lines,String notes){super(loader);this.category=category;this.id=id;this.fluid=fluid;this.lines=lines;this.notes=notes;}
+        public Object invoke(Object proxy,Method method,Object[] args)throws Throwable{return switch(method.getName()){
+            case "getCategory"->category;case "getId"->id;case "getInputs"->List.of(fluid);case "getOutputs","getCatalysts"->List.of();
+            case "getDisplayWidth"->190;case "getDisplayHeight"->lines.size()*11+25;case "supportsRecipeTree"->false;case "hideCraftable"->true;
+            case "addWidgets"->{widgets(args[0]);yield null;}default->fallback(proxy,method,args);};}
+        private void widgets(Object holder)throws ReflectiveOperationException{
+            Class<?> h=cls("widget.WidgetHolder"),ingredient=cls("stack.EmiIngredient"),slot=cls("widget.SlotWidget"),text=Class.forName("net.minecraft.text.Text",false,loader);
+            Method literal=text.getMethod("literal",String.class);
+            Object cell=call(h,holder,"addSlot",new Class<?>[]{ingredient,int.class,int.class},fluid,2,2);
+            call(slot,cell,"appendTooltip",new Class<?>[]{text},literal.invoke(null,"1 mB reference, not a bucket ingredient"));
+            call(slot,cell,"appendTooltip",new Class<?>[]{text},literal.invoke(null,notes));
+            int y=24;for(String line:lines){call(h,holder,"addText",new Class<?>[]{text,int.class,int.class,int.class,boolean.class},literal.invoke(null,line),2,y,0x404040,false);y+=11;}
+        }
+    }
+
+    private static final class StationBuildcraftAssemblyDisplay extends Api implements InvocationHandler {
+        final Object category,id,output,laser;
+        final List<Object> inputs;
+        final int laserEnergy,height;
+        StationBuildcraftAssemblyDisplay(ClassLoader loader,Object category,Object id,List<Object> inputs,Object output,Object laser,int laserEnergy){
+            super(loader);this.category=category;this.id=id;this.inputs=inputs;this.output=output;this.laser=laser;this.laserEnergy=laserEnergy;
+            this.height=Math.max(68,18*((inputs.size()+3)/4)+39);
+        }
+        @Override public Object invoke(Object proxy,Method method,Object[] args)throws Throwable {
+            return switch(method.getName()){
+                case "getCategory"->category;
+                case "getId"->id;
+                case "getInputs"->inputs;
+                case "getCatalysts"->List.of(laser);
+                case "getOutputs"->List.of(output);
+                case "getDisplayWidth"->158;
+                case "getDisplayHeight"->height;
+                case "supportsRecipeTree"->false;
+                case "hideCraftable"->true;
+                case "addWidgets"->{widgets(proxy,args[0]);yield null;}
+                default->fallback(proxy,method,args);
+            };
+        }
+        private void widgets(Object proxy,Object holder)throws ReflectiveOperationException{
+            Class<?> h=cls("widget.WidgetHolder"),ing=cls("stack.EmiIngredient"),slot=cls("widget.SlotWidget"),texture=cls("render.EmiTexture");
+            Class<?> text=Class.forName("net.minecraft.text.Text",false,loader);
+            Method literal=text.getMethod("literal",String.class);
+            Class<?>[] pos={ing,int.class,int.class};
+            Object threshold=literal.invoke(null,"Laser energy: "+laserEnergy);
+            Object rate=literal.invoke(null,"Actual duration depends on supplied laser energy; not a fixed number of ticks.");
+            Object separate=literal.invoke(null,"Supply each listed ingredient in a separate input slot.");
+            Object delivered=literal.invoke(null,"Source does not consume the laser; power one or more lasers.");
+            call(h,holder,"addText",new Class<?>[]{text,int.class,int.class,int.class,boolean.class},literal.invoke(null,"Inputs"),1,0,0x404040,false);
+            for(int i=0;i<inputs.size();i++){
+                Object cell=call(h,holder,"addSlot",pos,inputs.get(i),1+(i%4)*18,12+(i/4)*18);
+                call(slot,cell,"appendTooltip",new Class<?>[]{text},separate);
+            }
+            int arrowY=12+9*((inputs.size()+3)/4-1);
+            call(h,holder,"addTexture",new Class<?>[]{texture,int.class,int.class},texture.getField("EMPTY_ARROW").get(null),78,arrowY);
+            call(h,holder,"addTooltipText",new Class<?>[]{List.class,int.class,int.class,int.class,int.class},List.of(threshold,rate),78,arrowY,24,17);
+            Object out=call(h,holder,"addSlot",pos,output,128,Math.max(1,arrowY-5));
+            call(slot,out,"large",new Class<?>[]{boolean.class},true);
+            call(slot,out,"recipeContext",new Class<?>[]{cls("recipe.EmiRecipe")},proxy);
+            call(slot,out,"appendTooltip",new Class<?>[]{text},threshold);
+            Object power=call(h,holder,"addSlot",pos,laser,136,height-22);
+            call(slot,power,"catalyst",new Class<?>[]{boolean.class},true);
+            call(slot,power,"appendTooltip",new Class<?>[]{text},delivered);
+            call(slot,power,"appendTooltip",new Class<?>[]{text},rate);
+            call(h,holder,"addText",new Class<?>[]{text,int.class,int.class,int.class,boolean.class},threshold,1,height-12,0x404040,false);
+        }
+    }
+
     private static final class Display extends Api implements InvocationHandler {
         final Object category,output,fuel,reusable,bonus;
         final List<Object> inputs;
@@ -1547,10 +1850,10 @@ public final class LegacyEmiAdapter implements LanguageAdapter {
                 case "getId"->id;
 
                 case "getInputs"->inputs;
-                case "getCatalysts"->reusable!=null?List.of(fuel,reusable):fuel==null?List.of():List.of(fuel);
+                case "getCatalysts"->reusable!=null?(fuel==null?List.of(reusable):List.of(fuel,reusable)):fuel==null?List.of():List.of(fuel);
                 case "getOutputs"->bonus==null?List.of(output):List.of(output,bonus);
                 case "getDisplayWidth"->100;
-                case "getDisplayHeight"->bonus!=null?52:inputs.size()>1?68:fuel==null?28:46;
+                case "getDisplayHeight"->bonus!=null?52:inputs.size()>1?68:fuel==null&&reusable==null?28:46;
                 case "supportsRecipeTree"->fuel==null&&inputs.size()==1;
                 case "addWidgets"->{widgets(proxy,args[0]);yield null;}
                 default->fallback(proxy,method,args);
@@ -1573,7 +1876,7 @@ public final class LegacyEmiAdapter implements LanguageAdapter {
             }
             if(reusable!=null){
                 Object cell=call(h,holder,"addSlot",positions,reusable,templateLocus?0:20,templateLocus?1:multiple?46:23);
-                call(slot,cell,"appendTooltip",new Class<?>[]{text},call(text,null,"literal",new Class<?>[]{String.class},templateLocus?"Required original template (not consumed)":"Required in lava slot (not consumed)"));
+                call(slot,cell,"appendTooltip",new Class<?>[]{text},call(text,null,"literal",new Class<?>[]{String.class},templateLocus?"Required original template (not consumed)":fuel==null?"Required reusable component (not consumed)":"Required in lava slot (not consumed)"));
                 if(!note.isBlank())call(slot,cell,"appendTooltip",new Class<?>[]{text},call(text,null,"literal",new Class<?>[]{String.class},note));
             }
             int arrowX=multiple?44:33,arrowY=multiple?23:fuel==null?6:15;

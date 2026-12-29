@@ -479,6 +479,7 @@ public final class LegacyIdMap {
                 if (persistenceLoaded) return;
                 persistenceLoaded = true;
                 Path p = persistenceFile();
+                LegacyNumericalSync.adoptAccepted(p);
                 try {
                         if (Files.notExists(p)) return;
                         Map<Integer, String> occupiedBlocks = new HashMap<Integer, String>();
@@ -492,7 +493,7 @@ public final class LegacyIdMap {
                                 if(t.length==4&&t[0].equals("s")){
                                         try{
                                                 int count=Integer.parseInt(t[2]);
-                                                if(!t[1].matches("stationapi/[a-z0-9_.-]+:[a-z0-9_./-]+")||count<2||count>16||!t[3].matches("[a-f0-9]{64}")){
+                                                if(!t[1].matches("stationapi/[a-z0-9_.-]+:[a-z0-9_./-]+")||count<2||count>4096||!t[3].matches("[a-f0-9]{64}")){
                                                         invalidRow(lineNumber,"invalid StationAPI property state layout");continue;
                                                 }
                                                 var value=new StationStateLayout(count,t[3]);var prior=PERSIST_STATION_STATES.putIfAbsent(t[1],value);
@@ -645,18 +646,37 @@ public final class LegacyIdMap {
         public static synchronized void verifyStationStateLayout(String identifier,int count,String fingerprint){
                 loadPersistence();
                 String key="stationapi/"+identifier;
-                if(!key.matches("stationapi/[a-z0-9_.-]+:[a-z0-9_./-]+")||count<1||count>64||!fingerprint.matches("[a-f0-9]{64}"))throw new IllegalArgumentException("Invalid StationAPI property state layout");
+                if(!key.matches("stationapi/[a-z0-9_.-]+:[a-z0-9_./-]+")||count<1||count>4096||!fingerprint.matches("[a-f0-9]{64}"))throw new IllegalArgumentException("Invalid StationAPI property state layout");
                 StationStateLayout old=PERSIST_STATION_STATES.get(key),current=new StationStateLayout(count,fingerprint);
                 if(old!=null&&!old.equals(current)){
                         blockManifest("Original StationAPI property-state layout changed for "+identifier+" (saved "+old.count+", current "+count+"); no state migration attempted");
                         throw conflict(fatalManifest);
                 }
-                if(count<2||count>16)return;
+                if(count<2)return;
                 if(old==null){
                         if(!persistenceWritable||fatalManifest!=null)throw conflict("cannot persist StationAPI property-state layout "+identifier);
                         PERSIST_STATION_STATES.put(key,current);manifestDirty=true;
                         if(worldAdmitted){savePersistence();if(manifestDirty){blockManifest("cannot save StationAPI property-state layout "+identifier);throw conflict(fatalManifest);}}
                 }
+        }
+
+
+        public static synchronized int allocEarlyNativeContent(boolean item,String owner,String key,int requested) {
+                if(owner==null||!owner.matches("[a-z0-9_-]+")||key==null||!key.matches("[a-zA-Z0-9_./-]+")||key.contains(".."))throw new IllegalArgumentException("Invalid early native content key");
+                String identity="early-bta/"+owner+":"+key;
+                Integer saved=replay(item,identity,1);
+                Object[] own=item?itemArray():blockArray(),other=item?blockArray():itemArray();
+                BitSet reserved=item?reservedItemSlots:reservedBlockSlots,consumed=item?consumedItemSlots:consumedBlockSlots;
+                BitSet otherReserved=item?reservedBlockSlots:reservedItemSlots,otherConsumed=item?consumedBlockSlots:consumedItemSlots;
+                int cap=item?ITEM_ID_CAP:BLOCK_ID_CAP;
+                if(saved!=null){int id=saved;if(id<256||id>=cap||(own!=null&&(id>=own.length||own[id]!=null))||consumed.get(id))throw conflict("saved early native slot already occupied: "+identity+" "+id);if(otherReserved.get(id)||otherConsumed.get(id)||(other!=null&&id<other.length&&other[id]!=null))throw conflict("saved early native slot overlaps other content: "+identity+" "+id);consumed.set(id);return id;}
+                if(!persistenceWritable)throw conflict("cannot persist early native content "+identity);
+                int top=own==null?cap-1:Math.min(cap,own.length)-1;
+                int slot=-1;
+                if(requested>=256&&requested<=top&&!reserved.get(requested)&&!consumed.get(requested)&&!otherReserved.get(requested)&&!otherConsumed.get(requested)&&(own==null||own[requested]==null)&&(other==null||requested>=other.length||other[requested]==null))slot=requested;
+                if(slot<0)for(int i=top;i>=256;i--)if(!reserved.get(i)&&!consumed.get(i)&&!otherReserved.get(i)&&!otherConsumed.get(i)&&(own==null||own[i]==null)&&(other==null||i>=other.length||other[i]==null)){slot=i;break;}
+                if(slot<0)throw conflict("no free early native content IDs remain");
+                consumed.set(slot);remember(item,identity,1,slot);if(slot!=requested)Logger.info("[bta-early] persistent native id "+identity+" "+requested+" -> "+slot);return slot;
         }
 
         public static synchronized int allocStationContent(boolean item,String owner,String identifier) {
@@ -718,6 +738,15 @@ public final class LegacyIdMap {
                         sb.append(kind).append(' ').append(key, 0, divider).append(' ')
                            .append(key.substring(divider + 1)).append(' ').append(entry.getValue()).append('\n');
                 }
+        }
+
+
+        static synchronized byte[] exportNumericalManifest(){
+                if(!persistenceLoaded||!persistenceWritable||fatalManifest!=null)return null;
+                StringBuilder sb=new StringBuilder("# LegacyBridge persistent id map - DO NOT EDIT WHILE THE GAME RUNS\n# stable (mod, legacyId) -> engine id assignments across mod-set changes\n");
+                appendRows(sb,'b',PERSIST_BLOCKS);appendRows(sb,'i',PERSIST_ITEMS);
+                for(var state:PERSIST_STATION_STATES.entrySet())sb.append("s ").append(state.getKey()).append(' ').append(state.getValue().count).append(' ').append(state.getValue().fingerprint).append('\n');
+                return sb.toString().getBytes(StandardCharsets.UTF_8);
         }
 
 

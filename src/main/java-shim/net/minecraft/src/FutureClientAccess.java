@@ -41,6 +41,16 @@ public final class FutureClientAccess {
         }
     }
 
+    public static GuiScreen currentScreen(Minecraft client) {
+        return com.legacybridge.client.LegacyInvTweaksViews.screen(client);
+    }
+
+    public static boolean isCreativeInventory(Object screen) {
+        if(screen instanceof com.legacybridge.client.LegacyInvTweaksViews.NativeGui facade)
+            screen=facade.nativeScreen;
+        return screen instanceof net.minecraft.client.gui.container.ScreenInventoryCreative;
+    }
+
     public static float reach(Object controller) {
         Minecraft client=Minecraft.getMinecraft();
         return client==null || client.thePlayer==null?4.5F:(float)client.thePlayer.getGamemode().getBlockReachDistance();

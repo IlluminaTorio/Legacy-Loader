@@ -29,8 +29,14 @@ public abstract class LegacyVisualTrackerMixin {
         if(!trackedPlayers.contains(viewer)){if(lb$visual!=null)lb$visual.remove(viewer);return;}
         if(lb$visual==null)lb$visual=new IdentityHashMap<>();
         if(!lb$visual.containsKey(viewer)){
-            var initial=LegacyVisualState.capture(trackedEntity,false);
-            if(initial!=null)lb$visual.put(viewer,initial);
+            var initial=LegacyVisualState.capture(trackedEntity,true);
+            if(initial!=null&&viewer.playerNetServerHandler!=null){
+
+
+
+                var packet=LegacyVisualState.updatePacket(trackedEntity.id,initial);
+                if(packet!=null){viewer.playerNetServerHandler.sendPacket(packet);lb$visual.put(viewer,initial);}
+            }
         }
     }
     @Inject(method="tick",at=@At("TAIL"),require=1)

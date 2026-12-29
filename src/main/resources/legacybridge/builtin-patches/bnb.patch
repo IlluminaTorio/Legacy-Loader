@@ -1,0 +1,2037 @@
+[meta]
+id = "bnb"
+
+[[items]]
+legacyName = "*"
+matchName = "Acid Bucket"
+description = "A bucket filled with sulfuric acid. Handle with care!"
+
+[[blocks]]
+legacyName = "*"
+matchName = "Ametrine Dense"
+description = "A dense deposit of ametrine crystals."
+
+[[items]]
+legacyName = "*"
+matchName = "Ametrine Dense"
+description = "A dense deposit of ametrine crystals."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Ametrine Light"
+description = "A bright, luminous deposit of ametrine."
+
+[[items]]
+legacyName = "*"
+matchName = "Ametrine Light"
+description = "A bright, luminous deposit of ametrine."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Ametrine Ore"
+description = "Ametrine crystals embedded in Nether rock."
+
+[[items]]
+legacyName = "*"
+matchName = "Ametrine Ore"
+description = "Ametrine crystals embedded in Nether rock."
+
+[[items]]
+legacyName = "*"
+matchName = "Ametrine Shard"
+description = "A glimmering fragment of an ametrine crystal."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Ametrine Shards"
+description = "A cluster of ametrine crystal shards."
+
+[[items]]
+legacyName = "*"
+matchName = "Ametrine Shards"
+description = "A cluster of ametrine crystal shards."
+
+[[items]]
+legacyName = "*"
+matchName = "Ash"
+description = "A handful of loose ash from the Nether."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Ash Block"
+description = "A block of loose ash from the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Ash Block"
+description = "A block of loose ash from the Nether."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Ash Layer"
+description = "A thin layer of ash."
+
+[[items]]
+legacyName = "*"
+matchName = "Ash Layer"
+description = "A thin layer of ash."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Black Nether Cloth"
+description = "Nether cloth dyed black."
+
+[[items]]
+legacyName = "*"
+matchName = "Black Nether Cloth"
+description = "Nether cloth dyed black."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Black Nether Cloth Slab"
+description = "A slab of black Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Black Nether Cloth Slab"
+description = "A slab of black Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Black Nether Cloth Stairs"
+description = "Steps of black Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Black Nether Cloth Stairs"
+description = "Steps of black Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Blue Nether Cloth"
+description = "Nether cloth dyed blue."
+
+[[items]]
+legacyName = "*"
+matchName = "Blue Nether Cloth"
+description = "Nether cloth dyed blue."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Blue Nether Cloth Slab"
+description = "A slab of blue Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Blue Nether Cloth Slab"
+description = "A slab of blue Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Blue Nether Cloth Stairs"
+description = "Steps of blue Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Blue Nether Cloth Stairs"
+description = "Steps of blue Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Brown Nether Cloth"
+description = "Nether cloth dyed brown."
+
+[[items]]
+legacyName = "*"
+matchName = "Brown Nether Cloth"
+description = "Nether cloth dyed brown."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Brown Nether Cloth Slab"
+description = "A slab of brown Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Brown Nether Cloth Slab"
+description = "A slab of brown Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Brown Nether Cloth Stairs"
+description = "Steps of brown Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Brown Nether Cloth Stairs"
+description = "Steps of brown Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Bubble Grass"
+description = "An unusual grass with swollen tips."
+
+[[items]]
+legacyName = "*"
+matchName = "Bubble Grass"
+description = "An unusual grass with swollen tips."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chlorophate Branch"
+description = "A branch from a chlorophate plant."
+
+[[items]]
+legacyName = "*"
+matchName = "Chlorophate Branch"
+description = "A branch from a chlorophate plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chlorophate Fence"
+description = "A fence built using chlorophate wood."
+
+[[items]]
+legacyName = "*"
+matchName = "Chlorophate Fence"
+description = "A fence built using chlorophate wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chlorophate Leaves"
+description = "Foliage of the chlorophate plant."
+
+[[items]]
+legacyName = "*"
+matchName = "Chlorophate Leaves"
+description = "Foliage of the chlorophate plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chlorophate Log"
+description = "A log from a chlorophate tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Chlorophate Log"
+description = "A log from a chlorophate tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chlorophate Planks"
+description = "Planks cut from chlorophate wood."
+
+[[items]]
+legacyName = "*"
+matchName = "Chlorophate Planks"
+description = "Planks cut from chlorophate wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chlorophate Roots"
+description = "Roots from a chlorophate tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Chlorophate Roots"
+description = "Roots from a chlorophate tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chlorophate Slab"
+description = "A slab made from chlorophate planks."
+
+[[items]]
+legacyName = "*"
+matchName = "Chlorophate Slab"
+description = "A slab made from chlorophate planks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chlorophate Spider Cocoon"
+description = "A spider cocoon found among chlorophate trees."
+
+[[items]]
+legacyName = "*"
+matchName = "Chlorophate Spider Cocoon"
+description = "A spider cocoon found among chlorophate trees."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chlorophate Stairs"
+description = "Steps made from chlorophate planks."
+
+[[items]]
+legacyName = "*"
+matchName = "Chlorophate Stairs"
+description = "Steps made from chlorophate planks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chlorophate Stem"
+description = "A piece of the chlorophate plant’s stem."
+
+[[items]]
+legacyName = "*"
+matchName = "Chlorophate Stem"
+description = "A piece of the chlorophate plant’s stem."
+
+[[items]]
+legacyName = "*"
+matchName = "Chlorophate Tree Placer"
+description = "Places a chlorophate tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chlorophate Tree Sapling"
+description = "Plant to grow a chlorophate tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Chlorophate Tree Sapling"
+description = "Plant to grow a chlorophate tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Chlorophate Weeping Vine"
+description = "A hanging vine of the chlorophate tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Chlorophate Weeping Vine"
+description = "A hanging vine of the chlorophate tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Cyan Nether Cloth"
+description = "Nether cloth dyed cyan."
+
+[[items]]
+legacyName = "*"
+matchName = "Cyan Nether Cloth"
+description = "Nether cloth dyed cyan."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Cyan Nether Cloth Slab"
+description = "A slab of cyan Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Cyan Nether Cloth Slab"
+description = "A slab of cyan Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Cyan Nether Cloth Stairs"
+description = "Steps of cyan Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Cyan Nether Cloth Stairs"
+description = "Steps of cyan Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Deep Mycorrum"
+description = "A layer of fungi from the deeper reaches of the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Deep Mycorrum"
+description = "A layer of fungi from the deeper reaches of the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Berries"
+description = "Berries gathered from a falurian vine."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Falurian Branch"
+description = "A branch from a falurian plant."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Branch"
+description = "A branch from a falurian plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Falurian Fence"
+description = "A fence built using falurian wood."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Fence"
+description = "A fence built using falurian wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Falurian Leaves"
+description = "Foliage of the falurian plant."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Leaves"
+description = "Foliage of the falurian plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Falurian Log"
+description = "A log from a falurian tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Log"
+description = "A log from a falurian tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Falurian Planks"
+description = "Planks cut from falurian wood."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Planks"
+description = "Planks cut from falurian wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Falurian Roots"
+description = "Roots from a falurian tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Roots"
+description = "Roots from a falurian tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Falurian Slab"
+description = "A slab made from falurian planks."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Slab"
+description = "A slab made from falurian planks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Falurian Spider Cocoon"
+description = "A spider cocoon found among falurian trees."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Spider Cocoon"
+description = "A spider cocoon found among falurian trees."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Falurian Stairs"
+description = "Steps made from falurian planks."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Stairs"
+description = "Steps made from falurian planks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Falurian Stem"
+description = "A piece of the falurian plant’s stem."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Stem"
+description = "A piece of the falurian plant’s stem."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Tree Placer"
+description = "Places a falurian tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Falurian Tree Sapling"
+description = "Plant to grow a falurian tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Tree Sapling"
+description = "Plant to grow a falurian tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Falurian Vine"
+description = "A vine from the falurian tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Vine"
+description = "A vine from the falurian tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Falurian Weeping Vine"
+description = "A hanging vine of the falurian tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Falurian Weeping Vine"
+description = "A hanging vine of the falurian tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Ferrumine Plant"
+description = "A distinctive plant native to the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Ferrumine Plant"
+description = "A distinctive plant native to the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Fiber Boots"
+description = "Boots woven from Nether fiber. Helps against fire."
+
+[[items]]
+legacyName = "*"
+matchName = "Fiber Chestplate"
+description = "Chestplate woven from Nether fiber. Helps against fire."
+
+[[items]]
+legacyName = "*"
+matchName = "Fiber Helmet"
+description = "Helmet woven from Nether fiber. Helps against fire."
+
+[[items]]
+legacyName = "*"
+matchName = "Fiber Leggings"
+description = "Leggings woven from Nether fiber. Helps against fire."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Fireweed"
+description = "A glowing plant from the hot Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Fireweed"
+description = "A glowing plant from the hot Nether."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Flame Bulbs"
+description = "A small glowing plant found in the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Flame Bulbs"
+description = "A small glowing plant found in the Nether."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Glowstone Shards"
+description = "Small, luminous shards of glowstone."
+
+[[items]]
+legacyName = "*"
+matchName = "Glowstone Shards"
+description = "Small, luminous shards of glowstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Gray Nether Cloth"
+description = "Nether cloth dyed gray."
+
+[[items]]
+legacyName = "*"
+matchName = "Gray Nether Cloth"
+description = "Nether cloth dyed gray."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Gray Nether Cloth Slab"
+description = "A slab of gray Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Gray Nether Cloth Slab"
+description = "A slab of gray Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Gray Nether Cloth Stairs"
+description = "Steps of gray Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Gray Nether Cloth Stairs"
+description = "Steps of gray Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Green Nether Cloth"
+description = "Nether cloth dyed green."
+
+[[items]]
+legacyName = "*"
+matchName = "Green Nether Cloth"
+description = "Nether cloth dyed green."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Green Nether Cloth Slab"
+description = "A slab of green Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Green Nether Cloth Slab"
+description = "A slab of green Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Green Nether Cloth Stairs"
+description = "Steps of green Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Green Nether Cloth Stairs"
+description = "Steps of green Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Hardened Netherrack"
+description = "A compact variety of netherrack."
+
+[[items]]
+legacyName = "*"
+matchName = "Hardened Netherrack"
+description = "A compact variety of netherrack."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Jalumine Branch"
+description = "A branch from a jalumine plant."
+
+[[items]]
+legacyName = "*"
+matchName = "Jalumine Branch"
+description = "A branch from a jalumine plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Jalumine Fence"
+description = "A fence built using jalumine wood."
+
+[[items]]
+legacyName = "*"
+matchName = "Jalumine Fence"
+description = "A fence built using jalumine wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Jalumine Flower"
+description = "A flower growing on a jalumine plant."
+
+[[items]]
+legacyName = "*"
+matchName = "Jalumine Flower"
+description = "A flower growing on a jalumine plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Jalumine Leaves"
+description = "Foliage of the jalumine plant."
+
+[[items]]
+legacyName = "*"
+matchName = "Jalumine Leaves"
+description = "Foliage of the jalumine plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Jalumine Planks"
+description = "Planks cut from jalumine wood."
+
+[[items]]
+legacyName = "*"
+matchName = "Jalumine Planks"
+description = "Planks cut from jalumine wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Jalumine Slab"
+description = "A slab made from jalumine planks."
+
+[[items]]
+legacyName = "*"
+matchName = "Jalumine Slab"
+description = "A slab made from jalumine planks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Jalumine Stairs"
+description = "Steps made from jalumine planks."
+
+[[items]]
+legacyName = "*"
+matchName = "Jalumine Stairs"
+description = "Steps made from jalumine planks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Jalumine Stem"
+description = "A piece of the jalumine plant’s stem."
+
+[[items]]
+legacyName = "*"
+matchName = "Jalumine Stem"
+description = "A piece of the jalumine plant’s stem."
+
+[[items]]
+legacyName = "*"
+matchName = "Jalumine Tree Placer"
+description = "Places a jalumine tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Lantern Grass"
+description = "A patch of grass that gives off light."
+
+[[items]]
+legacyName = "*"
+matchName = "Lantern Grass"
+description = "A patch of grass that gives off light."
+
+[[items]]
+legacyName = "*"
+matchName = "Large Chlorophate Tree Placer"
+description = "Places a large chlorophate tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Large Falurian Tree Placer"
+description = "Places a large falurian tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Large Pirozen Tree Placer"
+description = "Places a large pirozen tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Lavarrack"
+description = "A dark Nether rock streaked with molten lava."
+
+[[items]]
+legacyName = "*"
+matchName = "Lavarrack"
+description = "A dark Nether rock streaked with molten lava."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Light Blue Nether Cloth"
+description = "Nether cloth dyed light blue."
+
+[[items]]
+legacyName = "*"
+matchName = "Light Blue Nether Cloth"
+description = "Nether cloth dyed light blue."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Light Blue Nether Cloth Slab"
+description = "A slab of light blue Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Light Blue Nether Cloth Slab"
+description = "A slab of light blue Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Light Blue Nether Cloth Stairs"
+description = "Steps of light blue Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Light Blue Nether Cloth Stairs"
+description = "Steps of light blue Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Light Gray Nether Cloth"
+description = "Nether cloth dyed light gray."
+
+[[items]]
+legacyName = "*"
+matchName = "Light Gray Nether Cloth"
+description = "Nether cloth dyed light gray."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Light Gray Nether Cloth Slab"
+description = "A slab of light gray Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Light Gray Nether Cloth Slab"
+description = "A slab of light gray Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Light Gray Nether Cloth Stairs"
+description = "Steps of light gray Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Light Gray Nether Cloth Stairs"
+description = "Steps of light gray Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Lime Nether Cloth"
+description = "Nether cloth dyed lime."
+
+[[items]]
+legacyName = "*"
+matchName = "Lime Nether Cloth"
+description = "Nether cloth dyed lime."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Lime Nether Cloth Slab"
+description = "A slab of lime Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Lime Nether Cloth Slab"
+description = "A slab of lime Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Lime Nether Cloth Stairs"
+description = "Steps of lime Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Lime Nether Cloth Stairs"
+description = "Steps of lime Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Magenta Nether Cloth"
+description = "Nether cloth dyed magenta."
+
+[[items]]
+legacyName = "*"
+matchName = "Magenta Nether Cloth"
+description = "Nether cloth dyed magenta."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Magenta Nether Cloth Slab"
+description = "A slab of magenta Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Magenta Nether Cloth Slab"
+description = "A slab of magenta Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Magenta Nether Cloth Stairs"
+description = "Steps of magenta Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Magenta Nether Cloth Stairs"
+description = "Steps of magenta Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Mossy Hardened Netherrack"
+description = "Hardened netherrack with a coat of Nether moss."
+
+[[items]]
+legacyName = "*"
+matchName = "Mossy Hardened Netherrack"
+description = "Hardened netherrack with a coat of Nether moss."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Mossy Netherrack"
+description = "Netherrack covered with Nether moss."
+
+[[items]]
+legacyName = "*"
+matchName = "Mossy Netherrack"
+description = "Netherrack covered with Nether moss."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Nether Cloth"
+description = "Cloth woven from Nether fiber."
+
+[[items]]
+legacyName = "*"
+matchName = "Nether Cloth"
+description = "Cloth woven from Nether fiber."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Nether Cloth Slab"
+description = "A half-height slab made from nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Nether Cloth Slab"
+description = "A half-height slab made from nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Nether Cloth Stairs"
+description = "Steps made from nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Nether Cloth Stairs"
+description = "Steps made from nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Nether Daisy"
+description = "A small flower of the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Nether Daisy"
+description = "A small flower of the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Nether Fiber"
+description = "Fiber spun from plants of the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Nether Hygrometer"
+description = "Predicts changes in the Nether's weather."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Nether Moss Block"
+description = "A soft block of moss from the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Nether Moss Block"
+description = "A soft block of moss from the Nether."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Nether Moss Cover"
+description = "A thin layer of moss from the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Nether Moss Cover"
+description = "A thin layer of moss from the Nether."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Nether Sprouts"
+description = "Small sprouts found among the Nether's vegetation."
+
+[[items]]
+legacyName = "*"
+matchName = "Nether Sprouts"
+description = "Small sprouts found among the Nether's vegetation."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Axe"
+description = "Chop wood with this axe made from netherrack."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Brick"
+description = "A single brick made from netherrack."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Netherrack Brick Furnace"
+description = "A furnace built from netherrack bricks."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Brick Furnace"
+description = "A furnace built from netherrack bricks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Netherrack Bricks"
+description = "Netherrack formed into bricks for building."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Bricks"
+description = "Netherrack formed into bricks for building."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Netherrack Bricks Slab"
+description = "A half-height slab made from netherrack bricks."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Bricks Slab"
+description = "A half-height slab made from netherrack bricks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Netherrack Bricks Stairs"
+description = "Steps made from netherrack bricks."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Bricks Stairs"
+description = "Steps made from netherrack bricks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Netherrack Furnace"
+description = "A furnace built from blocks of netherrack."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Furnace"
+description = "A furnace built from blocks of netherrack."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Netherrack Gravel"
+description = "Loose fragments of netherrack."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Gravel"
+description = "Loose fragments of netherrack."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Hoe"
+description = "Till the soil with this hoe made from netherrack."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Netherrack Large Tile"
+description = "A large tile made from netherrack."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Large Tile"
+description = "A large tile made from netherrack."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Netherrack Mycorrum"
+description = "A fungal layer growing on the Nether's rocky ground."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Mycorrum"
+description = "A fungal layer growing on the Nether's rocky ground."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Pickaxe"
+description = "Mine stone and ore with this pickaxe made from netherrack."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Shovel"
+description = "Dig up soil with this shovel made from netherrack."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Netherrack Stalactite"
+description = "A pointed formation of netherrack found in the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Stalactite"
+description = "A pointed formation of netherrack found in the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Sword"
+description = "Fight hostile creatures with this sword made from netherrack."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Netherrack Tiles"
+description = "Small decorative tiles made from netherrack."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Tiles"
+description = "Small decorative tiles made from netherrack."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Netherrack Tiles Slab"
+description = "A half-height slab made from netherrack tiles."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Tiles Slab"
+description = "A half-height slab made from netherrack tiles."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Netherrack Tiles Stairs"
+description = "Steps made from netherrack tiles."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack Tiles Stairs"
+description = "Steps made from netherrack tiles."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Netherrack-Orichalcum Tiles"
+description = "Decorative netherrack tiles with orichalcum inlays."
+
+[[items]]
+legacyName = "*"
+matchName = "Netherrack-Orichalcum Tiles"
+description = "Decorative netherrack tiles with orichalcum inlays."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Axe"
+description = "Chop wood with this axe made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Boat"
+description = "A dark stone boat that can sail over lava."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Obsidian Bricks"
+description = "Obsidian cut into decorative bricks."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Bricks"
+description = "Obsidian cut into decorative bricks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Obsidian Gravel"
+description = "Loose, jagged fragments of obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Gravel"
+description = "Loose, jagged fragments of obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Hoe"
+description = "Till the soil with this hoe made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Pickaxe"
+description = "Mine stone and ore with this pickaxe made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Shard"
+description = "A jagged piece of obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Obsidian Shards"
+description = "Pointed pieces of obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Shards"
+description = "Pointed pieces of obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Shovel"
+description = "Dig up soil with this shovel made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Sword"
+description = "Fight hostile creatures with this sword made from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Obsidian Tile"
+description = "A broad tile carved from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Tile"
+description = "A broad tile carved from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Obsidian Tiles"
+description = "Decorative tiles made from obsidian."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Tiles"
+description = "Decorative tiles made from obsidian."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Obsidian Tiles Slab"
+description = "A half-height slab made from obsidian tiles."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Tiles Slab"
+description = "A half-height slab made from obsidian tiles."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Obsidian Tiles Stairs"
+description = "Steps made from obsidian tiles."
+
+[[items]]
+legacyName = "*"
+matchName = "Obsidian Tiles Stairs"
+description = "Steps made from obsidian tiles."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Orange Nether Cloth"
+description = "Nether cloth dyed orange."
+
+[[items]]
+legacyName = "*"
+matchName = "Orange Nether Cloth"
+description = "Nether cloth dyed orange."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Orange Nether Cloth Slab"
+description = "A slab of orange Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Orange Nether Cloth Slab"
+description = "A slab of orange Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Orange Nether Cloth Stairs"
+description = "Steps of orange Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Orange Nether Cloth Stairs"
+description = "Steps of orange Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Axe"
+description = "Chop wood with this axe made from orichalcum."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Orichalcum Block"
+description = "A solid block of orichalcum."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Block"
+description = "A solid block of orichalcum."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Boots"
+description = "Boots forged from orichalcum."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Chestplate"
+description = "Chestplate forged from orichalcum."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Helmet"
+description = "Helmet forged from orichalcum."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Hoe"
+description = "Till the soil with this hoe made from orichalcum."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Igniter"
+description = "An orichalcum tool for starting fires."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Ingot"
+description = "A bar of Nether metal used for tools and armor."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Leggings"
+description = "Leggings forged from orichalcum."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Orichalcum Ore"
+description = "Orichalcum embedded in the Nether's stone."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Ore"
+description = "Orichalcum embedded in the Nether's stone."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Pickaxe"
+description = "Mine stone and ore with this pickaxe made from orichalcum."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Shears"
+description = "A pair of shears forged from orichalcum."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Shovel"
+description = "Dig up soil with this shovel made from orichalcum."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Sword"
+description = "Fight hostile creatures with this sword made from orichalcum."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Orichalcum Tiles"
+description = "Polished tiles made from orichalcum."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Tiles"
+description = "Polished tiles made from orichalcum."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Orichalcum Tiles Slab"
+description = "A half-height slab made from orichalcum tiles."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Tiles Slab"
+description = "A half-height slab made from orichalcum tiles."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Orichalcum Tiles Stairs"
+description = "Steps made from orichalcum tiles."
+
+[[items]]
+legacyName = "*"
+matchName = "Orichalcum Tiles Stairs"
+description = "Steps made from orichalcum tiles."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pink Nether Cloth"
+description = "Nether cloth dyed pink."
+
+[[items]]
+legacyName = "*"
+matchName = "Pink Nether Cloth"
+description = "Nether cloth dyed pink."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pink Nether Cloth Slab"
+description = "A slab of pink Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Pink Nether Cloth Slab"
+description = "A slab of pink Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pink Nether Cloth Stairs"
+description = "Steps of pink Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Pink Nether Cloth Stairs"
+description = "Steps of pink Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pirozen Branch"
+description = "A branch from a pirozen plant."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Branch"
+description = "A branch from a pirozen plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pirozen Fence"
+description = "A fence built using pirozen wood."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Fence"
+description = "A fence built using pirozen wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pirozen Leaves"
+description = "Foliage of the pirozen plant."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Leaves"
+description = "Foliage of the pirozen plant."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pirozen Log"
+description = "A log from a pirozen tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Log"
+description = "A log from a pirozen tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pirozen Planks"
+description = "Planks cut from pirozen wood."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Planks"
+description = "Planks cut from pirozen wood."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pirozen Roots"
+description = "Roots from a pirozen tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Roots"
+description = "Roots from a pirozen tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pirozen Slab"
+description = "A slab made from pirozen planks."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Slab"
+description = "A slab made from pirozen planks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pirozen Spider Cocoon"
+description = "A spider cocoon found among pirozen trees."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Spider Cocoon"
+description = "A spider cocoon found among pirozen trees."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pirozen Stairs"
+description = "Steps made from pirozen planks."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Stairs"
+description = "Steps made from pirozen planks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pirozen Stem"
+description = "A piece of the pirozen plant’s stem."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Stem"
+description = "A piece of the pirozen plant’s stem."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Tree Placer"
+description = "Places a pirozen tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pirozen Tree Sapling"
+description = "Plant to grow a pirozen tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Tree Sapling"
+description = "Plant to grow a pirozen tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pirozen Vine"
+description = "A vine from the pirozen tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Vine"
+description = "A vine from the pirozen tree."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pirozen Weeping Vine"
+description = "A hanging vine of the pirozen tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Pirozen Weeping Vine"
+description = "A hanging vine of the pirozen tree."
+
+[[items]]
+legacyName = "*"
+matchName = "Portal Compass"
+description = "Link it to a Nether portal to find your way back."
+
+[[items]]
+legacyName = "*"
+matchName = "Pure Quartz"
+description = "A refined piece of quartz."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Pure Quartz Block"
+description = "A compact block of pure quartz."
+
+[[items]]
+legacyName = "*"
+matchName = "Pure Quartz Block"
+description = "A compact block of pure quartz."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Purple Nether Cloth"
+description = "Nether cloth dyed purple."
+
+[[items]]
+legacyName = "*"
+matchName = "Purple Nether Cloth"
+description = "Nether cloth dyed purple."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Purple Nether Cloth Slab"
+description = "A slab of purple Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Purple Nether Cloth Slab"
+description = "A slab of purple Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Purple Nether Cloth Stairs"
+description = "Steps of purple Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Purple Nether Cloth Stairs"
+description = "Steps of purple Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Black"
+description = "Quartz glass tinted black."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Black"
+description = "Quartz glass tinted black."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Blue"
+description = "Quartz glass tinted blue."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Blue"
+description = "Quartz glass tinted blue."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Brown"
+description = "Quartz glass tinted brown."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Brown"
+description = "Quartz glass tinted brown."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Cyan"
+description = "Quartz glass tinted cyan."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Cyan"
+description = "Quartz glass tinted cyan."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Gray"
+description = "Quartz glass tinted gray."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Gray"
+description = "Quartz glass tinted gray."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Green"
+description = "Quartz glass tinted green."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Green"
+description = "Quartz glass tinted green."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Light Blue"
+description = "Quartz glass tinted light blue."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Light Blue"
+description = "Quartz glass tinted light blue."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Light Gray"
+description = "Quartz glass tinted light gray."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Light Gray"
+description = "Quartz glass tinted light gray."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Lime"
+description = "Quartz glass tinted lime."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Lime"
+description = "Quartz glass tinted lime."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Magenta"
+description = "Quartz glass tinted magenta."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Magenta"
+description = "Quartz glass tinted magenta."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Orange"
+description = "Quartz glass tinted orange."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Orange"
+description = "Quartz glass tinted orange."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Pink"
+description = "Quartz glass tinted pink."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Pink"
+description = "Quartz glass tinted pink."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Purple"
+description = "Quartz glass tinted purple."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Purple"
+description = "Quartz glass tinted purple."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Red"
+description = "Quartz glass tinted red."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Red"
+description = "Quartz glass tinted red."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass White"
+description = "Quartz glass tinted white."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass White"
+description = "Quartz glass tinted white."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Quartz Glass Yellow"
+description = "Quartz glass tinted yellow."
+
+[[items]]
+legacyName = "*"
+matchName = "Quartz Glass Yellow"
+description = "Quartz glass tinted yellow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Red Nether Cloth"
+description = "Nether cloth dyed red."
+
+[[items]]
+legacyName = "*"
+matchName = "Red Nether Cloth"
+description = "Nether cloth dyed red."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Red Nether Cloth Slab"
+description = "A slab of red Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Red Nether Cloth Slab"
+description = "A slab of red Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Red Nether Cloth Stairs"
+description = "Steps of red Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Red Nether Cloth Stairs"
+description = "Steps of red Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Soul Mycorrum"
+description = "A fungal ground covering found in the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Soul Mycorrum"
+description = "A fungal ground covering found in the Nether."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Soul Sandstone"
+description = "A stone formed from the sands of the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Soul Sandstone"
+description = "A stone formed from the sands of the Nether."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Soul Sandstone Bricks"
+description = "Bricks cut from soul sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "Soul Sandstone Bricks"
+description = "Bricks cut from soul sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Soul Sandstone Bricks Slab"
+description = "A half-height slab made from soul sandstone bricks."
+
+[[items]]
+legacyName = "*"
+matchName = "Soul Sandstone Bricks Slab"
+description = "A half-height slab made from soul sandstone bricks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Soul Sandstone Bricks Stairs"
+description = "Steps made from soul sandstone bricks."
+
+[[items]]
+legacyName = "*"
+matchName = "Soul Sandstone Bricks Stairs"
+description = "Steps made from soul sandstone bricks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Soul Sandstone Slab"
+description = "A half-height slab made from soul sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "Soul Sandstone Slab"
+description = "A half-height slab made from soul sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Soul Sandstone Stairs"
+description = "Steps made from soul sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "Soul Sandstone Stairs"
+description = "Steps made from soul sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Soul Sandstone Tiles"
+description = "Decorative tiles carved from soul sandstone."
+
+[[items]]
+legacyName = "*"
+matchName = "Soul Sandstone Tiles"
+description = "Decorative tiles carved from soul sandstone."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Soul Sandstone Tiles Slab"
+description = "A half-height slab made from soul sandstone tiles."
+
+[[items]]
+legacyName = "*"
+matchName = "Soul Sandstone Tiles Slab"
+description = "A half-height slab made from soul sandstone tiles."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Soul Sandstone Tiles Stairs"
+description = "Steps made from soul sandstone tiles."
+
+[[items]]
+legacyName = "*"
+matchName = "Soul Sandstone Tiles Stairs"
+description = "Steps made from soul sandstone tiles."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Spider Net"
+description = "A sticky spider web found in the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Spider Net"
+description = "A sticky spider web found in the Nether."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Spinning Wheel"
+description = "Spins suitable Nether plants into fiber."
+
+[[items]]
+legacyName = "*"
+matchName = "Spinning Wheel"
+description = "Spins suitable Nether plants into fiber."
+
+[[items]]
+legacyName = "*"
+matchName = "Sulphur"
+description = "A yellow mineral found in the Nether."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Sulphuric Acid Flowing"
+description = "Sulfuric acid flowing across the ground."
+
+[[items]]
+legacyName = "*"
+matchName = "Sulphuric Acid Flowing"
+description = "Sulfuric acid flowing across the ground."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Sulphuric Acid Still"
+description = "A pool of corrosive sulfuric acid."
+
+[[items]]
+legacyName = "*"
+matchName = "Sulphuric Acid Still"
+description = "A pool of corrosive sulfuric acid."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Sulphuric Netherrack"
+description = "A sulfur-bearing variety of netherrack."
+
+[[items]]
+legacyName = "*"
+matchName = "Sulphuric Netherrack"
+description = "A sulfur-bearing variety of netherrack."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Sulphuric Netherrack Bricks"
+description = "Bricks made from sulfur-bearing netherrack."
+
+[[items]]
+legacyName = "*"
+matchName = "Sulphuric Netherrack Bricks"
+description = "Bricks made from sulfur-bearing netherrack."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Sulphuric Netherrack Bricks Slab"
+description = "A half-height slab made from sulphuric netherrack bricks."
+
+[[items]]
+legacyName = "*"
+matchName = "Sulphuric Netherrack Bricks Slab"
+description = "A half-height slab made from sulphuric netherrack bricks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Sulphuric Netherrack Bricks Stairs"
+description = "Steps made from sulphuric netherrack bricks."
+
+[[items]]
+legacyName = "*"
+matchName = "Sulphuric Netherrack Bricks Stairs"
+description = "Steps made from sulphuric netherrack bricks."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Sulphurified Netherrack"
+description = "Netherrack enriched with sulfur."
+
+[[items]]
+legacyName = "*"
+matchName = "Sulphurified Netherrack"
+description = "Netherrack enriched with sulfur."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Tall Flame Bulbs"
+description = "A taller form of flame bulbs."
+
+[[items]]
+legacyName = "*"
+matchName = "Tall Flame Bulbs"
+description = "A taller form of flame bulbs."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Tree Lantern"
+description = "A natural light source attached to trees in the Nether."
+
+[[items]]
+legacyName = "*"
+matchName = "Tree Lantern"
+description = "A natural light source attached to trees in the Nether."
+
+[[blocks]]
+legacyName = "*"
+matchName = "White Nether Cloth"
+description = "Nether cloth dyed white."
+
+[[items]]
+legacyName = "*"
+matchName = "White Nether Cloth"
+description = "Nether cloth dyed white."
+
+[[blocks]]
+legacyName = "*"
+matchName = "White Nether Cloth Slab"
+description = "A slab of white Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "White Nether Cloth Slab"
+description = "A slab of white Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "White Nether Cloth Stairs"
+description = "Steps of white Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "White Nether Cloth Stairs"
+description = "Steps of white Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Yellow Nether Cloth"
+description = "Nether cloth dyed yellow."
+
+[[items]]
+legacyName = "*"
+matchName = "Yellow Nether Cloth"
+description = "Nether cloth dyed yellow."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Yellow Nether Cloth Slab"
+description = "A slab of yellow Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Yellow Nether Cloth Slab"
+description = "A slab of yellow Nether cloth."
+
+[[blocks]]
+legacyName = "*"
+matchName = "Yellow Nether Cloth Stairs"
+description = "Steps of yellow Nether cloth."
+
+[[items]]
+legacyName = "*"
+matchName = "Yellow Nether Cloth Stairs"
+description = "Steps of yellow Nether cloth."

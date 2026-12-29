@@ -18,7 +18,8 @@ public class StringTranslate implements StationTranslationAccessor {
     public String translateKey(String key) {
         if (key == null) return "";
         String local=translateTable.getProperty(key);
-        if(local!=null)return local;
+        String localized=com.legacybridge.LegacyContentRegistry.localizedExternalKey(key,local);
+        if(localized!=null)return localized;
         try{
             var lang=net.minecraft.core.lang.I18n.getInstance();
             String translated=lang.translateKey(key);
@@ -44,7 +45,9 @@ public class StringTranslate implements StationTranslationAccessor {
     }
 
     public String translateNamedKey(String key) {
-        return key == null ? "" : translateTable.getProperty(key + ".name", "");
+        if (key == null) return "";
+        String full = key + ".name";
+        return com.legacybridge.LegacyContentRegistry.localizedExternalKey(full, translateTable.getProperty(full, ""));
     }
 
     public String getCurrentLanguage(){

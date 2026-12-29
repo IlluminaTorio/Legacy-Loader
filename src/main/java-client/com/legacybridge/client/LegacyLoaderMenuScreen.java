@@ -263,7 +263,7 @@ public final class LegacyLoaderMenuScreen extends Screen {
         int cx=s.width/2;TreeMap<Integer,List<ButtonElement>> rows=new TreeMap<>();Map<ButtonElement,int[]> previous=new IdentityHashMap<>();ButtonElement language=null,support=null;
         for(ButtonElement b:s.buttons)if(b.visible&&b.getHeight()>=18&&b.getY()>=base-2){if(b.id==9){language=b;continue;}if(b.id==11){support=b;continue;}if(b.getX()>=cx-104&&b.getX()+b.getWidth()<=cx+104)rows.computeIfAbsent(b.getY(),k->new ArrayList<>()).add(b);}
         if(rows.isEmpty()||rows.size()>6)return null;
-
+        // Leave the native lower-left links/copyright their own space. Keep
 
 
         int stride=22,start=Math.max(50,Math.min(base,s.height-20-20-stride*rows.size()-12));

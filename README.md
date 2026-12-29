@@ -14,7 +14,7 @@ Legacy Loader brings original Minecraft Beta 1.7.3 ModLoader and early Forge mod
 - Community patch support.
 
 ## Current release
-Build 717 targets BTA 8.0.1. Better With Aquatic 4.4.0-7.2 is verified in single-player; dedicated-server startup is not supported for Aquatic in this build. See the release notes for dependencies and installation.
+Build 860 targets BTA 8.0.1. Expanded Babric/StationAPI, legacy ModLoader/Forge and older BTA compatibility, including multiplayer and localization. Compatibility is still partial for some mods; back up worlds before updating.
 
 ## I need your help!
 LL is still in alpha. Some mods may have visual or gameplay bugs, so back up your worlds. If you find a bug, please share the exact mod version, reproduction steps and relevant logs or screenshots.
@@ -31,7 +31,7 @@ https://docs.google.com/spreadsheets/d/1NLfcdExAVbqLv0DKaTOyQ8dAb4c3xUbD
 Built-in descriptions cover mods including IC², Aether, BuildCraft, RedPower, MineFactory, Train Mod, Mo' Creatures and many others. Armor balancing is included for IC², Aether, More Ores, Equivalent Exchange, Millénaire, Fossils & Archaeology and NetherCraft.
 
 ## Credits
-The later-generation compatibility mappings use Calamus (CC0 1.0). Legacy project icons are resolved from the installed mod archive or its own textures.
+The later-generation compatibility mappings use Calamus (CC0 1.0). LWJGL 2 GLU compatibility code retains its BSD license and notices. Additional third-party notices are included under `src/main/resources/META-INF/`. Legacy project icons are resolved from the installed mod archive or its own textures.
 
 ## Development
 I've spent several thousand hours developing and testing LL across hundreds of builds. Yes, some of the code was generated with AI assistance.

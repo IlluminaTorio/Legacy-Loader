@@ -1,0 +1,14 @@
+package com.legacybridge.bridge;
+import java.io.*;import java.nio.charset.StandardCharsets;import java.util.*;import org.objectweb.asm.*;import org.objectweb.asm.tree.*;
+
+final class LegacyEarlyStockFields implements Opcodes {
+    private static final Map<String,String[]> FIELDS=load();
+    private static Map<String,String[]> load(){var result=new HashMap<String,String[]>();try(var in=LegacyEarlyStockFields.class.getResourceAsStream("/assets/legacybridge/mappings/early-bta71-stock-fields.tsv");var reader=new BufferedReader(new InputStreamReader(in,StandardCharsets.UTF_8))){for(String line;(line=reader.readLine())!=null;){String[] p=line.split("\\t");if(p.length==5)result.put(p[0]+"\t"+p[1]+"\t"+p[4],p);}}catch(IOException|RuntimeException e){throw new IllegalStateException("Cannot read historical stock field mappings",e);}return Map.copyOf(result);}
+    static byte[] rewrite(byte[] raw){raw=LegacyEarlyFuelKey.rewrite(raw);ClassNode c=new ClassNode();new ClassReader(raw).accept(c,0);boolean changed=false;
+        for(var m:c.methods)for(var i:m.instructions.toArray())if(i instanceof FieldInsnNode f&&f.getOpcode()==GETSTATIC){String[] p=FIELDS.get(f.owner+"\t"+f.name+"\t"+f.desc);if(p!=null){f.owner=p[2];f.name=p[3];changed=true;}
+            if(f.owner.equals("net/minecraft/core/world/Dimension")&&f.desc.equals("Lnet/minecraft/core/world/Dimension;")&&Set.of("overworld","nether","paradise").contains(f.name)){f.name=switch(f.name){case "overworld"->"OVERWORLD";case "nether"->"NETHER";default->"DRIFT";};changed=true;}
+            if(f.owner.equals("net/minecraft/core/world/weather/Weather")&&f.desc.equals("Lnet/minecraft/core/world/weather/Weather;")){String name=switch(f.name){case "overworldClear"->"OVERWORLD_CLEAR";case "overworldRain"->"OVERWORLD_RAIN";case "overworldSnow"->"OVERWORLD_SNOW";case "overworldStorm"->"OVERWORLD_STORM";case "overworldFog"->"OVERWORLD_FOG";case "overworldHellClear"->"OVERWORLD_HELL_CLEAR";case "overworldWoodsClear"->"OVERWORLD_WOODS_CLEAR";case "overworldWinterSnow"->"OVERWORLD_WINTER_SNOW";case "overworldRainBlood"->"OVERWORLD_RAIN_BLOOD";default->null;};if(name!=null){f.owner="net/minecraft/core/world/weather/Weathers";f.name=name;changed=true;}}
+            if(f.owner.equals("net/minecraft/core/block/Block")&&f.name.equals("translucent")&&f.desc.equals("[Z")){var a=f.getNext();while(a!=null&&a.getOpcode()<0)a=a.getNext();if(a instanceof VarInsnNode v&&v.getOpcode()==ILOAD){var b=a.getNext();while(b!=null&&b.getOpcode()<0)b=b.getNext();if(b!=null&&b.getOpcode()==BALOAD){m.instructions.remove(f);m.instructions.set(b,new MethodInsnNode(INVOKESTATIC,"com/legacybridge/bridge/LegacyCatalyst1NativeApi","translucent","(I)Z",false));changed=true;}}}
+        }if(!changed)return raw;ClassWriter out=new ClassWriter(0);c.accept(out);return out.toByteArray();
+    }
+}

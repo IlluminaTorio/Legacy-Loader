@@ -255,7 +255,7 @@ public class MobMixin implements com.legacybridge.LegacyPainState.MobAccess,com.
 
         @Inject(method="dropDeathItems",at=@At("HEAD"),cancellable=true,require=1)
         private void lb$legacyDeathItems(CallbackInfo ci){
-                if(com.legacybridge.LegacyMobDrops.drop((Mob)(Object)this))ci.cancel();
+                if(com.legacybridge.LegacyMobDrops.drop((Mob)(Object)this)||com.legacybridge.LegacyFoodiesLoot.drop((Mob)(Object)this))ci.cancel();
         }
 
 
@@ -298,5 +298,6 @@ public class MobMixin implements com.legacybridge.LegacyPainState.MobAccess,com.
                 this.legYaw = self.walkAnimSpeed;
                 this.legSwing = self.walkAnimPos;
                 com.legacybridge.bridge.LegacyEntityBridge.legacyMobTick(self);
+                com.legacybridge.LegacyAetherWhirlyRemoteVisuals.tick(self);
         }
 }

@@ -50,7 +50,7 @@ public final class LegacyBlockColor extends BlockColor {
 
 
             net.minecraft.src.IBlockAccess access=source instanceof net.minecraft.src.IBlockAccess a?a:
-                    (explicitFutureSource||shim.getClass().getName().equals("BlockColor")||com.legacybridge.LegacyPremiumWoodCompat.leaves("betterwood",shim))?new LegacyBlockAccessView(source):null;
+                    (explicitFutureSource||com.legacybridge.bridge.LegacyNyaFluidPairs.sourceRenderView(shim)||shim.getClass().getName().equals("BlockColor")||com.legacybridge.LegacyPremiumWoodCompat.leaves("betterwood",shim))?new LegacyBlockAccessView(source):null;
             if (access != null) {
                 int biome = shim.colorMultiplier(access, x, y, z);
                 if (biome != 0xffffff) return biome;

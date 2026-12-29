@@ -61,6 +61,7 @@ public final class LegacyGuiBridge {
 
 
         public static void displayGuiScreen(Object shimGui) {
+                if(net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()==net.fabricmc.api.EnvType.SERVER&&LegacyBetaGuiServer.open(shimGui))return;
                 try {
                         if (shimGui == null) {
                                 Object mc = clientMinecraft();
@@ -97,6 +98,7 @@ public final class LegacyGuiBridge {
         public static void openGui(net.minecraft.core.entity.player.Player player,
                                                            Object tileEntity, net.minecraft.src.GuiScreen screen) {
                 if (screen == null) return;
+                if(net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()==net.fabricmc.api.EnvType.SERVER&&LegacyBetaGuiServer.open(screen))return;
                 try {
                         Class<?> hostCls = Class.forName("com.legacybridge.client.LegacyGuiHost",
                                         true, LegacyGuiBridge.class.getClassLoader());

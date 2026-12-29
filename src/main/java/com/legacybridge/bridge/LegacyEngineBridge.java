@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import com.legacybridge.LegacyCompat;
+import com.legacybridge.FutureContent;
 
 import net.minecraft.core.block.Block;
 import net.minecraft.core.block.Blocks;
@@ -140,7 +141,11 @@ public final class LegacyEngineBridge {
         }
 
         public static int getBlockId(World w, int x, int y, int z) {
-                if (w == null) return 0;
+                return futureId(w,x,y,z,0);
+        }
+
+        public static int futureId(World w,int x,int y,int z,int lastStock) {
+                if (w == null || !LegacyStationBiomeFeatures.loaded(w,x,z)) return 0;
                 ScratchPositions scratch=SCRATCH_POS.get();TilePos p=scratch.acquire(x,y,z);
                 try {
                         Block b = w.getBlockType(p);
@@ -153,6 +158,10 @@ public final class LegacyEngineBridge {
 
 
 
+                        if(lastStock>0) {
+                                int extra=FutureContent.additionalBlockId(b);
+                                if(extra>0)return extra<=lastStock?extra:0;
+                        }
                         int bta = b.id();
                         int legacy = com.legacybridge.LegacyVanillaVariants.worldFamily(w,p,b);
                         if (legacy < 0) legacy = com.legacybridge.LegacyIdMap.blockLegacy(bta);
@@ -197,12 +206,28 @@ public final class LegacyEngineBridge {
                 }
         }
 
+        public static int futureAccessId(net.minecraft.src.IBlockAccess source,int x,int y,int z,int lastStock){
+                return source instanceof World w?futureId(w,x,y,z,lastStock):getBlockIdViaIBlockAccess(source,x,y,z);
+        }
+
+        public static int futureAccessData(net.minecraft.src.IBlockAccess source,int x,int y,int z){
+                return source instanceof World w?futureData(w,x,y,z):getBlockMetadataViaIBlockAccess(source,x,y,z);
+        }
+
         public static int getBlockMetadata(World w, int x, int y, int z) {
+                return readMetadata(w,x,y,z,false);
+        }
+
+        public static int futureData(World w,int x,int y,int z) {
+                return readMetadata(w,x,y,z,true);
+        }
+
+        private static int readMetadata(World w,int x,int y,int z,boolean later) {
                 if (w == null) return 0;
                 ScratchPositions scratch=SCRATCH_POS.get();TilePos p=scratch.acquire(x,y,z);
                 try {
                         if (!LegacyFarChunkAccess.ensure(w,p,false)) return 0;
-                        return com.legacybridge.LegacyVanillaVariants.worldMetadata(w,p);
+                        return com.legacybridge.LegacyVanillaVariants.worldMetadata(w,p,later);
                 } catch (Throwable t) {
                         return 0;
                 } finally { scratch.release(); }
@@ -212,6 +237,21 @@ public final class LegacyEngineBridge {
         public static int getBlockMetadataViaIBlockAccess(net.minecraft.src.IBlockAccess iba, int x, int y, int z) {
                 if (iba instanceof World) return getBlockMetadata((World) iba,x,y,z);
                 return iba == null ? 0 : iba.getBlockMetadata(x,y,z);
+        }
+
+        public static boolean futureSetData(World w,int x,int y,int z,int meta){
+                return futureChangeData(w,x,y,z,meta,false);
+        }
+
+        public static void futureNotifyData(World w,int x,int y,int z,int meta){
+                futureChangeData(w,x,y,z,meta,true);
+        }
+
+        private static boolean futureChangeData(World w,int x,int y,int z,int meta,boolean notify){
+                if(w==null || meta<0 || meta>15)return false;
+                TilePos p=new TilePos(x,y,z);
+                return LegacyFarChunkAccess.ensure(w,p,false) &&
+                       com.legacybridge.LegacyVanillaVariants.setMetadata(w,p,meta,notify,true);
         }
 
         public static boolean setBetaBlockMetadata(World w,int x,int y,int z,int meta) {
@@ -328,7 +368,19 @@ public final class LegacyEngineBridge {
                 return placeLegacy(w,x,y,z,legacyId,meta,notify,null);
         }
 
+        public static boolean futurePlace(World w,int x,int y,int z,int id,int data,boolean notify,int lastStock){
+                if(w==null)return false;
+                try {
+                        return placeLegacy(w,x,y,z,id,data,notify,null,lastStock);
+                }catch(Throwable ignored){return false;}
+        }
+
         private static boolean placeLegacy(World w, int x, int y, int z, int legacyId, int meta, boolean notify, String receiverOwner) {
+                return placeLegacy(w,x,y,z,legacyId,meta,notify,receiverOwner,0);
+        }
+
+        private static boolean placeLegacy(World w,int x,int y,int z,int legacyId,int meta,boolean notify,String receiverOwner,int lastStock) {
+                if(!LegacyStationBiomeFeatures.loaded(w,x,z))return false;
 
 
 
@@ -345,13 +397,21 @@ public final class LegacyEngineBridge {
                                 return false;
                         }
                 }
-                int engineId = com.legacybridge.LegacyIdMap.blockBta(legacyId);
-                if (engineId == 0) return false;
-                Block<?> block = null;
-                try {
-                        block = Blocks.getBlock(engineId);
-                } catch (Throwable t) {
-                        return false;
+                Block<?> block;
+                if(legacyId>96 && legacyId<=lastStock && FutureContent.hasNativeBlock(legacyId)){
+                        var owner=com.legacybridge.BridgeRuntime.owner(null);
+                        Object own=owner==null?null:com.legacybridge.LegacyIdMap.blockHandleById(owner.id,legacyId);
+                        if(own instanceof Block<?> b)block=b;
+                        else {
+                                if(meta<0 || meta>15)return false;
+                                block=FutureContent.nativeBlock(legacyId,meta);
+                                if(block==null)return false;
+                                if(legacyId==98)meta=0;
+                        }
+                } else {
+                        int engineId = com.legacybridge.LegacyIdMap.blockBta(legacyId);
+                        if(engineId==0)return false;
+                        block=Blocks.getBlock(engineId);
                 }
 
 
@@ -401,13 +461,16 @@ public final class LegacyEngineBridge {
                 } catch (Throwable ignored) {
                 }
                 if (notify) {
-                        return w.setBlockTypeDataNotify(pos, block, data);
+                        boolean placed=w.setBlockTypeDataNotify(pos, block, data);
+                        if(placed)LegacyStationBiomeFeatures.recordPlacement(w,pos,block);
+                        return placed;
                 }
 
 
 
                 boolean r = w.setBlockTypeData(pos, block, data);
                 if (r) {
+                        LegacyStationBiomeFeatures.recordPlacement(w,pos,block);
                         try {
                                 w.markBlockNeedsUpdate(pos);
                         } catch (Throwable ignored) {
@@ -454,7 +517,7 @@ public final class LegacyEngineBridge {
                 } finally { scratch.release(); }
         }
         public static boolean isAirBlock(World w,int x,int y,int z){
-                if(w==null)return true;
+                if(w==null)return true;if(!LegacyStationBiomeFeatures.loaded(w,x,z))return false;
                 var custom=forgeSecondary(w,x,y,z);
                 if(custom!=null)return custom.isAirBlock(w,x,y,z);
                 ScratchPositions scratch=SCRATCH_POS.get();TilePos p=scratch.acquire(x,y,z);

@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value=Player.class,remap=false)
-public abstract class LegacyEarlySwimPlayerMixin extends Mob implements LegacyEarlySwimState {
+public abstract class LegacyEarlySwimPlayerMixin extends Mob implements LegacyEarlySwimPlayerControl {
     protected LegacyEarlySwimPlayerMixin(World world){super(world);}
     @Unique private boolean lb$swimming;
     @Unique private float lb$amount,lb$lastAmount;
@@ -20,6 +20,10 @@ public abstract class LegacyEarlySwimPlayerMixin extends Mob implements LegacyEa
         if(!LegacyEarlySwim.active())return;
         if(value!=lb$swimming)lb$swimming=LegacyEarlySwim.resize((Player)(Object)this,value);
     }
+    @Override public void lb$applyServerSwimPose(boolean value){
+        if(!LegacyEarlySwim.active()||value==lb$swimming)return;
+        lb$swimming=LegacyEarlySwim.resize((Player)(Object)this,value,false);
+    }
     @Inject(method="setupScale",at=@At("RETURN"))
     private void lb$size(CallbackInfo ci){if(lb$swimming&&LegacyEarlySwim.active())LegacyEarlySwim.resize((Player)(Object)this,true);}
     @Inject(method="onLivingUpdate",at=@At("TAIL"))
@@ -28,7 +32,10 @@ public abstract class LegacyEarlySwimPlayerMixin extends Mob implements LegacyEa
         if(lb$swimming){
             Block<?> above=LegacyEarlySwim.oldBlock(world,(int)x,(int)Math.floor(y+1),(int)z);
             boolean free=above==null||above.getLogic() instanceof BlockLogicFluid;
-            if(free&&(!isInWater()||(moveForward==0&&moveStrafing==0)))setSwimming(false);
+
+
+
+            if(free&&(!isInWater()||(!LegacyEarlySwim.dedicated()&&moveForward==0&&moveStrafing==0)))setSwimming(false);
         }
         lb$lastAmount=lb$amount;
         lb$amount=lb$swimming?Math.min(1,lb$amount+.09F):Math.max(0,lb$amount-.09F);

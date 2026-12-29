@@ -13,6 +13,8 @@ import net.minecraft.core.item.ItemStack;
 
 
 public class Achievement extends net.minecraft.core.achievement.Achievement {
+        private final int ll$stationRequestedRawId;
+        public final int ll$stationRequestedRawId(){return ll$stationRequestedRawId;}
 
         public Achievement(int id, String key, int column, int row, Item icon, Achievement parent) {
                 this(id, key, column, row, icon == null ? null : new net.minecraft.src.ItemStack(icon), parent);
@@ -36,6 +38,7 @@ public class Achievement extends net.minecraft.core.achievement.Achievement {
                                 key == null ? "legacy.achievement" : key,
                                 initialStack(icon),
                                 (net.minecraft.core.achievement.Achievement) parent);
+                this.ll$stationRequestedRawId = id+5242880;
                 this.displayColumn = column;
                 this.displayRow = row;
                 this.theItemStack = icon;
@@ -106,11 +109,39 @@ public class Achievement extends net.minecraft.core.achievement.Achievement {
         }
 
         private boolean registered;
+        private boolean ll$stationNativeStat;
+
+
+
+        public final synchronized void ll$stationRegisterNativeStat(){
+                resolveIcon();
+                var nativeStat=net.minecraft.core.achievement.stat.StatList.getStat(statId);
+                if(nativeStat!=null&&nativeStat!=this)throw new IllegalStateException("Conflicting native Station stat identity "+statId);
+                if(nativeStat==null){
+
+
+
+                        try{
+                                var nativeType=net.minecraft.core.achievement.Achievement.class;
+                                var statType=net.minecraft.core.achievement.stat.Stat.class;
+                                var lookup=java.lang.invoke.MethodHandles.privateLookupIn(nativeType,java.lang.invoke.MethodHandles.lookup());
+                                var register=lookup.findSpecial(statType,"registerStat",java.lang.invoke.MethodType.methodType(statType),nativeType);
+                                Object result=register.invoke(this);if(result!=this)throw new IllegalStateException("Native Station stat superclass identity changed");
+                        }catch(RuntimeException|Error fatal){throw fatal;}catch(Throwable failure){throw new IllegalStateException("Exact native Stat superclass registration unavailable",failure);}
+                }
+                if(net.minecraft.core.achievement.stat.StatList.getStat(statId)!=this)throw new IllegalStateException("Native Station stat identity not retained "+statId);
+                ll$stationNativeStat=true;
+        }
 
         private synchronized void superRegister() {
                 if (registered) return;
                 resolveIcon();
-                super.registerAchievement();
+                if(ll$stationNativeStat){
+                        if(net.minecraft.core.achievement.stat.StatList.getStat(statId)!=this)throw new IllegalStateException("Stale native Station stat identity "+statId);
+
+
+                        if(net.minecraft.core.achievement.Achievements.achievementList.stream().noneMatch(a->a==this))net.minecraft.core.achievement.Achievements.achievementList.add(this);
+                }else super.registerAchievement();
                 registered = true;
         }
 

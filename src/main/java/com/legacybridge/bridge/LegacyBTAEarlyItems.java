@@ -12,7 +12,10 @@ final class LegacyBTAEarlyItems {
     private static final Map<String,String> CTORS=load();
     private static final Map<String,String> FIELDS=Map.of("dustGlowstone","DUST_GLOWSTONE","ingotSteel","INGOT_STEEL","diamond","DIAMOND","dustRedstone","DUST_REDSTONE","rope","ROPE","ammoSnowball","AMMO_SNOWBALL");
     private static Map<String,String> load(){Map<String,String> out=new HashMap<>();try(InputStream in=LegacyBTAEarlyItems.class.getResourceAsStream("/assets/legacybridge/mappings/early-bta-item-constructors.tsv")){if(in==null)return Map.of();try(BufferedReader r=new BufferedReader(new InputStreamReader(in,StandardCharsets.UTF_8))){for(String row;(row=r.readLine())!=null;){String[] s=row.split("\\t",3);if(s.length==3)out.put(s[0]+"\t"+s[1],s[2]);}}}catch(IOException e){return Map.of();}return Map.copyOf(out);}
-    private static boolean itemSubclass(String owner,Map<String,String> supers){for(int i=0;i<32&&owner!=null;i++){if(owner.equals(ITEM))return true;for(String key:CTORS.keySet())if(key.startsWith(owner+"\t"))return true;owner=supers.get(owner);}return false;}
+    private static boolean itemSubclass(String owner,Map<String,String> supers,boolean historicalCatalyst){for(int i=0;i<32&&owner!=null;i++){if(owner.equals(ITEM))return true;
+
+
+        if(historicalCatalyst&&(owner.equals("sunsetsatellite/catalyst/energy/impl/ItemEnergyContainer")||owner.equals("com/legacybridge/compat/catalyst1/energy/impl/ItemEnergyContainer")))return true;for(String key:CTORS.keySet())if(key.startsWith(owner+"\t"))return true;owner=supers.get(owner);}return false;}
 
 
 
@@ -58,14 +61,54 @@ final class LegacyBTAEarlyItems {
         return true;
     }
     private static final String OLD_RENDERER="net/minecraft/client/render/entity/EntityRenderer";
-    private static boolean rendererSubclass(String owner,Map<String,String> supers){for(int i=0;i<32&&owner!=null;i++){if(owner.equals(OLD_RENDERER))return true;owner=supers.get(owner);}return false;}
+    private static boolean rendererSubclass(String owner,Map<String,String> supers){for(int i=0;i<32&&owner!=null;i++){if(owner.equals(OLD_RENDERER)||owner.equals("net/minecraft/client/render/entity/LivingRenderer")||owner.equals("net/minecraft/client/render/entity/MobRenderer"))return true;owner=supers.get(owner);}return false;}
+    private static boolean clientModel(String owner,Map<String,String> supers){
+        for(int i=0;i<32&&owner!=null;i++){if(owner.equals("net/minecraft/client/render/model/ModelBase")||owner.equals("org/useless/dragonfly/model/entity/BenchEntityModel"))return true;owner=supers.get(owner);}return false;
+    }
     private static boolean sourceRendererFactory(MethodNode m,String owner,Map<String,String> supers){
         if((m.access&(Opcodes.ACC_PRIVATE|Opcodes.ACC_STATIC|Opcodes.ACC_SYNTHETIC))!=(Opcodes.ACC_PRIVATE|Opcodes.ACC_STATIC|Opcodes.ACC_SYNTHETIC)||!m.desc.equals("()L"+OLD_RENDERER+";")||!m.tryCatchBlocks.isEmpty())return false;
         List<AbstractInsnNode> code=new ArrayList<>();for(var i:m.instructions)if(i.getOpcode()>=0)code.add(i);
-        if(code.size()<4||!(code.get(0) instanceof TypeInsnNode alloc)||alloc.getOpcode()!=Opcodes.NEW||!rendererSubclass(alloc.desc,supers)||code.get(1).getOpcode()!=Opcodes.DUP||code.get(code.size()-1).getOpcode()!=Opcodes.ARETURN||!(code.get(code.size()-2) instanceof MethodInsnNode ctor)||ctor.getOpcode()!=Opcodes.INVOKESPECIAL||!ctor.owner.equals(alloc.desc)||!ctor.name.equals("<init>"))return false;
-        Type[] args=Type.getArgumentTypes(ctor.desc);if(args.length!=code.size()-4)return false;
-        for(int i=0;i<args.length;i++){if(!(code.get(i+2) instanceof FieldInsnNode f)||f.getOpcode()!=Opcodes.GETSTATIC||!f.owner.equals(owner)||!f.desc.equals(args[i].getDescriptor()))return false;}
+        if(code.size()<4||!(code.get(0) instanceof TypeInsnNode alloc)||alloc.getOpcode()!=Opcodes.NEW||!rendererSubclass(alloc.desc,supers)||code.get(1).getOpcode()!=Opcodes.DUP||code.get(code.size()-1).getOpcode()!=Opcodes.ARETURN||!(code.get(code.size()-2) instanceof MethodInsnNode ctor)||ctor.getOpcode()!=Opcodes.INVOKESPECIAL||!ctor.owner.equals(alloc.desc)||!ctor.name.equals("<init>")||!ctor.desc.endsWith(")V"))return false;
+
+
+
+
+        for(int i=2;i<code.size()-2;i++){
+            var n=code.get(i);int op=n.getOpcode();
+            if(n instanceof FieldInsnNode f&&op==Opcodes.GETSTATIC&&(f.owner.equals(owner)||(Type.getType(f.desc).getSort()==Type.OBJECT&&clientModel(Type.getType(f.desc).getInternalName(),supers))))continue;
+            if(n instanceof TypeInsnNode t&&op==Opcodes.NEW&&clientModel(t.desc,supers))continue;
+            if(n instanceof MethodInsnNode c&&op==Opcodes.INVOKESPECIAL&&c.name.equals("<init>")&&c.desc.endsWith(")V")&&clientModel(c.owner,supers))continue;
+            if(n instanceof LdcInsnNode l&&(l.cst instanceof Number||l.cst instanceof String))continue;
+            if(op==Opcodes.DUP||op==Opcodes.ACONST_NULL||(op>=Opcodes.ICONST_M1&&op<=Opcodes.DCONST_1)||op==Opcodes.BIPUSH||op==Opcodes.SIPUSH)continue;
+            return false;
+        }
+        try{new org.objectweb.asm.tree.analysis.Analyzer<>(new org.objectweb.asm.tree.analysis.BasicInterpreter()).analyze(owner,m);}catch(org.objectweb.asm.tree.analysis.AnalyzerException invalid){return false;}
         return true;
+    }
+
+
+
+    private static boolean omitServerGuidebookOnly(ClassNode cn){
+        if(net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()!=net.fabricmc.api.EnvType.SERVER)return false;
+        final String reg="net/minecraft/client/gui/guidebook/mobs/MobInfoRegistry",drop=reg+"$MobDrop";
+        boolean changed=false;
+        for(var m:cn.methods){
+            if(!m.name.equals("afterGameStart")||!m.desc.equals("()V")||!m.tryCatchBlocks.isEmpty())continue;
+            boolean safe=true;int calls=0;
+            for(var n:m.instructions){int op=n.getOpcode();
+                if(op<0||op==Opcodes.RETURN||op==Opcodes.DUP||op==Opcodes.AASTORE||(op>=Opcodes.ICONST_M1&&op<=Opcodes.DCONST_1)||op==Opcodes.BIPUSH||op==Opcodes.SIPUSH)continue;
+                if(n instanceof LdcInsnNode l&&(l.cst instanceof String||l.cst instanceof Number||l.cst instanceof Type))continue;
+                if(n instanceof TypeInsnNode t&&(op==Opcodes.NEW||op==Opcodes.ANEWARRAY)&&t.desc.equals(drop))continue;
+                if(n instanceof FieldInsnNode f&&op==Opcodes.GETSTATIC&&f.desc.equals("Lnet/minecraft/core/item/Item;"))continue;
+                if(n instanceof MethodInsnNode c){
+                    if(op==Opcodes.INVOKESTATIC&&c.owner.equals(reg)&&c.name.equals("register")&&c.desc.equals("(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;II[L"+drop+";)V")){calls++;continue;}
+                    if(op==Opcodes.INVOKESPECIAL&&c.owner.equals(drop)&&c.name.equals("<init>")&&c.desc.equals("(Lnet/minecraft/core/item/ItemStack;FII)V"))continue;
+                    if(op==Opcodes.INVOKEVIRTUAL&&c.owner.equals("net/minecraft/core/item/Item")&&c.name.equals("getDefaultStack")&&c.desc.equals("()Lnet/minecraft/core/item/ItemStack;"))continue;
+                }
+                safe=false;break;
+            }
+            if(safe&&calls>0){m.instructions.clear();m.instructions.add(new InsnNode(Opcodes.RETURN));if(m.localVariables!=null)m.localVariables.clear();m.visibleLocalVariableAnnotations=null;m.invisibleLocalVariableAnnotations=null;changed=true;}
+        }return changed;
     }
     private static boolean handleReferences(Object v,Handle h){return v instanceof Handle a&&a.getOwner().equals(h.getOwner())&&a.getName().equals(h.getName())&&a.getDesc().equals(h.getDesc())||v instanceof ConstantDynamic c&&constantReferences(c,h);}
     private static boolean constantReferences(ConstantDynamic c,Handle h){if(handleReferences(c.getBootstrapMethod(),h))return true;for(int i=0;i<c.getBootstrapMethodArgumentCount();i++)if(handleReferences(c.getBootstrapMethodArgument(i),h))return true;return false;}
@@ -82,8 +125,28 @@ final class LegacyBTAEarlyItems {
         for(var entry:removable.entrySet()){containing.get(entry.getValue()).instructions.set(entry.getValue(),new InsnNode(Opcodes.ACONST_NULL));cn.methods.remove(entry.getKey());}
         return !removable.isEmpty();
     }
-    static byte[] rewrite(byte[] raw,String mod,Map<String,String> supers,boolean namespacedLanguage){
-        ClassNode cn=new ClassNode();new ClassReader(raw).accept(cn,0);boolean changed=omitServerRendererSuppliers(cn,supers);
+
+
+
+    private static boolean omitServerBlockModels(ClassNode cn){
+        if(net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType()!=net.fabricmc.api.EnvType.SERVER||cn.version>Opcodes.V1_8)return false;
+        final String builder="com/legacybridge/bridge/LegacyEarlyBlockApi$Builder";
+        Map<MethodNode,InvokeDynamicInsnNode> removable=new LinkedHashMap<>();Map<InvokeDynamicInsnNode,MethodNode> containing=new IdentityHashMap<>();
+        for(var method:cn.methods)for(var i:method.instructions){
+            if(!(i instanceof InvokeDynamicInsnNode indy)||!indy.name.equals("apply")||!indy.desc.equals("()Ljava/util/function/Function;")||!indy.bsm.getOwner().equals("java/lang/invoke/LambdaMetafactory")||!indy.bsm.getName().equals("metafactory")||indy.bsmArgs.length!=3||!(indy.bsmArgs[1] instanceof Handle h)||h.getTag()!=Opcodes.H_INVOKESTATIC||!h.getOwner().equals(cn.name)||!Type.getMethodType("(Ljava/lang/Object;)Ljava/lang/Object;").equals(indy.bsmArgs[0])||!Type.getMethodType(h.getDesc()).equals(indy.bsmArgs[2]))continue;
+            AbstractInsnNode next=indy.getNext();while(next!=null&&next.getOpcode()<0)next=next.getNext();
+            if(!(next instanceof MethodInsnNode call)||call.getOpcode()!=Opcodes.INVOKEVIRTUAL||!call.owner.equals(builder)||!call.desc.equals("(Ljava/util/function/Function;)L"+builder+";"))continue;
+            String descriptor=switch(call.name){case "setBlockModel"->"(Lnet/minecraft/core/block/Block;)Lnet/minecraft/client/render/block/model/BlockModel;";case "setItemModel"->"(Lnet/minecraft/core/item/block/ItemBlock;)Lnet/minecraft/client/render/item/model/ItemModel;";default->null;};
+            if(!h.getDesc().equals(descriptor))continue;
+            MethodNode factory=null;for(var candidate:cn.methods)if(candidate.name.equals(h.getName())&&candidate.desc.equals(h.getDesc())&&(candidate.access&(Opcodes.ACC_PRIVATE|Opcodes.ACC_STATIC|Opcodes.ACC_SYNTHETIC))==(Opcodes.ACC_PRIVATE|Opcodes.ACC_STATIC|Opcodes.ACC_SYNTHETIC)){factory=candidate;break;}if(factory==null)continue;
+            int refs=0;boolean other=false;for(var m:cn.methods)for(var insn:m.instructions){if(insn instanceof MethodInsnNode c&&c.owner.equals(h.getOwner())&&c.name.equals(h.getName())&&c.desc.equals(h.getDesc()))other=true;if(insn instanceof LdcInsnNode l&&handleReferences(l.cst,h))other=true;if(insn instanceof InvokeDynamicInsnNode d){if(handleReferences(d.bsm,h))other=true;for(Object v:d.bsmArgs)if(handleReferences(v,h))refs++;}}
+            if(other||refs!=1)continue;removable.put(factory,indy);containing.put(indy,method);
+        }
+        for(var entry:removable.entrySet()){containing.get(entry.getValue()).instructions.set(entry.getValue(),new InsnNode(Opcodes.ACONST_NULL));cn.methods.remove(entry.getKey());}
+        return !removable.isEmpty();
+    }
+    static byte[] rewrite(byte[] raw,String mod,Map<String,String> supers,boolean namespacedLanguage,boolean historicalCatalyst){
+        ClassNode cn=new ClassNode();new ClassReader(raw).accept(cn,0);boolean changed=omitServerRendererSuppliers(cn,supers);changed|=omitServerGuidebookOnly(cn);changed|=omitServerBlockModels(cn);
         List<MethodNode> added=new ArrayList<>();
         Set<String> deferredMethods=new HashSet<>();
         for(MethodNode method:cn.methods)if(recipeOnly(method))deferredMethods.add(method.name);
@@ -131,7 +194,7 @@ final class LegacyBTAEarlyItems {
                 }
             }
             String old="(L"+BLOCK+";)Z", modern="(Lnet/minecraft/core/item/ItemStack;Lnet/minecraft/core/entity/Mob;L"+BLOCK+";)Z";
-            if(m.name.equals("canHarvestBlock")&&m.desc.equals(old)&&(m.access&(Opcodes.ACC_STATIC|Opcodes.ACC_PRIVATE|Opcodes.ACC_ABSTRACT))==0&&itemSubclass(cn.superName,supers)&&cn.methods.stream().noneMatch(n->n.name.equals("canHarvestBlock")&&n.desc.equals(modern))){
+            if(m.name.equals("canHarvestBlock")&&m.desc.equals(old)&&(m.access&(Opcodes.ACC_STATIC|Opcodes.ACC_PRIVATE|Opcodes.ACC_ABSTRACT))==0&&itemSubclass(cn.superName,supers,historicalCatalyst)&&cn.methods.stream().noneMatch(n->n.name.equals("canHarvestBlock")&&n.desc.equals(modern))){
                 MethodNode delegate=new MethodNode(Opcodes.ACC_PUBLIC,"canHarvestBlock",modern,null,null);delegate.instructions.add(new VarInsnNode(Opcodes.ALOAD,0));delegate.instructions.add(new VarInsnNode(Opcodes.ALOAD,3));delegate.instructions.add(new MethodInsnNode(Opcodes.INVOKEVIRTUAL,cn.name,m.name,old,false));delegate.instructions.add(new InsnNode(Opcodes.IRETURN));added.add(delegate);changed=true;
             }
         }

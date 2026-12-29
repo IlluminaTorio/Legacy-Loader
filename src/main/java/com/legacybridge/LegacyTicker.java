@@ -103,6 +103,13 @@ public final class LegacyTicker {
 
 
 
+                if (LegacyProbeV15.enabled()) {
+                        try {
+                                LegacyProbeV15.tick();
+                        } catch (Throwable t) {
+                                Logger.warn("[probe15] dispatch failed: " + t);
+                        }
+                }
                 if (BridgeRuntime.REGISTERED_MODS.isEmpty()) return;
 
 
@@ -120,18 +127,93 @@ public final class LegacyTicker {
                 }
                 clientIc2GameHandled = false;
                 clientIc2GuiHandled = false;
-                var fml=cpw.mods.fml.common.FMLCommonHandler.instance();
-                fml.tick(cpw.mods.fml.common.TickType.CLIENT,true);
                 gameTick(false);
-                fml.tick(cpw.mods.fml.common.TickType.CLIENT,false);
 
 
 
 
 
 
+                try {
+                        LegacyProbeV9.preDispatch();
+                        LegacyProbeV10.preDispatch();
+                        LegacyProbeV14.preDispatch();
+                } catch (Throwable t) {
+                        Logger.warn("[probe9] preDispatch failed: " + t);
+                }
                 dispatchInGameHooks();
                 dispatchClientFallbackHooks();
+                try {
+                        LegacyProbe.tick();
+                } catch (Throwable t) {
+                        Logger.warn("[probe] dispatch failed: " + t);
+                }
+                try {
+                        LegacyProbeV9.tick();
+                } catch (Throwable t) {
+                        Logger.warn("[probe9] dispatch failed: " + t);
+                }
+                try {
+                        LegacyProbeV10.tick();
+                } catch (Throwable t) {
+                        Logger.warn("[probe10] dispatch failed: " + t);
+                }
+                if (LegacyProbeV11.enabled()) {
+                        try {
+                                LegacyProbeV11.tick();
+                        } catch (Throwable t) {
+                                Logger.warn("[probe11] dispatch failed: " + t);
+                        }
+                }
+                if (LegacyProbeV12.enabled()) {
+                        try {
+                                LegacyProbeV12.tick();
+                        } catch (Throwable t) {
+                                Logger.warn("[probe12] dispatch failed: " + t);
+                        }
+                }
+                if (LegacyProbeV13.enabled()) {
+                        try {
+                                LegacyProbeV13.tick();
+                        } catch (Throwable t) {
+                                Logger.warn("[probe13] dispatch failed: " + t);
+                        }
+                }
+                if (LegacyProbeV14.enabled()) {
+                        try {
+                                LegacyProbeV14.tick();
+                        } catch (Throwable t) {
+                                Logger.warn("[probe14] dispatch failed: " + t);
+                        }
+                }
+                if (LegacyProbeV16.enabled()) {
+                        try {
+                                LegacyProbeV16.tick();
+                        } catch (Throwable t) {
+                                Logger.warn("[probe16] dispatch failed: " + t);
+                        }
+                }
+                if (LegacyProbeV17.enabled()) {
+                        try {
+                                LegacyProbeV17.tick();
+                        } catch (Throwable t) {
+                                Logger.warn("[probe17] dispatch failed: " + t);
+                        }
+                }
+                if (LegacyProbeV18.enabled()) {
+                        try {
+                                LegacyProbeV18.tick();
+                        } catch (Throwable t) {
+                                Logger.warn("[probe18] dispatch failed: " + t);
+                        }
+                }
+                if (com.legacybridge.client.LegacyAutoTest.enabled()) {
+                        try {
+                                com.legacybridge.client.LegacyAutoTest.tick();
+                        } catch (Throwable t) {
+                                Logger.warn("[autotest] dispatch failed: " + t);
+                        }
+                }
         }
 
 
@@ -158,7 +240,8 @@ public final class LegacyTicker {
         }
 
         private static void dispatchInGameHooks() {
-                if (BridgeRuntime.IN_GAME_HOOKS.isEmpty()) return;
+                boolean future=com.legacybridge.client.FutureClientTicks.hasClockHooks();
+                if (BridgeRuntime.IN_GAME_HOOKS.isEmpty() && !future) return;
 
 
 
@@ -180,7 +263,10 @@ public final class LegacyTicker {
 
 
 
-                if (player == null) return;
+                if (player == null) {
+                        if(future)com.legacybridge.client.FutureClientTicks.clock((net.minecraft.client.Minecraft)mc);
+                        return;
+                }
 
 
 
@@ -215,6 +301,7 @@ public final class LegacyTicker {
                         gui = mc.getClass().getField("currentScreen").get(mc);
                 } catch (Throwable ignored) {
                 }
+                if(future)com.legacybridge.client.FutureClientTicks.clock((net.minecraft.client.Minecraft)mc);
                 if (JET_LIVE) jetLiveTick(mc, player, gui != null);
                 Object[] hooks = BridgeRuntime.IN_GAME_HOOKS.toArray();
                 for (Object mod : hooks) {
@@ -504,6 +591,13 @@ public final class LegacyTicker {
                         if (blacklisted.add(hook))
                                 Logger.warn("[Tick] hook " + hook + " disabled after failure: " + t);
                 }
+        }
+
+
+        public static void completedClientCallback(Object mod,boolean gui) {
+                if (!"mod_IC2".equals(mod.getClass().getName()))return;
+                if(gui)clientIc2GuiHandled=true;
+                else clientIc2GameHandled=true;
         }
 
         private static void dispatchClientFallbackHooks() {

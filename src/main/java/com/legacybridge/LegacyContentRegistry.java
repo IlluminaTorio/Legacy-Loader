@@ -60,6 +60,7 @@ public final class LegacyContentRegistry {
         public String slug;
         public boolean registered;
         public boolean stationNamed;
+        public String stationNamespace;
     }
 
     private static final Map<String, PendingItem> pendingItems = new LinkedHashMap<String, PendingItem>();
@@ -83,6 +84,13 @@ public final class LegacyContentRegistry {
 
     private static final Map<String,String> ownerLocalization=new LinkedHashMap<>();
     private static String ownerName(String owner,String internal){return owner+"\t"+internal;}
+    public static synchronized void rememberStationSourceName(String owner,String key,String english){
+        if(owner==null||key==null||english==null||!key.endsWith(".name")||english.isBlank())return;
+        if(!key.startsWith("item."+owner+".")&&!key.startsWith("tile."+owner+"."))return;
+        String raw=key.substring(0,key.length()-5);
+        ownerLocalization.put(ownerName(owner,raw),english);
+    }
+
     public static synchronized String itemCallbackNameKey(Object item,int meta,String internal){
         if(internal==null||internal.isBlank())return null;
         PendingItem p=itemOf(item);if(p==null||!p.registered||p.slug==null)return null;
@@ -90,8 +98,13 @@ public final class LegacyContentRegistry {
         String stripped=raw.startsWith("item.")?raw.substring(5):raw;
         String display=ownerLocalization.get(ownerName(p.modId,raw));
         if(display==null)display=ownerLocalization.get(ownerName(p.modId,stripped));
+        String sourceKey=null;
+        if(p.stationNamed){
+            String qualified=raw.startsWith("item."+p.modId+".")?raw:raw.startsWith(p.modId+".")?"item."+raw:null;
+            if(qualified!=null){String exact=ownerLocalization.get(ownerName(p.modId,qualified));if(exact!=null){sourceKey=qualified;if(display==null)display=exact;}}
+        }
         if(display==null)return null;
-        String key="item."+p.modId+"."+p.slug+"."+meta;
+        String key=sourceKey!=null?sourceKey:"item."+p.modId+"."+p.slug+"."+meta;
         if(!display.equals(translations.get(key+".name"))){
             putTranslation(key+".name",display);
             String desc=LegacyConfigManager.descriptionFor(p.modId,"item",p.slug,p.shimItem.getClass().getName(),display,meta,p.display);
@@ -132,6 +145,25 @@ public final class LegacyContentRegistry {
                 if(desc!=null)putTranslation(key+".desc",desc);
             }
         }
+    }
+
+    private static final Map<String,String[]> stationVariantKeys=loadStationVariantKeys();
+    private static Map<String,String[]> loadStationVariantKeys(){
+        Map<String,String[]> variants=new LinkedHashMap<>();
+        try(var stream=LegacyContentRegistry.class.getResourceAsStream("/legacybridge/station-variant-language.tsv")){
+            if(stream==null)return variants;
+            try(var in=new java.io.BufferedReader(new java.io.InputStreamReader(stream,java.nio.charset.StandardCharsets.UTF_8))){
+                String line;int n=0;
+                while((line=in.readLine())!=null&&n++<4096){
+                    String[] f=line.split("\t",-1);if(f.length!=4)continue;
+                    if(!f[0].matches("[a-z0-9_-]+")||!f[1].matches("[a-z0-9_/-]+")||!f[3].startsWith("tile."+f[0]+"."))continue;
+                    int meta;try{meta=Integer.parseInt(f[2]);}catch(NumberFormatException ignored){continue;}
+                    if(meta<0||meta>=16)continue;
+                    variants.computeIfAbsent(f[0]+":"+f[1],k->new String[16])[meta]=f[3];
+                }
+            }
+        }catch(java.io.IOException ignored){}
+        return variants;
     }
 
     private static final Map<Object, String[]> blockNamesByMeta = new java.util.IdentityHashMap<>();
@@ -253,6 +285,18 @@ public final class LegacyContentRegistry {
                 if(desc!=null)putTranslation(variant+".desc",desc);
                 keys[meta] = variant;
                 count++;
+            }
+            if(p.stationNamed){
+                String[] sourceKeys=stationVariantKeys.get(p.modId+":"+p.slug);
+                if(sourceKeys!=null)for(int meta=0;meta<keys.length;meta++){
+                    String exact=sourceKeys[meta];if(exact==null)continue;
+                    String display=ownerLocalization.get(ownerName(p.modId,exact));
+                    if(display==null||display.isBlank())continue;
+                    putTranslation(exact+".name",display);
+                    String desc=LegacyConfigManager.descriptionFor(p.modId,"block",p.slug,p.shimBlock.getClass().getName(),display,meta,p.display);
+                    if(desc!=null)putTranslation(exact+".desc",desc);
+                    keys[meta]=exact;count++;
+                }
             }
             blockNamesByMeta.put(p.btaBlock, keys);
 
@@ -853,8 +897,9 @@ public final class LegacyContentRegistry {
         try {
             if (p.slug == null) p.slug = slugify(p.display != null ? p.display : fallbackName(p.shimBlock));
             Class<?> blocksClass = Class.forName("net.minecraft.core.block.Blocks");
-            String key = p.modId + "." + p.slug;
-            String nsid = p.modId + ":block/" + p.slug;
+            String namespace=p.stationNamed&&p.stationNamespace!=null?p.stationNamespace:p.modId;
+            String key = namespace + "." + p.slug;
+            String nsid = namespace + ":block/" + p.slug;
 
             String localizedB = probeLegacyLocalization("tile", p.display);
             if (localizedB != null) p.display = localizedB;
@@ -895,11 +940,11 @@ public final class LegacyContentRegistry {
                 String uq = p.stationNamed?p.slug:uniqueSlug(p.modId, "block", p.slug, p.legacyId);
                 if (!uq.equals(p.slug)) p.slug = uq;
                 if(p.stationNamed) {
-                    var wanted=new net.minecraft.core.util.collection.NamespaceID(p.modId,"block/"+p.slug);
+                    var wanted=new net.minecraft.core.util.collection.NamespaceID(namespace,"block/"+p.slug);
                     Object existing=net.minecraft.core.block.Blocks.blockMap.get(wanted);
                     if(existing!=null&&existing!=btaBlock)throw new IllegalStateException("StationAPI block conflicts with native identity "+wanted);
                 }
-                boolean renamed=LegacyIdentity.renameBlock((net.minecraft.core.block.Block<?>) btaBlock,p.modId,p.slug,"block/"+p.slug);
+                boolean renamed=LegacyIdentity.renameBlock((net.minecraft.core.block.Block<?>) btaBlock,namespace,p.slug,"block/"+p.slug);
                 if(p.stationNamed&&!renamed)throw new IllegalStateException("Could not bind StationAPI native block identity "+nsid);
                 LegacyToolTags.apply(p.shimBlock,(net.minecraft.core.block.Block<?>)btaBlock);
 
@@ -1508,6 +1553,9 @@ public final class LegacyContentRegistry {
         LegacyOreHostCompat.prepare(blockTexture,blockTextureSides,blockTextureMetaSides);
         LegacyBookCompat.prepare(blockTextureSides,blockTextureMetaSides);
         writeAssets();
+        com.legacybridge.bridge.LegacyNyaFluidVisuals.reexport();
+        com.legacybridge.bridge.LegacyStationBuildcraftGateArt.prepare();
+        com.legacybridge.bridge.LegacyStationPipeArt.prepareAndExport();
         LegacyMineFactoryTextures.write(FabricPaths.gameDir().resolve("legacybridge/assets").toFile());
         LegacyMoonTextures.write(FabricPaths.gameDir().resolve("legacybridge/assets").toFile());
         LegacyNamekCompat.writePortalArt(FabricPaths.gameDir().resolve("legacybridge/assets").toFile());
@@ -1839,17 +1887,38 @@ public final class LegacyContentRegistry {
 
     private static final Map<String,BufferedImage[]> stationBlockEmissions=new LinkedHashMap<>();
     private static final Map<String,com.legacybridge.bridge.LegacyStationModelArt.Projection[]> stationStateArt=new LinkedHashMap<>();
+    private static final Map<String,com.legacybridge.bridge.LegacyStationModelArt.Geometry[]> stationGeometryArt=new LinkedHashMap<>();
+    private static final Map<String,com.legacybridge.bridge.LegacyStationModelArt.VariantArt> stationVariantArt=new LinkedHashMap<>();
+    private static final Map<String,BufferedImage[]> stationBnbNoiseArt=new LinkedHashMap<>();
+    private static final Map<String,com.legacybridge.bridge.LegacyStationModelArt.ObjArt> stationBnbObjArt=new LinkedHashMap<>();
+    public static com.legacybridge.bridge.LegacyStationModelArt.ObjArt stationBnbObj(PendingBlock p){return stationBnbObjArt.get(p.modId+":"+p.slug);}
+    public static boolean stationBnbNoise(PendingBlock p){return stationBnbNoiseArt.containsKey(p.modId+":"+p.slug);}
+    public static com.legacybridge.bridge.LegacyStationModelArt.VariantArt stationVariants(PendingBlock p){return stationVariantArt.get(p.modId+":"+p.slug);}
+    public static String[] stationVariantModels(PendingBlock p,String nsid){
+        var art=stationVariants(p);if(art==null)return null;String[] ids=new String[art.models().size()];
+        for(int i=0;i<ids.length;i++)ids[i]=i==0?nsid:nsid+"_v"+i;return ids;
+    }
+    private static final Map<String,com.legacybridge.bridge.LegacyNfcShapeArt.Family> stationShapeArt=new LinkedHashMap<>();
+    public static String[] stationShapeModels(PendingBlock p,String nsid){
+        var family=stationShapeArt.get(p.modId+":"+p.slug);if(family==null)return null;
+        var ids=new String[256];for(int raw=0;raw<ids.length;raw++)if(family.models()[raw]!=null)ids[raw]=raw==0?nsid:nsid+"_r"+raw;return ids;
+    }
+    public static int stationShapeInventory(PendingBlock p){var family=stationShapeArt.get(p.modId+":"+p.slug);return family==null?0:family.inventoryOrdinal();}
+
+    public static boolean stationGeometry(PendingBlock p){return stationGeometryArt.containsKey(p.modId+":"+p.slug);}
     public static String[] stationStateModels(PendingBlock p,String nsid){
-        var states=stationStateArt.get(p.modId+":"+p.slug);if(states==null)return null;
-        var ids=new String[states.length];ids[0]=nsid;for(int i=1;i<ids.length;i++)ids[i]=nsid+"_s"+i;return ids;
+        var states=stationStateArt.get(p.modId+":"+p.slug);var geometry=stationGeometryArt.get(p.modId+":"+p.slug);if(states==null&&geometry==null)return null;
+        var ids=new String[states==null?geometry.length:states.length];ids[0]=nsid;for(int i=1;i<ids.length;i++)ids[i]=nsid+"_s"+i;return ids;
     }
     private static void extractTextures() {
-        stationBlockEmissions.clear();stationStateArt.clear();
+        stationBlockEmissions.clear();stationStateArt.clear();stationGeometryArt.clear();stationShapeArt.clear();stationVariantArt.clear();stationBnbNoiseArt.clear();stationBnbObjArt.clear();
         Map<String, List<LegacyTextureBridge.OverrideEntry>> pending = BridgeRuntime.textures().getPending();
         int matched = 0;
         for (PendingItem p : pendingItems.values()) {
             if (!p.registered || p.shimItem == null) continue;
-            if(p.stationNamed){var art=com.legacybridge.bridge.LegacyStationContent.itemArt(p.shimItem);if(art!=null){itemTexture.put(p.modId+":"+p.slug,art);matched++;continue;}}
+            if(p.stationNamed){var variants=com.legacybridge.bridge.LegacyStationContent.atlasItemMetaArt(p.shimItem);if(!variants.isEmpty()){
+                String key=p.modId+":"+p.slug;variants.forEach((meta,img)->itemTextureMeta.put(key+"#"+meta,img));itemTexture.put(key,variants.get(0));matched++;continue;}
+                var art=com.legacybridge.bridge.LegacyStationContent.itemArt(p.shimItem);if(art!=null){String imageKey=p.modId+":"+p.slug;itemTexture.put(imageKey,art);if(com.legacybridge.bridge.LegacyNyaFluidBucketArt.projected(p.shimItem)||com.legacybridge.bridge.LegacyStationAuthoredItemArt.projected(p.shimItem))bakedItemTint.add(imageKey);matched++;continue;}}
             var millenaireAmulet=LegacyMillenairePresentation.staticAmuletIcon(p);
             if(millenaireAmulet!=null){itemTexture.put(p.modId+":"+p.slug,millenaireAmulet);matched++;continue;}
             if("sdkflasher".equals(p.modId)&&p.slug.startsWith("item_lightometer")){
@@ -1868,10 +1937,24 @@ public final class LegacyContentRegistry {
             if (!p.registered || p.shimBlock == null) continue;
             if(p.stationNamed) {
                 String stationKey=p.modId+":"+p.slug;
+                var obj=com.legacybridge.bridge.LegacyStationContent.authoredBnbObj(p.shimBlock);
+                if(obj!=null){stationBnbObjArt.put(stationKey,obj);blockTexture.put(stationKey,obj.meshes().get(0).particleImage());matched++;continue;}
+                var noise=com.legacybridge.bridge.LegacyStationContent.authoredBnbAmetrine(p.shimBlock);
+                if(noise!=null){stationBnbNoiseArt.put(stationKey,noise);blockTexture.put(stationKey,noise[0]);matched++;continue;}
+                var shape=com.legacybridge.bridge.LegacyStationContent.authoredShapeArt(p.shimBlock);
+                if(shape!=null){stationShapeArt.put(stationKey,shape);blockTexture.put(stationKey,shape.models()[0].particle());matched++;continue;}
+                var atlasMeta=com.legacybridge.bridge.LegacyStationContent.atlasMetaArt(p.shimBlock);
+                if(atlasMeta!=null){blockTextureMetaSides.put(stationKey,atlasMeta);blockTexture.put(stationKey,atlasMeta[0][2]);blockTextureSides.put(stationKey,atlasMeta[0]);matched++;continue;}
                 var states=com.legacybridge.bridge.LegacyStationContent.stateArts(p.shimBlock);
                 if(states!=null)stationStateArt.put(stationKey,states);
                 var art=states==null?com.legacybridge.bridge.LegacyStationContent.blockArt(p.shimBlock):states[0];
                 if(art!=null){String key=stationKey;blockTexture.put(key,art.color()[2]);blockTextureSides.put(key,art.color());stationBlockEmissions.put(key,art.emission());matched++;}
+                else{
+                    var geometry=com.legacybridge.bridge.LegacyStationContent.geometryArts(p.shimBlock);
+                    if(geometry!=null){stationGeometryArt.put(stationKey,geometry);blockTexture.put(stationKey,geometry[0].particle());matched++;}
+                    else{var variants=com.legacybridge.bridge.LegacyStationContent.variantArt(p.shimBlock);
+                        if(variants!=null){stationVariantArt.put(stationKey,variants);blockTexture.put(stationKey,variants.models().get(0).particle());matched++;}}
+                }
                 continue;
             }
             if("sdkflasher".equals(p.modId)&&"SdkBlockPlaque".equals(p.shimBlock.getClass().getName())){
@@ -2332,6 +2415,24 @@ public final class LegacyContentRegistry {
             for(int meta=0;meta<16;meta++){String mk=key+"#"+meta;BufferedImage m=itemTextureMeta.get(mk);
                 if(m!=null){itemTextureMeta.put(mk,aetherTint(m,shim.getColorFromDamage(meta)));bakedItemTint.add(key);}}
         }
+        LegacyOwnedModelTextures.prepare();
+        for(PendingBlock p:pendingBlocks.values()){
+            if(!p.registered||!(p.shimBlock instanceof net.minecraft.src.Block block)||!LegacyOwnedModelTextures.has(p.modId))continue;
+            String key=p.modId+":"+p.slug;
+            if(blockTexture.containsKey(key))continue;
+            var previews=LegacyOwnedModelTextures.preview(p.modId,block);
+            if(previews.isEmpty())continue;
+            BufferedImage img=previews.getOrDefault(0,previews.values().iterator().next());
+            blockTexture.put(key,img);
+            BufferedImage[] sides=blockTextureSides.get(key);
+            if(sides!=null)for(int side=0;side<sides.length;side++)if(sides[side]==null)sides[side]=img;
+            for(PendingItem item:pendingItems.values()){
+                if(!item.registered||!p.modId.equals(item.modId)||!isItemBlockFor(item,p.legacyId))continue;
+                String itemKey=item.modId+":"+item.slug;
+                itemTexture.putIfAbsent(itemKey,img);
+                previews.forEach((meta,preview)->itemTextureMeta.putIfAbsent(itemKey+"#"+meta,preview));
+            }
+        }
 
 
         int missItems = 0, missBlocks = 0;
@@ -2407,7 +2508,7 @@ public final class LegacyContentRegistry {
     private static boolean isCrossShaped(Object shim) {
         if (!(shim instanceof net.minecraft.src.Block)) return false;
         try {
-            return ((net.minecraft.src.Block) shim).getRenderType()==6 || ((net.minecraft.src.Block) shim).lb$isCrossBlock();
+            return com.legacybridge.bridge.LegacyStationContent.authoredNfcCrossBlock(shim)||((net.minecraft.src.Block) shim).getRenderType()==6 || ((net.minecraft.src.Block) shim).lb$isCrossBlock();
         } catch (Throwable t) {
             return false;
         }
@@ -3625,6 +3726,8 @@ public final class LegacyContentRegistry {
                 if (!p.registered) continue;
                 BufferedImage img = blockTexture.get(p.modId + ":" + p.slug);
                 String nsid = namespaceIdOf(p.btaBlock, "legacybridge:block/hook/" + p.legacyId);
+                var flatStationItem=com.legacybridge.bridge.LegacyStationContent.flatBlockItemArt(p.shimBlock);
+                if(flatStationItem!=null)pngs+=writePng(new File(root,p.modId+"/textures/item/"+p.slug+".png"),flatStationItem);
                 String zipIcon=LegacyZiplineCompat.inventoryIcon(p);
                 if(zipIcon!=null){BufferedImage art=LegacyZiplineCompat.inventoryArt(p);
                     if(art!=null)pngs+=writePng(new File(root,"zipline/textures/item/"+zipIcon+".png"),art);}
@@ -3634,6 +3737,49 @@ public final class LegacyContentRegistry {
                 if (img != null) {
                     String texPath = texturePathOf(nsid, "block");
                     if (texPath != null) pngs += writePng(new File(root, texPath), img);
+                }
+                var obj=stationBnbObjArt.get(p.modId+":"+p.slug);
+                if(obj!=null)for(int mesh=0;mesh<obj.meshes().size();mesh++)for(int t=0;t<obj.meshes().get(mesh).art().size();t++){
+                    String tex=texturePathOf(nsid+"_obj"+mesh+"_a"+t,"block");if(tex!=null)pngs+=writePng(new File(root,tex),obj.meshes().get(mesh).art().get(t));
+                }
+                var noise=stationBnbNoiseArt.get(p.modId+":"+p.slug);
+                if(noise!=null){for(int i=0;i<noise.length;i++){String tex=texturePathOf(nsid+"_noise"+i,"block");if(tex!=null)pngs+=writePng(new File(root,tex),noise[i]);}}
+                var shape=stationShapeArt.get(p.modId+":"+p.slug);
+                if(shape!=null){
+                    java.util.IdentityHashMap<BufferedImage,String> artIds=new java.util.IdentityHashMap<>();
+                    for(int raw=0;raw<shape.models().length;raw++){
+                        var authored=shape.models()[raw];if(authored==null)continue;String id=raw==0?nsid:nsid+"_r"+raw;
+                        var model=authored.model().deepCopy();var textures=new com.google.gson.JsonObject();
+                        for(int t=0;t<authored.art().size();t++){
+                            var image=authored.art().get(t);String artId=artIds.get(image);
+                            if(artId==null){artId=nsid+"_shape_a"+artIds.size();artIds.put(image,artId);String tex=texturePathOf(artId,"block");if(tex!=null)pngs+=writePng(new File(root,tex),image);}
+                            textures.addProperty("a"+t,artId);
+                        }
+                        for(String face:FACE_KEYS)textures.addProperty("particle_"+face,"#a"+authored.particleIndex());textures.addProperty("particle","#a"+authored.particleIndex());model.add("textures",textures);
+                        String path=modelPathOf(id);if(path!=null){File output=new File(root,path);output.getParentFile().mkdirs();java.nio.file.Files.writeString(output.toPath(),model.toString(),java.nio.charset.StandardCharsets.UTF_8);models++;}
+                    }
+                    continue;
+                }
+                var variants=stationVariantArt.get(p.modId+":"+p.slug);
+                if(variants!=null){
+                    for(int i=0;i<variants.models().size();i++){
+                        String id=i==0?nsid:nsid+"_v"+i;var authored=variants.models().get(i);
+                        for(int t=0;t<authored.art().size();t++){String tex=texturePathOf(id+"_station_a"+t,"block");if(tex!=null)pngs+=writePng(new File(root,tex),authored.art().get(t));}
+                        String model=modelPathOf(id);if(model!=null){File output=new File(root,model);output.getParentFile().mkdirs();java.nio.file.Files.writeString(output.toPath(),authored.nativeModel(id).toString(),java.nio.charset.StandardCharsets.UTF_8);models++;}
+                    }
+                    continue;
+                }
+                var geometry=stationGeometryArt.get(p.modId+":"+p.slug);
+                if(geometry!=null){
+                    for(int i=0;i<geometry.length;i++){
+                        String id=i==0?nsid:nsid+"_s"+i;var authored=geometry[i];
+                        for(int t=0;t<authored.art().size();t++){String tex=texturePathOf(id+"_station_a"+t,"block");if(tex!=null)pngs+=writePng(new File(root,tex),authored.art().get(t));}
+                        String model=modelPathOf(id);if(model!=null){
+                            File output=new File(root,model);output.getParentFile().mkdirs();
+                            java.nio.file.Files.writeString(output.toPath(),authored.nativeModel(id).toString(),java.nio.charset.StandardCharsets.UTF_8);models++;
+                        }
+                    }
+                    continue;
                 }
 
 
@@ -3650,7 +3796,7 @@ public final class LegacyContentRegistry {
                 if (AdvizeGateModels.write(root,p,nsid)) { models+=82; continue; }
 
 
-                boolean tintModel = overridesColorHooksLocal(p.shimBlock);
+                boolean tintModel = com.legacybridge.bridge.LegacyStationContent.authoredNfcEnvironmentKind(p.shimBlock)==0&&!com.legacybridge.bridge.LegacyStationContent.authoredNfcCrossBlock(p.shimBlock)&&overridesColorHooksLocal(p.shimBlock);
                 double[] bounds = p.shimBlock instanceof net.minecraft.src.Block
                                 ? blockBoundsOf(p.shimBlock) : null;
 
@@ -3663,8 +3809,9 @@ public final class LegacyContentRegistry {
                 boolean portalShape = p.shimBlock instanceof net.minecraft.src.Block
                                 && "portal".equals(((net.minecraft.src.Block) p.shimBlock).lb$shapeTag());
                 if (portalShape && modelPath != null) {
-                    models += writePortalModel(new File(root, modelPath), nsid, true);
-                    models += writePortalModel(new File(root, modelPathOf(nsid + "_portal_z")), nsid, false);
+                    String portalTexture=com.legacybridge.bridge.LegacyStationContent.authoredNfcPortalKind(p.shimBlock)==2?"minecraft:block/portal_nether/purple":nsid;
+                    models += writePortalModel(new File(root, modelPath), portalTexture, true);
+                    models += writePortalModel(new File(root, modelPathOf(nsid + "_portal_z")), portalTexture, false);
                 } else if (torchShape && modelPath != null) {
                     models += writeTorchModel(new File(root, modelPath), nsid, false);
                     models += writeTorchModel(new File(root, modelPathOf(nsid + "_wall")), nsid, true);
@@ -3825,6 +3972,8 @@ public final class LegacyContentRegistry {
         try {
             f.getParentFile().mkdirs();
             ImageIO.write(img, "png", f);
+            byte[] animation=com.legacybridge.bridge.LegacyStationContent.atlasAnimation(img);
+            if(animation!=null)java.nio.file.Files.write(new File(f.getPath()+".mcmeta").toPath(),animation);
             return 1;
         } catch (Throwable t) {
             Logger.warn("[content] png write failed: " + f + " (" + t + ")");
@@ -4258,7 +4407,7 @@ public final class LegacyContentRegistry {
             List<Object> languages = new ArrayList<Object>();
             if (instance != null) {
                 try {
-                    languages.add(i18n.getField("currentLanguage").get(instance));
+                    languages.add(i18n.getMethod("getCurrentLanguage").invoke(instance));
                 } catch (Throwable ignored) {
                 }
             }
@@ -4283,11 +4432,13 @@ public final class LegacyContentRegistry {
                 if (entries instanceof java.util.Properties) {
                     java.util.Properties props = (java.util.Properties) entries;
                     if (!(props instanceof InjectingProperties)) {
-                        props = new InjectingProperties(props);
+                        boolean english = "en_US".equalsIgnoreCase(((net.minecraft.core.lang.Language)lang).getId());
+                        boolean russian = "ru_RU".equalsIgnoreCase(((net.minecraft.core.lang.Language)lang).getId());
+                        props = new InjectingProperties(props, english, russian);
                         if (entriesField != null) entriesField.set(lang, props);
                     }
                     for (Map.Entry<String, String> e : translations.entrySet()) {
-                        props.put(e.getKey(), e.getValue());
+                        ((InjectingProperties)props).inject(e.getKey(), e.getValue());
                         count++;
                     }
                 }
@@ -4304,26 +4455,106 @@ public final class LegacyContentRegistry {
 
 
     private static class InjectingProperties extends java.util.Properties {
-        InjectingProperties(java.util.Properties baseline) {
+        private final java.util.Set<Object> originalKeys;
+        private final boolean english;
+        private final boolean russian;
+        InjectingProperties(java.util.Properties baseline, boolean english, boolean russian) {
             putAll(baseline);
+            originalKeys = java.util.Set.copyOf(baseline.keySet());
+            this.english = english;
+            this.russian = russian;
+        }
+
+        synchronized void inject(String key, String value) {
+            if (!english && originalKeys.contains(key)) return;
+            super.put(key, russian ? localizedText(value) : value);
+        }
+
+        private String localizedText(String value) {
+            return localizePropertiesText(this,value);
         }
 
         @Override
         public synchronized String getProperty(String key) {
             if (super.get(key) == null) {
                 String v = translations.get(key);
-                if (v != null) super.put(key, v);
+                if (v != null) inject(key, v);
             }
             return super.getProperty(key);
         }
     }
 
+    private static String localizedTextKey(String text) {
+        try {
+            byte[] digest = java.security.MessageDigest.getInstance("SHA-256")
+                .digest(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            return "legacybridge.locale." + java.util.HexFormat.of().formatHex(digest);
+        } catch (java.security.NoSuchAlgorithmException impossible) {
+            throw new IllegalStateException(impossible);
+        }
+    }
+
+
+
+
+    private static String localizePropertiesText(java.util.Properties props,String text){
+        if(text==null)return null;
+        Object direct=props.get(localizedTextKey(text));
+        if(direct instanceof String translated)return translated;
+        if(text.indexOf('\n')<0)return text;
+        String[] lines=text.split("\\n",-1);
+        for(int i=0;i<lines.length;i++){
+            Object value=props.get(localizedTextKey(lines[i]));
+            if(value instanceof String translated)lines[i]=translated;
+        }
+        return String.join("\n",lines);
+    }
+
+    private static String localizeLegacyText(String text) {
+        if (text == null) return null;
+        try {
+            net.minecraft.core.lang.Language lang = net.minecraft.core.lang.I18n.getInstance().getCurrentLanguage();
+            if (!"ru_RU".equalsIgnoreCase(lang.getId())) return text;
+            java.lang.reflect.Field field = net.minecraft.core.lang.Language.class.getDeclaredField("entries");
+            field.setAccessible(true);
+            Object entries = field.get(lang);
+            if (entries instanceof java.util.Properties props) return localizePropertiesText(props,text);
+        } catch (Throwable ignored) {
+        }
+        return text;
+    }
+
+    public static String localizedExternalKey(String key, String fallback) {
+        if (!finalized || key == null) return fallback;
+        try {
+            net.minecraft.core.lang.Language lang = net.minecraft.core.lang.I18n.getInstance().getCurrentLanguage();
+            if (!"ru_RU".equalsIgnoreCase(lang.getId())) return fallback;
+            java.lang.reflect.Field field = net.minecraft.core.lang.Language.class.getDeclaredField("entries");
+            field.setAccessible(true);
+            Object entries = field.get(lang);
+            if (entries instanceof java.util.Properties props) {
+                String direct = props.getProperty(key);
+                if (direct != null) return direct;
+                if (fallback != null) return localizePropertiesText(props,fallback);
+            }
+        } catch (Throwable ignored) {
+        }
+        return fallback;
+    }
+
     private static boolean translationsLive;
+    private static volatile Object translationsLanguage;
 
 
     public static void refreshTranslations() {
-        if (translationsLive || translations.isEmpty()) return;
+        if (translations.isEmpty()) return;
+        Object language = null;
+        try { language = net.minecraft.core.lang.I18n.getInstance().getCurrentLanguage(); } catch (Throwable ignored) {}
+        if (translationsLive && translationsLanguage == language) return;
+        boolean wasLive = translationsLive;
         if (applyTranslations() > 0) {
+            translationsLanguage = language;
+            if (wasLive) return;
             translationsLive = true;
             Logger.info("[content] translations live");
 
@@ -4395,16 +4626,30 @@ public final class LegacyContentRegistry {
         }
         if(pi==null&&pb==null)return null;
         String display=item.getTranslatedName(stack);
+        String sourceDisplay=pi!=null?pi.display:pb.display;
         int meta=stack.getMetadata();
+        try {
+            if (!"en_US".equalsIgnoreCase(net.minecraft.core.lang.I18n.getInstance().getCurrentLanguage().getId())) {
+                String key=pi!=null?itemVariantNameKey(pi.shimItem,meta):null;
+                if(key==null&&pi!=null&&pi.stationNamed)key=item.getLanguageKey(stack);
+                if(key==null && pb!=null)key=blockItemNameKey(item,meta);
+                if(key==null && pb!=null)key=blockNameKey(pb.btaBlock,meta);
+                String source=key==null?null:translations.get(key+".name");
+                if(source==null && pi!=null)source=translations.get("item."+pi.modId+"."+pi.slug+"."+meta+".name");
+                if(source==null)source=pi!=null?pi.display:pb.display;
+                if(source!=null)sourceDisplay=source;
+            }
+        } catch (Throwable ignored) {
+        }
         String desc=null;
-        if(pi!=null)desc=LegacyConfigManager.descriptionFor(pi.modId,"item",pi.slug,pi.shimItem.getClass().getName(),display,meta,pi.display);
-        if(desc==null&&pb!=null)desc=LegacyConfigManager.descriptionFor(pb.modId,"block",pb.slug,pb.shimBlock.getClass().getName(),display,meta,pb.display);
+        if(pi!=null)desc=LegacyConfigManager.descriptionFor(pi.modId,"item",pi.slug,pi.shimItem.getClass().getName(),display,meta,sourceDisplay);
+        if(desc==null&&pb!=null)desc=LegacyConfigManager.descriptionFor(pb.modId,"block",pb.slug,pb.shimBlock.getClass().getName(),display,meta,sourceDisplay);
 
 
 
         if(desc==null&&pb!=null)desc=LegacyConfigManager.descriptionFor(pb.modId,"item",pb.slug,
-            item instanceof net.minecraft.src.ItemBlock?item.getClass().getName():"net.minecraft.src.ItemBlock",display,meta,pb.display);
-        return desc;
+            item instanceof net.minecraft.src.ItemBlock?item.getClass().getName():"net.minecraft.src.ItemBlock",display,meta,sourceDisplay);
+        return localizeLegacyText(desc);
     }
 
 

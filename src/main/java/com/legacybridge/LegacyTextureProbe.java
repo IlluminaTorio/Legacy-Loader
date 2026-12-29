@@ -1,8 +1,8 @@
 package com.legacybridge;
 
-                                                                         
-                                                                      
-                                                                              
+
+
+
 public final class LegacyTextureProbe {
     private static final class State {String path;}
     private static final ThreadLocal<State> ACTIVE=new ThreadLocal<>();

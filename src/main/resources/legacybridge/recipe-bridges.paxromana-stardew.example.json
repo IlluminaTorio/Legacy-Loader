@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "enabled": false,
+  "rules": [
+    {
+      "id": "stardew-fruit-soup-paxromana-grapes",
+      "owner": "stardew",
+      "recipe": "stardew:workbench/fruit_soup",
+      "output": {
+        "item": "stardew:item/food_stew_fruit",
+        "meta": 0
+      },
+      "input": {
+        "item": "stardew:item/food_grapes",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "paxromana:item/grapes_black",
+          "meta": 0
+        },
+        {
+          "item": "paxromana:item/grapes_white",
+          "meta": 0
+        }
+      ]
+    }
+  ]
+}

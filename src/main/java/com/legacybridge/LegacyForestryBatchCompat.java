@@ -19,6 +19,7 @@ import org.objectweb.asm.tree.*;
 public final class LegacyForestryBatchCompat {
     private LegacyForestryBatchCompat(){}
     private static final String STILL="forestry.factory.MachineStill", FERMENTER="forestry.factory.MachineFermenter";
+    private static final String CENTRIFUGE="forestry.factory.MachineCentrifuge";
     private static final String SQUEEZER="forestry.factory.MachineSqueezer", MOISTENER="forestry.factory.MachineMoistener";
     private static final String KEY="LegacyBridgeForestryBatch";
     private static final String SHA="4a99553fcf676c20a69be16f94e8f56ac4067ac1ba2de42d97c3e6e93d9e7585";
@@ -33,7 +34,7 @@ public final class LegacyForestryBatchCompat {
         String n=r.getClassName().replace('/','.');
         if(n.equals("forestry.mail.ProxyMail"))return repairMailbox(r);
         if(n.equals("forestry.core.items.ItemLiquidContainer"))return repairLiquidStorage(r);
-        boolean progressOnly=n.equals(SQUEEZER)||n.equals(MOISTENER);
+        boolean progressOnly=n.equals(CENTRIFUGE)||n.equals(SQUEEZER)||n.equals(MOISTENER);
         if(!n.equals(STILL)&&!n.equals(FERMENTER)&&!progressOnly)return bytes;
         ClassNode c=new ClassNode();r.accept(c,0);
         int count=0;
@@ -129,7 +130,7 @@ public final class LegacyForestryBatchCompat {
     private static void restoreProgress(Object machine,CompoundTag nbt,String cls)throws ReflectiveOperationException{
         int left=nbt.getInteger("ProductionTime"),total=i(machine,"timePerItem");
         if(left<=0||left>total||f(machine,"currentRecipe").get(machine)==null)return;
-        if(cls.equals(SQUEEZER)){
+        if(cls.equals(CENTRIFUGE)||cls.equals(SQUEEZER)){
             if(nbt.getInteger("TimePerItem")!=total)return;
         }else{
             if(!nbt.containsKey("CurrentProduct"))return;
@@ -145,7 +146,7 @@ public final class LegacyForestryBatchCompat {
     public static void read(Object machine,CompoundTag nbt){
         try{
             String cls=machine.getClass().getName();
-            if(cls.equals(SQUEEZER)||cls.equals(MOISTENER)){restoreProgress(machine,nbt,cls);return;}
+            if(cls.equals(CENTRIFUGE)||cls.equals(SQUEEZER)||cls.equals(MOISTENER)){restoreProgress(machine,nbt,cls);return;}
             if(!nbt.containsKey(KEY))return;
             CompoundTag saved=nbt.getCompound(KEY);
             if(saved.getInteger("Version")!=1)return;

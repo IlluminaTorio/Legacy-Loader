@@ -12,6 +12,30 @@ import java.util.*;
 public final class FutureContent {
     private FutureContent() {}
 
+
+
+
+    private static boolean visible(Object mod,String version) {
+        if(mod==null)return false;
+        Class<?> type=mod.getClass();
+        var owner=type.getClassLoader() instanceof LegacyClassLoader loader ?
+            loader.ownerOf(type.getName()):BridgeRuntime.ownerOfClass(type.getName());
+        return owner==null || owner.future==null || version.equals(owner.future.generation().sourceVersion);
+    }
+    public static boolean isModLoaded(String name,String version){
+        for(Object m:BridgeRuntime.REGISTERED_MODS){
+            if(m==null)continue;
+            var type=m.getClass();
+            if((type.getName().equals(name)||type.getSimpleName().equals(name)) && visible(m,version))return true;
+        }
+        return false;
+    }
+    public static List<Object> loadedMods(String version){
+        List<Object> result=new ArrayList<>();
+        for(Object m:BridgeRuntime.REGISTERED_MODS)if(visible(m,version))result.add(m);
+        return result;
+    }
+
     public static boolean accepts(LegacyModContainer owner,String sourceModId) {
         if (owner==null || owner.future==null || sourceModId==null) return false;
         if (owner.id.equals(sourceModId)) return true;
@@ -61,6 +85,39 @@ public final class FutureContent {
             case 123 -> Blocks.LAMP_IDLE;
             case 124 -> Blocks.LAMP_ACTIVE;
             default -> null;
+        };
+    }
+
+    public static int additionalBlockId(net.minecraft.core.block.Block<?> b) {
+        if(b==null)return -1;
+        if(b==Blocks.BRICK_STONE_POLISHED || b==Blocks.BRICK_STONE_POLISHED_MOSSY)return 98;
+        if(b==Blocks.FENCE_GATE_PLANKS_OAK)return 107;
+        if(b==Blocks.STAIRS_BRICK_CLAY)return 108;
+        if(b==Blocks.STAIRS_BRICK_STONE_POLISHED)return 109;
+        if(b==Blocks.BRICK_NETHERRACK)return 112;
+        if(b==Blocks.STAIRS_BRICK_NETHERRACK)return 114;
+        if(b==Blocks.LAMP_IDLE)return 123;
+        if(b==Blocks.LAMP_ACTIVE)return 124;
+        return -1;
+    }
+
+
+
+
+    public static Block blockAt(Block[] table,int id,int lastStock) {
+        Block old=table[id];
+        if(table!=Block.blocksList || id<97 || id>lastStock || !hasNativeBlock(id))return old;
+        if(old!=null && !old.vanillaStatic){
+            var owner=BridgeRuntime.owner(null);
+            if(owner!=null && LegacyIdMap.blockHandleById(owner.id,id)!=null)return old;
+        }
+        return stockBlock(id);
+    }
+
+    public static boolean hasNativeBlock(int id) {
+        return switch(id) {
+            case 98,107,108,109,112,114,123,124 -> true;
+            default -> false;
         };
     }
 

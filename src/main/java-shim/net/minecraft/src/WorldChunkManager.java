@@ -31,12 +31,24 @@ public class WorldChunkManager {
                 if(getClass().getName().equals("BiosphereWeather")){
                         return loadBlockGeneratorData(null,x,z,1,1)[0];
                 }
+                BiomeGenBase result=sampleBiome(x,z);
+                temperature=getTemperatures(temperature,x,z,1,1);
+                humidity=getHumidityArray(humidity,x,z,1,1);
+                return result;
+        }
+
+        private BiomeGenBase sampleBiome(int x,int z) {
                 try {
                         net.minecraft.core.world.biome.Biome b = provider.getBiome(x, 0, z);
                         return LegacyBiomeResolver.shimFor(b);
                 } catch (Throwable t) {
                         return null;
                 }
+        }
+
+        private BiomeGenBase sampleForGrid(int x,int z) {
+
+                return getClass()==WorldChunkManager.class?sampleBiome(x,z):getBiomeGenAt(x,z);
         }
 
         public BiomeGenBase getBiomeGenAtChunkCoord(net.minecraft.core.world.chunk.ChunkCoordinates c) {
@@ -83,7 +95,7 @@ public class WorldChunkManager {
                 BiomeGenBase[] out = new BiomeGenBase[width * depth];
                 for (int dz = 0; dz < depth; dz++) {
                         for (int dx = 0; dx < width; dx++) {
-                                out[dz * width + dx] = getBiomeGenAt(x + dx, z + dz);
+                                out[dz * width + dx] = sampleForGrid(x + dx, z + dz);
                         }
                 }
                 temperature = getTemperatures(temperature, x, z, width, depth);
@@ -113,9 +125,11 @@ public class WorldChunkManager {
                 }
                 for (int dz = 0; dz < depth; dz++) {
                         for (int dx = 0; dx < width; dx++) {
-                                dest[dz * width + dx] = getBiomeGenAt(x + dx, z + dz);
+                                dest[dz * width + dx] = sampleForGrid(x + dx, z + dz);
                         }
                 }
+                temperature=getTemperatures(temperature,x,z,width,depth);
+                humidity=getHumidityArray(humidity,x,z,width,depth);
                 return dest;
         }
 

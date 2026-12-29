@@ -20,6 +20,7 @@ final class LegacyNativeMachineRecipes {
     private LegacyNativeMachineRecipes(){}
 
     static void append(List<Source> all) {
+        LegacyIndustryMachineRecipes.append(all);
         if(!LegacyBTA73Bridge.sourceArchiveMatches("deep",DEEP_151)&&!LegacyBTA73Bridge.sourceArchiveMatches("deep",DEEP_1601))return;
         appendGroup(all,"deep","freezer","DEEP Freezer","silveon22.deep.recipe.RecipeEntryFreezer",
                 "silveon22.deep.mob.TileEntityFreezer",true);

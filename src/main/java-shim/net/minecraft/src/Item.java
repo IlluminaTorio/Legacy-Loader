@@ -72,7 +72,27 @@ public class Item extends net.minecraft.core.item.Item implements forge.ITexture
 
 
         private Item(int id, int maxStackSize, boolean allocate, int slot) {
-                super(keyFor(id, allocate, slot), nsidFor(id, allocate, slot), slot);
+                this(id,maxStackSize,allocate,slot,null);
+        }
+        protected Item(int id, com.legacybridge.bridge.LegacyStationAnnotatedBlockItems.Token factory) {
+                this(id,64,true,factory==null?slotFor(id,true):factory.slot(),factory);
+        }
+        private Item(int id, int maxStackSize, boolean allocate, int slot, com.legacybridge.bridge.LegacyStationAnnotatedBlockItems.Token factory) {
+                super(keyFor(id, factory==null&&allocate, slot), nsidFor(id, factory==null&&allocate, slot), slot);
+                if(factory!=null) {
+                        this.legacyId=factory.raw();
+                        this.shiftedIndex=factory.raw();
+                        this.vanillaStatic=true;
+                        this.nativeBlockToken=factory.physical();
+                        this.maxStackSize=factory.physical().getItemStackLimit(null);
+                        super.setMaxStackSize(this.maxStackSize);
+                        net.minecraft.core.item.Item.itemsMap.remove(namespaceID,this);
+                        net.minecraft.core.item.Item.nameToIdMap.remove(getKey());
+                        if(net.minecraft.core.item.Item.itemsList[this.id]!=this)throw new IllegalStateException("Transient annotated source item registry ownership changed");
+                        net.minecraft.core.item.Item.itemsList[this.id]=null;
+                        if(net.minecraft.core.item.Item.highestItemId<=this.id)net.minecraft.core.item.Item.highestItemId=factory.previousHighest();
+                        return;
+                }
 
 
 
@@ -284,6 +304,7 @@ private static int slotFor(int id, boolean allocate) {
         }
 
         public Item setHasSubtypes(boolean flag) {
+                if(this instanceof ItemBlock original)original.ll$stationRecordSubtypes(flag);
                 this.hasSubtypes = flag;
                 super.setHasSubtypes(flag);
                 return this;
@@ -519,6 +540,8 @@ private static int slotFor(int id, boolean allocate) {
         public net.minecraft.core.item.ItemStack onUse(net.minecraft.core.item.ItemStack stack, net.minecraft.core.world.World world,
                                                        net.minecraft.core.entity.player.Player player) {
                 if(com.legacybridge.FutureItemUse.active(player,stack))return stack;
+                net.minecraft.core.item.ItemStack nya=com.legacybridge.bridge.LegacyNyaFluidBuckets.place(stack,world,player);
+                if(nya!=null)return nya;
                 net.minecraft.src.ItemStack view = com.legacybridge.LegacyCompat.stackOf(stack);
                 int originalCount = view.stackSize;
                 int originalDamage = view.itemDamage;
@@ -602,6 +625,10 @@ private static int slotFor(int id, boolean allocate) {
 
         public int getDamageVsEntity(net.minecraft.core.entity.Entity entity) {
             return this.damageVsEntity < 1 ? 1 : this.damageVsEntity;
+        }
+
+        public boolean onBlockStartBreak(ItemStack stack,int x,int y,int z,net.minecraft.core.entity.player.Player player){
+            return false;
         }
 
 
@@ -991,7 +1018,8 @@ private static int slotFor(int id, boolean allocate) {
         }
 
         public EnumAction getItemUseAction(ItemStack stack) { return this instanceof ItemFood?EnumAction.eat:EnumAction.none; }
-        public EnumRarity getRarity(ItemStack stack) { return EnumRarity.common; }
+        public boolean hasEffect(ItemStack stack) { return stack!=null && stack.isItemEnchanted(); }
+        public EnumRarity getRarity(ItemStack stack) { return stack!=null && stack.isItemEnchanted()?EnumRarity.rare:EnumRarity.common; }
         public boolean isMap() { return this instanceof ItemMap; }
 
         public int getRenderPasses(int damage) { return requiresMultipleRenderPasses()?2:1; }

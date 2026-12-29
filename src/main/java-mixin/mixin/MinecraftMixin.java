@@ -116,6 +116,12 @@ public abstract class MinecraftMixin {
                 .closeOnEsc(0).closeOnEnter(0).build());
     }
 
+    @Inject(method="runTick()V",at=@At("TAIL"),require=1)
+    private void lb$legacyTileDescriptions(CallbackInfo ci){
+        com.legacybridge.LegacyTileDescriptions.tick(((net.minecraft.client.Minecraft)(Object)this).currentWorld);
+        com.legacybridge.bridge.LegacyWideStationState.clientTick(((net.minecraft.client.Minecraft)(Object)this).currentWorld);
+    }
+
 
 
     @Inject(method = "runTick()V", at = @At("HEAD"), require = 1)
@@ -149,6 +155,8 @@ public abstract class MinecraftMixin {
         if(reason!=null){lb$saveBlocked=reason;ci.cancel();return;}
         var mc=(net.minecraft.client.Minecraft)(Object)this;
         java.nio.file.Path saves=mc.getMinecraftDir().toPath().resolve("saves");
+        String numericalBlocker=com.legacybridge.LegacyNumericalSync.localWorldBlocker(saves.resolve(name));
+        if(numericalBlocker!=null){ci.cancel();lb$saveBlocked=numericalBlocker;return;}
         String copy=null;
         try {
             if(com.legacybridge.LegacyBetaWorldImport.needsImport(saves.resolve(name)))

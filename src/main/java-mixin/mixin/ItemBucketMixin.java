@@ -25,6 +25,8 @@ public abstract class ItemBucketMixin {
     @Inject(method = "onUse", at = @At("HEAD"), cancellable = true, require = 1)
     private void legacybridge$customBucket(ItemStack empty, World world, Player player,
                                            CallbackInfoReturnable<ItemStack> cir) {
+        ItemStack nya=com.legacybridge.bridge.LegacyNyaFluidBuckets.pickup(empty,world,player);
+        if(nya!=null){cir.setReturnValue(nya);return;}
         if (world.isClientSide || empty.stackSize <= 0 ||
                 !ItemBucket.STATE_EMPTY.equals(ItemBucket.getState(empty)) ||
                 (MinecraftForge.getCustomBucketHandlers().isEmpty()&&!com.legacybridge.LegacyLiquidTankCompat.active())) return;

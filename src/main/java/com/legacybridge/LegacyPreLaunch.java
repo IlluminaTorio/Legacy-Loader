@@ -35,6 +35,9 @@ public class LegacyPreLaunch implements
 
     @Override
     public void onPreLaunch() {
+        com.legacybridge.bridge.BabricBridge.verifyAgentReceipts();
+        com.legacybridge.agent.LegacyBabricAutoSetup.prepare();
+        LegacyDedicatedClientStubMixins.apply();
         try {
             var fabric=net.fabricmc.loader.api.FabricLoader.getInstance();
             if(fabric.getModContainer("minecraft").map(m->"8.0.1".equals(m.getMetadata().getVersion().getFriendlyString())).orElse(false))

@@ -87,6 +87,13 @@ public final class LegacyCreativeVisibility {
             }catch(ReflectiveOperationException|java.io.IOException|RuntimeException|LinkageError bad){Logger.warn("[catalog] Millenaire registered variants unavailable: "+bad);}
         }
         prepareBtwCatalogVariants(invalid);
+        for(var p:LegacyContentRegistry.blocks()){
+            if(!p.stationNamed||!p.registered||!(p.btaBlock instanceof Block<?> b)||!p.modId.equals(b.namespaceId().namespace()))continue;
+            int valid=com.legacybridge.bridge.LegacyStationContent.authoredAtlasCatalogMask(p.shimBlock);
+            if(valid==0)continue;Item item=b.asItem();var token=com.legacybridge.bridge.LegacyStationBlockItems.sourceForNative(item);
+            if(item==null||Item.getItem(item.id)!=item||!(token instanceof net.minecraft.src.ItemBlock original)||original.ll$stationFactoryBlock()!=p.shimBlock||!Set.of("net.modificationstation.stationapi.api.template.item.MetaNamedBlockItem","net.newfrontiercraft.nfc.block.item.BioluminescentMushroomBlockItem","net.newfrontiercraft.nfc.block.item.BloodMoonFlowerBlockItem","net.newfrontiercraft.nfc.block.item.SlabBlockItem","net.newfrontiercraft.nfc.block.item.StairBlockItem").contains(original.getClass().getName()))continue;
+            int excluded=0xffff&~valid;if(excluded!=0)invalid.put(item,excluded);
+        }
         INVALID_META=Collections.unmodifiableMap(invalid);
         if(!invalid.isEmpty())Logger.info("[catalog] exact decorative variant filters="+invalid.size());
     }
@@ -210,7 +217,8 @@ public final class LegacyCreativeVisibility {
                 && block.hasTag(BlockTags.NOT_IN_CREATIVE_MENU)) mark(item);
     }
     static void markTechnicalBlock(LegacyContentRegistry.PendingBlock p){
-        if(!(p.btaBlock instanceof Block<?> block)||LegacyContentRegistry.shimOf(block)!=p.shimBlock)return;
+        if(!(p.btaBlock instanceof Block<?> block))return;
+        if(LegacyContentRegistry.shimOf(block)!=p.shimBlock&&!(p.stationNamed&&p.modId.equals(block.namespaceId().namespace())&&block.namespaceId().toString().equals(p.modId+":block/"+p.slug)&&com.legacybridge.bridge.LegacyStationContent.authoredTechnicalBlock(p.shimBlock)))return;
         Item item;
         try{item=block.asItem();}catch(RuntimeException|LinkageError noInventoryRepresentation){return;}
         if(!owned(item,p.modId))return;
@@ -221,6 +229,8 @@ public final class LegacyCreativeVisibility {
         String cls = p.shimBlock == null ? "" : p.shimBlock.getClass().getName();
         String simple = cls.substring(cls.lastIndexOf('.') + 1);
         if(LegacyWecraftCompat.hidden(p))return true;
+        if(p.stationNamed&&com.legacybridge.bridge.LegacyStationContent.authoredTechnicalBlock(p.shimBlock))return true;
+        try{if(p.btaBlock instanceof Block<?> actual&&com.legacybridge.bridge.LegacyStationBlockItems.automaticItemExcluded(actual.asItem()))return true;}catch(RuntimeException|LinkageError unavailable){}
 
 
 
@@ -287,7 +297,7 @@ public final class LegacyCreativeVisibility {
         try{return p.btaBlock instanceof Block<?> b&&hidden(b.asItem());}
         catch(RuntimeException|LinkageError noInventoryRepresentation){return false;}
     }
-    public static boolean hidden(Object item){return HIDDEN.contains(item)||LegacyMillenairePresentation.internalPanelItem(item)||FutureSpawnerRules.hidden(item)||FutureStockUse.hidden(item);}
+    public static boolean hidden(Object item){return com.legacybridge.bridge.LegacyStationBlockItems.automaticItemExcluded(item)||HIDDEN.contains(item)||LegacyMillenairePresentation.internalPanelItem(item)||FutureSpawnerRules.hidden(item)||FutureStockUse.hidden(item);}
     private static final ClassValue<java.util.Optional<java.lang.reflect.Method>> STACK_METHOD=new ClassValue<>(){
         @Override protected java.util.Optional<java.lang.reflect.Method> computeValue(Class<?> type){
             try{return java.util.Optional.of(type.getMethod("getItemStack"));}

@@ -18,14 +18,23 @@ import com.legacybridge.LegacyCompat;
 
 public class ItemBlock extends Item {
         public final int blockLegacyId;
+        private final Block stationFactoryBlock;
+        private Boolean stationExplicitSubtypes;
+        public final Block ll$stationFactoryBlock(){return stationFactoryBlock;}
+        public final Boolean ll$stationExplicitSubtypes(){return stationExplicitSubtypes;}
+        final void ll$stationRecordSubtypes(boolean value){if(stationFactoryBlock!=null)stationExplicitSubtypes=value;}
 
 
         public ItemBlock(int blockIdMinus256) {
-                super(blockIdMinus256);
-                this.blockLegacyId = blockIdMinus256 + 256;
+                this(blockIdMinus256,com.legacybridge.bridge.LegacyStationAnnotatedBlockItems.claim(blockIdMinus256));
+        }
+        private ItemBlock(int blockIdMinus256,com.legacybridge.bridge.LegacyStationAnnotatedBlockItems.Token factory) {
+                super(blockIdMinus256,factory);
+                this.blockLegacyId = factory==null?blockIdMinus256 + 256:factory.raw();
+                this.stationFactoryBlock=factory==null?null:factory.block();
 
                 try {
-                        Block b = blockLegacyId >= 0 && blockLegacyId < Block.blocksList.length
+                        Block b = stationFactoryBlock!=null?stationFactoryBlock:blockLegacyId >= 0 && blockLegacyId < Block.blocksList.length
                                         ? Block.blocksList[blockLegacyId] : null;
                         if (b != null) {
                                 this.iconIndex = b.getBlockTextureFromSide(2);
@@ -43,6 +52,7 @@ public class ItemBlock extends Item {
         ItemBlock(int shifted, net.minecraft.core.item.Item nativeItem, int slot, int previousHighest) {
                 super(shifted,nativeItem,slot,previousHighest);
                 this.blockLegacyId=shifted;
+                this.stationFactoryBlock=null;
         }
 
 
@@ -56,6 +66,14 @@ public class ItemBlock extends Item {
 
         public int getBlockID() {
                 return this.blockLegacyId;
+        }
+
+
+        public Block getBlock(){
+                if(stationFactoryBlock!=null)return stationFactoryBlock;
+                Object actual=com.legacybridge.LegacyContentRegistry.nativeBlockForOriginalItem(this);
+                if(actual instanceof net.minecraft.core.block.Block<?> b){Block source=Block.shimOf(b);if(source!=null)return source;}
+                return blockLegacyId>=0&&blockLegacyId<Block.blocksList.length?Block.blocksList[blockLegacyId]:null;
         }
 
         @Override

@@ -68,6 +68,7 @@ public class ItemStack {
         private transient int constructorItemId;
         private transient Block constructorBlock;
         public transient CompoundTag stackTagCompound;
+        private transient com.legacybridge.bridge.LegacyStationItemNbt.State stationNbtState;
 
         private static final String NATIVE_SAVE_KEY="LegacyBridgeNativeStack";
         private transient String savedNativeKey;
@@ -153,6 +154,7 @@ public class ItemStack {
                     if(exact==null)return null;
                     constructorItem=exact;constructorItemId=itemID;
                     if(exact instanceof Item shim)return shim;
+                    Item station=com.legacybridge.bridge.LegacyStationBlockItems.sourceForNative(exact);if(station!=null)return station;
                     if(exact instanceof net.minecraft.core.item.block.ItemBlock<?> block){
                         var original=com.legacybridge.LegacyContentRegistry.originalBlockItem(block.getBlock());
                         if(original!=null)return original;
@@ -164,6 +166,9 @@ public class ItemStack {
                         if(stock>0)return Item.byShiftedIndex(stock);
                     }
                     if(LegacyIdMap.legacyItemId(exact)<0&&LegacyVanillaVariants.itemFamily(exact)<0)return null;
+                }
+                if(constructorItemId==itemID&&constructorItem instanceof net.minecraft.core.item.block.ItemBlock<?> nativeItem){
+                    Item station=com.legacybridge.bridge.LegacyStationBlockItems.sourceForNative(nativeItem);if(station!=null)return station;
                 }
 
 
@@ -189,6 +194,7 @@ public class ItemStack {
 
         public CompoundTag writeToNBT(CompoundTag tag) {
                 CompoundTag currentTag=getTagCompound();
+                com.legacybridge.bridge.LegacyStationItemNbt.writeSource(tag,currentTag);
                 if(currentTag!=null)tag.putCompound("tag",currentTag.clone());
                 else tag.getValue().remove("tag");
                 refreshLiveSnapshot();
@@ -227,6 +233,7 @@ public class ItemStack {
         public ItemStack readFromNBT(CompoundTag tag) {
                 itemID=tag.getShort("id");stackSize=tag.getShort("Count");itemDamage=tag.getShort("Damage");
                 backing=null;liveInventoryView=false;liveInventoryChanged=null;
+                stationNbtState=null;
                 constructorItem=null;constructorBlock=null;constructorItemId=-1;
                 stackTagCompound=tag.containsKey("tag")?tag.getCompound("tag").clone():null;savedNativeKey=null;steelCanonicalId=-1;steelLegacyId=-1;
                 try{
@@ -243,6 +250,7 @@ public class ItemStack {
                         }
                     }
                 }catch(RuntimeException|LinkageError malformed){savedNativeKey=null;}
+                stackTagCompound=com.legacybridge.bridge.LegacyStationItemNbt.readSource(tag,stackTagCompound);
                 if(stackTagCompound!=null)constructorItemId=itemID;
                 if(tag.getShort("bookId")>0)lb$setWkBookId(tag.getShort("bookId"));
                 return this;
@@ -352,6 +360,7 @@ public class ItemStack {
                 if(other==null)return false;
                 refreshLiveSnapshot();other.refreshLiveSnapshot();
                 if (other.itemID != itemID || other.itemDamage != itemDamage) return false;
+                if(!com.legacybridge.bridge.LegacyStationItemNbt.equal(getTagCompound(),other.getTagCompound()))return false;
                 boolean fluid=opaqueBucketView(),otherFluid=other.opaqueBucketView();
                 if(fluid||otherFluid){
 
@@ -505,6 +514,7 @@ public class ItemStack {
         }
 
         public net.minecraft.core.item.ItemStack toCore() {
+                flushStationNbt();
                 if(savedNativeKey!=null){
                     if(itemID==savedLegacyId){
                         var exact=resolveSavedItem();
@@ -831,6 +841,8 @@ public class ItemStack {
         }
 
         public EnumAction getItemUseAction() { return getItem()==null?EnumAction.none:getItem().getItemUseAction(this); }
+        public boolean isItemEnchanted(){var tag=getTagCompound();return tag!=null && tag.containsKey("ench");}
+        public boolean hasEffect(){var item=getItem();return item!=null && item.hasEffect(this);}
         public EnumRarity getRarity() { return getItem()==null?EnumRarity.common:getItem().getRarity(this); }
         public java.util.List<String> getTooltip() {
                 java.util.List<String> lines=new java.util.ArrayList<>();
@@ -838,7 +850,34 @@ public class ItemStack {
                 if(item!=null){lines.add(item.getItemDisplayName(this));item.addInformation(this,lines);}
                 return lines;
         }
+
+
+
+        public CompoundTag getStationNbt(){
+                if(backing!=null&&itemID==constructorItemId&&(Object)backing instanceof com.legacybridge.bridge.LegacyStationItemNbt.Access source)
+                        return source.legacybridge$getStationNbt(liveInventoryView?this::notifyLiveInventoryChanged:null);
+                if(stationNbtState==null)stationNbtState=new com.legacybridge.bridge.LegacyStationItemNbt.State();
+                return stationNbtState.get(stackTagCompound,null);
+        }
+        public void setStationNbt(CompoundTag payload){
+                if(backing!=null&&itemID==constructorItemId&&(Object)backing instanceof com.legacybridge.bridge.LegacyStationItemNbt.Access source){
+                        source.legacybridge$setStationNbt(payload,liveInventoryView?this::notifyLiveInventoryChanged:null);return;
+                }
+                if(stationNbtState==null)stationNbtState=new com.legacybridge.bridge.LegacyStationItemNbt.State();
+                stackTagCompound=stationNbtState.set(stackTagCompound,payload,null);
+                if(stackTagCompound!=null&&constructorItem==null&&constructorBlock==null)constructorItemId=itemID;
+        }
+        private void flushStationNbt(){
+                if(backing!=null&&itemID==constructorItemId){
+                        com.legacybridge.bridge.LegacyStationItemNbt.flush(backing);return;
+                }
+                if(stationNbtState!=null){
+                        stackTagCompound=stationNbtState.flush(stackTagCompound);
+                        if(stackTagCompound!=null&&constructorItem==null&&constructorBlock==null)constructorItemId=itemID;
+                }
+        }
         public CompoundTag getTagCompound(){
+                flushStationNbt();
                 if(backing!=null && itemID==constructorItemId){
                         CompoundTag live=backing.getData();
 

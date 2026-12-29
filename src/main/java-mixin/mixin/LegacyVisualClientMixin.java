@@ -15,6 +15,7 @@ public abstract class LegacyVisualClientMixin {
     @Shadow private WorldClientMP worldClientMP;
     @Inject(method="handleCustomPayload",at=@At("HEAD"),cancellable=true,require=1)
     private void lb$visual(PacketCustomPayload payload,CallbackInfo ci){
+        if(com.legacybridge.bridge.LegacyWideStationState.receive(worldClientMP,payload)||com.legacybridge.LegacyTileDescriptions.receive(worldClientMP,payload)||com.legacybridge.client.LegacyRedPowerSettingsClient.receive((PacketHandlerClient)(Object)this,net.minecraft.client.Minecraft.getMinecraft(),worldClientMP,payload)){ci.cancel();return;}
         if(!LegacyVisualState.CHANNEL.equals(payload.channel))return;
         ci.cancel();
         byte[] data=payload.data;

@@ -114,5 +114,12 @@ final class LegacyStationJsonRecipes {
     }
     private static JsonObject object(JsonElement e,String label){if(e==null||!e.isJsonObject())throw new IllegalArgumentException("Invalid "+label);return e.getAsJsonObject();}
     private static String string(JsonElement e,String label){if(e==null||!e.isJsonPrimitive()||!e.getAsJsonPrimitive().isString())throw new IllegalArgumentException("Invalid "+label);return e.getAsString();}
-    private static int integer(JsonObject o,String key,int fallback,int min,int max){if(!o.has(key))return fallback;var e=o.get(key);if(!e.isJsonPrimitive()||!e.getAsJsonPrimitive().isNumber())throw new IllegalArgumentException("Invalid source "+key);int n=e.getAsBigDecimal().intValueExact();if(n<min||n>max)throw new IllegalArgumentException("Bounded source "+key);return n;}
+    private static int integer(JsonObject o,String key,int fallback,int min,int max){if(!o.has(key))return fallback;var e=o.get(key);if(!e.isJsonPrimitive())throw new IllegalArgumentException("Invalid source "+key);
+        var primitive=e.getAsJsonPrimitive();
+
+
+
+
+        if(!primitive.isNumber()&&!(primitive.isString()&&primitive.getAsString().matches("-?[0-9]{1,8}")))throw new IllegalArgumentException("Invalid source "+key);
+        int n=e.getAsBigDecimal().intValueExact();if(n<min||n>max)throw new IllegalArgumentException("Bounded source "+key);return n;}
 }

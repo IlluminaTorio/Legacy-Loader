@@ -27,14 +27,23 @@ public final class LegacyEarlyIconApi {
     public static void installModels(){installModels(ItemModelDispatcher.getInstance());}
     public static void installModels(ItemModelDispatcher dispatch){
         Set<String> namespaces;synchronized(LegacyEarlyIconApi.class){namespaces=Set.copyOf(assetsByToken.keySet());}
-        if((namespaces.isEmpty()&&!com.legacybridge.bridge.LegacyEarlyBuilderApi.hasSprites())||TextureRegistry.worldAtlas==null)return;
+        if((namespaces.isEmpty()&&!com.legacybridge.bridge.LegacyEarlyBuilderApi.hasSprites()&&!com.legacybridge.bridge.LegacyEarlyItemConstruction.hasTextures())||TextureRegistry.worldAtlas==null)return;
         int installed=0;
         for(Item item:Item.itemsList){if(item==null||item.namespaceID==null)continue;
+            if(com.legacybridge.bridge.LegacyEarlyItemConstruction.owns(item)){
+                String sourceIcon=com.legacybridge.bridge.LegacyEarlyItemConstruction.explicit(item);Method stackMethod=null,metaMethod=null;
+                try{stackMethod=item.getClass().getMethod("getIconIndex",ItemStack.class);}catch(NoSuchMethodException ignored){}
+                try{metaMethod=item.getClass().getMethod("getIconFromDamage",int.class);}catch(NoSuchMethodException ignored){}
+                if(metaMethod!=null&&stackMethod!=null&&stackMethod.getDeclaringClass()==com.legacybridge.compat.catalyst1.energy.impl.ItemEnergyContainer.class)stackMethod=null;
+                if(sourceIcon!=null||stackMethod!=null||metaMethod!=null){dispatch.addDispatch(new OldStackIconModel(item,sourceIcon,stackMethod,metaMethod));installed++;continue;}
+            }
             String explicit=com.legacybridge.bridge.LegacyEarlyBuilderApi.sprite(item);
             if(explicit!=null&&TextureRegistry.hasTexture(explicit)){
                 ItemModel existing=dispatch.getDispatch(new ItemStack(item,1,0));
                 if(existing instanceof ExplicitModel)continue;
-                if(existing==null||existing==dispatch.getDefault()||existing==ItemModelDispatcher.emptyModel||existing.getClass()==ItemModelStandard.class){dispatch.addDispatch(new ExplicitModel(item,explicit));installed++;continue;}
+                boolean replace=existing==null||existing==dispatch.getDefault()||existing==ItemModelDispatcher.emptyModel;
+                if(existing!=null&&existing.getClass()==ItemModelStandard.class){IconCoordinate c=existing.getIcon(null,new ItemStack(item,1,0));replace|=com.legacybridge.bridge.LegacyEarlyBuilderApi.explicitSprite(item)||c==null||c==ItemModelStandard.ITEM_TEXTURE_MISSING||c==ItemModelStandard.ITEM_TEXTURE_UNASSIGNED;}
+                if(replace){dispatch.addDispatch(new ExplicitModel(item,explicit));installed++;continue;}
             }
             if(!namespaces.contains(item.namespaceID.namespace()))continue;
             try{
@@ -52,6 +61,14 @@ public final class LegacyEarlyIconApi {
             }catch(ReflectiveOperationException|RuntimeException failure){com.legacybridge.Logger.warn("[bta-early] original icon model not installed for "+item.namespaceID+": "+failure);}
         }
         if(installed>0)com.legacybridge.Logger.info("[bta-early] native historical icon models installed: "+installed);
+    }
+    private static final class OldStackIconModel extends ItemModelStandard {
+        final Method stackMethod,metaMethod;final String owner;
+        OldStackIconModel(Item item,String icon,Method stackMethod,Method metaMethod){super(item,false);this.owner=item.namespaceID.namespace();this.stackMethod=stackMethod;this.metaMethod=metaMethod;if(icon!=null)setIcon(icon);}
+        @Override public IconCoordinate getIcon(Entity entity,ItemStack stack){if(stack!=null)try{
+            Integer token=stackMethod!=null?(Integer)stackMethod.invoke(item,stack):metaMethod!=null?(Integer)metaMethod.invoke(item,stack.getMetadata()):null;
+            if(token!=null){String path=com.legacybridge.bridge.LegacyEarlyItemConstruction.asset(owner,token);if(path!=null&&TextureRegistry.hasTexture(path))return TextureRegistry.getTexture(path);}
+        }catch(ReflectiveOperationException|RuntimeException failure){}return super.getIcon(entity,stack);}
     }
     private static final class ExplicitModel extends ItemModelStandard{
         ExplicitModel(Item item,String sprite){super(item,false);setIcon(sprite);}

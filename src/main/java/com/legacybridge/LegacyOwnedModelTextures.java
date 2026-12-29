@@ -7,10 +7,12 @@ import javax.imageio.ImageIO;
 public final class LegacyOwnedModelTextures{
  private LegacyOwnedModelTextures(){}
  private static final Map<String,Map<String,String>> ICONS=new HashMap<>();
+ private static final Map<String,BufferedImage> sheets=new HashMap<>();
  public static boolean has(String namespace){return ICONS.containsKey(namespace);}
  public static String iconId(String namespace,String path){var m=ICONS.get(namespace);return m==null||path==null?null:m.get(path.startsWith("/")?path:"/"+path);}
- public static int export(File root){
-  int n=0;Set<String> wanted=new HashSet<>();
+ static void prepare(){
+  ICONS.clear();sheets.clear();
+  Set<String> wanted=new HashSet<>();
   for(var p:LegacyContentRegistry.blocks())if(p.registered&&p.shimBlock instanceof net.minecraft.src.Block b){
    var o=BridgeRuntime.ownerOfClass(b.getClass().getName());if(o!=null&&o.future!=null&&p.modId.equals(o.id)){
     int id=b.getRenderType();if(LegacyShapeRegistry.isCustomModelId(id)&&LegacyShapeRegistry.customModelItem3D(id))wanted.add(o.id);}}
@@ -32,13 +34,26 @@ public final class LegacyOwnedModelTextures{
      BufferedImage img=BridgeRuntime.textures().loadImageForModStrict(owner.id,full);
      if(img==null)continue;
      String hash=java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(full.getBytes(java.nio.charset.StandardCharsets.UTF_8))).substring(0,20);
-     String key="legacy_owned_model_"+hash;File path=new File(root,owner.id+"/textures/block/"+key+".png");path.getParentFile().mkdirs();
-     if(!path.exists()&&ImageIO.write(img,"png",path))n++;
-     paths.put(full,owner.id+":block/"+key);
+     String key=owner.id+":block/legacy_owned_model_"+hash;
+     sheets.put(key,img);paths.put(full,key);
     }
     if(!paths.isEmpty())ICONS.put(owner.id,Map.copyOf(paths));
    }catch(Exception|LinkageError failure){Logger.warn("[future model art] "+owner.id+": "+failure);}
   }
-  return n;
+ }
+ static Map<Integer,BufferedImage> preview(String namespace,net.minecraft.src.Block block){
+  if(!has(namespace))return Map.of();
+  return com.legacybridge.client.FutureModelIcons.bake(namespace,block,sheets);
+ }
+ public static int export(File root){
+  int n=0;
+  try{
+   for(var entry:sheets.entrySet()){
+    String key=entry.getKey();File path=new File(root,key.replace(":","/textures/")+".png");path.getParentFile().mkdirs();
+    try{if(!path.exists()&&ImageIO.write(entry.getValue(),"png",path))n++;}
+    catch(IOException failure){Logger.warn("[future model art] "+key+": "+failure);}
+   }
+   return n;
+  }finally{sheets.clear();}
  }
 }

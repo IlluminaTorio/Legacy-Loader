@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "enabled": false,
+  "rules": [
+    {
+      "id": "ironfurnaces-iron-retro-idle-furnace",
+      "owner": "ironfurnaces",
+      "recipe": "ironfurnaces:workbench/furnace_iron",
+      "output": {
+        "item": "ironfurnaces:block/furnace_iron_idle",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:block/furnace_stone_idle",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "retroblocks:block/retro_furnace",
+          "meta": 0
+        }
+      ]
+    },
+    {
+      "id": "stock-furnace-minecart-retro-idle-furnace",
+      "owner": "minecraft",
+      "recipe": "minecraft:workbench/minecart_with_furnace",
+      "output": {
+        "item": "minecraft:item/minecart_furnace",
+        "meta": 0
+      },
+      "input": {
+        "item": "minecraft:block/furnace_stone_idle",
+        "meta": 0
+      },
+      "accept": [
+        {
+          "item": "retroblocks:block/retro_furnace",
+          "meta": 0
+        }
+      ]
+    }
+  ]
+}

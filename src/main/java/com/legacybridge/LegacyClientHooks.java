@@ -66,6 +66,7 @@ public final class LegacyClientHooks {
         } catch (Throwable t) {
             Logger.warn("[client] 7.3x deferred initModels failed: " + t);
         }
+        try {com.legacybridge.client.LegacyEarlyAchievementClient.flush();} catch (Throwable t) {Logger.warn("[client] legacy achievement page registration failed: "+t);}
         try {
             applyItemModels();
         } catch (Throwable t) {
@@ -159,6 +160,7 @@ public final class LegacyClientHooks {
         }
         try {
             LegacyRecipeBridge.flush();
+            LegacyRecipeIngredientPatches.refresh();
         } catch (Throwable t) {
             Logger.warn("[client] recipe flush failed: " + t);
         }
@@ -168,7 +170,7 @@ public final class LegacyClientHooks {
 
 
 
-            int collected = collectModRenderers();
+            int collected = collectModRenderers()+com.legacybridge.bridge.LegacyStationRendererEvents.dispatch();
             Logger.info("[client] renderer callbacks collected: " + collected + " renderers");
         } catch (Throwable t) {
             Logger.warn("[client] renderer callback collection failed: " + t);
@@ -190,6 +192,13 @@ public final class LegacyClientHooks {
             refreshTMB();
         } catch (Throwable t) {
             Logger.warn("[client] TMB refresh failed: " + t);
+        }
+        if (com.legacybridge.client.LegacyAutoTest.enabled()) {
+            try {
+                com.legacybridge.client.LegacyAutoTest.start();
+            } catch (Throwable t) {
+                Logger.warn("[client] autotest arm failed: " + t);
+            }
         }
     }
 
@@ -454,7 +463,10 @@ public final class LegacyClientHooks {
                     }
                 }
                 var renderPassPlan=LegacyItemRenderPasses.plan(p.btaItem);
-                if(renderPassPlan!=null&&btaBlock==null&&p.btaItem instanceof net.minecraft.core.item.Item nativeItem){
+                if(btaBlock==null&&p.btaItem instanceof net.minecraft.core.item.Item gateItem&&com.legacybridge.bridge.LegacyStationBuildcraftGateArt.binds(gateItem,p.shimItem)){
+                    model=new com.legacybridge.client.LegacyStationGateItemModel(gateItem);
+                    flat++;
+                } else if(renderPassPlan!=null&&btaBlock==null&&p.btaItem instanceof net.minecraft.core.item.Item nativeItem){
                     model=new com.legacybridge.client.LegacyItemModelPasses(nativeItem,renderPassPlan);
                     flat++;
                 } else if (multiModel != null) {
@@ -554,7 +566,19 @@ public final class LegacyClientHooks {
                 if (!(wiredItem instanceof net.minecraft.core.item.Item)) continue;
                 net.minecraft.client.render.item.model.ItemModelStandard model;
                 String zipIcon=LegacyZiplineCompat.inventoryIcon(p);
-                if(zipIcon!=null)model=new net.minecraft.client.render.item.model.ItemModelStandard((net.minecraft.core.item.Item)wiredItem);
+                String stationFlat=p.modId+":item/"+p.slug;
+                boolean authoredFlat=p.stationNamed&&com.legacybridge.bridge.LegacyStationContent.flatBlockItemArt(p.shimBlock)!=null&&com.legacybridge.client.LegacyTextureLookup.find(stationFlat)!=null;
+                int flatMask=p.stationNamed?com.legacybridge.bridge.LegacyStationContent.authoredFlatMetaMask(p.shimBlock):0;
+                java.util.Map<Integer,net.minecraft.client.render.texture.stitcher.IconCoordinate> sourceFlat=new java.util.HashMap<>();
+                if(flatMask!=0){
+                    String ns=LegacyContentRegistry.namespaceIdOf(p.btaBlock,p.modId+":block/"+p.slug);
+                    String[] variants=LegacyContentRegistry.metaModelIds(p,ns);
+                    for(int i=0;i<16;i++)if((flatMask&(1<<i))!=0){String id=variants==null?null:variants[i];var ico=id==null?null:com.legacybridge.client.LegacyTextureLookup.find(id);if(ico!=null)sourceFlat.put(i,ico);}
+                    if(sourceFlat.size()!=Integer.bitCount(flatMask))sourceFlat.clear();
+                }
+                boolean authoredFlatMeta=!sourceFlat.isEmpty();
+                if(authoredFlatMeta)model=new com.legacybridge.client.LegacyItemModelMulti((net.minecraft.core.item.Item)wiredItem,sourceFlat);
+                else if(zipIcon!=null||authoredFlat)model=new net.minecraft.client.render.item.model.ItemModelStandard((net.minecraft.core.item.Item)wiredItem);
                 else if(p.shimBlock.getClass().getName().equals("BC_BlockBanner")){
                     var icons=new java.util.HashMap<Integer,net.minecraft.client.render.texture.stitcher.IconCoordinate>();
                     String ns=LegacyContentRegistry.namespaceIdOf(p.btaBlock,p.modId+":block/"+p.slug);
@@ -566,9 +590,9 @@ public final class LegacyClientHooks {
                 }else model = new com.legacybridge.client.LegacyItemModelBlock3D(
                                 (net.minecraft.core.item.Item) wiredItem,
                                 (net.minecraft.core.block.Block) p.btaBlock);
-                if (setIcon != null && !p.shimBlock.getClass().getName().equals("BC_BlockBanner")) {
+                if (setIcon != null && !authoredFlatMeta && !p.shimBlock.getClass().getName().equals("BC_BlockBanner")) {
                     try {
-                        String nsidStr = zipIcon!=null ? "zipline:item/"+zipIcon : LegacyContentRegistry.namespaceIdOf(
+                        String nsidStr = authoredFlat?stationFlat:zipIcon!=null ? "zipline:item/"+zipIcon : LegacyContentRegistry.namespaceIdOf(
                                 wiredItem, p.modId + ":item/" + p.slug);
                         Object nsid = nsidCls.getConstructor(String.class).newInstance(nsidStr);
                         setIcon.invoke(model, nsid);
@@ -655,6 +679,10 @@ public final class LegacyClientHooks {
                 if (!(p.shimBlock instanceof net.minecraft.src.Block)) {
                     skipReasons.add("noshim:" + p.modId + ":" + p.slug);
                     continue;
+                }
+                if(p.stationNamed&&p.shimBlock instanceof net.minecraft.src.Block source&&com.legacybridge.bridge.LegacyStationBlockColors.owns(source)){
+                    try{addDispatch.invoke(dispatcher,p.btaBlock,new com.legacybridge.client.LegacyStationBlockColor(source));colored++;continue;}
+                    catch(ReflectiveOperationException failure){Logger.warn("[stationapi] Could not register original block color "+p.modId+":"+p.slug+": "+failure);}
                 }
                 if (!overridesColorHooks(p.shimBlock)) {
                     skipped++;
@@ -838,6 +866,11 @@ public final class LegacyClientHooks {
                 } catch (Throwable t) {
                     nsid = p.modId + ":block/" + p.slug;
                 }
+                Object sourceFluidModel=com.legacybridge.client.LegacyNyaFluidModels.make((net.minecraft.core.block.Block<?>)p.btaBlock);
+                if(sourceFluidModel!=null){
+                    addDispatch2.invoke(instance,p.btaBlock,sourceFluidModel);
+                    LEGACY_DISPATCHED.add(p.btaBlock);n++;continue;
+                }
                 Object modelData = loadDataModel.invoke(null, nsid);
                 if (modelData == null) {
 
@@ -857,7 +890,7 @@ public final class LegacyClientHooks {
                 try {
                     if (p.shimBlock instanceof net.minecraft.src.Block) {
                         net.minecraft.src.Block sb = (net.minecraft.src.Block) p.shimBlock;
-                        cross = sb.lb$isCrossBlock();
+                        cross = sb.lb$isCrossBlock()||com.legacybridge.bridge.LegacyStationContent.authoredNfcCrossBlock(p.shimBlock);
                         if (!cross) cable = sb.lb$isCableBlock();
                         if (!cross && !cable) rail = sb.lb$isRailBlock();
                         if (!cross && !cable && !rail) {
@@ -877,7 +910,52 @@ public final class LegacyClientHooks {
                     }
                 } catch (Throwable ignored) {
                 }
-                if("sdkflasher".equals(p.modId)&&java.util.Set.of("SdkBlockRope","SdkBlockGrapplingHook").contains(p.shimBlock.getClass().getName())){
+                int construction=com.legacybridge.bridge.LegacyStationContent.authoredBnbConstruction(p.shimBlock);
+                int environment=com.legacybridge.bridge.LegacyStationContent.authoredNfcEnvironmentKind(p.shimBlock);
+                var environmentModels=environment!=0?LegacyContentRegistry.metaModelIds(p,nsid):null;
+                int connected=com.legacybridge.bridge.LegacyStationContent.authoredNfcConnectedKind(p.shimBlock);
+                if(LegacyContentRegistry.stationBnbObj(p)!=null){
+                    model=new com.legacybridge.client.LegacyBlockModelBnbObj((net.minecraft.core.block.Block)p.btaBlock,(net.minecraft.src.Block)p.shimBlock,nsid,LegacyContentRegistry.stationBnbObj(p));
+                }else if(LegacyContentRegistry.stationBnbNoise(p)){
+                    model=new com.legacybridge.client.LegacyBlockModelBnbAmetrine((net.minecraft.core.block.Block)p.btaBlock,(net.minecraft.src.Block)p.shimBlock,nsid);
+                }else if(construction==1||construction==2){
+                    model=new com.legacybridge.client.LegacyBlockModelStateBounds((net.minecraft.core.block.Block)p.btaBlock,(net.minecraft.src.Block)p.shimBlock,nsid,LegacyContentRegistry.hasBakedFaces(p),null);
+                }else if(construction==3||construction==4){
+                    var standard=construction==3?new com.legacybridge.client.LegacyBlockModelStairs((net.minecraft.core.block.Block)p.btaBlock):new com.legacybridge.client.LegacyBlockModelIronFence((net.minecraft.core.block.Block)p.btaBlock,p.shimBlock);
+                    standard.setAllTextures(nsid);
+                    if(LegacyContentRegistry.hasBakedFaces(p)){String[] sides={"down","up","north","south","west","east"};for(int side=0;side<6;side++)standard.setTex(nsid+"_"+sides[side],net.minecraft.core.util.helper.Side.fromId(side));}
+                    model=standard;
+                }else if(construction==5){
+                    model=new com.legacybridge.client.LegacyBlockModelBnbAcid((net.minecraft.core.block.Block)p.btaBlock,(net.minecraft.src.Block)p.shimBlock);
+                }else if(com.legacybridge.bridge.LegacyStationContent.authoredNfcBerryBush(p.shimBlock)&&LegacyContentRegistry.metaModelIds(p,nsid)!=null){
+                    model=new com.legacybridge.client.LegacyBlockModelNfcBerryBush((net.minecraft.core.block.Block)p.btaBlock,nsid,LegacyContentRegistry.metaModelIds(p,nsid));
+                } else if(com.legacybridge.bridge.LegacyStationContent.authoredNfcInvisibleCreative(p.shimBlock)&&LegacyContentRegistry.metaModelIds(p,nsid)!=null){
+                    model=new com.legacybridge.client.LegacyBlockModelNfcInvisible((net.minecraft.core.block.Block)p.btaBlock,nsid,LegacyContentRegistry.metaModelIds(p,nsid));
+                    String root="/assets/nfc/stationapi/textures/particle/";
+                    int[] markerTextures=nsid.endsWith("/barrier")?new int[]{LegacyGuiBridge.freshTextureId(root+"barrier.png"),LegacyGuiBridge.freshTextureId(root+"support.png")}:new int[]{LegacyGuiBridge.freshTextureId(root+"light_source.png")};
+                    p.shimBlock.getClass().getMethod("setParticleTextures",int[].class).invoke(p.shimBlock,(Object)markerTextures);
+                } else if(connected!=0&&LegacyContentRegistry.stationShapeModels(p,nsid)!=null){
+                    String partner=connected==1?"nfc:block/fence_gate":"nfc:block/hard_wall";
+                    net.minecraft.core.block.Block<?> companion=null;
+                    for(var row:LegacyContentRegistry.blocks())if(row.registered&&row.btaBlock instanceof net.minecraft.core.block.Block<?> b&&b.namespaceId().toString().equals(partner)&&com.legacybridge.bridge.LegacyStationContent.authoredNfcConnectedKind(row.shimBlock)==3-connected){companion=b;break;}
+                    model=new com.legacybridge.client.LegacyBlockModelNfcConnected((net.minecraft.core.block.Block)p.btaBlock,(org.useless.dragonfly.data.block.BlockModelData)modelData,LegacyContentRegistry.stationShapeModels(p,nsid),connected,companion,p.shimBlock);
+                } else if(com.legacybridge.bridge.LegacyStationContent.authoredNfcLooseMud(p.shimBlock)&&LegacyContentRegistry.metaModelIds(p,nsid)!=null){
+                    model=new com.legacybridge.client.LegacyBlockModelNfcLooseMud((net.minecraft.core.block.Block)p.btaBlock,(org.useless.dragonfly.data.block.BlockModelData)modelData,LegacyContentRegistry.metaModelIds(p,nsid));
+                } else if(environment!=0&&environmentModels!=null&&environmentModels[1]!=null){
+                    model=new com.legacybridge.client.LegacyBlockModelNfcEnvironment((net.minecraft.core.block.Block)p.btaBlock,
+                        (org.useless.dragonfly.data.block.BlockModelData)modelData,environmentModels[1],environment,p.shimBlock);
+                } else if(LegacyContentRegistry.stationShapeModels(p,nsid)!=null){
+                    model=new com.legacybridge.client.LegacyBlockModelStationShape((net.minecraft.core.block.Block)p.btaBlock,
+                        (org.useless.dragonfly.data.block.BlockModelData)modelData,LegacyContentRegistry.stationShapeModels(p,nsid),LegacyContentRegistry.stationShapeInventory(p));
+                 } else if(com.legacybridge.bridge.LegacyStationContent.authoredBnbSandstone(p.shimBlock)){
+                    model=new com.legacybridge.client.LegacyBlockModelBnbSandstone((net.minecraft.core.block.Block)p.btaBlock,nsid);
+                } else if(LegacyContentRegistry.stationVariants(p)!=null){
+                    model=new com.legacybridge.client.LegacyBlockModelBnbVariants((net.minecraft.core.block.Block)p.btaBlock,
+                        (org.useless.dragonfly.data.block.BlockModelData)modelData,LegacyContentRegistry.stationVariantModels(p,nsid),LegacyContentRegistry.stationVariants(p),p.shimBlock);
+                } else if(LegacyContentRegistry.stationGeometry(p)){
+                    model=new com.legacybridge.client.LegacyBlockModelStationState((net.minecraft.core.block.Block)p.btaBlock,
+                        (org.useless.dragonfly.data.block.BlockModelData)modelData,LegacyContentRegistry.stationStateModels(p,nsid));
+                } else if("sdkflasher".equals(p.modId)&&java.util.Set.of("SdkBlockRope","SdkBlockGrapplingHook").contains(p.shimBlock.getClass().getName())){
                     model=new com.legacybridge.client.LegacyBlockModelSdkClimbing((net.minecraft.core.block.Block)p.btaBlock,nsid,p.shimBlock.getClass().getName().equals("SdkBlockGrapplingHook"));
                     model.getClass().getMethod("setAllTextures",String.class).invoke(model,nsid);
                 } else if("sdkflasher".equals(p.modId)&&p.shimBlock.getClass().getName().equals("SdkBlockPlaque")){
@@ -1167,6 +1245,7 @@ public final class LegacyClientHooks {
                 } else {
                     model = ctor.newInstance(p.btaBlock, modelData);
                 }
+                model=com.legacybridge.client.LegacyStationPipeInventoryModel.wrap((net.minecraft.core.block.Block<?>)p.btaBlock,p.shimBlock,model);
                 addDispatch2.invoke(instance, p.btaBlock, model);
                 LEGACY_DISPATCHED.add(p.btaBlock);
                 n++;
